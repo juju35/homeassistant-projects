@@ -721,8 +721,10 @@ projects:
   - "Heating from a schedule helper: comfort, eco, away and frost protection, off while windows are open or it is warm outdoors"
   - "Condensation risk and air to dry alerts, from a wall temperature sensor or estimated"
   - "Presence from several entities and from an absences or holidays calendar"
+  - "Solar protection of shutters, blinds and awnings: closed while the sun is on their facade and it is warm, half-way with a window open behind, awnings retracted in the wind"
+  - "Air conditioners and fans wait for the covers to close before cooling"
   homeassistant: 2024.12.0
-  keywords: "comfort notifications alerts co2 humidity temperature noise pm2.5 pm10 air quality purifier windows lights lighting adaptive presence motion nap night activity log mini card annex cellar garage cave badge yaml sync house rules déshumidificateur dehumidifier douche shower chauffage heating radiateur fil pilote hors-gel frost condensation point de rosée dew point vacances holidays"
+  keywords: "comfort notifications alerts co2 humidity temperature noise pm2.5 pm10 air quality purifier windows lights lighting adaptive presence motion nap night activity log mini card annex cellar garage cave badge yaml sync house rules déshumidificateur dehumidifier douche shower chauffage heating radiateur fil pilote hors-gel frost condensation point de rosée dew point vacances holidays volets covers stores blinds store banne awning protection solaire solar protection façade facade soleil sun vent wind"
   worksWith:
   - slug: ha-climate-air-card
     why: "Shows the air conditioners, fans and purifiers it drives"
@@ -820,6 +822,14 @@ projects:
   - src: header-warn.gif
     dark: header-warn-dark.gif
     caption: "Header, other alert"
+  - src: panel-header-hot.gif
+    caption: "Panel top bar, too hot"
+  - src: panel-header-cold.gif
+    caption: "Panel top bar, too cold"
+  - src: panel-header-cool.gif
+    caption: "Panel top bar, cooling"
+  - src: panel-header-warn.gif
+    caption: "Panel top bar, other alert"
 - slug: ha-heating-card
   title: Heating Card
   kind: card
@@ -1358,8 +1368,9 @@ projects:
   - "A second tariff per consumer, on the main meter or its own: its own kWh price, no solar share on a separate meter, the bill and savings priced right"
   - "Every panel and string declared by hand with its kWp, tilt and azimuth, losses and yield computed string by string"
   - "FoxESS Modbus and FusionSolarPlus (Huawei FusionSolar cloud) detected, a battery's capacity read from a sensor or from the energy left in it"
+  - "Exported energy valued at a live export price, half hour by half hour or at 15-minute spot prices"
   homeassistant: 2024.12.0
-  keywords: "solar photovoltaïque photovoltaic pv panneaux solaires onduleur inverter batterie battery cellules cells bms écrêtage clipping ombrage shading encrassement soiling pertes losses autoconsommation self-consumption rendement amortissement payback enphase huawei solaredge fronius sma solax solarman victron powerwall opendtu anker solix ecoflow zendure marstek indevolt hoymiles zlinky linky denky tasmota teleinfo solcast forecast.solar comparateur offres tarif edf tempo zen week-end zen flex heures creuses rte tempo irradiance ensoleillement météo weather nébulosité ecowitt weatherflow indevolt denky hoymiles s-miles hibattery gros consommateurs large consumers borne de recharge ev charger wallbox pompe à chaleur heat pump climatisation chauffe-eau water heater compteur séparé separate meter second tarif foxess modbus fusionsolar fusionsolarplus strings chaînes orientation azimut azimuth inclinaison tilt kwc kwp capacité capacity"
+  keywords: "solar photovoltaïque photovoltaic pv panneaux solaires onduleur inverter batterie battery cellules cells bms écrêtage clipping ombrage shading encrassement soiling pertes losses autoconsommation self-consumption rendement amortissement payback enphase huawei solaredge fronius sma solax solarman victron powerwall opendtu anker solix ecoflow zendure marstek indevolt hoymiles zlinky linky denky tasmota teleinfo solcast forecast.solar comparateur offres tarif edf tempo zen week-end zen flex heures creuses rte tempo irradiance ensoleillement météo weather nébulosité ecowitt weatherflow indevolt denky hoymiles s-miles hibattery gros consommateurs large consumers borne de recharge ev charger wallbox pompe à chaleur heat pump climatisation chauffe-eau water heater compteur séparé separate meter second tarif foxess modbus fusionsolar fusionsolarplus strings chaînes orientation azimut azimuth inclinaison tilt kwc kwp capacité capacity prix de revente export price spot injection surplus"
   worksWith:
   - slug: ha-energy-card
     why: "The live power flow on a dashboard"
@@ -2708,7 +2719,7 @@ projects:
   - Open-too-long alert with a pulsing icon
   - "Today's timeline: openings, total open time, unlocked time"
   - Doorbell, battery, pet flap, breakers and power tiles
-  - Overview of every door and window, with filters and a Journal tab
+  - Overview of every door and window, with filters, a Journal tab and up to six columns
   - Compact mini card and a journal card of its own
   homeassistant: 2024.8.0
   keywords: "door window opening contact sensor lock handle tilt doorbell pet flap trapdoor electrical panel breaker porte fenêtre ouverture serrure poignée oscillo-battant chatière tableau électrique aqara sonoff zigbee zwave matter shelly"
@@ -3049,6 +3060,7 @@ projects:
   - Brand logo next to the title, buttons in the brand's colour
   - Status, progress bar, finish time and program step
   - Program picker and options, start, pause, resume and stop
+  - "Delayed start from the card with Home Connect Local: pick the start or end time by the half hour, then Start"
   - Temperatures, door, salt, rinse aid and coffee machine alerts
   - Reminder when a program has finished and the door is still closed
   - Chips opening the more-info dialog of their entity
@@ -3056,7 +3068,7 @@ projects:
   - "Entities of your own: chips of other sensors, a Commands section of selects, switches and buttons, the power from a smart plug"
   - Mini card with a detail button unfolding the full card
   homeassistant: 2024.8.0
-  keywords: "home connect home connect local bosch siemens neff gaggenau constructa miele smartthings samsung lg thinq whirlpool maytag kitchenaid matter dishwasher washer washing machine dryer oven microwave hob coffee hood fridge freezer wine styler appliance localthings hon haier candy hoover prise connectée commandes"
+  keywords: "home connect home connect local bosch siemens neff gaggenau constructa miele smartthings samsung lg thinq whirlpool maytag kitchenaid matter dishwasher washer washing machine dryer oven microwave hob coffee hood fridge freezer wine styler appliance localthings hon haier candy hoover prise connectée commandes départ différé delayed start fin différée finish in start in"
   cardTypes:
   - smart-appliance-card
   - smart-appliance-mini-card
@@ -3077,6 +3089,15 @@ projects:
   - src: dishwasher-open.png
     dark: dishwasher-open-dark.png
     caption: Dishwasher door open
+    group: Bosch
+  - src: dishwasher-delay.png
+    caption: Delayed start chosen before starting
+    group: Bosch
+  - src: dishwasher-delayed-start.png
+    caption: Delayed start with its start time
+    group: Bosch
+  - src: dishwasher-delayed-start-mini.png
+    caption: Mini card delayed start
     group: Bosch
   - src: fridge.png
     dark: fridge-dark.png
@@ -3104,6 +3125,9 @@ projects:
   - src: washer-open.png
     dark: washer-open-dark.png
     caption: Washing machine door open
+    group: Siemens
+  - src: washer-delayed-finish.png
+    caption: Delayed start set by its end
     group: Siemens
   - src: coffee-machine.png
     dark: coffee-machine-dark.png
@@ -3258,7 +3282,7 @@ projects:
   category: appliances
   icon: mdiRobotVacuum
   accent: '#ea0029'
-  tagline: Robot vacuum cards for Roborock, Xiaomi, Dreame, Ecovacs, Dyson, iRobot and SwitchBot.
+  tagline: Robot vacuum cards for Roborock, Xiaomi, Dreame, Ecovacs, Dyson, iRobot, SwitchBot and Matter robots.
   summary: A drawn device picture matching about 130 models, brand colours, battery, status, current room, cleaning settings and room cleaning, with animations while cleaning, returning or washing the mop.
   highlights:
   - About 130 models recognised, drawn picture per model
@@ -3274,8 +3298,9 @@ projects:
   - "Every SwitchBot robot drawn as it is, over Bluetooth or SwitchBot Cloud: K10+ and its tower, K11+ and K11+ Pro with their compact base (black too), K20+ Pro under its FusionPlatform, S1, S10, S20 and S30 with their roller mop and stations"
   - The last map of a job kept on screen with its cleaned path once the robot docks
   - "Dreame: the station's tanks, dust bag, detergent and drying with Empty bin, Wash mop and Dry mop; X50 Ultra recognised"
+  - "Matter robot vacuums, the brand and picture taken from the manufacturer"
   homeassistant: 2024.8.0
-  keywords: "robot vacuum roborock xiaomi mijia dreame ecovacs dyson irobot roomba braava mop map 3d passes passages repeat switchbot k10 k11 k11+ pro k20 fusionplatform s1 s10 s20 s30 omnistation last map dernière carte x50 ultra station base auto-vidage self-wash"
+  keywords: "robot vacuum roborock xiaomi mijia dreame ecovacs dyson irobot roomba braava mop map 3d passes passages repeat switchbot k10 k11 k11+ pro k20 fusionplatform s1 s10 s20 s30 omnistation last map dernière carte x50 ultra station base auto-vidage self-wash matter"
   worksWith:
   - slug: ha-vacuum-map
     why: "Its live Roborock map, drawn in the map section"
@@ -3746,6 +3771,9 @@ projects:
   summary: "Cards for 3D printers: a drawn printer animated by its state inside a progress ring, the time left and the layers, the temperatures, the Bambu Lab AMS spools, the print thumbnail and camera, and pause, resume and stop buttons."
   highlights:
   - "Bambu Lab, OctoPrint, Moonraker (Klipper) and PrusaLink, several printers"
+  - "Bambu Lab printers drawn as themselves (A1, A1 mini, P1P, P1S, P2S, X1 Carbon, H2D, H2S, H2C, X2D), the live data on the drawing and the door and top cover opening with their sensors"
+  - "The camera through the printer's window, the AMS under the printer with its humidity and drying"
+  - "Skip an object of the print, fan speeds, speed profile buttons and the nozzle and build plate fitted"
   - "The print on stage: its preview filling up layer by layer, or the live camera, a round button switching between them"
   - "Time left, estimated end, layers and the Bambu Lab stage and errors"
   - "Nozzle, bed and chamber temperatures with their targets"
@@ -3755,7 +3783,7 @@ projects:
   - "Mini card with a detail button showing the full card"
   - "Illustrated workshop header: the toolhead sweeping and the spool turning while printing"
   homeassistant: 2024.8.0
-  keywords: "imprimante 3d 3d printer bambu lab ams octoprint klipper moonraker mainsail fluidd prusa prusalink voron creality prise connectée smart plug power alimentation caméra live camera webrtc filament bobine spool"
+  keywords: "imprimante 3d 3d printer bambu lab ams octoprint klipper moonraker mainsail fluidd prusa prusalink voron creality prise connectée smart plug power alimentation caméra live camera webrtc filament bobine spool a1 mini p1p p1s p2s x1 carbon x1e h2d h2s h2c x2d ventilateurs fans objets objects skip annuler un objet profil de vitesse speed profile séchage drying double buse dual nozzle"
   worksWith:
   - slug: ha-printer-scanner-card
     why: "Paper printers: ink, paper and scans"
@@ -3764,9 +3792,24 @@ projects:
   - printer-3d-mini-card
   hero:
     src: card.png
-    caption: "3D Printer Card"
+    caption: "Bambu Lab card"
     group: Card
   screenshots:
+  - src: card-a1.png
+    caption: "Bambu Lab A1"
+    group: Card
+  - src: card-a1-camera.png
+    caption: "A1, camera through its frame"
+    group: Card
+  - src: card-h2d.png
+    caption: "Bambu Lab H2D"
+    group: Card
+  - src: card-a1-hybrid.png
+    caption: "Controls blocked by the hybrid mode"
+    group: Card
+  - src: card-history.png
+    caption: "24 h history"
+    group: Card
   - src: card-confirm.png
     caption: "Confirm"
     group: Card
@@ -4033,7 +4076,7 @@ projects:
   - "Mini card with the gauge, the speed and a round run button"
   - "Illustrated header: the gauge and a fibre line to the house, light pulses running as fast as the line"
   homeassistant: 2024.8.0
-  keywords: "débit internet vitesse connexion fibre speed test speedtest bandwidth download upload ping jitter ookla fast.com iperf3 speedtest tracker netgear"
+  keywords: "débit internet vitesse connexion fibre speed test speedtest bandwidth download upload ping jitter ookla fast.com iperf3 speedtest tracker netgear openwrt ubus dhcp baux leases réservations reservations ip statique static alias insights statistiques"
   worksWith:
   - slug: ha-internet-box-card
     why: "The box of the line and the speed it really gets"
@@ -4514,6 +4557,7 @@ projects:
   highlights:
   - 'Nodes: CPU, RAM and disk rings with 24-hour curves, uptime, version, pending update, node-wide actions'
   - Built-in Proxmox VE integration and the custom one, its 6.x proxmoxve_custom domain included
+  - "Several Proxmox VE servers, even with the same VMIDs or node names, the cards picking a machine by server/VMID"
   - 'VMs and containers: status, CPU, RAM and uptime, start, shut down, restart, snapshot and more, search and node filter'
   - Details unfolded under each machine, with every action that fits its status
   - Confirmation before stopping or restarting anything
@@ -5709,6 +5753,7 @@ projects:
   - "Jellyfin: series and episode, client app, idle sessions hidden"
   - "Echo (Alexa Media Player): last called, do not disturb, next alarm, timer and reminder, Alexa groups"
   - "Apple TV and HomePod: app playing, apps as sources, optional remote, a remote button on the mini card"
+  - "Android TV and Google TV remote through the Android TV Remote integration"
   - "Philips TV: Ambilight, Ambilight + Hue and screen buttons, recordings, and the remote"
   - "Echo, HomePod and Apple TV drawn from their model when there is no artwork"
   - "Artwork over a blurred background, progress bar you can seek"
@@ -5721,7 +5766,7 @@ projects:
   - "Long titles cut, wrapped on a few lines or scrolling as a marquee"
   - Favorites with an icon of your own when they have no picture
   homeassistant: 2024.8.0
-  keywords: "media player multiroom musique enceinte sonos music assistant squeezebox google cast chromecast airplay spotify tv receiver jellyfin alexa echo amazon homepod apple tv philips ambilight remote marquee défilement titre long favoris icône"
+  keywords: "media player multiroom musique enceinte sonos music assistant squeezebox google cast chromecast airplay spotify tv receiver jellyfin alexa echo amazon homepod apple tv philips ambilight remote marquee défilement titre long favoris icône android tv google tv androidtv_remote télécommande"
   worksWith:
   - slug: ha-media-server-card
     why: "What the Jellyfin, Plex or Emby server streams"
@@ -6367,6 +6412,7 @@ projects:
   - "The panel's buttons and shortcuts chosen in the settings: File editor, Marketplace, Settings, Integrations, Logs, Developer tools"
   - 'Containers: Home Assistant Core, the Supervisor and every add-on, with state, version, CPU and memory; monitoring only'
   - 'Database: size and growth of SQLite, MariaDB or PostgreSQL, its tables, retention and the devices that write the most, each unfolding to its entities, purge their history or copy the recorder exclusion, purge and repack'
+  - "Database, advised configuration: the integrations writing many states nobody reads, ticked and turned into recorder exclusions with wildcards, and the states a day saved"
   - "Security, a group of its own: Logins, Accounts, Add-ons & config and Outbound, refused logins, 2FA, tokens to revoke, add-ons not protected, credentials in clear"
   - Outbound connections of Home Assistant by integration, a host new for an integration flagged until marked known
   - Security card and mini card, what needs a look the worst first
@@ -6375,7 +6421,8 @@ projects:
   - The updates card can list the system updates too (Core, Supervisor, OS, apps, firmware) above the Marketplace ones
   - 'Backups: the last one, the next one, each location and the last 30 days, Back up now'
   - 'Sentinel: reloads the integrations whose entities are all unavailable, power cycles through a smart plug'
-  - "Silent devices: ZHA, Zigbee2MQTT, Z-Wave, Matter, ESPHome and deCONZ devices not heard from, and weak signals, with a map of the Zigbee, Matter and Z-Wave meshes"
+  - "Silent devices: ZHA, Zigbee2MQTT, Z-Wave, Matter, ESPHome, deCONZ and Bluetooth devices not heard from, and weak signals, with a map of the Zigbee, Matter, Z-Wave and Bluetooth networks"
+  - "Bluetooth network: the adapters and proxies with their slots, each device under the scanner Home Assistant uses, and a Who hears whom grid showing where a proxy is missing"
   - Batteries, Versioning (Git) of the configuration, failed automations and Cleanup of orphan entities and devices
   - One card and one mini card for every module, status cards included, the visual editor picking the module first
   - A module turned on takes over the settings of the standalone integration it replaces
@@ -6386,12 +6433,14 @@ projects:
   - "On scroll, the panel's top bar folds into a compact sticky bar with round icon tabs"
   - "Purge: every night, deletes the old files of the folders you pick (MCP server backups by default), with a Purge now button and a dry run"
   homeassistant: 2024.12.0
-  keywords: "system monitor containers add-ons supervisor database recorder security logs updates backups sentinel watchdog reload silent devices zigbee batteries git versioning automations cleanup orphans panel admin modules status mesh map zwave z-wave js réseau maillage sécurité security connexions sortantes outbound raccourcis shortcuts purge nettoyage fichiers files mcp_backups"
+  keywords: "system monitor containers add-ons supervisor database recorder security logs updates backups sentinel watchdog reload silent devices zigbee batteries git versioning automations cleanup orphans panel admin modules status mesh map zwave z-wave js bluetooth ble proxy proxies qui entend qui who hears whom recorder exclude entity_globs configuration conseillée advised configuration réseau maillage sécurité security connexions sortantes outbound raccourcis shortcuts purge nettoyage fichiers files mcp_backups"
   worksWith:
   - slug: ha-docker-card
     why: "The other Docker containers of the homelab"
   - slug: ha-zwave-card
     why: "The Z-Wave network on a dashboard"
+  - slug: ha-bluetooth-card
+    why: "The Bluetooth scanners and devices on a dashboard"
   cardTypes:
   - system-hub-card
   - system-hub-mini-card
@@ -6479,6 +6528,10 @@ projects:
   - src: panel-silent-zwave.png
     dark: panel-silent-zwave-dark.png
     caption: "Silent devices, Z-Wave network"
+    group: Panel
+  - src: panel-silent-bluetooth.png
+    dark: panel-silent-bluetooth-dark.png
+    caption: "Silent devices, Bluetooth network"
     group: Panel
   - src: panel-settings.png
     dark: panel-settings-dark.png
@@ -8594,8 +8647,9 @@ projects:
   - "Fridges and freezers in six models: the compressor's cycles and duty cycle, temperatures, and door open, too warm and no power alerts"
   - "Filter coffee maker brewing, then keeping warm, until it turns itself off"
   - "Radiators and towel rails with their thermostat or pilot wire order, heating or at temperature, window open and too cold alerts"
+  - "Outbuildings at the bottom of the garden (shed, workshop, studio, pool house): windows lit by what they draw, the last 7 days, door, frost, on at night and power cut alerts"
   homeassistant: 2024.8.0
-  keywords: "power plug smart plug socket outlet energy consumption cycle washing machine dryer dishwasher air fryer kettle coffee pc homelab shelly tasmota tapo meross prise connectée consommation fridge réfrigérateur frigo freezer congélateur compressor duty cycle radiator radiateur sèche-serviettes fil pilote filter coffee cafetière"
+  keywords: "power plug smart plug socket outlet energy consumption cycle washing machine dryer dishwasher air fryer kettle coffee pc homelab shelly tasmota tapo meross prise connectée consommation fridge réfrigérateur frigo freezer congélateur compressor duty cycle radiator radiateur sèche-serviettes fil pilote filter coffee cafetière dépendance outbuilding abri de jardin garden shed atelier workshop studio pool house gel frost coupure de courant power cut"
   worksWith:
   - slug: ha-energy-card
     why: "The whole home's energy"
@@ -8698,6 +8752,27 @@ projects:
     dark: pd-mini-radiator-climate-dark.png
     caption: "Radiator on its pilot wire"
     group: Mini card
+  - src: pd-outbuilding.png
+    caption: "Garden shed, in use"
+    group: Outbuildings
+  - src: pd-outbuilding-workshop.png
+    caption: "Workshop, in use"
+    group: Outbuildings
+  - src: pd-outbuilding-studio.png
+    caption: "Studio, window open"
+    group: Outbuildings
+  - src: pd-outbuilding-pool.png
+    caption: "Pool house, in use"
+    group: Outbuildings
+  - src: pd-outbuilding-door.png
+    caption: "Shed, door open"
+    group: Outbuildings
+  - src: pd-outbuilding-frost.png
+    caption: "Workshop, frost risk"
+    group: Outbuildings
+  - src: pd-mini-outbuilding.png
+    caption: "Outbuilding mini card"
+    group: Mini card
   animations:
   - src: pd-airfryer.gif
     dark: pd-airfryer-dark.gif
@@ -8727,6 +8802,14 @@ projects:
     caption: "Towel rail heating"
   - src: pd-radiator-climate.gif
     caption: "Radiator on its pilot wire"
+  - src: pd-outbuilding.gif
+    caption: "Garden shed"
+  - src: pd-outbuilding-workshop.gif
+    caption: "Workshop"
+  - src: pd-outbuilding-studio.gif
+    caption: "Studio"
+  - src: pd-outbuilding-pool.gif
+    caption: "Pool house"
 - slug: ha-water-pump-card
   title: Water Pump Card
   kind: card
@@ -8907,6 +8990,7 @@ projects:
   - "Map tab: the coordinator, routers and end devices with their links coloured by link quality"
   - "Device popup: model, LQI, RSSI, battery, last seen, parent router and neighbors"
   - "Thresholds of your own for a weak signal and a low battery"
+  - "Up to six columns of device tiles for a wide card"
   - "Mini card with chips or a health bar, zooming to the full card"
   homeassistant: 2024.8.0
   keywords: "zigbee zha zigbee2mqtt z2m mqtt mesh network coordinator router end device lqi rssi signal battery map réseau maillage"
@@ -8917,6 +9001,8 @@ projects:
     why: "The batteries of every device"
   - slug: ha-zwave-card
     why: "The Z-Wave devices"
+  - slug: ha-bluetooth-card
+    why: "The Bluetooth devices and proxies"
   cardTypes:
   - zigbee-card
   - zigbee-mini-card
@@ -8933,6 +9019,9 @@ projects:
   - src: card-z2m.png
     dark: card-z2m-dark.png
     caption: "Zigbee2MQTT"
+    group: Card
+  - src: card-columns.png
+    caption: "Tiles on four columns"
     group: Card
   - src: card-z2m-map.png
     dark: card-z2m-map-dark.png
@@ -9014,6 +9103,8 @@ projects:
     why: "The batteries of every device"
   - slug: ha-zwave-card
     why: "The Z-Wave devices"
+  - slug: ha-bluetooth-card
+    why: "The Bluetooth devices and proxies"
   cardTypes:
   - matter-card
   - matter-mini-card
@@ -9080,6 +9171,8 @@ projects:
     why: "The Matter and Thread devices"
   - slug: ha-system-hub
     why: "The Z-Wave mesh among its silent devices"
+  - slug: ha-bluetooth-card
+    why: "The Bluetooth devices and proxies"
   cardTypes:
   - zwave-card
   - zwave-mini-card
@@ -9129,6 +9222,67 @@ projects:
     caption: "A dead node"
   - src: banner-disconnected.gif
     caption: "Driver disconnected"
+- slug: ha-bluetooth-card
+  title: Bluetooth Card
+  kind: card
+  category: network
+  icon: mdiBluetooth
+  accent: '#1a6fd1'
+  tagline: "Your Bluetooth: the adapters and proxies that hear your devices, their connection slots and every device with its signal."
+  summary: "Built on Home Assistant's Bluetooth integration: the local adapters and the Bluetooth proxies (ESPHome, Shelly…) are found automatically with their connection slots, every Bluetooth device with its signal, and a range view places the devices around each scanner, under an animated banner where a scanner talks to its devices."
+  highlights:
+  - "Animated banner of a Bluetooth scanner and its range rings, packets on the links, weak links in amber and lost devices in red"
+  - "One tile per scanner with its connection slots or its kind (Shelly proxy, ESPHome), Unavailable in red"
+  - "One tile per device with its signal and bars, Connected, Weak signal or not heard for a while"
+  - "Range tab: the devices a scanner heard lately on a radar by signal strength, a pill per scanner"
+  - "Device detail with its model, last seen and Heard by when several scanners hear it"
+  - "Status chips: scanners online, scanner offline, not heard and Slots full"
+  - "Mini card with the scanners and devices counts and the issues, zooming to the full card"
+  homeassistant: 2025.10.0
+  keywords: "bluetooth ble bluetooth proxy proxies proxy esphome shelly adaptateur adapter scanner rssi signal portée range radar slots connexion connection xiaomi ble switchbot bthome réseau network"
+  worksWith:
+  - slug: ha-zigbee-card
+    why: "The Zigbee devices"
+  - slug: ha-matter-card
+    why: "The Matter and Thread devices"
+  - slug: ha-zwave-card
+    why: "The Z-Wave nodes"
+  - slug: ha-system-hub
+    why: "The Bluetooth network and silent Bluetooth devices among its silent devices"
+  cardTypes:
+  - bluetooth-card
+  - bluetooth-mini-card
+  hero:
+    src: card.png
+    caption: "Devices"
+    group: Card
+  screenshots:
+  - src: card-healthy.png
+    caption: "Healthy"
+    group: Card
+  - src: card-range.png
+    caption: "Range"
+    group: Card
+  - src: card-range-offline.png
+    caption: "Range of an offline proxy"
+    group: Card
+  - src: card-classic.png
+    caption: "Classic header"
+    group: Card
+  - src: mini-card.png
+    caption: "Issues"
+    group: Mini card
+  - src: mini-card-healthy.png
+    caption: "Healthy"
+    group: Mini card
+  - src: mini-card-zoom.png
+    caption: "Zoomed in"
+    group: Mini card
+  animations:
+  - src: banner.gif
+    caption: "Banner"
+  - src: banner-issues.gif
+    caption: "Banner with issues"
 - slug: ha-cloud-card
   title: Cloud Card
   kind: card
@@ -10114,6 +10268,7 @@ projects:
   - "CPU, GPU and RAM bars over their last 24 hours, with the temperatures"
   - "Disks with their free space"
   - "Lock, sleep, restart and shut down with a confirmation, wake with Wake on LAN"
+  - "A tap on the CPU, GPU or RAM bar runs an action of your own, e.g. opening the Task Manager"
   - "System Bridge, HASS.Agent, LNXlink and the macOS Companion app"
   - "Mini card with the CPU load as a ring around the badge"
   - "Illustrated header: a desk whose screen and light follow the computer's state"
@@ -10904,6 +11059,8 @@ projects:
   - "Administrators only, light and dark themes, phones and desktops, 22 languages"
   - "Internet tab: the box with its connection, external IP, 24-hour rates, last speed test, temperatures, Wi-Fi and Restart"
   - "Speed dial against the week's best, jitter and packet loss; certificates renewed and proxy rules switched from the Proxy tab"
+  - "Insights tab: internet rates and the 30-day speed average, port and access point health, devices per Wi-Fi network and per access point, leases per network"
+  - "Name aliases, DHCP leases and reservations (Static badge) and your IPv4 networks; OpenWrt nodes through openwrt_ubus"
   homeassistant: 2026.11.0
   keywords: "network réseau panel panneau box internet freebox livebox sfr bbox fritzbox starlink routeur router unifi tp-link deco omada opnsense pfsense switch wifi appareils devices adguard pi-hole dns speedtest débit reverse proxy topologie topology ip externe external ip jitter gigue perte de paquets packet loss certificat certificate firmware mise à jour"
   worksWith:
@@ -10943,6 +11100,9 @@ projects:
     group: Panel
   - src: panel-proxy.png
     caption: "Proxy tab"
+    group: Panel
+  - src: panel-insights.png
+    caption: "Insights tab"
     group: Panel
   - src: panel-settings.png
     caption: "Settings tab"

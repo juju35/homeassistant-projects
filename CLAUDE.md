@@ -84,7 +84,12 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
    captures the README now shows.
 4. List the README captures not yet on the site (compare `screenshots/…` refs with the YAML) and add the
    ones tied to the news.
-5. `npm test`, background build, PR titled like `feat: add X and this week's new features (#n)`.
+5. **Video thumbnail**: the home page's video poster (`public/video/tour.jpg`) is a frame of the video's intro,
+   with the counts of projects, cards, integrations, brands, animations and panels baked in — it does **not**
+   follow `projects.yaml` by itself. Whenever a project is added or removed (or the counts moved), regenerate
+   the English video and its poster in the same PR (see the next routine: `build.py --lang en`,
+   `render.py --lang en`, then `render.py --lang en --site`) and check `tour.jpg` shows the new counts.
+6. `npm test`, background build, PR titled like `feat: add X and this week's new features (#n)`.
 
 ## Routine: "regenerate the presentation video"
 Everything is in `video/` (see `video/README.md` for the scene list and what to edit):
@@ -94,6 +99,8 @@ python3 video/build.py --lang fr && python3 video/render.py --lang fr --still 5.
 python3 video/render.py --lang fr        # then en; output in video/dist/ (git-ignored)
 python3 video/render.py --lang en --site # web copy + poster in public/video/, played in the home page hero
 ```
+The poster `tour.jpg` is only rewritten by `--site`: a stale poster (old counts) means the video was not
+regenerated after the last new project.
 Counts, categories, brand logos and project tiles follow `projects.yaml` and the READMEs automatically;
 captures, animations and spotlight texts are chosen in `video/content.yaml` and `video/i18n/<lang>.yaml`.
 Keep the owner's video rules listed at the end of `video/README.md` (no IPTV, no YAML, light background…).
