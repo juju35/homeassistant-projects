@@ -6,6 +6,7 @@ import "@fontsource/cookie/400.css";
 import "../styles/global.css";
 import Icon from "../components/Icon.astro";
 import { OWNER } from "../lib/projects";
+import { versionedImage } from "../lib/og";
 const LINKEDIN = "https://www.linkedin.com/in/julien-stephan-70a5522b/";
 const COFFEE = "https://buymeacoffee.com/julienstep9";
 
@@ -21,7 +22,7 @@ const { title, description, image: imagePath = "og.png", noindex = false } = Ast
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const base = import.meta.env.BASE_URL;
 const pageTitle = title === "Home Assistant projects" ? title : `${title} · Home Assistant projects`;
-const image = new URL(`${base}${imagePath}`, Astro.site).href;
+const image = new URL(`${base}${await versionedImage(imagePath)}`, Astro.site).href;
 ---
 
 <!doctype html>
