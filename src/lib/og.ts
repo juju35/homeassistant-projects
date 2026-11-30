@@ -2,6 +2,7 @@
 // satori (layout → SVG) and resvg (SVG → PNG), so they follow every new project, icon or accent by themselves.
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import { createHash } from "node:crypto";
 import satori from "satori";
 import { Resvg } from "@resvg/resvg-js";
 import { icon, kindLabel, categories, projects, shotUrl, type Project } from "./projects";
@@ -123,7 +124,7 @@ const titles = (title: string, size: number, line: string, lineColor: string, st
       dot(status)),
     h("div", { fontSize: 24, fontWeight: 500, color: ink(lineColor), whiteSpace: "nowrap" }, line));
 
-export async function homeImage() {
+async function drawHome() {
   const counts = kindCounts(projects);
   // A calm tile: neutral background, tinted pastille, bold figure and its coloured line
   const stat = (v: string, l: string, c: string, i: string) =>
@@ -150,7 +151,7 @@ export async function homeImage() {
   );
 }
 
-export async function projectImage(p: Project) {
+async function drawProject(p: Project) {
   const shot = await hero(p);
   const category = categories.find((c) => c.id === p.category);
   const kind = p.archived ? KIND.archived : p.kind === "integration" && p.withCard ? KIND.withcard : KIND[p.kind as "card"] ?? PRIMARY;
@@ -187,3 +188,22 @@ export const appIcon = (size: number) =>
       mdi("mdiHomeAssistant", Math.round(size * 0.62), "#fff")),
     size, size,
   );
+
+// Each picture is drawn once per build and shared by its endpoint and by the pages pointing to it, so the pages
+// can link it with a hash of its bytes (`og.png?v=…`): messaging apps and social sites cache a share picture by its
+// URL, and an unchanged URL kept showing the old picture after a new project, tagline or hero capture.
+const drawn = new Map<string, Promise<Buffer>>();
+const once = (key: string, draw: () => Promise<Buffer>) => {
+  if (!drawn.has(key)) drawn.set(key, draw());
+  return drawn.get(key)!;
+};
+export const homeImage = () => once("home", drawHome);
+export const projectImage = (p: Project) => once(p.slug, () => drawProject(p));
+
+/** The share picture's path under the site's base with `?v=` and a hash of its bytes (og.png or og/<slug>.png). */
+export async function versionedImage(path: string) {
+  const slug = path.match(/^og\/(.+)\.png$/)?.[1];
+  const p = slug ? projects.find((x) => x.slug === slug) : undefined;
+  const buf = path === "og.png" ? await homeImage() : p ? await projectImage(p) : null;
+  return buf ? `${path}?v=${createHash("sha256").update(buf).digest("hex").slice(0, 10)}` : path;
+}
