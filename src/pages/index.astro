@@ -170,8 +170,8 @@ const groups = categories
       <button class="seg" type="button" data-filter="integration" aria-pressed="false"><Icon name="mdiPuzzle" class="seg-i" /><span class="seg-l">Integrations</span> <span class="n">{integrations}</span></button>
       <button class="seg" type="button" data-filter="theme" aria-pressed="false"><Icon name="mdiThemeLightDark" class="seg-i" /><span class="seg-l">Themes</span> <span class="n">{themes}</span></button>
     </div>
-    <button class="sort-btn" type="button" id="sort" aria-pressed="false" title="Sort by popularity (downloads, then stars)">
-      <Icon name="mdiSortAlphabeticalAscending" class="sort-az" /><Icon name="mdiFire" class="sort-pop" /><span class="sort-l">A–Z</span>
+    <button class="sort-btn" type="button" id="sort" data-sort="az" aria-pressed="false" title="Sort by popularity (downloads, then stars)">
+      <Icon name="mdiSortAlphabeticalAscending" class="sort-az" /><Icon name="mdiFire" class="sort-pop" /><Icon name="mdiSortCalendarDescending" class="sort-new" /><span class="sort-l">A–Z</span>
     </button>
     <label class="search tile">
       <Icon name="mdiMagnify" />
@@ -380,25 +380,37 @@ const groups = categories
       }),
     );
     q.addEventListener("input", apply);
-    // Sort: A–Z (the order of the page) or popular (release downloads, then GitHub stars)
+    // Sort, one click to the next: A–Z (the order of the page), popular (release downloads, then GitHub stars),
+    // newest (repository creation date, newest first)
     const sortBtn = document.getElementById("sort") as HTMLButtonElement;
     const grids = [...document.querySelectorAll<HTMLElement>(".grid")];
     grids.forEach((g) => [...g.children].forEach((c, i) => ((c as HTMLElement).dataset.i = String(i))));
     const num = (c: Element, k: string) => Number((c as HTMLElement).dataset[k] ?? 0);
-    const setSort = (popular: boolean) => {
-      sortBtn.setAttribute("aria-pressed", String(popular));
-      sortBtn.title = popular ? "Sorted by popularity: sort A–Z" : "Sort by popularity (downloads, then stars)";
-      sortBtn.querySelector(".sort-l")!.textContent = popular ? "Popular" : "A–Z";
-      for (const g of grids)
-        g.append(...[...g.children].sort((a, b) =>
-          popular ? num(b, "dl") - num(a, "dl") || num(b, "stars") - num(a, "stars") || num(a, "i") - num(b, "i") : num(a, "i") - num(b, "i"),
-        ));
+    type Sort = "az" | "popular" | "newest";
+    const SORTS: Record<Sort, { label: string; title: string; next: Sort; cmp: (a: Element, b: Element) => number }> = {
+      az: { label: "A–Z", title: "Sorted A–Z: sort by popularity", next: "popular", cmp: () => 0 },
+      popular: {
+        label: "Popular",
+        title: "Sorted by popularity: sort by creation date",
+        next: "newest",
+        cmp: (a, b) => num(b, "dl") - num(a, "dl") || num(b, "stars") - num(a, "stars"),
+      },
+      newest: { label: "Newest", title: "Sorted by creation date, newest first: sort A–Z", next: "az", cmp: (a, b) => num(b, "created") - num(a, "created") },
+    };
+    const setSort = (s: Sort) => {
+      const o = SORTS[s];
+      sortBtn.dataset.sort = s;
+      sortBtn.setAttribute("aria-pressed", String(s !== "az"));
+      sortBtn.title = o.title;
+      sortBtn.querySelector(".sort-l")!.textContent = o.label;
+      for (const g of grids) g.append(...[...g.children].sort((a, b) => o.cmp(a, b) || num(a, "i") - num(b, "i")));
       const url = new URL(location.href);
-      popular ? url.searchParams.set("sort", "popular") : url.searchParams.delete("sort");
+      s === "az" ? url.searchParams.delete("sort") : url.searchParams.set("sort", s);
       history.replaceState(null, "", url);
     };
-    sortBtn.addEventListener("click", () => setSort(sortBtn.getAttribute("aria-pressed") !== "true"));
-    if (new URLSearchParams(location.search).get("sort") === "popular") setSort(true);
+    sortBtn.addEventListener("click", () => setSort(SORTS[(sortBtn.dataset.sort as Sort) ?? "az"].next));
+    const initial = new URLSearchParams(location.search).get("sort");
+    if (initial === "popular" || initial === "newest") setSort(initial);
     // Restore the filters from the URL
     const params = new URLSearchParams(location.search);
     const k = params.get("kind");
@@ -553,9 +565,11 @@ const groups = categories
   .sort-btn :global(svg) { width: 18px; height: 18px; }
   .sort-btn:hover { color: var(--primary-text-color); }
   .sort-btn:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 1px; }
-  .sort-btn :global(.sort-pop), .sort-btn[aria-pressed="true"] :global(.sort-az) { display: none; }
-  .sort-btn[aria-pressed="true"] :global(.sort-pop) { display: block; color: #f4511e; }
-  .sort-btn[aria-pressed="true"] { color: var(--primary-text-color); background: color-mix(in srgb, #f4511e 12%, var(--card-background-color)); }
+  .sort-btn :global(.sort-pop), .sort-btn :global(.sort-new), .sort-btn:not([data-sort="az"]) :global(.sort-az) { display: none; }
+  .sort-btn[data-sort="popular"] :global(.sort-pop) { display: block; color: #f4511e; }
+  .sort-btn[data-sort="popular"] { color: var(--primary-text-color); background: color-mix(in srgb, #f4511e 12%, var(--card-background-color)); }
+  .sort-btn[data-sort="newest"] :global(.sort-new) { display: block; color: var(--primary-color); }
+  .sort-btn[data-sort="newest"] { color: var(--primary-text-color); background: color-mix(in srgb, var(--primary-color) 12%, var(--card-background-color)); }
   .search {
     flex: 1; min-width: 220px; max-width: 420px; margin-left: auto;
     display: flex; align-items: center; gap: 8px;
