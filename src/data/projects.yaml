@@ -119,6 +119,9 @@ contributors:
 - login: BugsBunny1403
   contribution: The right address of the Orange Internet On the move portal
   project: ha-orange-internet-on-the-move
+- login: riteshyadav33302111-cell
+  contribution: Support of the Dockhand 2.0+ container and update sensors, with the patch
+  project: ha-docker-card
 projects:
 - slug: ha-weather-card
   title: Weather Plus Card
