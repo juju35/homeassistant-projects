@@ -58,6 +58,7 @@ const short = (iso: string) => {
   data-search={search}
   data-dl={repo?.downloads ?? 0}
   data-stars={repo?.stars ?? 0}
+  data-created={repo ? Date.parse(repo.created) : 0}
 >
   <div class="header">
     <ProjectLogo project={p} />
