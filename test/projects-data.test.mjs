@@ -57,3 +57,9 @@ test("every icon exists in @mdi/js (or is a custom icon)", () => {
     for (const i of [c.icon, ...(c.scene ?? [])]) assert.ok(ok(i), `category ${c.id}: icon ${i}`);
   }
 });
+
+test("a user manual is an https address", () => {
+  for (const p of projects.filter((p) => p.manual !== undefined)) {
+    assert.match(p.manual, /^https:\/\/\S+$/, `${p.slug}: manual`);
+  }
+});

@@ -322,6 +322,7 @@ projects:
   - "Every SwitchBot purifier, fan and humidifier drawn from its model: Air Purifier and Air Purifier Table, Circulator Fans, the Standing Circulator Fan on its pole, Humidifier and Evaporative Humidifier, with the SwitchBot logo"
   - A room temperature sensor of your own on air conditioners and heat pumps, the unit's probe shown under it
   - "Every Midea appliance (core Midea, Midea AC LAN, Smart AC, Air Appliances, Auto Cloud) with its own drawings: Breezeless, floor console, box window unit, Duo portable, tower and Cube dehumidifiers, purifiers without a fan entity"
+  - Fan speeds as buttons on purifiers and fans, one per speed, the running one lit
   homeassistant: 2024.8.0
   keywords: "air conditioner ac clim climatisation purifier dyson xiaomi midea fan ventilateur climate filter heat pump pompe à chaleur pac air water eau chaude ecs altherma aquarea ecodan toug t.one aldes daikin onecta melcloud mitsubishi vicare viessmann vitocal myuplink nibe atlantic cozytouch overkiz alfea hitachi yutaki humidifier humidificateur dehumidifier déshumidificateur diffuser diffuseur huile essentielle essential oil aroma vocolinc flowerbud mistflow homekit portasplit rituals perfume genie multi-zone zones géothermie geothermal ground source water source nappe forage borehole well lake cop scop modbus ventilation vmc double flux simple flux mvhr hrv heat recovery comfoconnect zehnder comfoair duco renson vallox prana flow-it bypass boost ceiling fan ventilateur de plafond bond big ass fans modern forms hunter reverse circulateur circulation plancher chauffant switchbot air purifier table circulator fan standing circulator sur pied battery vornado evaporative humidifier sonde température pièce room sensor breezeless easycool duo cube déshumidificateur dehumidifier tower fan"
   worksWith:
@@ -727,6 +728,7 @@ projects:
   - "Solar protection of shutters, blinds and awnings: closed while the sun is on their facade and it is warm, half-way with a window open behind, awnings retracted in the wind"
   - "Air conditioners and fans wait for the covers to close before cooling"
   homeassistant: 2024.12.0
+  manual: https://juju35.github.io/ha-smart-comfort/
   keywords: "comfort notifications alerts co2 humidity temperature noise pm2.5 pm10 air quality purifier windows lights lighting adaptive presence motion nap night activity log mini card annex cellar garage cave badge yaml sync house rules déshumidificateur dehumidifier douche shower chauffage heating radiateur fil pilote hors-gel frost condensation point de rosée dew point vacances holidays volets covers stores blinds store banne awning protection solaire solar protection façade facade soleil sun vent wind"
   worksWith:
   - slug: ha-climate-air-card
@@ -854,8 +856,12 @@ projects:
   - "Illustrated header with the zone's own thermostat, radiator or valve drawn big, the heat rising while it heats"
   - "Boilers: gas with its burner's blue flame, oil with its tank gauge, and pellet, with the flow and return temperatures and the burner's modulation"
   - "Underfloor heating glowing in the floor, and towel rails with the time left on boost"
+  - Weeks of the Scheduler component (scheduler-card) drawn like schedule helpers
+  - Manual mode shown like a preset when a thermostat is set by hand
+  - "A room temperature sensor of your own shown instead of the thermostat's reading"
+  - Low battery and offline valves and wall thermostats of a zone flagged (tado° and others)
   homeassistant: 2024.8.0
-  keywords: "chauffage thermostat radiator valve trv fil pilote pilot wire netatmo tado heatzy nodon legrand zigbee2mqtt zha schedule poêle granulés pellet wood stove palazzetti fumis edilkamin mcz maestro rika duepi plancher chauffant underfloor floor heating danfoss icon uponor heatmiser sèche-serviettes towel rail chaudière boiler gaz gas fioul oil versatile thermostat vtherm auto start stop"
+  keywords: "chauffage thermostat radiator valve trv fil pilote pilot wire netatmo tado heatzy nodon legrand zigbee2mqtt zha schedule poêle granulés pellet wood stove palazzetti fumis edilkamin mcz maestro rika duepi plancher chauffant underfloor floor heating danfoss icon uponor heatmiser sèche-serviettes towel rail chaudière boiler gaz gas fioul oil versatile thermostat vtherm auto start stop scheduler nielsfaber manuel manual vanne valve batterie battery tado"
   worksWith:
   - slug: ha-opening-card
     why: "The window that paused the heating, and how long it stayed open"
@@ -985,8 +991,9 @@ projects:
   - "Entities the discovery misses added to a room of the overviews, with their own name and icon"
   - "Room card control sections, shown only when the room has some: climate, covers, media, appliances with their remaining time and your own entities"
   - "Indicators while something happens (heating, covers open, media playing, an appliance running) and your own conditional indicators"
+  - "Locks section in the Room card and mini card: each lock drawn as on the Smart Lock card, lock, unlock and open the latch"
   homeassistant: 2024.8.0
-  keywords: "room area leak door window motion presence lights plugs switch environment co2 humidity scenes philips hue pièce room card area zone thermostat climate volets covers media lecteur électroménager appliances lave-linge washer indicateurs indicators"
+  keywords: "room area leak door window motion presence lights plugs switch environment co2 humidity scenes philips hue pièce room card area zone thermostat climate volets covers media lecteur électroménager appliances lave-linge washer indicateurs indicators serrure lock nuki verrou"
   worksWith:
   - slug: ha-opening-card
     why: "Each door and window drawn, with its lock, handle and today's openings"
@@ -1372,7 +1379,10 @@ projects:
   - "Every panel and string declared by hand with its kWp, tilt and azimuth, losses and yield computed string by string"
   - "FoxESS Modbus and FusionSolarPlus (Huawei FusionSolar cloud) detected, a battery's capacity read from a sensor or from the energy left in it"
   - "Exported energy valued at a live export price, half hour by half hour or at 15-minute spot prices"
+  - "The day's energy beside each live power in the flow: produced, consumed, bought, sold and drawn by each large consumer"
+  - Batteries of the Energy dashboard read with their charge, name and usable capacity (Home Assistant 2026.12)
   homeassistant: 2024.12.0
+  manual: https://juju35.github.io/ha-energy-hub/
   keywords: "solar photovoltaïque photovoltaic pv panneaux solaires onduleur inverter batterie battery cellules cells bms écrêtage clipping ombrage shading encrassement soiling pertes losses autoconsommation self-consumption rendement amortissement payback enphase huawei solaredge fronius sma solax solarman victron powerwall opendtu anker solix ecoflow zendure marstek indevolt hoymiles zlinky linky denky tasmota teleinfo solcast forecast.solar comparateur offres tarif edf tempo zen week-end zen flex heures creuses rte tempo irradiance ensoleillement météo weather nébulosité ecowitt weatherflow indevolt denky hoymiles s-miles hibattery gros consommateurs large consumers borne de recharge ev charger wallbox pompe à chaleur heat pump climatisation chauffe-eau water heater compteur séparé separate meter second tarif foxess modbus fusionsolar fusionsolarplus strings chaînes orientation azimut azimuth inclinaison tilt kwc kwp capacité capacity prix de revente export price spot injection surplus"
   worksWith:
   - slug: ha-energy-card
@@ -1522,6 +1532,7 @@ projects:
   - "Travel time option: the picture, slider and percentage follow the estimated position while a motor that reports it only once stopped moves"
   - "Pool cover rolling its slats back over the water, in perspective or seen from above, an open cover shown as a warning"
   - "External venetian blinds (BSO) whose lamellae turn with the tilt, the sun passing between them"
+  - Slats drawn at their real angle when the cover describes its tilt (Home Assistant 2026.12)
   homeassistant: 2024.8.0
   keywords: "volet roulant store rideau portail porte de garage shutter blind curtain awning garage gate somfy tahoma overkiz shelly velux knx zigbee z-wave rts no feedback invert portail battant swing gate pedestrian piéton barrière barrier levante volets battants hinged shutters pergola bioclimatique louvre lames horaires schedule travel time temps de course position estimée store de fenêtre window awning store projection à l'italienne drop arm bso brise-soleil orientable external venetian blind porte basculante up-and-over porte enroulable roller garage door volet de piscine pool cover couverture piscine volet de toit roof shutter velux"
   worksWith:
@@ -2827,8 +2838,9 @@ projects:
   - "Illustrated header with a camera in the cards' state: live, motion detected, privacy or offline"
   - "The panel's top bar is the card's illustrated camera, following the cameras' state; it can be hidden for non-admins or everyone"
   - "On scroll, the panel's top bar folds into a compact sticky bar with round icon tabs"
+  - Picture in picture from every tile and in full screen, a badge naming the stream (WebRTC, HLS, MJPEG or still), the screen kept awake in full screen
   homeassistant: 2024.12.0
-  keywords: "camera cctv privacy ptz frigate reolink tapo webrtc go2rtc panel frigate go2rtc reolink unifi protect onvif ezviz arlo netatmo événements events preset"
+  keywords: "camera cctv privacy ptz frigate reolink tapo webrtc go2rtc panel frigate go2rtc reolink unifi protect onvif ezviz arlo netatmo événements events preset picture in picture PiP image dans l'image wake lock"
   worksWith:
   - slug: ha-tapo
     why: "Its privacy mode, pan and tilt and stream quality are found by the cards"
@@ -3070,6 +3082,8 @@ projects:
   - 'Energy of the current and last cycle, from the appliance''s or a smart plug''s meter'
   - "Entities of your own: chips of other sensors, a Commands section of selects, switches and buttons, the power from a smart plug"
   - Mini card with a detail button unfolding the full card
+  - "Delayed start with the core Home Connect integration too: dishwashers, ovens, washers and dryers, with when the program starts or ends"
+  - Fridge-freezers with several doors, a chip per open door, setpoints chosen from a list stepped with − / +
   homeassistant: 2024.8.0
   keywords: "home connect home connect local bosch siemens neff gaggenau constructa miele smartthings samsung lg thinq whirlpool maytag kitchenaid matter dishwasher washer washing machine dryer oven microwave hob coffee hood fridge freezer wine styler appliance localthings hon haier candy hoover prise connectée commandes départ différé delayed start fin différée finish in start in"
   cardTypes:
@@ -3302,8 +3316,10 @@ projects:
   - The last map of a job kept on screen with its cleaned path once the robot docks
   - "Dreame: the station's tanks, dust bag, detergent and drying with Empty bin, Wash mop and Dry mop; X50 Ultra recognised"
   - "Matter robot vacuums, the brand and picture taken from the manufacturer"
+  - iRobot Roomba and Braava robots of the Roomba+ integration, drawn from their model
+  - "Dreame: the wash map of the last job beside the live map, full screen on a click"
   homeassistant: 2024.8.0
-  keywords: "robot vacuum roborock xiaomi mijia dreame ecovacs dyson irobot roomba braava mop map 3d passes passages repeat switchbot k10 k11 k11+ pro k20 fusionplatform s1 s10 s20 s30 omnistation last map dernière carte x50 ultra station base auto-vidage self-wash matter"
+  keywords: "robot vacuum roborock xiaomi mijia dreame ecovacs dyson irobot roomba braava mop map 3d passes passages repeat switchbot k10 k11 k11+ pro k20 fusionplatform s1 s10 s20 s30 omnistation last map dernière carte x50 ultra station base auto-vidage self-wash matter iRobot Roomba Braava roomba_plus Roomba+ wash map"
   worksWith:
   - slug: ha-vacuum-map
     why: "Its live Roborock map, drawn in the map section"
@@ -3399,6 +3415,9 @@ projects:
     dark: mini-card-narrow-dark.png
     caption: Narrow mini card
     group: Mini card
+  - src: card-dreame-wash.png
+    caption: "Dreame wash map"
+    group: Card
   animations:
   - src: cleaning.gif
     dark: cleaning-dark.gif
@@ -3459,7 +3478,7 @@ projects:
   category: appliances
   icon: mdiRobotVacuum
   accent: '#2f6ed6'
-  tagline: "A clean, live map of your Roborock vacuum: named rooms, walls, zones and the robot on its path, in 2D or 3D."
+  tagline: "A clean, live map of your Roborock or iRobot Roomba vacuum: named rooms, walls, zones and the robot on its path, in 2D or 3D."
   summary: "Turns the pixelated map of the official Roborock integration into a vector floor plan: each room traced with its name and an icon, walls and doors, the dock, no-go zones, and the robot travelling its path almost live while it cleans. A 3D view and a full screen button come with it; the card is bundled with the integration, and Vacuum Card draws it in its map section on its own."
   highlights:
   - "Vector map: rooms, floor and walls traced and simplified, clean at any size, no specks or furniture"
@@ -3471,8 +3490,9 @@ projects:
   - "Card bundled with the integration, visual editor, rotation by 90°, embedded mode for other cards"
   - "Diagnostics holding the raw map to reproduce a rendering issue"
   - "Animated illustrated header with the state as a status pill"
+  - "iRobot Roomba and Braava robots of the Roomba+ integration: rooms drawn from its room map, the robot in the header from its model"
   homeassistant: 2025.12.1
-  keywords: "roborock vacuum map floor plan rooms live robot path 3d three.js zones no-go saros qrevo aspirateur carte vue 3d enregistrée saved view caméra camera"
+  keywords: "roborock vacuum map floor plan rooms live robot path 3d three.js zones no-go saros qrevo aspirateur carte vue 3d enregistrée saved view caméra camera iRobot Roomba Braava roomba_plus Roomba+"
   worksWith:
   - slug: ha-vacuum-card
     why: "Shows this live map in its map section, nothing to configure"
@@ -3504,6 +3524,12 @@ projects:
   - src: header-f25-cleaning.gif
     dark: header-f25-cleaning-dark.gif
     caption: "Header, F25 Ultra cleaning"
+  - src: header-roomba-cleaning.gif
+    caption: "Header, Roomba Combo j9+ cleaning"
+  - src: header-roomba-returning.gif
+    caption: "Header, Roomba Combo j9+ returning to its Clean Base"
+  - src: header-braava-cleaning.gif
+    caption: "Header, Braava jet m6 cleaning"
 - slug: ha-mower-card
   title: Mower Card
   kind: card
@@ -5539,8 +5565,9 @@ projects:
   - "Counters with their minus and plus buttons"
   - "Mini card with the timer ending first and the others on one line"
   - "Illustrated kitchen header: the hob glowing and the timer's hand turning while a timer runs"
+  - "Timer lists (Home Assistant 2026.12): the voice timers of an ESPHome satellite shown with the others"
   homeassistant: 2024.8.0
-  keywords: "minuteur compte à rebours cuisine timer countdown kitchen google home nest alexa echo counter compteur"
+  keywords: "minuteur compte à rebours cuisine timer countdown kitchen google home nest alexa echo counter compteur ESPHome satellite vocal voice timer_list Assist"
   worksWith:
   - slug: ha-assist-card
     why: "Timers set by voice, counted down on the dashboard"
@@ -5768,6 +5795,7 @@ projects:
   - "Illustrated media room header with the player's own device drawn big, animated as it plays"
   - "Long titles cut, wrapped on a few lines or scrolling as a marquee"
   - Favorites with an icon of your own when they have no picture
+  - Stop button beside pause on players that offer both
   homeassistant: 2024.8.0
   keywords: "media player multiroom musique enceinte sonos music assistant squeezebox google cast chromecast airplay spotify tv receiver jellyfin alexa echo amazon homepod apple tv philips ambilight remote marquee défilement titre long favoris icône android tv google tv androidtv_remote télécommande"
   worksWith:
@@ -6435,8 +6463,10 @@ projects:
   - "Versioning: a changes viewer with the files and lines changed, then commit and push from the panel"
   - "On scroll, the panel's top bar folds into a compact sticky bar with round icon tabs"
   - "Purge: every night, deletes the old files of the folders you pick (MCP server backups by default), with a Purge now button and a dry run"
+  - "Disk wear: the share of the host's SSD or eMMC rated life already used (Home Assistant 2026.12)"
   homeassistant: 2024.12.0
-  keywords: "system monitor containers add-ons supervisor database recorder security logs updates backups sentinel watchdog reload silent devices zigbee batteries git versioning automations cleanup orphans panel admin modules status mesh map zwave z-wave js bluetooth ble proxy proxies qui entend qui who hears whom recorder exclude entity_globs configuration conseillée advised configuration réseau maillage sécurité security connexions sortantes outbound raccourcis shortcuts purge nettoyage fichiers files mcp_backups"
+  manual: https://juju35.github.io/ha-system-hub/
+  keywords: "system monitor containers add-ons supervisor database recorder security logs updates backups sentinel watchdog reload silent devices zigbee batteries git versioning automations cleanup orphans panel admin modules status mesh map zwave z-wave js bluetooth ble proxy proxies qui entend qui who hears whom recorder exclude entity_globs configuration conseillée advised configuration réseau maillage sécurité security connexions sortantes outbound raccourcis shortcuts purge nettoyage fichiers files mcp_backups disk wear usure disque SSD eMMC durée de vie"
   worksWith:
   - slug: ha-docker-card
     why: "The other Docker containers of the homelab"
@@ -8394,8 +8424,10 @@ projects:
   - "Overview card and mini card, timers and activity cards, under an illustrated header with one object per family of rules"
   - "20 languages"
   - "Rooms tab with a folding card per room, filled from the Home Assistant areas with Discover"
+  - "Shutter routine: closed at sunset, at a time or when it gets dark, opened at sunrise, at a time or on wake-up in bedrooms, in step with Smart Comfort's solar protection"
   homeassistant: 2024.12.0
-  keywords: "house rules automations reflexes plugs prise rallumer extinction automatique timer lights flash alert vacuum aspirateur appliance resume électroménager chime carillon leak fuite presence lights présence lock serrure nap sieste quiet hours yaml panel"
+  manual: https://juju35.github.io/ha-house-rules/
+  keywords: "house rules automations reflexes plugs prise rallumer extinction automatique timer lights flash alert vacuum aspirateur appliance resume électroménager chime carillon leak fuite presence lights présence lock serrure nap sieste quiet hours yaml panel volets shutters stores blinds rideaux curtains cover_schedule coucher du soleil sunset réveil wake-up"
   worksWith:
   - slug: ha-smart-comfort
     why: "Lights on presence imported from it, the naps shared"
@@ -8651,8 +8683,10 @@ projects:
   - "Filter coffee maker brewing, then keeping warm, until it turns itself off"
   - "Radiators and towel rails with their thermostat or pilot wire order, heating or at temperature, window open and too cold alerts"
   - "Outbuildings at the bottom of the garden (shed, workshop, studio, pool house): windows lit by what they draw, the last 7 days, door, frost, on at night and power cut alerts"
+  - "Auto-off timer: its countdown as a ring around the power button, started from presets"
+  - Christmas tree twinkling while lit, with how long it stayed lit today and what it cost
   homeassistant: 2024.8.0
-  keywords: "power plug smart plug socket outlet energy consumption cycle washing machine dryer dishwasher air fryer kettle coffee pc homelab shelly tasmota tapo meross prise connectée consommation fridge réfrigérateur frigo freezer congélateur compressor duty cycle radiator radiateur sèche-serviettes fil pilote filter coffee cafetière dépendance outbuilding abri de jardin garden shed atelier workshop studio pool house gel frost coupure de courant power cut"
+  keywords: "power plug smart plug socket outlet energy consumption cycle washing machine dryer dishwasher air fryer kettle coffee pc homelab shelly tasmota tapo meross prise connectée consommation fridge réfrigérateur frigo freezer congélateur compressor duty cycle radiator radiateur sèche-serviettes fil pilote filter coffee cafetière dépendance outbuilding abri de jardin garden shed atelier workshop studio pool house gel frost coupure de courant power cut minuterie timer extinction auto-off sapin de noël christmas tree guirlande"
   worksWith:
   - slug: ha-energy-card
     why: "The whole home's energy"
@@ -8776,6 +8810,18 @@ projects:
   - src: pd-mini-outbuilding.png
     caption: "Outbuilding mini card"
     group: Mini card
+  - src: pd-timer.png
+    caption: "Auto-off timer"
+    group: Card
+  - src: pd-timer-popup.png
+    caption: "Timer presets"
+    group: Card
+  - src: pd-tree.png
+    caption: "Christmas tree, lit"
+    group: Card
+  - src: pd-mini-tree.png
+    caption: "Christmas tree"
+    group: Mini card
   animations:
   - src: pd-airfryer.gif
     dark: pd-airfryer-dark.gif
@@ -8813,6 +8859,8 @@ projects:
     caption: "Studio"
   - src: pd-outbuilding-pool.gif
     caption: "Pool house"
+  - src: pd-tree.gif
+    caption: "Christmas tree"
 - slug: ha-water-pump-card
   title: Water Pump Card
   kind: card
@@ -9097,8 +9145,9 @@ projects:
   - "Node popup: vendor, firmware, role, IP and MAC addresses, Wi-Fi signal, fabrics"
   - "Commission device button opening Home Assistant's Matter dialog"
   - "Mini card with the network's status and counts, zooming to the full card"
+  - "Map tab: the controller, the bridges and Thread routers, the other devices around them, as on the Zigbee card"
   homeassistant: 2024.8.0
-  keywords: "matter thread wifi ethernet fabric node border router commissioning matter server csa apple home google home réseau"
+  keywords: "matter thread wifi ethernet fabric node border router commissioning matter server csa apple home google home réseau map carte maillage mesh"
   worksWith:
   - slug: ha-zigbee-card
     why: "The Zigbee devices"
@@ -9141,6 +9190,9 @@ projects:
     dark: mini-card-zoom-dark.png
     caption: "Zoomed in"
     group: Mini card
+  - src: card-map.png
+    caption: "Map tab"
+    group: Card
   animations:
   - src: banner.gif
     dark: banner-dark.gif
@@ -9439,8 +9491,9 @@ projects:
   - "On a phone the scene moves under the buttons and the tabs scroll"
   - "Subviews get the banner too, with a back button and the subview's title"
   - "Auto mode: compact where Home Assistant lays the page out for a phone, illustrated elsewhere"
+  - "Scenes for more dashboards: heating, lighting, weather, to do, updates waiting to install and people at home or in their zones"
   homeassistant: 2025.6.0
-  keywords: "dashboard header bandeau en-tête banner tabs onglets illustrated scene toolbar compact theme ha-neutral cars voitures station driveway panneau énergie energy panel add-on app ingress room pièce bathroom salle de bain toilet toilettes wc bedroom chambre nursery chambre bébé kids enfant teen ado garage hallway couloir office bureau laundry buanderie entrance entrée entryway garden jardin piscine pool salle de jeux game room salon living room cuisine kitchen salle à manger cave cellar grenier attic chambre d'amis cinéma home cinema salle de sport gym atelier workshop véranda veranda sous-vue subview"
+  keywords: "dashboard header bandeau en-tête banner tabs onglets illustrated scene toolbar compact theme ha-neutral cars voitures station driveway panneau énergie energy panel add-on app ingress room pièce bathroom salle de bain toilet toilettes wc bedroom chambre nursery chambre bébé kids enfant teen ado garage hallway couloir office bureau laundry buanderie entrance entrée entryway garden jardin piscine pool salle de jeux game room salon living room cuisine kitchen salle à manger cave cellar grenier attic chambre d'amis cinéma home cinema salle de sport gym atelier workshop véranda veranda sous-vue subview chauffage heating éclairage lighting météo weather tâches todo to-do mises à jour updates personnes people zones"
   worksWith:
   - slug: ha-neutral
     why: "The theme it is designed for"
@@ -9606,6 +9659,30 @@ projects:
     dark: compact-phone-dark.png
     caption: "Compact bar on a phone"
     group: Phone
+  - src: scene-heating.png
+    caption: "Heating"
+    group: Scenes
+  - src: scene-lighting.png
+    caption: "Lighting"
+    group: Scenes
+  - src: scene-weather.png
+    caption: "Weather"
+    group: Scenes
+  - src: scene-todo.png
+    caption: "To do"
+    group: Scenes
+  - src: scene-updates.png
+    caption: "Updates"
+    group: Scenes
+  - src: updates-done.png
+    caption: "Updates, all up to date"
+    group: Scenes
+  - src: scene-people.png
+    caption: "People"
+    group: Scenes
+  - src: people-zones.png
+    caption: "People in two zones, nobody home"
+    group: Scenes
   animations:
   - src: vacuum-cleaning.gif
     dark: vacuum-cleaning-dark.gif
@@ -9681,6 +9758,16 @@ projects:
   - src: rain.gif
     dark: rain-dark.gif
     caption: "Rain on the terrace"
+  - src: heating-on.gif
+    caption: "Heating on"
+  - src: weather-storm.gif
+    caption: "Weather, storm"
+  - src: weather-snow.gif
+    caption: "Weather, snow below zero"
+  - src: todo-overdue.gif
+    caption: "To do, a task overdue"
+  - src: updates-installing.gif
+    caption: "Updates installing"
 - slug: ha-wall-panel
   title: Wall Panel
   kind: card
@@ -10804,7 +10891,7 @@ projects:
   category: energy
   icon: mdiFlash
   accent: '#c77700'
-  tagline: "Your biggest energy consumers: ranked by day, week or month, with their cost and a trend for each."
+  tagline: "Your biggest energy consumers: ranked by day, week, month or year, with their cost and a trend for each."
   summary: "Cards that rank the devices of the Energy dashboard by their energy over the day, week or month, with their cost, a trend against the period before and the share nobody measures, at a fixed, dashboard or hourly price."
   highlights:
   - "The devices ranked with a bar, their kWh and their cost"
@@ -10815,8 +10902,9 @@ projects:
   - "No setup: the devices and price come from the Energy dashboard"
   - "Mini card with the device in the lead"
   - "Illustrated header: bars in the colour of the trend and a flickering bolt"
+  - Upstream devices (a UPS, a sub-meter) counted once, the devices they power hanging under them
   homeassistant: 2024.8.0
-  keywords: "énergie energy consommation consumption classement ranking top appareils devices kwh coût cost prix price tableau énergie energy dashboard linky zlinky tempo tibber nord pool shelly"
+  keywords: "énergie energy consommation consumption classement ranking top appareils devices kwh coût cost prix price tableau énergie energy dashboard linky zlinky tempo tibber nord pool shelly année year amont upstream onduleur UPS sous-compteur"
   worksWith:
   - slug: ha-energy-card
     why: "Solar production and the home's consumption"
@@ -10855,6 +10943,9 @@ projects:
   - src: er-mini-zoom.png
     caption: "Zoomed in"
     group: Mini card
+  - src: er-upstream.png
+    caption: "Upstream device and what it powers"
+    group: Card
   animations:
   - src: er-day.gif
     caption: "Bars animation"
@@ -10996,6 +11087,7 @@ projects:
   - "Backups: Home Assistant's last and next backup and the last backup of each Proxmox host"
   - "Confirmation before a restart or a stop; empty tabs hidden; thresholds for certificates and drives"
   - "Administrators only, light and dark themes, phones and desktops, 22 languages"
+  - "Settings › Devices: hide a device, read any of its figures from another entity (Beszel, Glances…) or add one the panel missed"
   homeassistant: 2026.11.0
   keywords: "homelab panel panneau proxmox vm lxc docker portainer containers conteneurs nas ugreen synology qnap ups onduleur nut apcupsd uptime kuma reverse proxy certificats certificates sauvegardes backups serveur server"
   worksWith:
@@ -11041,6 +11133,9 @@ projects:
   - src: panel-settings.png
     caption: "Settings tab"
     group: Panel
+  - src: panel-devices.png
+    caption: "Settings, Devices"
+    group: Panel
 - slug: ha-network-panel
   title: Network Panel
   kind: integration
@@ -11064,8 +11159,9 @@ projects:
   - "Speed dial against the week's best, jitter and packet loss; certificates renewed and proxy rules switched from the Proxy tab"
   - "Insights tab: internet rates and the 30-day speed average, port and access point health, devices per Wi-Fi network and per access point, leases per network"
   - "Name aliases, DHCP leases and reservations (Static badge) and your IPv4 networks; OpenWrt nodes through openwrt_ubus"
+  - UniFi Insights as a source for Wi-Fi networks and switches, and the internet box chosen by hand (an OPNsense router…)
   homeassistant: 2026.11.0
-  keywords: "network réseau panel panneau box internet freebox livebox sfr bbox fritzbox starlink routeur router unifi tp-link deco omada opnsense pfsense switch wifi appareils devices adguard pi-hole dns speedtest débit reverse proxy topologie topology ip externe external ip jitter gigue perte de paquets packet loss certificat certificate firmware mise à jour"
+  keywords: "network réseau panel panneau box internet freebox livebox sfr bbox fritzbox starlink routeur router unifi tp-link deco omada opnsense pfsense switch wifi appareils devices adguard pi-hole dns speedtest débit reverse proxy topologie topology ip externe external ip jitter gigue perte de paquets packet loss certificat certificate firmware mise à jour UniFi Insights OPNsense"
   worksWith:
   - slug: ha-internet-box-card
     why: "The internet box on a dashboard"

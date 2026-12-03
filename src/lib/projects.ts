@@ -50,6 +50,8 @@ export interface Project {
   wip?: boolean;
   /** What works already and what is missing, shown in the banner. */
   wipNote?: string;
+  /** Address of the project's user manual (a getting-started guide published apart from the README). */
+  manual?: string;
 }
 
 export interface Contributor {

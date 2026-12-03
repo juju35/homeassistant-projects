@@ -53,6 +53,19 @@ const iconFor = (t: string) => {
   </div>
 
   {
+    project.manual && (
+      <a class="ha-card manual" href={project.manual} target="_blank" rel="noopener">
+        <span class="manual-ic"><Icon name="mdiBookOpenVariant" /></span>
+        <span class="manual-t">
+          <b>New to {project.title}? Start with the user manual</b>
+          <span class="muted">A step-by-step guide from installation to everyday use. The documentation below is the full reference.</span>
+        </span>
+        <Icon name="mdiOpenInNew" class="manual-go" />
+      </a>
+    )
+  }
+
+  {
     sections && sections.length ? (
       <>
         <nav class="toc" aria-label="Documentation sections">
@@ -198,6 +211,21 @@ const iconFor = (t: string) => {
   .toc .chip { padding: 4px 12px; font-size: 13px; }
   .toc .chip:hover { background: color-mix(in srgb, var(--secondary-text-color) 22%, transparent); }
   .pad { padding: 16px 20px; }
+  /* User manual: a tinted card above the README's sections */
+  .manual {
+    display: flex; align-items: center; gap: 14px; padding: 14px 18px;
+    color: var(--primary-text-color); text-decoration: none;
+    background: color-mix(in srgb, var(--c) 8%, var(--card-background-color));
+  }
+  .manual:hover { background: color-mix(in srgb, var(--c) 14%, var(--card-background-color)); }
+  .manual-ic {
+    flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+    color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent);
+  }
+  .manual-ic :global(svg) { width: 22px; height: 22px; }
+  .manual-t { display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+  .manual-t .muted { font-size: 13px; }
+  .manual :global(.manual-go) { margin-left: auto; flex: none; width: 18px; height: 18px; color: var(--secondary-text-color); }
   .sr-only {
     position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
     overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
