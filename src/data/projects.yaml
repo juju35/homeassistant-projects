@@ -7594,6 +7594,7 @@ projects:
   - "Card with the Done button under an animated workshop header: the wrench gets to work and the calendar turns red when something is overdue"
   - "22 languages"
   homeassistant: 2024.12.0
+  manual: https://juju35.github.io/ha-maintenance/
   keywords: "maintenance entretien consumables consommables filter filtre brush brosse mop serpillière ink encre toner drum tambour cartridge cartouche descaling détartrage smoke detector test chaudière boiler service chores tâches reminder rappel calendar roborock xiaomi ecovacs brother ipp homekit dock tank réservoir"
   worksWith:
   - slug: ha-notify-hub
@@ -8528,6 +8529,7 @@ projects:
   - "Captured notifications held back after a restart or for a delay, with rules by integration and id, so a fixed repair is never sent"
   - "My notifications: every user, administrator or not, picks the priorities and sources they receive; critical ones always come through"
   homeassistant: 2024.12.0
+  manual: https://juju35.github.io/ha-notify-hub/
   keywords: "notifications notify mobile app companion phone téléphone priority priorité critical acknowledge acquitter escalation sms quiet hours heures calmes digest résumé duplicates doublons away absence sources journal persistent notification repairs telegram notify entity espresence présence délai delay grace redémarrage restart règles rules abonnement subscription mes notifications my notifications préférences preferences utilisateur user"
   worksWith:
   - slug: ha-maintenance
