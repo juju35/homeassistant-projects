@@ -122,6 +122,9 @@ contributors:
 - login: riteshyadav33302111-cell
   contribution: Support of the Dockhand 2.0+ container and update sensors, with the patch
   project: ha-docker-card
+- login: AymericLeFeyer
+  contribution: "Today's lunch until lunchtime, lunch and dinner plates in the week, and the photos of imported Mealie recipes, with the patch"
+  project: ha-meal-card
 projects:
 - slug: ha-weather-card
   title: Weather Plus Card
@@ -10114,6 +10117,7 @@ projects:
   summary: "Cards for the meal plan of Mealie (or Bonap, its front-end), Grocy, KitchenOwl or Cookidoo and the shopping list of any to-do list (Bring!, OurGroceries, Local To-do): tonight's dinner in big, today's lunch, the week as a row of plates, and the shopping list by aisle, ticked off with a tap."
   highlights:
   - "Tonight's dinner in big, with its time and servings, or nothing planned"
+  - "Today's lunch in big until lunchtime, and a lunch and a dinner plate a day in the week"
   - "The week as plates, today marked, a dashed plate when nothing is planned"
   - "The shopping list by aisle, ticked off or put back with a tap"
   - "Mealie, Grocy, KitchenOwl and Cookidoo plans, Bring!, OurGroceries or any to-do list"
@@ -10139,6 +10143,9 @@ projects:
     caption: "Dinner planned"
     group: Card
   screenshots:
+  - src: ml-lunch.png
+    caption: "Lunchtime"
+    group: Card
   - src: ml-unplanned.png
     caption: "Nothing tonight"
     group: Card
@@ -10156,6 +10163,9 @@ projects:
     group: Card
   - src: ml-mini-planned.png
     caption: "Dinner planned"
+    group: Mini card
+  - src: ml-mini-lunch.png
+    caption: "Lunchtime"
     group: Mini card
   - src: ml-mini-unplanned.png
     caption: "Nothing tonight"
