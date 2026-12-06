@@ -326,8 +326,10 @@ projects:
   - A room temperature sensor of your own on air conditioners and heat pumps, the unit's probe shown under it
   - "Every Midea appliance (core Midea, Midea AC LAN, Smart AC, Air Appliances, Auto Cloud) with its own drawings: Breezeless, floor console, box window unit, Duo portable, tower and Cube dehumidifiers, purifiers without a fan entity"
   - Fan speeds as buttons on purifiers and fans, one per speed, the running one lit
+  - "Plain fans on a metering smart plug: off, standby or on from its power, the speed estimated from it"
+  - "Fans driven over infrared (Broadlink, Zigbee IR blasters): speeds, modes, oscillation and timer as buttons, the IR waves drawn in the header"
   homeassistant: 2024.8.0
-  keywords: "air conditioner ac clim climatisation purifier dyson xiaomi midea fan ventilateur climate filter heat pump pompe à chaleur pac air water eau chaude ecs altherma aquarea ecodan toug t.one aldes daikin onecta melcloud mitsubishi vicare viessmann vitocal myuplink nibe atlantic cozytouch overkiz alfea hitachi yutaki humidifier humidificateur dehumidifier déshumidificateur diffuser diffuseur huile essentielle essential oil aroma vocolinc flowerbud mistflow homekit portasplit rituals perfume genie multi-zone zones géothermie geothermal ground source water source nappe forage borehole well lake cop scop modbus ventilation vmc double flux simple flux mvhr hrv heat recovery comfoconnect zehnder comfoair duco renson vallox prana flow-it bypass boost ceiling fan ventilateur de plafond bond big ass fans modern forms hunter reverse circulateur circulation plancher chauffant switchbot air purifier table circulator fan standing circulator sur pied battery vornado evaporative humidifier sonde température pièce room sensor breezeless easycool duo cube déshumidificateur dehumidifier tower fan"
+  keywords: "air conditioner ac clim climatisation purifier dyson xiaomi midea fan ventilateur climate filter heat pump pompe à chaleur pac air water eau chaude ecs altherma aquarea ecodan toug t.one aldes daikin onecta melcloud mitsubishi vicare viessmann vitocal myuplink nibe atlantic cozytouch overkiz alfea hitachi yutaki humidifier humidificateur dehumidifier déshumidificateur diffuser diffuseur huile essentielle essential oil aroma vocolinc flowerbud mistflow homekit portasplit rituals perfume genie multi-zone zones géothermie geothermal ground source water source nappe forage borehole well lake cop scop modbus ventilation vmc double flux simple flux mvhr hrv heat recovery comfoconnect zehnder comfoair duco renson vallox prana flow-it bypass boost ceiling fan ventilateur de plafond bond big ass fans modern forms hunter reverse circulateur circulation plancher chauffant switchbot air purifier table circulator fan standing circulator sur pied battery vornado evaporative humidifier sonde température pièce room sensor breezeless easycool duo cube déshumidificateur dehumidifier tower fan prise connectée smart plug infrarouge infrared ir broadlink tuya zs06 moes ufo-r11 télécommande remote"
   worksWith:
   - slug: ha-smart-comfort
     why: "Drives these air conditioners, fans and purifiers from its comfort alerts"
@@ -599,6 +601,18 @@ projects:
   - src: fan-ceiling-mini.png
     caption: "Ceiling fan mini card"
     group: Fan
+  - src: fan-plug-card.png
+    caption: "Fan on a smart plug"
+    group: Fan
+  - src: fan-plug-mini.png
+    caption: "Smart plug fan mini card"
+    group: Fan
+  - src: fan-ir-card.png
+    caption: "Fan driven over infrared"
+    group: Fan
+  - src: fan-ir-mini.png
+    caption: "Infrared fan mini card"
+    group: Fan
   animations:
   - src: purifier.gif
     dark: purifier-dark.gif
@@ -693,6 +707,8 @@ projects:
     caption: "Midea Cube drying"
   - src: fan-tower.gif
     caption: "Tower fan"
+  - src: fan-ir.gif
+    caption: "Fan driven over infrared"
 - slug: ha-smart-comfort
   title: Smart Comfort
   kind: integration
@@ -998,8 +1014,10 @@ projects:
   - "Locks section in the Room card and mini card: each lock drawn as on the Smart Lock card, lock, unlock and open the latch"
   - "A photo of the room in the banner or in the overview's round badge, and the room icon of your choice"
   - "Statuses hidden from the header if you like (`hide_status`), All quiet for one"
+  - "The room's roller shutter at its position and its heating in the banner: a glowing radiator or a split unit blowing warm or cool air"
+  - "Rooms with no window: the banner drawn without one"
   homeassistant: 2024.8.0
-  keywords: "room area leak door window motion presence lights plugs switch environment co2 humidity scenes philips hue pièce room card area zone thermostat climate volets covers media lecteur électroménager appliances lave-linge washer indicateurs indicators serrure lock nuki verrou photo picture image icône icon hide_status"
+  keywords: "room area leak door window motion presence lights plugs switch environment co2 humidity scenes philips hue pièce room card area zone thermostat climate volets covers media lecteur électroménager appliances lave-linge washer indicateurs indicators serrure lock nuki verrou photo picture image icône icon hide_status volet roulant roller shutter radiateur radiator climatiseur split pompe à chaleur heat pump sans fenêtre no window"
   worksWith:
   - slug: ha-opening-card
     why: "Each door and window drawn, with its lock, handle and today's openings"
@@ -1176,6 +1194,10 @@ projects:
   - src: lights-dim.gif
     dark: lights-dim-dark.gif
     caption: Drag to dim
+  - src: room-heating.gif
+    caption: "Radiator heating"
+  - src: room-cooling.gif
+    caption: "Heat pump cooling"
 - slug: ha-scene-card
   title: Scene Card
   kind: card
@@ -6481,9 +6503,15 @@ projects:
   - "On scroll, the panel's top bar folds into a compact sticky bar with round icon tabs"
   - "Purge: every night, deletes the old files of the folders you pick (MCP server backups by default), with a Purge now button and a dry run"
   - "Disk wear: the share of the host's SSD or eMMC rated life already used (Home Assistant 2026.12)"
+  - "Startup: how long Home Assistant takes to start and each integration's setup time against its usual one, the slower ones flagged"
+  - "Updates: the breaking changes of the new Home Assistant release that concern your integrations, before Update all"
+  - "Cleanup: automations, scripts, scenes and dashboards pointing at an entity that no longer exists, with the entity it was probably renamed to"
+  - "Disk forecast: the day each disk would be full and the folders growing the most; certificates with their days left"
+  - "Inactive automations, and the firmware of the coordinators and every device update, installed one at a time"
+  - "Maintenance mode pausing notifications, reloads and the night's purge, and a weekly health report"
   homeassistant: 2024.12.0
   manual: https://juju35.github.io/ha-system-hub/
-  keywords: "system monitor containers add-ons supervisor database recorder security logs updates backups sentinel watchdog reload silent devices zigbee batteries git versioning automations cleanup orphans panel admin modules status mesh map zwave z-wave js bluetooth ble proxy proxies qui entend qui who hears whom recorder exclude entity_globs configuration conseillée advised configuration réseau maillage sécurité security connexions sortantes outbound raccourcis shortcuts purge nettoyage fichiers files mcp_backups disk wear usure disque SSD eMMC durée de vie"
+  keywords: "system monitor containers add-ons supervisor database recorder security logs updates backups sentinel watchdog reload silent devices zigbee batteries git versioning automations cleanup orphans panel admin modules status mesh map zwave z-wave js bluetooth ble proxy proxies qui entend qui who hears whom recorder exclude entity_globs configuration conseillée advised configuration réseau maillage sécurité security connexions sortantes outbound raccourcis shortcuts purge nettoyage fichiers files mcp_backups disk wear usure disque SSD eMMC durée de vie démarrage startup lenteur slow breaking changes changements incompatibles références cassées broken references renommée renamed prévision disque disk forecast certificats certificates automations inactives inactive firmware micrologiciel ota mode maintenance rapport hebdomadaire weekly report"
   worksWith:
   - slug: ha-docker-card
     why: "The other Docker containers of the homelab"
@@ -6809,6 +6837,24 @@ projects:
     dark: panel-git-sync-diff-dark.png
     caption: "Versioning: view changes"
     group: Panel
+  - src: panel-startup.png
+    caption: "Startup tab"
+    group: Panel
+  - src: panel-orphans-refs.png
+    caption: "Cleanup, broken references"
+    group: Panel
+  - src: panel-silent-firmware.png
+    caption: "Silent devices, firmware"
+    group: Panel
+  - src: panel-maintenance.png
+    caption: "Maintenance mode"
+    group: Panel
+  - src: panel-settings-notifications.png
+    caption: "Settings, notifications of each module"
+    group: Settings
+  - src: config-report.png
+    caption: "Weekly report"
+    group: Settings
   animations:
   - src: card-batteries-due.gif
     dark: card-batteries-due-dark.gif
@@ -8432,7 +8478,7 @@ projects:
   tagline: "The reflexes of your home as rules: plugs, alert lights, the vacuum's lights, appliances, chimes and leaks, with a panel and cards."
   summary: "Replaces the automations of every small reflex of the home: plugs kept on or turned off after a while, lights flashing while a sensor is triggered, lights following the robot vacuum from room to room, appliances powered back on when cut mid-programme, chimes, end-of-cycle reminders, leak guard, lights on presence and lock guard. Each one is a rule that keeps its state across restarts, shares global conditions and logs what it does, set up in a sidebar panel or in house_rules.yaml, both ways."
   highlights:
-  - "13 rule types, each with its enabled switch, state sensor and test button"
+  - "19 rule types, each with its enabled switch, state sensor and test button"
   - "house_rules.yaml edited both ways: the panel rewrites only the rule it saves, comments kept, and a change in the file restarts only the rules that changed"
   - "Global conditions: quiet hours, nobody home, alarm armed, vacation mode"
   - "Light arbitration: a light goes off only when no rule wants it any more, and never when it was on before"
@@ -8448,9 +8494,15 @@ projects:
   - "Rooms tab with a folding card per room, filled from the Home Assistant areas with Discover"
   - "Shutter routine: closed at sunset, at a time or when it gets dark, opened at sunrise, at a time or on wake-up in bedrooms, in step with Smart Comfort's solar protection"
   - "Physical buttons: a single, double or long press toggles a light, starts a scene or an action, ends the alerts, pauses the rules or starts a nap"
+  - "Standby cut: plugs drawing almost nothing turned off, and back on at a time or when someone comes home"
+  - "Load shedding: above a power limit, loads cut one by one in order and restored last-first, every one on a red Tempo day"
+  - "Doorbell: players paused, lights flashing where someone is, a chime and the camera's picture in the notification"
+  - "Fridge and freezer guard, presence simulation from the recorder's history while on vacation, and a departure check with a Fix it button"
+  - "Dry run on any rule, Acknowledge, Snooze and Fix it buttons on the phone, rules paused during calendar events"
+  - "Energy saved by each rule, in a sensor for the Energy dashboard; notifications through Notify Hub when it is installed"
   homeassistant: 2024.12.0
   manual: https://juju35.github.io/ha-house-rules/
-  keywords: "house rules automations reflexes plugs prise rallumer extinction automatique timer lights flash alert vacuum aspirateur appliance resume électroménager chime carillon leak fuite presence lights présence lock serrure nap sieste quiet hours yaml panel volets shutters stores blinds rideaux curtains cover_schedule coucher du soleil sunset réveil wake-up bouton button télécommande remote interrupteur zha_event deconz_event appui press"
+  keywords: "house rules automations reflexes plugs prise rallumer extinction automatique timer lights flash alert vacuum aspirateur appliance resume électroménager chime carillon leak fuite presence lights présence lock serrure nap sieste quiet hours yaml panel volets shutters stores blinds rideaux curtains cover_schedule coucher du soleil sunset réveil wake-up bouton button télécommande remote interrupteur zha_event deconz_event appui press veille standby délestage load shedding sonnette doorbell congélateur freezer frigo fridge simulation de présence presence simulation vacances vacation départ departure dry run calendrier calendar énergie économisée energy saved tempo"
   worksWith:
   - slug: ha-smart-comfort
     why: "Lights on presence imported from it, the naps shared"
@@ -8550,9 +8602,16 @@ projects:
   - "22 languages"
   - "Captured notifications held back after a restart or for a delay, with rules by integration and id, so a fixed repair is never sent"
   - "My notifications: every user, administrator or not, picks the priorities and sources they receive; critical ones always come through"
+  - "Remind me later on critical notifications and alerts, sent again after a while"
+  - "Buttons of your own that run an action or open a link, and an image or a camera snapshot in the notification"
+  - "Notifications replaced by tag, resolved by themselves once an entity reaches a state, bursts summed up in one"
+  - "Voice announcements on the speakers of the rooms where someone is"
+  - "Quiet hours, do not disturb and language per person, escalation in steps with an on-call calendar"
+  - "Statistics tab: notifications per day, priority and source, acknowledgement rate and time"
+  - "Inbox of each person's notifications, unread ones counted, and events and device triggers for automations"
   homeassistant: 2024.12.0
   manual: https://juju35.github.io/ha-notify-hub/
-  keywords: "notifications notify mobile app companion phone téléphone priority priorité critical acknowledge acquitter escalation sms quiet hours heures calmes digest résumé duplicates doublons away absence sources journal persistent notification repairs telegram notify entity espresence présence délai delay grace redémarrage restart règles rules abonnement subscription mes notifications my notifications préférences preferences utilisateur user"
+  keywords: "notifications notify mobile app companion phone téléphone priority priorité critical acknowledge acquitter escalation sms quiet hours heures calmes digest résumé duplicates doublons away absence sources journal persistent notification repairs telegram notify entity espresence présence délai delay grace redémarrage restart règles rules abonnement subscription mes notifications my notifications préférences preferences utilisateur user snooze rappel plus tard remind later bouton action button image caméra camera snapshot tag resolve tts annonce vocale voice announcement enceinte speaker astreinte on-call statistiques statistics boîte de réception inbox non lu unread"
   worksWith:
   - slug: ha-maintenance
     why: "Its daily reminders sent through the hub"
@@ -8597,6 +8656,12 @@ projects:
   - src: card-alert.png
     dark: card-alert-dark.png
     caption: "A critical notification to acknowledge"
+    group: Card
+  - src: panel-stats.png
+    caption: "Statistics tab"
+    group: Panel
+  - src: card-mine.png
+    caption: "My inbox"
     group: Card
   animations:
   - src: card-ringing.gif
@@ -8712,8 +8777,9 @@ projects:
   - Christmas tree twinkling while lit, with how long it stayed lit today and what it cost
   - "Microwave on the kitchen worktop: the dish turning, the display counting down, the clock on standby"
   - "Fridges and freezers switched off on purpose shown plainly Off, with no alert"
+  - "Water heater on its plug, vertical or horizontal tank warming from the bottom up, with off-peak hours on the curve and a didn't heat alert"
   homeassistant: 2024.8.0
-  keywords: "power plug smart plug socket outlet energy consumption cycle washing machine dryer dishwasher air fryer kettle coffee pc homelab shelly tasmota tapo meross prise connectée consommation fridge réfrigérateur frigo freezer congélateur compressor duty cycle radiator radiateur sèche-serviettes fil pilote filter coffee cafetière dépendance outbuilding abri de jardin garden shed atelier workshop studio pool house gel frost coupure de courant power cut minuterie timer extinction auto-off sapin de noël christmas tree guirlande micro-ondes microwave cave à vin wine cellar"
+  keywords: "power plug smart plug socket outlet energy consumption cycle washing machine dryer dishwasher air fryer kettle coffee pc homelab shelly tasmota tapo meross prise connectée consommation fridge réfrigérateur frigo freezer congélateur compressor duty cycle radiator radiateur sèche-serviettes fil pilote filter coffee cafetière dépendance outbuilding abri de jardin garden shed atelier workshop studio pool house gel frost coupure de courant power cut minuterie timer extinction auto-off sapin de noël christmas tree guirlande micro-ondes microwave cave à vin wine cellar chauffe-eau water heater cumulus ballon eau chaude heures creuses off-peak"
   worksWith:
   - slug: ha-energy-card
     why: "The whole home's energy"
@@ -8853,6 +8919,15 @@ projects:
   - src: pd-mini-tree.png
     caption: "Christmas tree"
     group: Mini card
+  - src: pd-water-heater.png
+    caption: "Water heater heating"
+    group: Card
+  - src: pd-water-heater-alert.png
+    caption: "Water heater, didn't heat during off-peak hours"
+    group: Card
+  - src: pd-mini-water-heater-alert.png
+    caption: "Water heater, didn't heat"
+    group: Mini card
   animations:
   - src: pd-airfryer.gif
     dark: pd-airfryer-dark.gif
@@ -8895,6 +8970,10 @@ projects:
     caption: "Microwave"
   - src: pd-tree.gif
     caption: "Christmas tree"
+  - src: pd-water-heater.gif
+    caption: "Water heater heating"
+  - src: pd-water-heater-alert.gif
+    caption: "Water heater, didn't heat"
 - slug: ha-water-pump-card
   title: Water Pump Card
   kind: card
@@ -10947,8 +11026,10 @@ projects:
   - "Illustrated header: bars in the colour of the trend and a flickering bolt"
   - Upstream devices (a UPS, a sub-meter) counted once, the devices they power hanging under them
   - "A price of their own for some devices (a heat pump or a wallbox on a cheaper tariff), the total cost as consumption or as the grid bill"
+  - "A tap on a device opens its detail: rank, trend, kWh and cost today, this week and this month, and a chart against the period before"
+  - "Any Lovelace card of your own in the detail popup, per device if you like"
   homeassistant: 2024.8.0
-  keywords: "énergie energy consommation consumption classement ranking top appareils devices kwh coût cost prix price tableau énergie energy dashboard linky zlinky tempo tibber nord pool shelly année year amont upstream onduleur UPS sous-compteur prix par appareil device price facture bill heures creuses"
+  keywords: "énergie energy consommation consumption classement ranking top appareils devices kwh coût cost prix price tableau énergie energy dashboard linky zlinky tempo tibber nord pool shelly année year amont upstream onduleur UPS sous-compteur prix par appareil device price facture bill heures creuses détail detail popup graphique chart tap_action popup_card"
   worksWith:
   - slug: ha-energy-card
     why: "Solar production and the home's consumption"
@@ -10989,6 +11070,9 @@ projects:
     group: Mini card
   - src: er-upstream.png
     caption: "Upstream device and what it powers"
+    group: Card
+  - src: er-detail.png
+    caption: "Device detail popup"
     group: Card
   animations:
   - src: er-day.gif
