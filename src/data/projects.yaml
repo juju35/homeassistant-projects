@@ -1016,8 +1016,9 @@ projects:
   - "Statuses hidden from the header if you like (`hide_status`), All quiet for one"
   - "The room's roller shutter at its position and its heating in the banner: a glowing radiator or a split unit blowing warm or cool air"
   - "Rooms with no window: the banner drawn without one"
+  - Overview grouped by floor, each tile with the room's temperature, humidity, indicators and total power draw
   homeassistant: 2024.8.0
-  keywords: "room area leak door window motion presence lights plugs switch environment co2 humidity scenes philips hue pièce room card area zone thermostat climate volets covers media lecteur électroménager appliances lave-linge washer indicateurs indicators serrure lock nuki verrou photo picture image icône icon hide_status volet roulant roller shutter radiateur radiator climatiseur split pompe à chaleur heat pump sans fenêtre no window"
+  keywords: "room area leak door window motion presence lights plugs switch environment co2 humidity scenes philips hue pièce room card area zone thermostat climate volets covers media lecteur électroménager appliances lave-linge washer indicateurs indicators serrure lock nuki verrou photo picture image icône icon hide_status volet roulant roller shutter radiateur radiator climatiseur split pompe à chaleur heat pump sans fenêtre no window étage floor group_by puissance pièce room power"
   worksWith:
   - slug: ha-opening-card
     why: "Each door and window drawn, with its lock, handle and today's openings"
@@ -1051,6 +1052,9 @@ projects:
   - src: overview-active.png
     dark: overview-active-dark.png
     caption: Active rooms
+    group: Overview
+  - src: overview-floors.png
+    caption: "By floor"
     group: Overview
   - src: overview-details.png
     dark: overview-details-dark.png
@@ -2868,8 +2872,9 @@ projects:
   - "The panel's top bar is the card's illustrated camera, following the cameras' state; it can be hidden for non-admins or everyone"
   - "On scroll, the panel's top bar folds into a compact sticky bar with round icon tabs"
   - Picture in picture from every tile and in full screen, a badge naming the stream (WebRTC, HLS, MJPEG or still), the screen kept awake in full screen
+  - "A bell by each camera's privacy badge turning its detection notifications on and off"
   homeassistant: 2024.12.0
-  keywords: "camera cctv privacy ptz frigate reolink tapo webrtc go2rtc panel frigate go2rtc reolink unifi protect onvif ezviz arlo netatmo événements events preset picture in picture PiP image dans l'image wake lock"
+  keywords: "camera cctv privacy ptz frigate reolink tapo webrtc go2rtc panel frigate go2rtc reolink unifi protect onvif ezviz arlo netatmo événements events preset picture in picture PiP image dans l'image wake lock notifications détection detection bell cloche"
   worksWith:
   - slug: ha-tapo
     why: "Its privacy mode, pan and tilt and stream quality are found by the cards"
@@ -3113,8 +3118,9 @@ projects:
   - Mini card with a detail button unfolding the full card
   - "Delayed start with the core Home Connect integration too: dishwashers, ovens, washers and dryers, with when the program starts or ends"
   - Fridge-freezers with several doors, a chip per open door, setpoints chosen from a list stepped with − / +
+  - "Samsung LocalThings washers and dryers: temperature, spin and rinses as program options, a Settings window and the water used per cycle"
   homeassistant: 2024.8.0
-  keywords: "home connect home connect local bosch siemens neff gaggenau constructa miele smartthings samsung lg thinq whirlpool maytag kitchenaid matter dishwasher washer washing machine dryer oven microwave hob coffee hood fridge freezer wine styler appliance localthings hon haier candy hoover prise connectée commandes départ différé delayed start fin différée finish in start in"
+  keywords: "home connect home connect local bosch siemens neff gaggenau constructa miele smartthings samsung lg thinq whirlpool maytag kitchenaid matter dishwasher washer washing machine dryer oven microwave hob coffee hood fridge freezer wine styler appliance localthings hon haier candy hoover prise connectée commandes départ différé delayed start fin différée finish in start in eau water litres liters consommation essorage spin réglages settings lessive detergent"
   cardTypes:
   - smart-appliance-card
   - smart-appliance-mini-card
@@ -3218,6 +3224,12 @@ projects:
   - src: samsung-washer.png
     dark: samsung-washer-dark.png
     caption: Samsung washing machine
+    group: Samsung
+  - src: samsung-washer-options.png
+    caption: "Program options"
+    group: Samsung
+  - src: samsung-washer-settings.png
+    caption: "Settings window"
     group: Samsung
   - src: mini-samsung.png
     dark: mini-samsung-dark.png
@@ -4272,6 +4284,8 @@ projects:
     why: "The UPS that protects the NAS (NUT)"
   - slug: ha-homelab-panel
     why: "Several NAS side by side in the Homelab panel"
+  - slug: ha-immich-card
+    why: "The Immich photo library stored on the NAS"
   cardTypes:
   - nas-card
   - nas-mini-card
@@ -4407,6 +4421,8 @@ projects:
     why: "The Proxmox VMs and LXC containers that host Docker"
   - slug: ha-homelab-panel
     why: "The containers in the Homelab panel"
+  - slug: ha-immich-card
+    why: "Immich, often one of these containers"
   cardTypes:
   - docker-card
   - docker-mini-card
@@ -4633,8 +4649,9 @@ projects:
   - "Illustrated header: a server rack with its status lights and a PVE tag in the node's state colour"
   - "The panel under the cards' illustrated server room, in the worst state of every node and machine, and a count of what is down on its sidebar entry"
   - "On scroll, the panel's top bar folds into a compact sticky bar with round icon tabs"
+  - "Nodes hidden from the panel if you like, such as a backup server powered on once a month"
   homeassistant: 2026.11.0
-  keywords: "proxmox pve virtual machines vm lxc containers node storage backups snapshot homelab panel admin card mini card proxmox_sensors extended sensors smart disks datastores pbs backup server temperature"
+  keywords: "proxmox pve virtual machines vm lxc containers node storage backups snapshot homelab panel admin card mini card proxmox_sensors extended sensors smart disks datastores pbs backup server temperature masquer hide nœuds visibles visible nodes"
   worksWith:
   - slug: ha-docker-card
     why: "The Docker containers running in its VMs"
@@ -6507,7 +6524,7 @@ projects:
   - "Updates: the breaking changes of the new Home Assistant release that concern your integrations, before Update all"
   - "Cleanup: automations, scripts, scenes and dashboards pointing at an entity that no longer exists, with the entity it was probably renamed to"
   - "Disk forecast: the day each disk would be full and the folders growing the most; certificates with their days left"
-  - "Inactive automations, and the firmware of the coordinators and every device update, installed one at a time"
+  - "Inactive automations; the firmware of every Zigbee, Matter, Z-Wave, Thread and ESPHome device and where it stands, updates installed one at a time"
   - "Maintenance mode pausing notifications, reloads and the night's purge, and a weekly health report"
   homeassistant: 2024.12.0
   manual: https://juju35.github.io/ha-system-hub/
@@ -10590,6 +10607,63 @@ projects:
     caption: "Playing animation"
   - src: ms-mini-playing.gif
     caption: "Mini, playing animation"
+- slug: ha-immich-card
+  title: Immich Card
+  kind: card
+  category: servers
+  icon: immichLogo
+  accent: '#4250af'
+  tagline: "Your Immich photo server at a glance: photos, videos, disk space, version and update."
+  summary: "Cards for the core Immich integration, found by themselves: the number of photos and videos, a storage bar split between photos, videos, the rest and the free space, the server version with an Update button, under an illustrated gallery wall that follows the server's state."
+  highlights:
+  - "No setup: the server is discovered from the core Immich integration, several servers supported"
+  - Photos and videos counted, with the disk use and the update waiting
+  - One storage bar split into photos, videos, other and free space, amber then red past the thresholds you set
+  - Server version, an Update button when the integration can install it, the release notes otherwise
+  - "Illustrated header: a gallery wall with a slideshow frame and the Immich server, by day and by night"
+  - Mini card zooming to the full card
+  - Visual editor, 22 languages
+  homeassistant: 2025.6.0
+  keywords: "immich photos photo server serveur photo vidéos videos galerie gallery bibliothèque library disque disk stockage storage mise à jour update self-hosted auto-hébergé google photos alternative"
+  worksWith:
+  - slug: ha-nas-card
+    why: "The NAS the library lives on"
+  - slug: ha-docker-card
+    why: "The containers Immich runs in"
+  - slug: ha-homelab-panel
+    why: "The rest of your homelab on one page"
+  cardTypes:
+  - immich-card
+  - immich-mini-card
+  hero:
+    src: card.png
+    caption: Online
+    group: Card
+  screenshots:
+  - src: card-update.png
+    caption: "Update available"
+    group: Card
+  - src: card-narrow.png
+    caption: Narrow
+    group: Card
+  - src: mini-card.png
+    caption: Online
+    group: Mini card
+  - src: mini-card-full.png
+    caption: "Disk almost full"
+    group: Mini card
+  - src: mini-card-offline.png
+    caption: Offline
+    group: Mini card
+  - src: mini-card-narrow.png
+    caption: Narrow
+    group: Mini card
+  - src: mini-card-zoom.png
+    caption: "Zoomed in"
+    group: Mini card
+  animations:
+  - src: slideshow.gif
+    caption: "Slideshow in the header"
 - slug: ha-mailbox-card
   title: Mailbox Card
   kind: card
@@ -11028,8 +11102,10 @@ projects:
   - "A price of their own for some devices (a heat pump or a wallbox on a cheaper tariff), the total cost as consumption or as the grid bill"
   - "A tap on a device opens its detail: rank, trend, kWh and cost today, this week and this month, and a chart against the period before"
   - "Any Lovelace card of your own in the detail popup, per device if you like"
+  - "Now tab: the power each device draws at the moment, ranked and updated live"
+  - "Week, month and year as the last 7, 30 and 365 days if you prefer rolling periods"
   homeassistant: 2024.8.0
-  keywords: "énergie energy consommation consumption classement ranking top appareils devices kwh coût cost prix price tableau énergie energy dashboard linky zlinky tempo tibber nord pool shelly année year amont upstream onduleur UPS sous-compteur prix par appareil device price facture bill heures creuses détail detail popup graphique chart tap_action popup_card"
+  keywords: "énergie energy consommation consumption classement ranking top appareils devices kwh coût cost prix price tableau énergie energy dashboard linky zlinky tempo tibber nord pool shelly année year amont upstream onduleur UPS sous-compteur prix par appareil device price facture bill heures creuses détail detail popup graphique chart tap_action popup_card puissance instantanée power now maintenant glissant rolling period_mode"
   worksWith:
   - slug: ha-energy-card
     why: "Solar production and the home's consumption"
@@ -11047,6 +11123,9 @@ projects:
     caption: "Today"
     group: Card
   screenshots:
+  - src: er-now.png
+    caption: Now
+    group: Card
   - src: er-week.png
     caption: "This week"
     group: Card

@@ -9,7 +9,7 @@ import * as mdi from "@mdi/js";
 const { categories, contributors, projects } = load(
   readFileSync(new URL("../src/data/projects.yaml", import.meta.url), "utf8"),
 );
-const CUSTOM_ICONS = ["matterLogo"]; // src/lib/projects.ts
+const CUSTOM_ICONS = ["immichLogo", "matterLogo"]; // src/lib/projects.ts
 const slugs = new Set(projects.map((p) => p.slug));
 const images = (p) => ["hero", "screenshots", "animations"].flatMap((k) => [p[k] ?? []].flat());
 
