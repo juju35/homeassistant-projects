@@ -6413,6 +6413,9 @@ projects:
   - "New repository tab and a github_card.create_repository action: create a repository with its protections, topics and rulesets through the GitHub CLI"
   homeassistant: 2026.11.0
   keywords: "github repositories repos stars issues pull requests releases commits git panel notifications downloads badge branches branche delete supprimer new repository nouveau dépôt create gh cli rulesets protections"
+  worksWith:
+  - slug: ha-social-stats
+    why: "The followers of your YouTube, Instagram and TikTok accounts"
   cardTypes:
   - github-card
   - github-mini-card
@@ -11414,3 +11417,56 @@ projects:
   - src: panel-settings.png
     caption: "Settings tab"
     group: Panel
+- slug: ha-social-stats
+  title: Social Stats
+  kind: integration
+  withCard: true
+  category: everyday
+  icon: mdiAccountGroup
+  accent: '#c2185b'
+  tagline: "The followers of your YouTube, Instagram and TikTok accounts, with a card for their total, their change and your goals."
+  summary: "Follows the followers of your YouTube channels, Instagram and TikTok accounts as sensors with long-term statistics, and ships cards with the total and its change over 24 hours, 7 or 30 days, one tile per account with its goal and curve, under an animated creator corner."
+  highlights:
+  - "YouTube, Instagram and TikTok: followers, plus views, videos, likes or posts as each platform gives them"
+  - Long-term statistics of every count, the last counts kept through a quota or a timeout
+  - Instagram and TikTok tokens renewed on their own, new credentials asked in Repairs when one is rejected
+  - "Card included: the total and its change over 24 h, 7 d or 30 d, one tile per account with its goal and curve"
+  - Detail popup per account with the average gain per day, the best day and the days to the goal
+  - "Illustrated header: hearts and play bubbles rising while the followers grow, falling when they decline, by day and by night"
+  - Mini card for one account, unfolding to the full card
+  - Sensors of other integrations added to the cards with their own platform and goal
+  - Keys and tokens entered in the UI, redacted in the diagnostics
+  homeassistant: 2024.12.0
+  keywords: "social réseaux sociaux followers abonnés subscribers youtube instagram tiktok créateur creator influenceur vues views likes posts objectif goal statistiques statistics"
+  worksWith:
+  - slug: ha-github
+    why: "The stars and followers of your GitHub repositories"
+  cardTypes:
+  - social-card
+  - social-mini-card
+  hero:
+    src: card.png
+    caption: Growing
+    group: Card
+  screenshots:
+  - src: card-popup.png
+    caption: "Detail popup"
+    group: Card
+  - src: card-classic.png
+    caption: "Classic header"
+    group: Card
+  - src: mini-card.png
+    caption: "One account"
+    group: Mini card
+  - src: mini-card-zoom.png
+    caption: "Unfolded"
+    group: Mini card
+  animations:
+  - src: scene-up.gif
+    caption: Growing
+  - src: scene-flat.gif
+    caption: Stable
+  - src: scene-down.gif
+    caption: Declining
+  - src: scene-idle.gif
+    caption: "No data"
