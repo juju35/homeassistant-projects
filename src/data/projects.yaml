@@ -889,6 +889,8 @@ projects:
     why: "Air conditioners, fans and purifiers; the thermostats moved here from it"
   - slug: ha-tank-card
     why: "The oil, propane or pellets left in the tank"
+  - slug: ha-hilo-card
+    why: "Hilo's peak events, when it turns the thermostats down"
   cardTypes:
   - heating-card
   - heating-mini-card
@@ -1541,6 +1543,57 @@ projects:
   - src: live-high.gif
     dark: live-high-dark.gif
     caption: ZLinky card, live meter at high load
+- slug: ha-hilo-card
+  title: Hilo Card
+  kind: card
+  category: energy
+  icon: mdiHomeLightningBoltOutline
+  accent: '#f7a01d'
+  tagline: Hilo peak events from Hydro-Québec, through the Hilo integration.
+  summary: "Pre-heat, reduction and recovery on one bar with the time, the energy used against the allowance and the reward, the winter's events, and the day's consumption room by room with the current Flex D rate. The house on the banner warms, dims and recovers with the event."
+  highlights:
+  - "The event's phases on one bar sized by their real length, with a cursor at the current time"
+  - "The next event in the header, and the participation mode with its setback (Moderate −3 °C, Bold −4 °C, Extreme −6 °C)"
+  - Energy used against the allowance, then what is left or how far over, and the reward once known
+  - The devices controlled during the event and those opted out
+  - "The winter's events as 30 dots and the rewards earned"
+  - "Consumption room by room, the tiers and the current rate, a Flex D peak event in red"
+  - "Illustrated header: the house and the Hilo gateway on a winter scene that follows the event, a summer scene off season"
+  - Mini card with the phases bar and a detail button showing the full card
+  homeassistant: 2024.8.0
+  keywords: "hilo hydro-québec hydro quebec québec quebec défi defi pointe peak event flex d tarif rate gateway passerelle récompenses rewards energy electricity"
+  worksWith:
+  - slug: ha-heating-card
+    why: "The thermostats Hilo turns down during the event"
+  - slug: ha-energy-ranking-card
+    why: "Which devices make up the total"
+  cardTypes:
+  - hilo-card
+  - hilo-mini-card
+  hero:
+    src: card.png
+    caption: During a reduction
+    group: Card
+  screenshots:
+  - src: card-consumption.png
+    caption: Consumption room by room
+    group: Card
+  - src: card-scheduled.png
+    caption: The day before an event
+    group: Card
+  - src: mini.png
+    caption: Hilo mini card
+    group: Mini card
+  - src: mini-zoom.png
+    caption: Mini card unfolded
+    group: Mini card
+  animations:
+  - src: preheat.gif
+    caption: Pre-heating
+  - src: reduction.gif
+    caption: Reduction
+  - src: offseason.gif
+    caption: Off season
 - slug: ha-cover-card
   title: Cover Card
   kind: card
@@ -11118,6 +11171,8 @@ projects:
     why: "Each appliance on its plug"
   - slug: ha-tempo-card
     why: "Today's Tempo colour and price"
+  - slug: ha-hilo-card
+    why: "Hilo's room meters and its peak events"
   cardTypes:
   - energy-ranking-card
   - energy-ranking-mini-card
