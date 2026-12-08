@@ -328,8 +328,9 @@ projects:
   - Fan speeds as buttons on purifiers and fans, one per speed, the running one lit
   - "Plain fans on a metering smart plug: off, standby or on from its power, the speed estimated from it"
   - "Fans driven over infrared (Broadlink, Zigbee IR blasters): speeds, modes, oscillation and timer as buttons, the IR waves drawn in the header"
+  - "Humidifier speeds from a fan entity of the device (Venta AH510) and a countdown to the next maintenance"
   homeassistant: 2024.8.0
-  keywords: "air conditioner ac clim climatisation purifier dyson xiaomi midea fan ventilateur climate filter heat pump pompe à chaleur pac air water eau chaude ecs altherma aquarea ecodan toug t.one aldes daikin onecta melcloud mitsubishi vicare viessmann vitocal myuplink nibe atlantic cozytouch overkiz alfea hitachi yutaki humidifier humidificateur dehumidifier déshumidificateur diffuser diffuseur huile essentielle essential oil aroma vocolinc flowerbud mistflow homekit portasplit rituals perfume genie multi-zone zones géothermie geothermal ground source water source nappe forage borehole well lake cop scop modbus ventilation vmc double flux simple flux mvhr hrv heat recovery comfoconnect zehnder comfoair duco renson vallox prana flow-it bypass boost ceiling fan ventilateur de plafond bond big ass fans modern forms hunter reverse circulateur circulation plancher chauffant switchbot air purifier table circulator fan standing circulator sur pied battery vornado evaporative humidifier sonde température pièce room sensor breezeless easycool duo cube déshumidificateur dehumidifier tower fan prise connectée smart plug infrarouge infrared ir broadlink tuya zs06 moes ufo-r11 télécommande remote"
+  keywords: "air conditioner ac clim climatisation purifier dyson xiaomi midea fan ventilateur climate filter heat pump pompe à chaleur pac air water eau chaude ecs altherma aquarea ecodan toug t.one aldes daikin onecta melcloud mitsubishi vicare viessmann vitocal myuplink nibe atlantic cozytouch overkiz alfea hitachi yutaki humidifier humidificateur dehumidifier déshumidificateur diffuser diffuseur huile essentielle essential oil aroma vocolinc flowerbud mistflow homekit portasplit rituals perfume genie multi-zone zones géothermie geothermal ground source water source nappe forage borehole well lake cop scop modbus ventilation vmc double flux simple flux mvhr hrv heat recovery comfoconnect zehnder comfoair duco renson vallox prana flow-it bypass boost ceiling fan ventilateur de plafond bond big ass fans modern forms hunter reverse circulateur circulation plancher chauffant switchbot air purifier table circulator fan standing circulator sur pied battery vornado evaporative humidifier sonde température pièce room sensor breezeless easycool duo cube déshumidificateur dehumidifier tower fan prise connectée smart plug infrarouge infrared ir broadlink tuya zs06 moes ufo-r11 télécommande remote venta ah510 tuya local entretien maintenance"
   worksWith:
   - slug: ha-smart-comfort
     why: "Drives these air conditioners, fans and purifiers from its comfort alerts"
@@ -2926,13 +2927,17 @@ projects:
   - "On scroll, the panel's top bar folds into a compact sticky bar with round icon tabs"
   - Picture in picture from every tile and in full screen, a badge naming the stream (WebRTC, HLS, MJPEG or still), the screen kept awake in full screen
   - "A bell by each camera's privacy badge turning its detection notifications on and off"
+  - "Baby cameras (Tapo C840): a baby crying marked on the image, the tile and the header, and a night light button"
+  - "Tapo pan and tilt cameras (C225…): saved positions, the siren after a confirmation, auto tracking on and off"
   homeassistant: 2024.12.0
-  keywords: "camera cctv privacy ptz frigate reolink tapo webrtc go2rtc panel frigate go2rtc reolink unifi protect onvif ezviz arlo netatmo événements events preset picture in picture PiP image dans l'image wake lock notifications détection detection bell cloche"
+  keywords: "camera cctv privacy ptz frigate reolink tapo webrtc go2rtc panel frigate go2rtc reolink unifi protect onvif ezviz arlo netatmo événements events preset picture in picture PiP image dans l'image wake lock notifications détection detection bell cloche baby bébé babyphone c840 c225 pleurs crying sound son veilleuse night light sirène siren suivi tracking"
   worksWith:
   - slug: ha-tapo
     why: "Its privacy mode, pan and tilt and stream quality are found by the cards"
   - slug: ha-doorbell-card
     why: "Video doorbells: ring, talk and open the door"
+  - slug: ha-baby-monitor-card
+    why: "The whole nursery for a baby camera: sound, climate, the night"
   cardTypes:
   - home-camera-card
   - home-camera-mini-card
@@ -2978,6 +2983,9 @@ projects:
   - src: panel-settings.png
     caption: "Settings tab"
     group: Panel
+  - src: card-baby.png
+    caption: "Baby camera (Tapo C840): crying and the night light"
+    group: Card
   animations:
   - src: live.gif
     dark: live-dark.gif
@@ -2985,6 +2993,77 @@ projects:
   - src: loading.gif
     dark: loading-dark.gif
     caption: Loading
+- slug: ha-baby-monitor-card
+  title: Baby Monitor Card
+  kind: card
+  category: family
+  icon: mdiBabyCarriage
+  accent: '#534ab7'
+  tagline: "The nursery at a glance: the live video, crying and noise, the room's climate, the night light and the night so far."
+  summary: "Cards for baby monitors, found by themselves from the monitor's device: an illustrated nursery that follows the baby (calm, noise, crying, face covered, out of the crib), the live video with pan and tilt, the temperature and humidity against their ideal range, the sound of the last hour, the night light, the lullaby and the night so far — for the Tapo C840 with Tapo Cameras and any other baby monitor integration."
+  highlights:
+  - "Status at a glance: calm, noise, crying, face covered, out of the crib, fence crossed, privacy or offline"
+  - "Illustrated nursery: the mobile turning, the night light glowing, sound waves when the baby cries, day and night"
+  - Live video in the card with its sound, HD / SD, picture in picture and fullscreen with the screen kept awake
+  - "Pan and tilt pad, preset positions, and in fullscreen the night light, tracking and the alarm after a confirmation"
+  - Temperature and humidity against their ideal range, heart rate and oxygen (Owlet)
+  - "The sound of the last hour as 12 bars of 5 minutes, and when the baby last cried"
+  - "Night light, lullaby, microphone, tracking and privacy in one tap"
+  - "Tonight: asleep, awake and crying on a strip, the time asleep, Baby Buddy's last feed and diaper"
+  - "Tapo C840 (Tapo Cameras), Philips Avent, CuboAI, Nanit, Owlet, Harbor, Hatch, Baby Buddy and Frigate"
+  - "Mini card: the camera's picture edge to edge with the sound and the night on it, quick buttons and Live"
+  - Visual editor, 22 languages
+  homeassistant: 2024.8.0
+  keywords: "baby monitor babyphone bébé baby nursery chambre de bébé pleurs crying cry bruit noise veilleuse night light berceuse lullaby tapo c840 philips avent cuboai nanit owlet harbor hatch baby buddy frigate nuit sommeil sleep température humidité ptz caméra camera"
+  worksWith:
+  - slug: ha-tapo
+    why: "The Tapo C840: crying, night light, tracking and detections"
+  - slug: ha-camera
+    why: "Every other camera of the house, on the Cameras panel"
+  - slug: ha-family-panel
+    why: "The rest of the family on one page"
+  cardTypes:
+  - baby-monitor-card
+  - baby-monitor-mini-card
+  hero:
+    src: bm-calm.png
+    caption: Calm
+    group: Card
+  screenshots:
+  - src: bm-crying.png
+    caption: Crying
+    group: Card
+  - src: bm-noise.png
+    caption: "Noise during a nap"
+    group: Card
+  - src: bm-offline.png
+    caption: Offline
+    group: Card
+  - src: bm-tonight.png
+    caption: "Tonight unfolded"
+    group: Card
+  - src: bm-ptz.png
+    caption: "Pan and tilt"
+    group: Card
+  - src: bm-narrow.png
+    caption: Narrow
+    group: Card
+  - src: bm-mini-calm.png
+    caption: Calm
+    group: Mini card
+  - src: bm-mini-crying.png
+    caption: Crying
+    group: Mini card
+  - src: bm-mini-zoom.png
+    caption: "Zoomed in"
+    group: Mini card
+  animations:
+  - src: bm-mini-calm-anim.gif
+    caption: "Calm: the mobile turning"
+  - src: bm-mini-crying-anim.gif
+    caption: "Crying: sound waves and the red outline"
+  - src: bm-mini-noise-anim.gif
+    caption: Noise
 - slug: ha-tapo
   title: Tapo Cameras
   kind: integration
@@ -3001,11 +3080,14 @@ projects:
   - Switches, selects and numbers for the camera's settings, siren, spotlight, firmware update
   - Pan and tilt by an angle, presets to go to, save or delete
   - DHCP discovery, reconfigure, re-authentication and diagnostics
+  - "Tapo C840 baby camera: the night light as a dimmable light, baby sleep, leaving, safe fence and caregiver detections, face cover detection"
   homeassistant: 2025.8.0
-  keywords: "tapo tp-link camera onvif privacy ptz detection motion person local"
+  keywords: "tapo tp-link camera onvif privacy ptz detection motion person local c840 baby bébé babyphone veilleuse night light pleurs"
   worksWith:
   - slug: ha-camera
     why: "Shows its cameras with their privacy badge, HD / SD and pan and tilt"
+  - slug: ha-baby-monitor-card
+    why: "The C840 as a baby monitor: night light, crying, detections"
 
 - slug: ha-family-link
   title: Family Link
@@ -6055,11 +6137,13 @@ projects:
   - "SNCF national trains (TGV, OUIGO, Intercités, TER, Transilien, RER): a station's departures board with the train number, platform and delay"
   - "Illustrated city stop header: the stop's display with its countdown and the bus, metro or tram in its line colour"
   - "STAR bike stations and park-and-rides around a stop: bikes and free spaces as sensors, and an Around the stop strip on the card"
+  - "Bikes and P+R card: STAR bike stations and park-and-rides followed on their own, a gauge per station"
   homeassistant: 2024.12.0
   keywords: "transports en commun bus métro metro tram star rennes paris idfm île-de-france lyon tcl strasbourg cts toulouse tisséo bordeaux tbm montpellier tam nantes naolib lille ilévia brest bibus rouen nice tours angers le havre public transport departures horaires gtfs gtfs-rt sncf tgv ouigo intercités ter transilien rer train gare station quai le vélo star bike share vélo libre-service parc relais park and ride"
   cardTypes:
   - public-transport-card
   - public-transport-mini-card
+  - public-transport-mobility-card
   hero:
     src: card.png
     caption: "Public Transport"
@@ -6118,6 +6202,9 @@ projects:
   - src: card-lia.png
     group: Networks
     caption: Le Havre (LiA)
+  - src: mobility-card.png
+    caption: "Bike stations and park-and-rides"
+    group: Bikes and P+R
   animations:
   - src: alerts.gif
     caption: "Alerts"
@@ -9975,8 +10062,11 @@ projects:
   - "Smoke, gas and CO detectors raised on the home screen and in the room"
   - "Kiosk mode, back to the start screen after a while, one room per panel with ?room="
   - "Light and dark, 22 languages"
+  - "Devices drawn and animated as their own ha-* card draws them: lamps, locks, vacuums, mowers, heaters, fans, appliances"
+  - EV chargers, pumps, printers and mailboxes, mail in the box shown on the home screen
+  - "Rooms typed from their devices, room settings and a setup screen right on the panel: press and hold"
   homeassistant: 2024.8.0
-  keywords: "wall panel tablette murale écran mural dashboard tableau de bord strategy stratégie nspanel nspanel pro sonoff shelly wall display x1i x2i kiosk kiosque rooms pièces areas screensaver économiseur"
+  keywords: "wall panel tablette murale écran mural dashboard tableau de bord strategy stratégie nspanel nspanel pro sonoff shelly wall display x1i x2i kiosk kiosque rooms pièces areas screensaver économiseur borne de recharge ev charger pompe pump imprimante printer boîte aux lettres mailbox réglages settings"
   worksWith:
   - slug: ha-room-card
     why: "Its room scenes in every header"
@@ -10040,6 +10130,27 @@ projects:
   - src: saver.png
     caption: "Night screensaver"
     group: Screensaver
+  - src: detail-light.png
+    caption: "A light, lit in its colour"
+    group: Controls
+  - src: detail-lock.png
+    caption: A lock
+    group: Controls
+  - src: detail-dishwasher.png
+    caption: An appliance at work
+    group: Controls
+  - src: detail-charger.png
+    caption: An EV charger charging
+    group: Controls
+  - src: square-garage.png
+    caption: "Garage: charger, pump, garage door"
+    group: Square
+  - src: room-settings.png
+    caption: Room settings
+    group: Settings
+  - src: setup.png
+    caption: Setup screen
+    group: Settings
   animations:
   - src: banner-home.gif
     caption: "Home"
@@ -10441,8 +10552,9 @@ projects:
   - "29 February birthdays kept on the 28th, all-day events right across daylight saving"
   - "Mini card with a calendar page of the next event"
   - "Illustrated header: bunting, balloons that sway and confetti on the day itself"
+  - "Ages and years from a year in the event's title or description, or from a list of birth years (Google contacts birthdays)"
   homeassistant: 2024.8.0
-  keywords: "countdown compte à rebours anniversaire birthday vacances holidays voyage trip anniversaire de mariage anniversaries calendrier calendar jours restants"
+  keywords: "countdown compte à rebours anniversaire birthday vacances holidays voyage trip anniversaire de mariage anniversaries calendrier calendar jours restants âge age année de naissance birth year google contacts"
   worksWith:
   - slug: ha-calendar-card
     why: "The full agenda behind the countdown"
@@ -11254,6 +11366,8 @@ projects:
     why: "The same chores on a dashboard"
   - slug: ha-family-day-card
     why: "Is there school tomorrow, on a dashboard"
+  - slug: ha-baby-monitor-card
+    why: "The nursery: the live video, crying and the night"
   hero:
     src: panel-today.png
     caption: "Today tab"
