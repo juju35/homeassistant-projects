@@ -9890,19 +9890,20 @@ projects:
   category: themes
   icon: mdiLeaf
   accent: '#2f8f5b'
-  tagline: "A theme that changes with the seasons, plus Easter, Christmas, New Year and birthdays, with animated scenery behind every page."
-  summary: "Eight themes for Home Assistant, each in light and dark: spring, summer, autumn and winter, then Easter, Christmas, New Year and birthdays. An animated landscape sits behind every page, from a cherry tree in bloom to fireworks over a city, and an automation blueprint switches to the theme of the day on its own. The header and side panel keep the calm look of the Neutral theme, and the status palette of the ha-* cards stays readable over the scenery."
+  tagline: "A theme that changes with the seasons, plus Valentine's Day, St Patrick's Day, Easter, Halloween, Christmas, New Year and birthdays, with animated scenery behind every page."
+  summary: "Eleven themes for Home Assistant, each in light and dark: spring, summer, autumn and winter, then Valentine's Day, St Patrick's Day, Easter, Halloween, Christmas, New Year and birthdays. An animated landscape sits behind every page, from a cherry tree in bloom to tipsy leprechauns, a haunted house or fireworks over a city, and an automation blueprint switches to the theme of the day on its own. The header and side panel keep the calm look of the Neutral theme, and the status palette of the ha-* cards stays readable over the scenery."
   highlights:
-  - "Spring, Summer, Autumn and Winter, plus Easter, Christmas, New Year and Birthday, each in light and dark"
+  - "Spring, Summer, Autumn and Winter, plus Valentine, St Patrick, Easter, Halloween, Christmas, New Year and Birthday, each in light and dark"
   - "Animated scenery behind every page: a blossoming cherry tree, a beach with a sailboat and a lighthouse, leaves blowing, a snowy chalet, fireworks, balloons"
-  - "Automation blueprint: the theme of the day at midnight, with Easter computed every year and birthdays from a list or a calendar"
+  - "Valentine's Day full of hearts, St Patrick's Day with tipsy leprechauns raising their pints by a thatched pub and a four-leaf clover, a scary Halloween with a haunted house, a witch, ghosts and trick-or-treaters"
+  - "Automation blueprint: the theme of the day at midnight, with Easter computed every year, each special day switchable, and birthdays from a list or a calendar"
   - "An accent colour per period on toggles, selected items and buttons"
   - "Light on the device: only the small moving layer is redrawn; wide screens show more landscape, phones keep the subject in view"
   - "Lite versions with the same scenery, still, for wall panels and low-power devices"
   - "Self-contained: the scenery is embedded in the theme, nothing to copy to /local/"
   - "The status palette of the ha-* cards, readable over every scenery"
   homeassistant: 2026.12.0
-  keywords: "theme thème seasons saisons saisonnier seasonal printemps spring été summer automne autumn fall hiver winter pâques easter noël christmas nouvel an new year anniversaire birthday blueprint automatique animated animé lite light dark clair sombre"
+  keywords: "theme thème seasons saisons saisonnier seasonal printemps spring été summer automne autumn fall hiver winter saint-valentin valentine's day valentin cœurs hearts saint-patrick st patrick's day lutin leprechaun trèfle shamrock clover bière beer pub pâques easter halloween citrouille pumpkin fantôme ghost sorcière witch noël christmas nouvel an new year anniversaire birthday blueprint automatique animated animé lite light dark clair sombre"
   worksWith:
   - slug: ha-christmas
     why: "Its Starry Night scenery for December, and two more Christmas looks"
@@ -9924,8 +9925,17 @@ projects:
   - src: winter-light.png
     caption: Winter
     group: Seasons
+  - src: valentine-light.png
+    caption: Valentine's Day
+    group: Special days
+  - src: st-patrick-light.png
+    caption: St Patrick's Day
+    group: Special days
   - src: easter-light.png
     caption: Easter
+    group: Special days
+  - src: halloween-light.png
+    caption: Halloween
     group: Special days
   - src: christmas-light.png
     caption: Christmas
