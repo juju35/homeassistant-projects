@@ -1417,6 +1417,7 @@ projects:
   - "The day's energy beside each live power in the flow: produced, consumed, bought, sold and drawn by each large consumer"
   - Batteries of the Energy dashboard read with their charge, name and usable capacity (Home Assistant 2026.12)
   - "Strings and panels grouped by system, so two arrays stay apart, and the installation cost declared per system in the payback"
+  - "Past days rebuilt from the recorder's long-term statistics, so the history starts before Energy Hub was added"
   homeassistant: 2024.12.0
   manual: https://juju35.github.io/ha-energy-hub/
   keywords: "solar photovoltaïque photovoltaic pv panneaux solaires onduleur inverter batterie battery cellules cells bms écrêtage clipping ombrage shading encrassement soiling pertes losses autoconsommation self-consumption rendement amortissement payback enphase huawei solaredge fronius sma solax solarman victron powerwall opendtu anker solix ecoflow zendure marstek indevolt hoymiles zlinky linky denky tasmota teleinfo solcast forecast.solar comparateur offres tarif edf tempo zen week-end zen flex heures creuses rte tempo irradiance ensoleillement météo weather nébulosité ecowitt weatherflow indevolt denky hoymiles s-miles hibattery gros consommateurs large consumers borne de recharge ev charger wallbox pompe à chaleur heat pump climatisation chauffe-eau water heater compteur séparé separate meter second tarif foxess modbus fusionsolar fusionsolarplus strings chaînes orientation azimut azimuth inclinaison tilt kwc kwp capacité capacity prix de revente export price spot injection surplus système systems plusieurs installations multi-system coût par système"
@@ -1561,6 +1562,7 @@ projects:
   - "Consumption room by room, the tiers and the current rate, a Flex D peak event in red"
   - "Illustrated header: the house and the Hilo gateway on a winter scene that follows the event, a summer scene off season"
   - Mini card with the phases bar and a detail button showing the full card
+  - "The home's power now, from the Hydro-Québec meter through the Hilo gateway, on the card and the mini card"
   homeassistant: 2024.8.0
   keywords: "hilo hydro-québec hydro quebec québec quebec défi defi pointe peak event flex d tarif rate gateway passerelle récompenses rewards energy electricity"
   worksWith:
@@ -2929,6 +2931,8 @@ projects:
   - "A bell by each camera's privacy badge turning its detection notifications on and off"
   - "Baby cameras (Tapo C840): a baby crying marked on the image, the tile and the header, and a night light button"
   - "Tapo pan and tilt cameras (C225…): saved positions, the siren after a confirmation, auto tracking on and off"
+  - "Battery and cloud cameras on the mini card: the last motion picture or capture with its age, and a capture button"
+  - "Mini card live player on demand, in a popup at the top of the card"
   homeassistant: 2024.12.0
   keywords: "camera cctv privacy ptz frigate reolink tapo webrtc go2rtc panel frigate go2rtc reolink unifi protect onvif ezviz arlo netatmo événements events preset picture in picture PiP image dans l'image wake lock notifications détection detection bell cloche baby bébé babyphone c840 c225 pleurs crying sound son veilleuse night light sirène siren suivi tracking"
   worksWith:
@@ -2986,6 +2990,12 @@ projects:
   - src: card-baby.png
     caption: "Baby camera (Tapo C840): crying and the night light"
     group: Card
+  - src: card-mini-snapshot.png
+    caption: "Battery cameras: each picture with its source and age, and a capture button"
+    group: Mini card
+  - src: card-mini-player.png
+    caption: "Live player"
+    group: Mini card
   animations:
   - src: live.gif
     dark: live-dark.gif
@@ -3011,7 +3021,8 @@ projects:
   - "Night light, lullaby, microphone, tracking and privacy in one tap"
   - "Tonight: asleep, awake and crying on a strip, the time asleep, Baby Buddy's last feed and diaper"
   - "Tapo C840 (Tapo Cameras), Philips Avent, CuboAI, Nanit, Owlet, Harbor, Hatch, Baby Buddy and Frigate"
-  - "Mini card: the camera's picture edge to edge with the sound and the night on it, quick buttons and Live"
+  - "Mini card: the camera's picture edge to edge with the sound and the night on it, quick buttons, and Live in a player at the top of the card"
+  - "Privacy in the header, the video edge to edge, motion and sounds marked on the picture as on the Camera cards"
   - Visual editor, 22 languages
   homeassistant: 2024.8.0
   keywords: "baby monitor babyphone bébé baby nursery chambre de bébé pleurs crying cry bruit noise veilleuse night light berceuse lullaby tapo c840 philips avent cuboai nanit owlet harbor hatch baby buddy frigate nuit sommeil sleep température humidité ptz caméra camera"
@@ -3056,6 +3067,9 @@ projects:
     group: Mini card
   - src: bm-mini-zoom.png
     caption: "Zoomed in"
+    group: Mini card
+  - src: bm-mini-player.png
+    caption: "Live player"
     group: Mini card
   animations:
   - src: bm-mini-calm-anim.gif
@@ -4785,6 +4799,7 @@ projects:
   - "The panel under the cards' illustrated server room, in the worst state of every node and machine, and a count of what is down on its sidebar entry"
   - "On scroll, the panel's top bar folds into a compact sticky bar with round icon tabs"
   - "Nodes hidden from the panel if you like, such as a backup server powered on once a month"
+  - "Unavailable or disabled machines and whole Proxmox instances left out of the panel and its count if you like"
   homeassistant: 2026.11.0
   keywords: "proxmox pve virtual machines vm lxc containers node storage backups snapshot homelab panel admin card mini card proxmox_sensors extended sensors smart disks datastores pbs backup server temperature masquer hide nœuds visibles visible nodes"
   worksWith:
@@ -5224,6 +5239,7 @@ projects:
   - "Animated roadside header with the car's own picture and its charging post, day or night"
   - "Outside temperature from the sensor of your choice, an outdoor sensor of the home for a car that has none"
   - "Licence plates of other countries: Belgium, Luxembourg, the Netherlands, Germany, Italy, Spain, the UK, Switzerland and more"
+  - "Driving or Parked in the status pill, from a motion or speed sensor or the mileage; a tap on it opens the car's map"
   homeassistant: 2024.8.0
   keywords: "car vehicle ev plaque immatriculation licence plate extra tiles renault dacia tesla volvo skoda subaru nissan peugeot citroen opel fiat jeep stellantis kia hyundai toyota lexus volkswagen audi seat cupra mercedes polestar ford tank fuel charge tyre tire pressure plaque étrangère country belgique luxembourg pays-bas allemagne italie espagne portugal royaume-uni suisse"
   worksWith:
@@ -6551,6 +6567,8 @@ projects:
   - "On scroll, the panel's top bar folds into a compact sticky bar with round icon tabs"
   - "Branches tab: your stale branches, oldest first with their pull request, deleted in bulk after a confirmation"
   - "New repository tab and a github_card.create_repository action: create a repository with its protections, topics and rulesets through the GitHub CLI"
+  - "My repositories tab: every repository you own, followed or not, with its open issues and pull requests, a badge with their count, a background fetch and notifications"
+  - "Repositories tab for other accounts: starred ones suggested, any other added by its name or address"
   homeassistant: 2026.11.0
   keywords: "github repositories repos stars issues pull requests releases commits git panel notifications downloads badge branches branche delete supprimer new repository nouveau dépôt create gh cli rulesets protections"
   worksWith:
@@ -6581,6 +6599,9 @@ projects:
     dark: panel-mine-dark.png
     group: Panel
     caption: My pull requests tab
+  - src: panel-owned.png
+    caption: My repositories tab
+    group: Panel
   - src: panel-branches.png
     caption: "Branches tab"
     group: Panel
@@ -6669,6 +6690,7 @@ projects:
   - "Disk forecast: the day each disk would be full and the folders growing the most; certificates with their days left"
   - "Inactive automations; the firmware of every Zigbee, Matter, Z-Wave, Thread and ESPHome device and where it stands, updates installed one at a time"
   - "Maintenance mode pausing notifications, reloads and the night's purge, and a weekly health report"
+  - "Alert channels: each kind of alert as a persistent notification, to notify actions, both or neither, and a system_hub_alert event for automations"
   homeassistant: 2024.12.0
   manual: https://juju35.github.io/ha-system-hub/
   keywords: "system monitor containers add-ons supervisor database recorder security logs updates backups sentinel watchdog reload silent devices zigbee batteries git versioning automations cleanup orphans panel admin modules status mesh map zwave z-wave js bluetooth ble proxy proxies qui entend qui who hears whom recorder exclude entity_globs configuration conseillée advised configuration réseau maillage sécurité security connexions sortantes outbound raccourcis shortcuts purge nettoyage fichiers files mcp_backups disk wear usure disque SSD eMMC durée de vie démarrage startup lenteur slow breaking changes changements incompatibles références cassées broken references renommée renamed prévision disque disk forecast certificats certificates automations inactives inactive firmware micrologiciel ota mode maintenance rapport hebdomadaire weekly report"
@@ -9729,6 +9751,10 @@ projects:
   worksWith:
   - slug: ha-liquid-glass
     why: "The other theme, frosted glass over a gray gradient"
+  - slug: ha-seasons
+    why: "The same calm cards over a scenery that follows the seasons"
+  - slug: ha-christmas
+    why: "The same calm header and side panel, with Christmas behind the cards"
   hero:
     src: theme-light.png
     dark: theme-dark.png
@@ -9739,6 +9765,93 @@ projects:
     dark: popup-dark.png
     caption: More-info dialog
     group: Theme
+- slug: ha-christmas
+  title: Christmas
+  kind: theme
+  category: themes
+  icon: mdiPineTree
+  accent: '#c8102e'
+  tagline: "Animated Christmas themes in light and dark: Santa's sleigh in the sky, a twinkling tree and falling snow behind every page."
+  summary: "Three Christmas themes for Home Assistant, Starry Night, Chalet and Frosted Glass, each in light and dark. Santa's sleigh crosses the sky behind every page, dashboards, Settings and side panels, while a decorated tree twinkles and snow falls on snowy hills. The header and side panel keep the calm look of the Neutral theme, and the status palette of the ha-* cards stays readable over the scenery."
+  highlights:
+  - "Three looks: Starry Night (stars and a full moon), Chalet (a chalet and a fence strung with lights) and Frosted Glass (glass cards over a wintry gradient)"
+  - "Light and dark modes in each theme"
+  - "Animated scenery behind every page: Santa's sleigh and its galloping reindeer, a decorated tree with twinkling lights, falling snow"
+  - "Lite versions with the same scenery, still, for wall panels and low-power devices"
+  - "Self-contained: the scenery is embedded in the theme, nothing to copy to /local/"
+  - "Header and side panel left calm, so the illustrated dashboard banners keep their look"
+  - "The status palette of the ha-* cards, readable over the snow, the moon and the tree"
+  - "Stays fixed behind the page on iPhone and iPad too"
+  homeassistant: 2026.12.0
+  keywords: "theme thème christmas noël noel santa père noël traîneau sleigh reindeer rennes sapin tree snow neige starry night chalet frosted glass verre dépoli animated animé lite light dark clair sombre"
+  worksWith:
+  - slug: ha-seasons
+    why: "Its Starry Night scenery, switched on by itself every December"
+  - slug: ha-neutral
+    why: "The same calm header and side panel the rest of the year"
+  hero:
+    src: starry-night-light.png
+    caption: Starry Night
+    group: Starry Night
+  screenshots:
+  - src: chalet-light.png
+    caption: Chalet
+    group: Chalet
+  - src: frosted-glass-light.png
+    caption: Frosted Glass
+    group: Frosted Glass
+- slug: ha-seasons
+  title: Seasons
+  kind: theme
+  category: themes
+  icon: mdiLeaf
+  accent: '#2f8f5b'
+  tagline: "A theme that changes with the seasons, plus Easter, Christmas, New Year and birthdays, with animated scenery behind every page."
+  summary: "Eight themes for Home Assistant, each in light and dark: spring, summer, autumn and winter, then Easter, Christmas, New Year and birthdays. An animated landscape sits behind every page, from a cherry tree in bloom to fireworks over a city, and an automation blueprint switches to the theme of the day on its own. The header and side panel keep the calm look of the Neutral theme, and the status palette of the ha-* cards stays readable over the scenery."
+  highlights:
+  - "Spring, Summer, Autumn and Winter, plus Easter, Christmas, New Year and Birthday, each in light and dark"
+  - "Animated scenery behind every page: a blossoming cherry tree, a beach with a sailboat and a lighthouse, leaves blowing, a snowy chalet, fireworks, balloons"
+  - "Automation blueprint: the theme of the day at midnight, with Easter computed every year and birthdays from a list or a calendar"
+  - "An accent colour per period on toggles, selected items and buttons"
+  - "Light on the device: only the small moving layer is redrawn; wide screens show more landscape, phones keep the subject in view"
+  - "Lite versions with the same scenery, still, for wall panels and low-power devices"
+  - "Self-contained: the scenery is embedded in the theme, nothing to copy to /local/"
+  - "The status palette of the ha-* cards, readable over every scenery"
+  homeassistant: 2026.12.0
+  keywords: "theme thème seasons saisons saisonnier seasonal printemps spring été summer automne autumn fall hiver winter pâques easter noël christmas nouvel an new year anniversaire birthday blueprint automatique animated animé lite light dark clair sombre"
+  worksWith:
+  - slug: ha-christmas
+    why: "Its Starry Night scenery for December, and two more Christmas looks"
+  - slug: ha-neutral
+    why: "The same calm cards, header and side panel, without the scenery"
+  - slug: ha-dashboard-header
+    why: "Illustrated banners that keep their own scenes over the themes"
+  hero:
+    src: spring-light.png
+    caption: Spring
+    group: Seasons
+  screenshots:
+  - src: summer-light.png
+    caption: Summer
+    group: Seasons
+  - src: autumn-light.png
+    caption: Autumn
+    group: Seasons
+  - src: winter-light.png
+    caption: Winter
+    group: Seasons
+  - src: easter-light.png
+    caption: Easter
+    group: Special days
+  - src: christmas-light.png
+    caption: Christmas
+    group: Special days
+  - src: new-year-light.png
+    caption: New Year
+    group: Special days
+  - src: birthday-light.png
+    caption: Birthday
+    group: Special days
 
 - slug: ha-dashboard-header
   title: Dashboard Header
@@ -9775,6 +9888,8 @@ projects:
     why: "The cars' own pictures on the Cars scene"
   - slug: ha-wall-panel
     why: "The same illustrated headers, on small wall panels"
+  - slug: ha-seasons
+    why: "Themes whose scenery leaves the banners as they are"
   hero:
     src: scene-maison.png
     dark: scene-maison-dark.png
