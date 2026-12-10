@@ -8960,8 +8960,13 @@ projects:
   - "Microwave on the kitchen worktop: the dish turning, the display counting down, the clock on standby"
   - "Fridges and freezers switched off on purpose shown plainly Off, with no alert"
   - "Water heater on its plug, vertical or horizontal tank warming from the bottom up, with off-peak hours on the curve and a didn't heat alert"
+  - "Rice cookers and multicookers cooking then keeping warm, and a bread maker kneading, rising, baking and keeping warm, its loaf seen through the lid"
+  - "TV and media on a plug: TV, box, console, soundbar or projector, on or on standby in the living room"
+  - "Fans and portable air conditioners, dehumidifiers drying with a full tank alert, and e-bikes or e-scooters on charge in the garage"
+  - "Wine coolers as a seventh fridge model, with their own serving temperature"
+  - "The plug's on and off button on the folded mini card too"
   homeassistant: 2024.8.0
-  keywords: "power plug smart plug socket outlet energy consumption cycle washing machine dryer dishwasher air fryer kettle coffee pc homelab shelly tasmota tapo meross prise connectée consommation fridge réfrigérateur frigo freezer congélateur compressor duty cycle radiator radiateur sèche-serviettes fil pilote filter coffee cafetière dépendance outbuilding abri de jardin garden shed atelier workshop studio pool house gel frost coupure de courant power cut minuterie timer extinction auto-off sapin de noël christmas tree guirlande micro-ondes microwave cave à vin wine cellar chauffe-eau water heater cumulus ballon eau chaude heures creuses off-peak"
+  keywords: "power plug smart plug socket outlet energy consumption cycle washing machine dryer dishwasher air fryer kettle coffee pc homelab shelly tasmota tapo meross prise connectée consommation fridge réfrigérateur frigo freezer congélateur compressor duty cycle radiator radiateur sèche-serviettes fil pilote filter coffee cafetière dépendance outbuilding abri de jardin garden shed atelier workshop studio pool house gel frost coupure de courant power cut minuterie timer extinction auto-off sapin de noël christmas tree guirlande micro-ondes microwave cave à vin wine cellar chauffe-eau water heater cumulus ballon eau chaude heures creuses off-peak cuiseur à riz rice cooker multicuiseur multicooker cookeo instant pot machine à pain bread maker télé tv téléviseur box console barre de son soundbar vidéoprojecteur ventilateur fan clim mobile portable air conditioner déshumidificateur dehumidifier vélo électrique e-bike vae trottinette e-scooter"
   worksWith:
   - slug: ha-energy-card
     why: "The whole home's energy"
@@ -9110,6 +9115,60 @@ projects:
   - src: pd-mini-water-heater-alert.png
     caption: "Water heater, didn't heat"
     group: Mini card
+  - src: pd-rice-cooker.png
+    caption: "Rice cooker cooking"
+    group: Card
+  - src: pd-rice-cooker-warm.png
+    caption: "Rice cooker keeping warm"
+    group: Card
+  - src: pd-multicooker-warm.png
+    caption: "Multicooker keeping warm"
+    group: Card
+  - src: pd-bread-maker.png
+    caption: "Bread maker baking"
+    group: Card
+  - src: pd-bread-maker-rising.png
+    caption: "Bread maker kneading and rising"
+    group: Card
+  - src: pd-tv.png
+    caption: "TV on"
+    group: Card
+  - src: pd-tv-standby.png
+    caption: "TV on standby"
+    group: Card
+  - src: pd-fan.png
+    caption: "Fan"
+    group: Card
+  - src: pd-fan-ac.png
+    caption: "Portable air conditioner"
+    group: Card
+  - src: pd-dehumidifier.png
+    caption: "Dehumidifier drying"
+    group: Card
+  - src: pd-dehumidifier-full.png
+    caption: "Dehumidifier, tank full"
+    group: Card
+  - src: pd-ebike.png
+    caption: "E-bike charging"
+    group: Card
+  - src: pd-ebike-scooter.png
+    caption: "E-scooter charging"
+    group: Card
+  - src: pd-fridge-wine.png
+    caption: "Wine cooler"
+    group: Card
+  - src: pd-mini-rice-cooker-warm.png
+    caption: "Rice cooker keeping warm"
+    group: Mini card
+  - src: pd-mini-dehumidifier-full.png
+    caption: "Dehumidifier, tank full"
+    group: Mini card
+  - src: pd-mini-fridge-wine.png
+    caption: "Wine cooler"
+    group: Mini card
+  - src: pd-mini-microwave-power.png
+    caption: "Plug button on the folded card"
+    group: Mini card
   animations:
   - src: pd-airfryer.gif
     dark: pd-airfryer-dark.gif
@@ -9156,6 +9215,31 @@ projects:
     caption: "Water heater heating"
   - src: pd-water-heater-alert.gif
     caption: "Water heater, didn't heat"
+  - src: pd-rice-cooker.gif
+    caption: "Rice cooker"
+  - src: pd-rice-cooker-warm.gif
+    caption: "Rice cooker keeping warm"
+  - src: pd-multicooker.gif
+    caption: "Multicooker"
+  - src: pd-bread-maker.gif
+    caption: "Bread maker baking"
+  - src: pd-bread-maker-rising.gif
+    caption: "Bread maker kneading and rising"
+  - src: pd-tv.gif
+    caption: "TV"
+  - src: pd-fan.gif
+    caption: "Fan"
+  - src: pd-fan-ac.gif
+    caption: "Portable air conditioner"
+  - src: pd-dehumidifier.gif
+    caption: "Dehumidifier"
+  - src: pd-dehumidifier-full.gif
+    caption: "Dehumidifier, tank full"
+  - src: pd-ebike.gif
+    caption: "E-bike charging"
+  - src: pd-fridge-wine.gif
+    caption: "Wine cooler"
+
 - slug: ha-water-pump-card
   title: Water Pump Card
   kind: card
