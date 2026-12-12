@@ -9986,6 +9986,7 @@ projects:
   - "Animated scenery behind every page: Santa's sleigh and its galloping reindeer, a decorated tree with twinkling lights, falling snow"
   - "Lite versions with the same scenery, still, for wall panels and low-power devices"
   - "Self-contained: the scenery is embedded in the theme, nothing to copy to /local/"
+  - "Christmas with wrapped presents under a tree topped by a twinkling golden star, in fir green"
   - "Header and side panel left calm, so the illustrated dashboard banners keep their look"
   - "The status palette of the ha-* cards, readable over the snow, the moon and the tree"
   - "Stays fixed behind the page on iPhone and iPad too"
@@ -10027,6 +10028,40 @@ projects:
   - "The status palette of the ha-* cards, readable over every scenery"
   homeassistant: 2026.12.0
   keywords: "theme thème seasons saisons saisonnier seasonal printemps spring été summer automne autumn fall hiver winter saint-valentin valentine's day valentin cœurs hearts saint-patrick st patrick's day lutin leprechaun trèfle shamrock clover bière beer pub pâques easter halloween citrouille pumpkin fantôme ghost sorcière witch noël christmas nouvel an new year anniversaire birthday blueprint automatique animated animé lite light dark clair sombre"
+  animations:
+  - src: spring-light.gif
+    dark: spring-dark.gif
+    caption: "Spring"
+  - src: summer-light.gif
+    dark: summer-dark.gif
+    caption: "Summer"
+  - src: autumn-light.gif
+    dark: autumn-dark.gif
+    caption: "Autumn"
+  - src: winter-light.gif
+    dark: winter-dark.gif
+    caption: "Winter"
+  - src: valentine-light.gif
+    dark: valentine-dark.gif
+    caption: "Valentine's Day"
+  - src: st-patrick-light.gif
+    dark: st-patrick-dark.gif
+    caption: "St Patrick's Day"
+  - src: easter-light.gif
+    dark: easter-dark.gif
+    caption: "Easter"
+  - src: halloween-light.gif
+    dark: halloween-dark.gif
+    caption: "Halloween"
+  - src: christmas-light.gif
+    dark: christmas-dark.gif
+    caption: "Christmas"
+  - src: new-year-light.gif
+    dark: new-year-dark.gif
+    caption: "New Year"
+  - src: birthday-light.gif
+    dark: birthday-dark.gif
+    caption: "Birthday"
   worksWith:
   - slug: ha-christmas
     why: "Its Starry Night scenery for December, and two more Christmas looks"
