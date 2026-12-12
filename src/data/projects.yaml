@@ -4060,6 +4060,8 @@ projects:
   worksWith:
   - slug: ha-printer-scanner-card
     why: "Paper printers: ink, paper and scans"
+  - slug: ha-filament-card
+    why: "The filament stock, spools running low and the print log of Filament Manager"
   cardTypes:
   - printer-3d-card
   - printer-3d-mini-card
@@ -4133,6 +4135,62 @@ projects:
     caption: "Preparing"
   - src: printing.gif
     caption: "Printing"
+- slug: ha-filament-card
+  title: Filament Card
+  kind: card
+  category: appliances
+  icon: mdiPrinter3dNozzle
+  accent: '#e8590c'
+  tagline: "Your 3D printing filament at a glance: stock, spools running low, AMS trays to link and the print log."
+  summary: "Cards for the Filament Manager add-on: spools in stock and running low, AMS trays with no matching spool, prints whose filament usage waits for confirmation, the status of each printer, and the log of your prints with their weight, cost and energy."
+  highlights:
+  - "Summary tiles: spools in stock, running low, AMS trays to link and usage to confirm"
+  - "One strip per printer: status, progress, time left and the file being printed"
+  - "Alerts tab with buttons to the add-on's page to assign a spool or review a print"
+  - "Stock tab: spools in stock and empty per material, the rest gathered when there are many"
+  - "Prints tab: last print, weight, cost and energy per day over the last days, previous prints"
+  - "Illustrated header: a shelf of spools, the one in use turning while printing, a badge when spools run low"
+  - "Sensors of the add-on found automatically"
+  - "Mini card with a detail button showing the full card"
+  homeassistant: 2024.8.0
+  keywords: "filament manager filament bobine spool stock inventaire inventory ams bambu lab impression 3d 3d printing imprimante printer pla petg tpu abs consommation usage coût cost énergie energy journal print log cgradl"
+  worksWith:
+  - slug: ha-3d-printer-card
+    why: "The printer itself: camera, temperatures, AMS and controls"
+  cardTypes:
+  - filament-card
+  - filament-mini-card
+  hero:
+    src: card.png
+    caption: "Alerts"
+    group: Card
+  screenshots:
+  - src: card-stock.png
+    caption: "Stock"
+    group: Card
+  - src: card-prints.png
+    caption: "Prints"
+    group: Card
+  - src: card-all-good.png
+    caption: "Nothing to check"
+    group: Card
+  - src: card-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: mini-card.png
+    caption: "Default view"
+    group: Mini card
+  - src: mini-card-zoom.png
+    caption: "Detail view"
+    group: Mini card
+  - src: mini-card-narrow.png
+    caption: "Narrow"
+    group: Mini card
+  animations:
+  - src: printing.gif
+    caption: "Printing"
+  - src: low.gif
+    caption: "Spools running low"
 - slug: ha-pet-card
   title: Pet Card
   kind: card
