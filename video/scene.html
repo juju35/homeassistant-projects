@@ -386,6 +386,28 @@ function demoMT(f,X,Y,W,H){
     else{$('mb1').style.width='12%';$('mb1').style.background='#d97706';$('mv1').textContent='12 %';$('mv1').style.color='#d97706';const ms=$('ms1');ms.textContent='Soon · ≈ 18 days';ms.style.color='#d97706'}
     const n=ease((t-7.6)/.5);$('mn').style.opacity=n;$('mn').style.transform=`translateY(${(1-n)*16}px)`;$('sk').style.opacity=ease((t-9.2)/.6)}];
 }
+function demoSE(f,X,Y,W,H){
+  // The year from March to March: the blueprint puts on the theme of the day at each stop
+  const ST=[[20,'Spring'],[35,'Easter'],[122,'Summer'],[214,'Autumn'],[244,'Halloween'],[298,'Christmas'],[305,'New Year'],[320,'Winter'],[350,'Valentine'],[381,'St Patrick']];
+  const BANDS=[[0,19,'#7cb342'],[19,112,'#7cb342'],[112,205,'#f2b705'],[205,295,'#ef8a2f'],[295,384,'#5b8def']];
+  const LX=X+36,LW=W-72,YR=384,px=d=>LX+LW*d/YR;
+  let h=`<div class="abs" style="left:${LX}px;top:${Y+14}px;width:${LW}px;height:14px;border-radius:7px;overflow:hidden;background:#eef1f6">${BANDS.map(b=>`<div style="position:absolute;left:${LW*b[0]/YR}px;width:${LW*(b[1]-b[0])/YR}px;top:0;bottom:0;background:${hex(b[2],.55)}"></div>`).join('')}</div>`;
+  h+=`<div class="abs" style="left:${LX}px;top:${Y+34}px;width:${LW}px;height:20px;font-size:14px;font-weight:700;color:#8a92a3">${'MAMJJASONDJF'.split('').map((m,i)=>`<span style="position:absolute;left:${LW*(i*32+16)/YR-5}px">${m}</span>`).join('')}</div>`;
+  ST.forEach((e,i)=>{h+=`<i class="abs" style="left:${px(e[0])-4}px;top:${Y+17}px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px ${hex(f.accent,.7)}"></i>`});
+  h+=`<div class="abs" id="sek" style="left:${px(ST[0][0])-2}px;top:${Y+4}px;width:4px;height:34px;border-radius:2px;background:#1d2330"></div>`;
+  const FW=LW,FH=Math.round(FW*800/1280),FY=Y+66;
+  h+=`<div class="abs" style="left:${LX}px;top:${FY}px;width:${FW}px;height:${FH}px;border-radius:16px;overflow:hidden;border:1px solid #e3e7ef;box-shadow:0 16px 40px rgba(30,40,80,.14);background:#fff">${f.demo.map((p,i)=>`<img id="sei${i}" src="${p.file}" style="position:absolute;left:0;top:0;width:${FW}px;height:${FH}px;opacity:${i?0:1}">`).join('')}</div>`;
+  h+=`<div class="abs" id="sec" style="left:${LX+18}px;top:${FY+FH-74}px;height:56px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 8px 24px rgba(30,40,80,.22);display:flex;align-items:center;gap:12px;padding:0 22px 0 12px">
+    <div class="pill" style="width:38px;height:38px;background:${hex(f.accent,.14)}">${svg('mdiCalendarSync',22,f.accent)}</div><div><div style="font-size:13px;font-weight:700;letter-spacing:1px;color:#8a92a3">THEME OF THE DAY</div><div id="sen" style="font-size:21px;font-weight:800;line-height:1.1">${ST[0][1]}</div></div></div>`;
+  h+=`<div class="abs" id="sk" style="left:${LX}px;top:${FY+FH+22}px;width:${LW}px;font-size:19px;color:#566073;line-height:1.4">A blueprint puts on <b style="color:#1d2330">the theme of the day at midnight</b>: seasons by date, Easter computed every year, birthdays first.</div>`;
+  const T0=1.2,STEP=1.2;
+  return [h,t=>{const k=clamp((t-T0)/STEP,0,ST.length-1),i=Math.floor(k),q=easeIO((k-i)/.3);
+    const j=Math.min(i+1,ST.length-1),d=i===j?ST[i][0]:ST[i][0]+(ST[j][0]-ST[i][0])*(k-i<.3?q:1);
+    $('sek').style.left=(px(d)-2)+'px';
+    ST.forEach((e,n)=>{$('sei'+n).style.opacity=n===i?1:n===j&&j!==i?(k-i<.3?q:1):0});
+    $('sen').textContent=ST[k-i>=.15?j:i][1];
+    $('sk').style.opacity=ease((t-9.4)/.6)}];
+}
 function buildFocus(f){
   DUR=15;
   let h=`<div class="glow" style="background:radial-gradient(1000px 700px at 30% 60%, ${hex(f.accent,.10)}, transparent 70%)"></div>`;
@@ -395,7 +417,7 @@ function buildFocus(f){
   const DX=80,DY=200,DW=960,DH=820;
   h+=`<div class="abs" id="dc" style="left:${DX}px;top:${DY}px;width:${DW}px;height:${DH}px;border-radius:26px;background:rgba(255,255,255,.75);border:1px solid #e3e7ef;box-shadow:0 14px 50px rgba(30,40,80,.08)"></div>`;
   h+=`<div class="abs" id="dl" style="left:${DX+30}px;top:${DY+24}px;display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;letter-spacing:1.5px;color:${f.accent}">${svg('mdiBrain',24,f.accent)}SMART<span style="font-size:15px;font-weight:600;letter-spacing:0;color:#8a92a3;margin-left:8px">example</span></div>`;
-  const demo={'ha-maintenance':demoMT,'ha-smart-comfort':demoSC,'ha-system-hub':demoSH,'ha-house-rules':demoHR,'ha-energy-hub':demoEH}[f.slug](f,DX,DY+70,DW,DH-70);
+  const demo={'ha-seasons':demoSE,'ha-maintenance':demoMT,'ha-smart-comfort':demoSC,'ha-system-hub':demoSH,'ha-house-rules':demoHR,'ha-energy-hub':demoEH}[f.slug](f,DX,DY+70,DW,DH-70);
   h+=`<div class="abs" id="dm" style="left:0;top:0;width:1920px;height:1080px">${demo[0]}</div>`;
   const FX=1080,FY=200,FW=760,FH=470,BAR=40;
   h+=`<div class="abs" id="ff" style="left:${FX}px;top:${FY}px;width:${FW}px;height:${FH}px;border-radius:18px;overflow:hidden;background:#fff;border:1px solid #e3e7ef;box-shadow:0 24px 70px rgba(30,40,80,.16)">

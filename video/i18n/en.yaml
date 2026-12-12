@@ -62,6 +62,18 @@ domains:
 - Weather
 - Timers, scenes
 focus:
+  ha-seasons:
+    tag: Home Assistant dressed for the season, with animated scenery behind every page.
+    simple:
+    - - mdiCalendarSync
+      - Changes on its own
+      - a blueprint picks the theme of the day at midnight
+    - - mdiPartyPopper
+      - Every special day
+      - Valentine's, St Patrick's, Easter, Halloween, Christmas, New Year, birthdays
+    - - mdiFeather
+      - Light on the device
+      - only the moving layer is redrawn, and still Lite versions for wall panels
   ha-smart-comfort:
     tag: Alerts that understand the situation, and a home that adjusts itself.
     simple:
