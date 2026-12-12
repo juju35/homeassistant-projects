@@ -93,7 +93,7 @@ categories:
   - slug: ha-liquid-glass
     shot: hero
   - slug: ha-seasons
-    shot: halloween-light.png
+    anim: halloween-light.gif
   - slug: ha-dashboard-header
     shot: hero
 focus:
@@ -104,16 +104,16 @@ focus:
   - winter-light.png
   - spring-light.png
   demo:
-  - spring-light.png
-  - easter-light.png
-  - summer-light.png
-  - autumn-light.png
-  - halloween-light.png
-  - christmas-light.png
-  - new-year-light.png
-  - winter-light.png
-  - valentine-light.png
-  - st-patrick-light.png
+  - spring-light.gif
+  - easter-light.gif
+  - summer-light.gif
+  - autumn-light.gif
+  - halloween-light.gif
+  - christmas-light.gif
+  - new-year-light.gif
+  - winter-light.gif
+  - valentine-light.gif
+  - st-patrick-light.gif
 - slug: ha-smart-comfort
   name: Smart Comfort
   accent: '#26a69a'

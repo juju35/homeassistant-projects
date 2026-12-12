@@ -218,7 +218,7 @@ def main():
         icons.update(s[0] for s in txt["simple"])
         focus.append({"slug": f["slug"], "name": f["name"], "accent": f["accent"], "icon": icon, "tag": txt["tag"],
                       "simple": txt["simple"], "shots": [shot(f["slug"], s) for s in f["shots"]],
-                      "demo": [shot(f["slug"], s) for s in f.get("demo", [])]})
+                      "demo": [anim(f["slug"], s) for s in f.get("demo", [])]})
 
     panels = []
     for p in content["panels"]:

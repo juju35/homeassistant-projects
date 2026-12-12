@@ -396,7 +396,7 @@ function demoSE(f,X,Y,W,H){
   ST.forEach((e,i)=>{h+=`<i class="abs" style="left:${px(e[0])-4}px;top:${Y+17}px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px ${hex(f.accent,.7)}"></i>`});
   h+=`<div class="abs" id="sek" style="left:${px(ST[0][0])-2}px;top:${Y+4}px;width:4px;height:34px;border-radius:2px;background:#1d2330"></div>`;
   const FW=LW,FH=Math.round(FW*800/1280),FY=Y+66;
-  h+=`<div class="abs" style="left:${LX}px;top:${FY}px;width:${FW}px;height:${FH}px;border-radius:16px;overflow:hidden;border:1px solid #e3e7ef;box-shadow:0 16px 40px rgba(30,40,80,.14);background:#fff">${f.demo.map((p,i)=>`<img id="sei${i}" src="${p.file}" style="position:absolute;left:0;top:0;width:${FW}px;height:${FH}px;opacity:${i?0:1}">`).join('')}</div>`;
+  h+=`<div class="abs" style="left:${LX}px;top:${FY}px;width:${FW}px;height:${FH}px;border-radius:16px;overflow:hidden;border:1px solid #e3e7ef;box-shadow:0 16px 40px rgba(30,40,80,.14);background:#fff">${f.demo.map((p,i)=>`<div id="sei${i}" style="position:absolute;left:0;top:0;width:${FW}px;height:${FH}px;opacity:${i?0:1}">${gifCanvas('seg'+i,p.gif,p.w,p.h,'width:100%;height:100%;display:block;object-fit:cover')}</div>`).join('')}</div>`;
   h+=`<div class="abs" id="sec" style="left:${LX+18}px;top:${FY+FH-74}px;height:56px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 8px 24px rgba(30,40,80,.22);display:flex;align-items:center;gap:12px;padding:0 22px 0 12px">
     <div class="pill" style="width:38px;height:38px;background:${hex(f.accent,.14)}">${svg('mdiCalendarSync',22,f.accent)}</div><div><div style="font-size:13px;font-weight:700;letter-spacing:1px;color:#8a92a3">THEME OF THE DAY</div><div id="sen" style="font-size:21px;font-weight:800;line-height:1.1">${ST[0][1]}</div></div></div>`;
   h+=`<div class="abs" id="sk" style="left:${LX}px;top:${FY+FH+22}px;width:${LW}px;font-size:19px;color:#566073;line-height:1.4">A blueprint puts on <b style="color:#1d2330">the theme of the day at midnight</b>: seasons by date, Easter computed every year, birthdays first.</div>`;
@@ -404,7 +404,7 @@ function demoSE(f,X,Y,W,H){
   return [h,t=>{const k=clamp((t-T0)/STEP,0,ST.length-1),i=Math.floor(k),q=easeIO((k-i)/.3);
     const j=Math.min(i+1,ST.length-1),d=i===j?ST[i][0]:ST[i][0]+(ST[j][0]-ST[i][0])*(k-i<.3?q:1);
     $('sek').style.left=(px(d)-2)+'px';
-    ST.forEach((e,n)=>{$('sei'+n).style.opacity=n===i?1:n===j&&j!==i?(k-i<.3?q:1):0});
+    ST.forEach((e,n)=>{const o=n===i?1:n===j&&j!==i?(k-i<.3?q:1):0;$('sei'+n).style.opacity=o;if(o>0)play('seg'+n,t*1000)});
     $('sen').textContent=ST[k-i>=.15?j:i][1];
     $('sk').style.opacity=ease((t-9.4)/.6)}];
 }
