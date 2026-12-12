@@ -1,5 +1,6 @@
 ---
-// Ready-made prompts: open an AI assistant asking it to move the user's dashboards to the ha-* projects
+// Ready-made prompts: open an AI assistant with a prompt (the home page: move the dashboards to the ha-* projects;
+// a project page: install and set up that project, see src/lib/ai-prompt.ts)
 import Icon from "./Icon.astro";
 // Official marks (lobehub/icons, MIT): colour versions, monochrome for ChatGPT and Grok (follow the text colour)
 import chatgpt from "../assets/ai/chatgpt.svg?raw";
@@ -7,18 +8,23 @@ import claude from "../assets/ai/claude.svg?raw";
 import perplexity from "../assets/ai/perplexity.svg?raw";
 import gemini from "../assets/ai/gemini.svg?raw";
 import grok from "../assets/ai/grok.svg?raw";
+import { HOME_PROMPT } from "../lib/ai-prompt";
 
-const PROMPT = [
-  "Help me adapt my Home Assistant dashboards to use the juju35 Home Assistant projects (cards, integrations, themes).",
-  "",
-  "1. Before changing anything, ask me to make a full Home Assistant backup (Settings > System > Backups > Back up now) and to download it. Wait until I confirm it is done.",
-  "2. Never modify or overwrite my existing Home Assistant dashboards: create new Home Assistant dashboards instead.",
-  "3. Ask me which devices and integrations I have, then suggest the matching juju35 cards and how to install them from the Marketplace.",
-  "4. Give me the YAML of each new dashboard, ready to paste.",
-  "",
-  "Website: https://juju35.github.io/homeassistant-projects/",
-  "GitHub projects: https://github.com/juju35",
-].join("\n");
+interface Props {
+  /** The prompt the buttons open the assistant with (the home page's when left out). */
+  prompt?: string;
+  title?: string;
+  sub?: string;
+  /** What the backup protects, in the prerequisite. */
+  backupWhy?: string;
+}
+const {
+  prompt = HOME_PROMPT,
+  title = "Let an AI assistant set up your dashboards",
+  sub = "One click opens your assistant with a ready-made prompt: it builds new dashboards with these cards, next to your current ones",
+  backupWhy = "The prompt asks for new dashboards only, but an assistant can still make mistakes: with a backup you can restore everything.",
+} = Astro.props;
+const PROMPT = prompt;
 const q = encodeURIComponent(PROMPT);
 
 // Accent of each assistant, deepened for 4.5:1 text on the light theme via --ink
@@ -36,8 +42,8 @@ const ASSISTANTS = [
     <div class="ai-head">
       <span class="logo" style="--c:var(--primary-color)"><Icon name="mdiRobotHappyOutline" /></span>
       <div>
-        <h2 class="ai-title" id="askai-title">Let an AI assistant set up your dashboards</h2>
-        <p class="muted ai-sub">One click opens your assistant with a ready-made prompt: it builds new dashboards with these cards, next to your current ones</p>
+        <h2 class="ai-title" id="askai-title">{title}</h2>
+        <p class="muted ai-sub">{sub}</p>
       </div>
     </div>
 
@@ -47,7 +53,7 @@ const ASSISTANTS = [
         <strong>Before you start: back up Home Assistant</strong>
         <p class="muted">
           Go to <b>Settings → System → Backups</b>, select <b>Back up now</b> and download the backup.
-          The prompt asks for new dashboards only, but an assistant can still make mistakes: with a backup you can restore everything.
+          {backupWhy}
         </p>
       </div>
     </div>

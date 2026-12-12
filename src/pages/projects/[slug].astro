@@ -9,6 +9,8 @@ import Gallery from "../../components/Gallery.astro";
 import Networks from "../../components/Networks.astro";
 import MarketplaceBadge from "../../components/MarketplaceBadge.astro";
 import Scene from "../../components/Scene.astro";
+import AskAI from "../../components/AskAI.astro";
+import { projectPrompt } from "../../lib/ai-prompt";
 import {
   projects,
   repoUrl,
@@ -77,6 +79,9 @@ const related = projects.flatMap((p) => {
   const theirs = p.worksWith?.find((w) => w.slug === project.slug);
   return mine || theirs ? [{ p, why: mine?.why ?? `${p.title} works with ${project.title}` }] : [];
 });
+// The ready-made prompt that has an AI assistant install and set up this project (none for an archived one).
+const aiPrompt = project.archived ? "" : projectPrompt(project, related.map((r) => r.p.title));
+const aiNoun = isCard ? "cards" : isTheme ? "theme" : "integration";
 // The project that replaces an archived one.
 const replacement = project.replacedBy ? projects.find((p) => p.slug === project.replacedBy) : undefined;
 ---
@@ -157,6 +162,7 @@ const replacement = project.replacedBy ? projects.find((p) => p.slug === project
       <div class="sn-links">
         <a href="#overview" class="sn-link active" data-spy="overview">Overview</a>
         <a href="#install" class="sn-link" data-spy="install">Install</a>
+        {aiPrompt && <a href="#ask-ai" class="sn-link" data-spy="ask-ai">Ask AI</a>}
         {hasNetworks && <a href="#cities" class="sn-link" data-spy="cities">Cities</a>}
         {hasGallery && <a href="#gallery" class="sn-link" data-spy="gallery">Gallery <span class="n">{shotCount}</span></a>}
         <a href="#documentation" class="sn-link" data-spy="documentation">Documentation</a>
@@ -315,9 +321,23 @@ const replacement = project.replacedBy ? projects.find((p) => p.slug === project
               </span>
             </li>
           </ol>
+          {aiPrompt && <p class="ai-hint muted"><Icon name="mdiRobotHappyOutline" /> Or <a href="#ask-ai">let an AI assistant</a> install and set it up with you.</p>}
         </section>
       </div>
     </div>
+
+    {
+      aiPrompt && (
+        <AskAI
+            prompt={aiPrompt}
+            title={`Let an AI assistant install ${project.title}`}
+            sub={`One click opens your assistant with a ready-made prompt: it installs the ${aiNoun} from the Marketplace and sets ${isCard ? "them" : "it"} up with you, step by step`}
+            backupWhy={isTheme
+              ? "The prompt changes only your own theme, but an assistant can still make mistakes: with a backup you can restore everything."
+              : "The prompt never touches your existing dashboards, but an assistant can still make mistakes: with a backup you can restore everything."}
+          />
+      )
+    }
 
     <Networks project={project} />
 
@@ -602,6 +622,9 @@ const replacement = project.replacedBy ? projects.find((p) => p.slug === project
   .copy.done .i-done { display: block; }
 
   /* Install */
+  .ai-hint { display: flex; align-items: center; gap: 6px; margin: 12px 0 0; font-size: 13px; }
+  .ai-hint :global(svg) { width: 16px; height: 16px; flex: none; }
+  .ai-hint a { color: var(--primary-color); }
   .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 14px; }
   .steps li { display: flex; gap: 12px; align-items: flex-start; }
   .steps b { font-weight: 500; }
