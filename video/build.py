@@ -212,12 +212,13 @@ def main():
     focus = []
     for f, txt in ((f, text["focus"][f["slug"]]) for f in content["focus"]):
         own = owns.get(f["slug"])
-        icon = f"shots/{f['slug']}/_icon.png"
+        icon = f"shots/{f['slug']}/_icon" + (".svg" if own and own["src"].lower().endswith(".svg") else ".png")
         if not own or not fetch(own["src"], CACHE / icon):
             raise SystemExit(f"no README icon for {f['slug']}")
         icons.update(s[0] for s in txt["simple"])
         focus.append({"slug": f["slug"], "name": f["name"], "accent": f["accent"], "icon": icon, "tag": txt["tag"],
-                      "simple": txt["simple"], "shots": [shot(f["slug"], s) for s in f["shots"]]})
+                      "simple": txt["simple"], "shots": [shot(f["slug"], s) for s in f["shots"]],
+                      "demo": [anim(f["slug"], s) for s in f.get("demo", [])]})
 
     panels = []
     for p in content["panels"]:

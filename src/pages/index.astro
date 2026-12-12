@@ -24,7 +24,7 @@ const themes = counts.theme;
 const LANGUAGES = 22;
 const base = import.meta.env.BASE_URL;
 // Length of public/video/tour.mp4 (written by video/render.py --site), shown under the player
-const TOUR_MINUTES = 4;
+const TOUR_MINUTES = 5;
 const animations = current.reduce((n, p) => n + (p.animations?.length ?? 0), 0);
 // Within a category (and in Archived), projects in alphabetical order of their name
 const byTitle = (a: { title: string }, b: { title: string }) =>

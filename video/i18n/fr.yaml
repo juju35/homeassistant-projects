@@ -62,6 +62,18 @@ domains:
 - Météo
 - Minuteurs, scènes
 focus:
+  ha-seasons:
+    tag: Home Assistant habillé selon la saison, avec un décor animé derrière chaque page.
+    simple:
+    - - mdiCalendarSync
+      - Change tout seul
+      - un blueprint choisit le thème du jour à minuit
+    - - mdiPartyPopper
+      - Chaque jour de fête
+      - Saint-Valentin, Saint-Patrick, Pâques, Halloween, Noël, Nouvel An, anniversaires
+    - - mdiFeather
+      - Léger pour l’appareil
+      - seule la couche animée est redessinée, et des versions Lite fixes pour les écrans muraux
   ha-smart-comfort:
     tag: Des alertes qui comprennent la situation, et une maison qui se règle seule.
     simple:
@@ -126,6 +138,12 @@ captions:
   ha-smart-appliance-card/washer-running.gif: Lave-linge en marche
   ha-vacuum-card/mop-washing.gif: Lavage de la serpillière
 ui:
+- - '[[20,''Spring''],[35,''Easter''],[122,''Summer''],[214,''Autumn''],[244,''Halloween''],[298,''Christmas''],[305,''New Year''],[320,''Winter''],[350,''Valentine''],[381,''St Patrick'']]'
+  - '[[20,''Printemps''],[35,''Pâques''],[122,''Été''],[214,''Automne''],[244,''Halloween''],[298,''Noël''],[305,''Nouvel An''],[320,''Hiver''],[350,''Saint-Valentin''],[381,''Saint-Patrick'']]'
+- - 'THEME OF THE DAY'
+  - 'THÈME DU JOUR'
+- - 'A blueprint puts on <b style="color:#1d2330">the theme of the day at midnight</b>: seasons by date, Easter computed every year, birthdays first.'
+  - 'Un blueprint met <b style="color:#1d2330">le thème du jour à minuit</b> : les saisons selon la date, Pâques calculé chaque année, les anniversaires en premier.'
 - - My Home Assistant projects
   - Mes projets Home Assistant
 - - Cards, integrations and themes · by Julien (juju35)
