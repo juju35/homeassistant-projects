@@ -124,10 +124,12 @@ function buildCat(c){
     <div class="abs" style="left:112px;top:46px;font-size:20px;font-weight:600;padding:7px 14px;border-radius:999px;background:rgba(0,0,0,.25)">${c.projects.length} projects</div>
   </div>`;
   h+=`<div class="abs" id="sub" style="left:82px;top:284px;width:780px;font-size:23px;color:#566073;font-weight:500">${c.sub}</div>`;
+  // tiles fill the space above the brand strip: 94 px a row up to 6 rows, tighter rows beyond
+  const rows=Math.ceil(c.projects.length/2),GY=334,GB=c.brands.length?900:1040,step=Math.min(94,Math.floor((GB-GY)/rows));
   c.projects.forEach((p,i)=>{
     const col=i%2,row=Math.floor(i/2);
     const kc=p.k==='integration'?'#2563eb':p.k==='theme'?'#c2387f':'#6b7385';
-    h+=`<div class="tile" id="t${i}" style="left:${80+col*394}px;top:${334+row*94}px;height:82px">
+    h+=`<div class="tile" id="t${i}" style="left:${80+col*394}px;top:${GY+row*step}px;height:${step-12}px">
       <div class="pill" style="background:${hex(p.a,.2)}">${svg(p.i,30,p.a)}</div>
       <div style="min-width:0"><div class="t">${p.t}</div><div class="k" style="color:${kc}">${kindFr[p.k]}</div></div></div>`;
   });
