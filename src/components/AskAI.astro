@@ -1,0 +1,127 @@
+---
+// Ready-made prompts: open an AI assistant asking it to move the user's dashboards to the ha-* projects
+import Icon from "./Icon.astro";
+
+const PROMPT = [
+  "Adapt my dashboards to use juju35 Home Assistant projects",
+  "do not overwrite existing dashboard create new dashboards",
+  "web site is here : https://juju35.github.io/homeassistant-projects/",
+  "GitHub projects are here https://github.com/juju35",
+].join("\n");
+const q = encodeURIComponent(PROMPT);
+
+// Accent of each assistant, deepened for 4.5:1 text on the light theme via --ink
+const ASSISTANTS = [
+  { name: "ChatGPT", c: "#10a37f", href: `https://chat.openai.com/?q=${q}` },
+  { name: "Claude", c: "#d97757", href: `https://claude.ai/new?q=${q}` },
+  { name: "Perplexity", c: "#20808d", href: `https://www.perplexity.ai/search/new?q=${q}` },
+  { name: "Gemini", c: "#4285f4", href: `https://www.google.com/search?udm=50&aep=11&q=${q}` },
+  { name: "Grok", c: "#6b7280", href: `https://x.com/i/grok?text=${q}` },
+];
+---
+
+<section class="askai" id="ask-ai" aria-labelledby="askai-title">
+  <div class="ha-card ai-card">
+    <div class="ai-head">
+      <span class="logo" style="--c:var(--primary-color)"><Icon name="mdiRobotHappyOutline" /></span>
+      <div>
+        <h2 class="ai-title" id="askai-title">Let an AI assistant set up your dashboards</h2>
+        <p class="muted ai-sub">One click opens your assistant with a ready-made prompt: it builds new dashboards with these cards, next to your current ones</p>
+      </div>
+    </div>
+
+    <div class="backup" role="note">
+      <span class="logo sm" style="--c:var(--warning-color)"><Icon name="mdiBackupRestore" /></span>
+      <div>
+        <strong>Before you start: back up Home Assistant</strong>
+        <p class="muted">
+          Go to <b>Settings → System → Backups</b>, select <b>Back up now</b> and download the backup.
+          The prompt asks for new dashboards only, but an assistant can still make mistakes: with a backup you can restore everything.
+        </p>
+      </div>
+    </div>
+
+    <ul class="ai-row">
+      {ASSISTANTS.map((a) => (
+        <li><a class="ai-btn" style={`--c:${a.c}`} href={a.href} target="_blank" rel="noopener">
+          <span>{a.name}</span><Icon name="mdiOpenInNew" />
+        </a></li>
+      ))}
+    </ul>
+
+    <details class="prompt">
+      <summary>See the prompt</summary>
+      <div class="prompt-box">
+        <pre id="ai-prompt">{PROMPT}</pre>
+        <button class="copy" type="button" data-copy="ai-prompt" title="Copy the prompt"><Icon name="mdiContentCopy" /><span>Copy</span></button>
+      </div>
+    </details>
+  </div>
+</section>
+
+<script>
+  for (const b of document.querySelectorAll<HTMLButtonElement>(".askai .copy")) {
+    b.addEventListener("click", async () => {
+      const text = document.getElementById(b.dataset.copy!)?.textContent ?? "";
+      try {
+        await navigator.clipboard.writeText(text);
+        b.classList.add("done");
+        b.querySelector("span")!.textContent = "Copied";
+        setTimeout(() => { b.classList.remove("done"); b.querySelector("span")!.textContent = "Copy"; }, 1800);
+      } catch { /* clipboard refused: the text stays selectable */ }
+    });
+  }
+</script>
+
+<style>
+  .askai { margin-top: 16px; scroll-margin-top: 130px; }
+  .ai-card { padding: 16px 20px; display: flex; flex-direction: column; gap: 14px; }
+  .ai-head { display: flex; align-items: center; gap: 14px; }
+  .ai-head .logo { flex: none; }
+  .ai-title { margin: 0; font-size: 16px; font-weight: 500; }
+  .ai-sub { margin: 2px 0 0; font-size: 13px; }
+
+  /* Prerequisite: a calm amber tile, like an "alert" tile of the cards (tinted badge, neutral background) */
+  .backup {
+    display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 10px;
+    background: var(--secondary-background-color);
+    border-left: 3px solid var(--warning-color);
+  }
+  .backup .logo { flex: none; }
+  .backup strong { font-size: 14px; font-weight: 500; }
+  .backup p { margin: 2px 0 0; font-size: 13px; line-height: 1.5; }
+  .backup b { font-weight: 500; color: var(--primary-text-color); }
+
+  .ai-row { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .ai-btn {
+    display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 18px;
+    font-size: 14px; font-weight: 500; text-decoration: none;
+    color: color-mix(in srgb, var(--c), var(--ink) var(--ink-amt));
+    background: color-mix(in srgb, var(--c) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
+    transition: background-color .2s ease;
+  }
+  .ai-btn:hover { background: color-mix(in srgb, var(--c) 20%, transparent); }
+  .ai-btn:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 2px; }
+  .ai-btn :global(svg) { width: 16px; height: 16px; opacity: .8; }
+
+  .prompt summary { cursor: pointer; font-size: 13px; color: var(--secondary-text-color); width: fit-content; }
+  .prompt-box { position: relative; margin-top: 8px; }
+  .prompt pre {
+    margin: 0; padding: 12px 96px 12px 14px; border-radius: 10px; background: var(--secondary-background-color);
+    font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere;
+  }
+  .copy {
+    position: absolute; top: 8px; right: 8px; display: inline-flex; align-items: center; gap: 4px;
+    padding: 4px 10px; border-radius: 14px; border: 1px solid var(--divider-color); background: var(--card-background-color);
+    color: var(--primary-text-color); font: 500 12px/1.4 var(--font); cursor: pointer;
+  }
+  .copy :global(svg) { width: 14px; height: 14px; }
+  .copy.done { color: var(--success-color); }
+
+  @media (max-width: 600px) {
+    .ai-card { padding: 16px; }
+    .ai-head { align-items: flex-start; }
+    .prompt pre { padding-right: 14px; padding-top: 40px; }
+  }
+</style>

@@ -5,6 +5,7 @@ import ProjectCard from "../components/ProjectCard.astro";
 import Languages from "../components/Languages.astro";
 import MadeIn from "../components/MadeIn.astro";
 import Support from "../components/Support.astro";
+import AskAI from "../components/AskAI.astro";
 import Scene from "../components/Scene.astro";
 import { archived, categories, contributors, contributorsByLogin, current, projects, OWNER } from "../lib/projects";
 import { kindCounts } from "../lib/kinds";
@@ -159,6 +160,8 @@ const groups = categories
       </div>
     </section>
   )}
+
+  <div class="wrap"><AskAI /></div>
 
   <div class="wrap support-slot"><Support /></div>
 
