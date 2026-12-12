@@ -7491,6 +7491,65 @@ projects:
   worksWith:
   - slug: ha-integration-watchdog
     why: "Reloads the integrations that failed, whose entities are left out here"
+- slug: ha-school-canteen
+  title: School Canteen
+  kind: integration
+  withCard: true
+  category: family
+  icon: mdiSilverwareForkKnife
+  accent: '#d85a30'
+  tagline: "What's for lunch at school today and tomorrow, from the open data of French towns."
+  summary: "The canteen menus of a school, read from the town's open data: Rennes, Toulouse, La Rochelle and any town publishing the national menus collectifs format. Today's and the next lunch as sensors, a calendar of every published menu, and a card with today and tomorrow side by side and the week."
+  highlights:
+  - "Rennes (one school), Toulouse (the kindergarten or elementary menu of the city) and La Rochelle (one school kitchen)"
+  - "Any other town publishing the national menus collectifs format, from the address of its file"
+  - "Today's lunch and Next lunch sensors: every course, its labels and the next lunches"
+  - "Canteen menu calendar, one event per lunch"
+  - "Organic, local, French meat, sustainable and vegetarian labels on each course"
+  - "Kindergarten or elementary afternoon snack"
+  - "Card with today and tomorrow side by side, the week strip and the week grid"
+  - "On weekends, Monday and Tuesday's lunches"
+  - "Mini card that unfolds to the full card, with a steaming pot"
+  - "Days without lunch (public holidays, holidays) shown as such"
+  - "A notice in Settings → Repairs when the menus can't be read for a day"
+  homeassistant: 2025.8.0
+  keywords: "cantine scolaire menu cantine restauration scolaire repas école maternelle élémentaire déjeuner goûter school canteen lunch menu open data rennes toulouse la rochelle menus collectifs scdl bio végétarien"
+  worksWith:
+  - slug: ha-family-day-card
+    why: "Whether there is school tomorrow"
+  - slug: ha-pronote-card
+    why: "The timetable, homework and grades"
+  - slug: ha-meal-card
+    why: "The meals planned at home"
+  cardTypes:
+  - school-canteen-card
+  - school-canteen-mini-card
+  hero:
+    src: card.png
+    caption: "School Canteen"
+    group: Card
+  screenshots:
+  - src: card-week.png
+    caption: "Week grid"
+    group: Card
+  - src: card-weekend.png
+    caption: "Weekend: Monday and Tuesday"
+    group: Card
+  - src: card-no-lunch.png
+    caption: "Day without lunch"
+    group: Card
+  - src: narrow.png
+    caption: "Narrow column"
+    group: Card
+  - src: mini.png
+    caption: "Mini card"
+    group: Mini card
+  - src: mini-zoom.png
+    caption: "Mini card opened"
+    group: Mini card
+  animations:
+  - src: steam.gif
+    caption: "Steam"
 - slug: ha-family-day-card
   title: Family Day Card
   kind: card
@@ -7523,6 +7582,8 @@ projects:
     why: "The routine of a school morning"
   - slug: ha-family-panel
     why: "The whole family's day in one sidebar panel"
+  - slug: ha-school-canteen
+    why: "What's for lunch at the canteen"
   cardTypes:
   - family-day-card
   - family-day-mini-card
