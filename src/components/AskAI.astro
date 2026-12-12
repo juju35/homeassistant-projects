@@ -9,10 +9,15 @@ import gemini from "../assets/ai/gemini.svg?raw";
 import grok from "../assets/ai/grok.svg?raw";
 
 const PROMPT = [
-  "Adapt my Home Assistant dashboards to use juju35 Home Assistant projects",
-  "do not overwrite existing Home Assistant dashboards, create new Home Assistant dashboards",
-  "web site is here : https://juju35.github.io/homeassistant-projects/",
-  "GitHub projects are here https://github.com/juju35",
+  "Help me adapt my Home Assistant dashboards to use the juju35 Home Assistant projects (cards, integrations, themes).",
+  "",
+  "1. Before changing anything, ask me to make a full Home Assistant backup (Settings > System > Backups > Back up now) and to download it. Wait until I confirm it is done.",
+  "2. Never modify or overwrite my existing Home Assistant dashboards: create new Home Assistant dashboards instead.",
+  "3. Ask me which devices and integrations I have, then suggest the matching juju35 cards and how to install them from the Marketplace.",
+  "4. Give me the YAML of each new dashboard, ready to paste.",
+  "",
+  "Website: https://juju35.github.io/homeassistant-projects/",
+  "GitHub projects: https://github.com/juju35",
 ].join("\n");
 const q = encodeURIComponent(PROMPT);
 
