@@ -1,6 +1,12 @@
 ---
 // Ready-made prompts: open an AI assistant asking it to move the user's dashboards to the ha-* projects
 import Icon from "./Icon.astro";
+// Official marks (lobehub/icons, MIT): colour versions, monochrome for ChatGPT and Grok (follow the text colour)
+import chatgpt from "../assets/ai/chatgpt.svg?raw";
+import claude from "../assets/ai/claude.svg?raw";
+import perplexity from "../assets/ai/perplexity.svg?raw";
+import gemini from "../assets/ai/gemini.svg?raw";
+import grok from "../assets/ai/grok.svg?raw";
 
 const PROMPT = [
   "Adapt my dashboards to use juju35 Home Assistant projects",
@@ -12,11 +18,11 @@ const q = encodeURIComponent(PROMPT);
 
 // Accent of each assistant, deepened for 4.5:1 text on the light theme via --ink
 const ASSISTANTS = [
-  { name: "ChatGPT", c: "#10a37f", href: `https://chat.openai.com/?q=${q}` },
-  { name: "Claude", c: "#d97757", href: `https://claude.ai/new?q=${q}` },
-  { name: "Perplexity", c: "#20808d", href: `https://www.perplexity.ai/search/new?q=${q}` },
-  { name: "Gemini", c: "#4285f4", href: `https://www.google.com/search?udm=50&aep=11&q=${q}` },
-  { name: "Grok", c: "#6b7280", href: `https://x.com/i/grok?text=${q}` },
+  { name: "ChatGPT", svg: chatgpt, c: "#10a37f", href: `https://chat.openai.com/?q=${q}` },
+  { name: "Claude", svg: claude, c: "#d97757", href: `https://claude.ai/new?q=${q}` },
+  { name: "Perplexity", svg: perplexity, c: "#20808d", href: `https://www.perplexity.ai/search/new?q=${q}` },
+  { name: "Gemini", svg: gemini, c: "#4285f4", href: `https://www.google.com/search?udm=50&aep=11&q=${q}` },
+  { name: "Grok", svg: grok, c: "#6b7280", href: `https://x.com/i/grok?text=${q}` },
 ];
 ---
 
@@ -44,7 +50,7 @@ const ASSISTANTS = [
     <ul class="ai-row">
       {ASSISTANTS.map((a) => (
         <li><a class="ai-btn" style={`--c:${a.c}`} href={a.href} target="_blank" rel="noopener">
-          <span>{a.name}</span><Icon name="mdiOpenInNew" />
+          <span class="ai-logo" aria-hidden="true" set:html={a.svg} /><span>{a.name}</span><Icon name="mdiOpenInNew" />
         </a></li>
       ))}
     </ul>
@@ -103,7 +109,9 @@ const ASSISTANTS = [
   }
   .ai-btn:hover { background: color-mix(in srgb, var(--c) 20%, transparent); }
   .ai-btn:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 2px; }
-  .ai-btn :global(svg) { width: 16px; height: 16px; opacity: .8; }
+  .ai-btn > :global(svg) { width: 16px; height: 16px; opacity: .8; }
+  .ai-logo { display: inline-flex; width: 20px; height: 20px; color: var(--primary-text-color); }
+  .ai-logo :global(svg) { width: 100%; height: 100%; }
 
   .prompt summary { cursor: pointer; font-size: 13px; color: var(--secondary-text-color); width: fit-content; }
   .prompt-box { position: relative; margin-top: 8px; }
