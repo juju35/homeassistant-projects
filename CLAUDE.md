@@ -57,8 +57,9 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
 - Icons: home tiles all use the site pastille (`icon` + `accent`); a card's page uses its card icon, an
   integration's page its own README icon, shown whole (never cropped to a circle). For a new project, take
   `icon`/`accent` from its brand icon (integrations) or card pastille.
-- Archived/deprecated projects are **removed** from the site: delete their entry from `projects.yaml` and map their slug to
-  the replacing project in `renamed` (`astro.config.mjs`) so the old page redirects.
+- **Archived repositories are ignored**: never add an archived or deprecated repo to the site, nor its news, captures
+  or brands. When a listed project gets archived, delete its entry from `projects.yaml` (and its `worksWith` / `packs`
+  references) and map its slug to the replacing project in `renamed` (`astro.config.mjs`) so the old page redirects.
 - Projects still being built: `wip: true` (+ optional `wipNote`, what works and what is missing) gives the tile a
   moving hazard-tape « Work in progress » corner ribbon and a « Beta » chip, and the page the illustrated banner
   (`WipBanner.astro` / `WipScene.astro`: sun in a hard hat, crane lowering a panel, battery charging, link to the
@@ -73,10 +74,11 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
 - Visual reworks: propose design options to choose from before implementing.
 
 ## Routine: "update the site with the news and the new projects"
-1. Clone the sources: for each slug of `projects.yaml` (and any new repo), fetch
+1. Clone the sources: for each slug of `projects.yaml` (and any new repo), skipping archived repos, fetch
    `https://raw.githubusercontent.com/juju35/<slug>/main/{README,CHANGELOG}.md` (the GitHub API is not
    reachable from the sandbox; raw files are).
-2. **New repos**: the sandbox cannot list the owner's repos — ask, or take the names from the conversation.
+2. **New repos**: the sandbox cannot list the owner's repos — ask, or take the names from the conversation. Skip
+   archived ones; if a listed project's README or the owner says it is archived, remove it as described above.
    Add an entry (category, kind/withCard, icon, accent, tagline, summary, highlights, homeassistant from
    `hacs.json`, keywords, worksWith both ways, cardTypes, hero/screenshots/animations from its README).
 3. **News**: read the CHANGELOG sections dated after the last site commit (`git log -1 --format=%ci`);
