@@ -1985,6 +1985,7 @@ projects:
   - "Light from a lux or light level sensor, with a Too dark state and its line in the last 24 hours"
   - "Indoor / outdoor filter and an illustrated header with the plants on a shelf"
   - "Any soil sensor: Mi Flora, ESPHome, Zigbee, Ecowitt, Tuya; the Plant integration and Plant Monitor"
+  - "With Plant Monitor, light and battery found on the device of the plant's own sensors when the plant has none"
   - "Mini card for one plant with a detail button"
   homeassistant: 2024.8.0
   keywords: "plante plantes plant plants jardin garden houseplant plante d'intérieur arrosage watering humidité du sol soil moisture température du pot mi flora miflora xiaomi plant monitor monstera pilea mojito orchidée orchid olivier tomate basilic succulente cactus variegata lumière light lux luminosité trop sombre too dark"
@@ -12045,7 +12046,7 @@ projects:
   kind: integration
   withCard: true
   category: everyday
-  icon: mdiAccountMultiple
+  icon: mdiAccountMultiplePlus
   accent: '#ea5f9f'
   tagline: "The followers of your YouTube, Instagram and TikTok accounts, with a card for their total, their change and your goals."
   summary: "Follows the followers of your YouTube channels, Instagram and TikTok accounts as sensors with long-term statistics, and ships cards with the total and its change over 24 hours, 7 or 30 days, one tile per account with its goal and curve, under an animated creator corner."
