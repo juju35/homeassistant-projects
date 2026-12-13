@@ -388,6 +388,34 @@ function demoMT(f,X,Y,W,H){
     else{$('mb1').style.width='12%';$('mb1').style.background='#d97706';$('mv1').textContent='12 %';$('mv1').style.color='#d97706';const ms=$('ms1');ms.textContent='Soon · ≈ 18 days';ms.style.color='#d97706'}
     const n=ease((t-7.6)/.5);$('mn').style.opacity=n;$('mn').style.transform=`translateY(${(1-n)*16}px)`;$('sk').style.opacity=ease((t-9.2)/.6)}];
 }
+function demoMH(f,X,Y,W,H){
+  // A title requested from the panel, approved, downloaded, then available: the person who asked is told
+  const PO=[['Blue Harbour','Series · 2026','#2f6db5','#7fb3e8'],['Paper Moons','Film · 2025','#b5462f','#f0a37f'],['The Long Night','Film · 2026','#3d2f7a','#9f8fe0']];
+  const ST=[[3.0,'mdiCheckDecagram','Approved','#2563eb'],[4.0,'mdiDownload','Downloading','#d97706'],[7.4,'mdiPlayCircle','Available on Jellyfin','#16a34a']];
+  let h='';const LX=X+36,LW=W-72,PW=200,PH=290,G=26;
+  h+=`<div class="abs" id="hq" style="left:${LX}px;top:${Y+10}px;width:${LW}px;height:52px;border-radius:999px;background:#fff;border:1px solid #e3e7ef;display:flex;align-items:center;gap:12px;padding:0 20px;font-size:18px;color:#8a92a3;opacity:0">${svg('mdiMagnify',24,'#8a92a3')}<span>Trending this week</span></div>`;
+  PO.forEach((p,i)=>{const x=LX+i*(PW+G);
+    h+=`<div class="abs" id="hp${i}" style="left:${x}px;top:${Y+84}px;width:${PW}px;opacity:0">
+      <div id="hpp${i}" style="width:${PW}px;height:${PH}px;border-radius:14px;background:linear-gradient(160deg,${p[3]},${p[2]});box-shadow:0 10px 26px rgba(30,40,80,.18);position:relative;overflow:hidden">
+        <div style="position:absolute;left:16px;right:16px;bottom:18px;color:#fff;font-size:24px;font-weight:800;line-height:1.1;text-shadow:0 2px 8px rgba(0,0,0,.25)">${p[0]}</div></div>
+      <div style="font-size:15px;color:#6b7385;margin-top:8px">${p[1]}</div></div>`});
+  const RX=LX+3*(PW+G);
+  h+=`<div class="abs" id="hr" style="left:${RX}px;top:${Y+84}px;width:${LW-3*(PW+G)}px;opacity:0">
+    <div id="hb" style="display:inline-flex;align-items:center;gap:8px;font-size:18px;font-weight:700;padding:12px 20px;border-radius:999px;background:${f.accent};color:#fff">${svg('mdiPlus',22,'#fff')}Request</div>
+    <div id="hw" style="font-size:15px;color:#6b7385;margin-top:10px">Blue Harbour · season 1</div></div>`;
+  ST.forEach((e,i)=>{h+=`<div class="abs" id="hs${i}" style="left:${RX}px;top:${Y+190+i*62}px;display:flex;align-items:center;gap:10px;opacity:0">
+    <div class="pill" style="width:40px;height:40px;background:${hex(e[3],.14)}">${svg(e[1],22,e[3])}</div><span style="font-size:18px;font-weight:700;color:${e[3]}">${e[2]}</span></div>`});
+  h+=`<div class="abs" id="hd" style="left:${RX+50}px;top:${Y+290}px;width:170px;height:8px;border-radius:4px;background:#eef1f6;overflow:hidden;opacity:0"><div id="hdb" style="height:100%;width:0;background:#d97706;border-radius:4px"></div></div>`;
+  h+=`<div class="abs" id="hn" style="left:${LX}px;top:${Y+444}px;width:${LW}px;height:70px;border-radius:18px;background:#1d2330;color:#fff;display:flex;align-items:center;gap:14px;padding:0 18px;opacity:0;box-shadow:0 12px 30px rgba(30,40,80,.25)">${svg('mdiCellphoneMessage',28,'#f9a8d4')}<div><div style="font-size:17px;font-weight:700">Blue Harbour is ready to watch</div><div style="font-size:15px;opacity:.75">Only the person who asked is told, on their phone</div></div></div>`;
+  h+=`<div class="abs" id="sk" style="left:${LX}px;top:${Y+550}px;width:${LW}px;font-size:19px;color:#566073;line-height:1.4">Each household member <b style="color:#1d2330">requests as themselves</b>, with an age limit if you like; Media Hub follows Seerr, the downloads and the server for them.</div>`;
+  return [h,t=>{rise('hq',t,.7,12);PO.forEach((p,i)=>rise('hp'+i,t,1.0+i*.15,24));rise('hr',t,1.5,12);
+    const b=$('hb'),done=t>2.2;b.style.transform=`scale(${t>2.0&&t<2.25?.94:1})`;b.style.background=done?hex(f.accent,.14):f.accent;b.style.color=done?f.accent:'#fff';
+    b.innerHTML=done?`${svg('mdiCheck',22,f.accent)}Requested`:`${svg('mdiPlus',22,'#fff')}Request`;
+    $('hpp0').style.boxShadow=done?`0 0 0 4px ${hex(f.accent,.6)},0 10px 26px rgba(30,40,80,.18)`:'0 10px 26px rgba(30,40,80,.18)';
+    ST.forEach((e,i)=>rise('hs'+i,t,e[0],10,.4));
+    $('hd').style.opacity=ease((t-4.1)/.3);$('hdb').style.width=Math.round(100*easeIO((t-4.2)/3.0))+'%';$('hdb').style.background=t>7.3?'#16a34a':'#d97706';
+    const n=ease((t-8.2)/.5);$('hn').style.opacity=n;$('hn').style.transform=`translateY(${(1-n)*16}px)`;$('sk').style.opacity=ease((t-9.4)/.6)}];
+}
 function demoSE(f,X,Y,W,H){
   // The year from March to March: the blueprint puts on the theme of the day at each stop
   const ST=[[20,'Spring'],[35,'Easter'],[122,'Summer'],[214,'Autumn'],[244,'Halloween'],[298,'Christmas'],[305,'New Year'],[320,'Winter'],[350,'Valentine'],[381,'St Patrick']];
@@ -419,7 +447,7 @@ function buildFocus(f){
   const DX=80,DY=200,DW=960,DH=820;
   h+=`<div class="abs" id="dc" style="left:${DX}px;top:${DY}px;width:${DW}px;height:${DH}px;border-radius:26px;background:rgba(255,255,255,.75);border:1px solid #e3e7ef;box-shadow:0 14px 50px rgba(30,40,80,.08)"></div>`;
   h+=`<div class="abs" id="dl" style="left:${DX+30}px;top:${DY+24}px;display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;letter-spacing:1.5px;color:${f.accent}">${svg('mdiBrain',24,f.accent)}SMART<span style="font-size:15px;font-weight:600;letter-spacing:0;color:#8a92a3;margin-left:8px">example</span></div>`;
-  const demo={'ha-seasons':demoSE,'ha-maintenance':demoMT,'ha-smart-comfort':demoSC,'ha-system-hub':demoSH,'ha-house-rules':demoHR,'ha-energy-hub':demoEH}[f.slug](f,DX,DY+70,DW,DH-70);
+  const demo={'ha-seasons':demoSE,'ha-media-hub':demoMH,'ha-maintenance':demoMT,'ha-smart-comfort':demoSC,'ha-system-hub':demoSH,'ha-house-rules':demoHR,'ha-energy-hub':demoEH}[f.slug](f,DX,DY+70,DW,DH-70);
   h+=`<div class="abs" id="dm" style="left:0;top:0;width:1920px;height:1080px">${demo[0]}</div>`;
   const FX=1080,FY=200,FW=760,FH=470,BAR=40;
   h+=`<div class="abs" id="ff" style="left:${FX}px;top:${FY}px;width:${FW}px;height:${FH}px;border-radius:18px;overflow:hidden;background:#fff;border:1px solid #e3e7ef;box-shadow:0 24px 70px rgba(30,40,80,.16)">

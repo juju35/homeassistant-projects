@@ -74,6 +74,18 @@ focus:
     - - mdiFeather
       - Light on the device
       - only the moving layer is redrawn, and still Lite versions for wall panels
+  ha-media-hub:
+    tag: Your media server in a sidebar panel, open to the whole household.
+    simple:
+    - - mdiMovieSearchOutline
+      - Browse and request
+      - real posters, a title's page, one click to ask Seerr for it
+    - - mdiAccountChildOutline
+      - Everyone as themselves
+      - each user linked to their Seerr account, with an age limit
+    - - mdiServerNetwork
+      - The whole server at a glance
+      - what plays, comes up, downloads, and the disks
   ha-smart-comfort:
     tag: Alerts that understand the situation, and a home that adjusts itself.
     simple:

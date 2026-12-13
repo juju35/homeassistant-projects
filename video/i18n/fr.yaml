@@ -74,6 +74,18 @@ focus:
     - - mdiFeather
       - Léger pour l’appareil
       - seule la couche animée est redessinée, et des versions Lite fixes pour les écrans muraux
+  ha-media-hub:
+    tag: Votre serveur multimédia dans un panneau latéral, ouvert à toute la maison.
+    simple:
+    - - mdiMovieSearchOutline
+      - Parcourir et demander
+      - de vraies affiches, la page d’un titre, un clic pour le demander à Seerr
+    - - mdiAccountChildOutline
+      - Chacun en son nom
+      - chaque utilisateur relié à son compte Seerr, avec une limite d’âge
+    - - mdiServerNetwork
+      - Tout le serveur d’un coup d’œil
+      - ce qui passe, ce qui arrive, les téléchargements et les disques
   ha-smart-comfort:
     tag: Des alertes qui comprennent la situation, et une maison qui se règle seule.
     simple:
@@ -296,3 +308,21 @@ ui:
   - Il lit les capteurs de vos appareils, <b style="color:#1d2330">estime les jours restants</b> à leur rythme d’usure, et remet le compteur de l’appareil à zéro quand c’est fait.
 - - '''Home Assistant Marketplace'''
   - '''Marketplace Home Assistant'''
+- - const PO=[['Blue Harbour','Series · 2026','#2f6db5','#7fb3e8'],['Paper Moons','Film · 2025','#b5462f','#f0a37f'],['The Long Night','Film · 2026','#3d2f7a','#9f8fe0']];
+  - const PO=[['Blue Harbour','Série · 2026','#2f6db5','#7fb3e8'],['Paper Moons','Film · 2025','#b5462f','#f0a37f'],['The Long Night','Film · 2026','#3d2f7a','#9f8fe0']];
+- - const ST=[[3.0,'mdiCheckDecagram','Approved','#2563eb'],[4.0,'mdiDownload','Downloading','#d97706'],[7.4,'mdiPlayCircle','Available on Jellyfin','#16a34a']];
+  - const ST=[[3.0,'mdiCheckDecagram','Approuvée','#2563eb'],[4.0,'mdiDownload','Téléchargement','#d97706'],[7.4,'mdiPlayCircle','Disponible sur Jellyfin','#16a34a']];
+- - <span>Trending this week</span>
+  - <span>Tendances de la semaine</span>
+- - ${svg('mdiPlus',22,'#fff')}Request</div>
+  - ${svg('mdiPlus',22,'#fff')}Demander</div>
+- - Blue Harbour · season 1
+  - Blue Harbour · saison 1
+- - b.innerHTML=done?`${svg('mdiCheck',22,f.accent)}Requested`:`${svg('mdiPlus',22,'#fff')}Request`;
+  - b.innerHTML=done?`${svg('mdiCheck',22,f.accent)}Demandé`:`${svg('mdiPlus',22,'#fff')}Demander`;
+- - Blue Harbour is ready to watch
+  - Blue Harbour est prêt à regarder
+- - Only the person who asked is told, on their phone
+  - Seule la personne qui l’a demandé est prévenue, sur son téléphone
+- - Each household member <b style="color:#1d2330">requests as themselves</b>, with an age limit if you like; Media Hub follows Seerr, the downloads and the server for them.
+  - Chacun dans la maison <b style="color:#1d2330">demande en son nom</b>, avec une limite d’âge si vous voulez ; Media Hub suit Seerr, les téléchargements et le serveur pour lui.

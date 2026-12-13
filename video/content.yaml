@@ -114,6 +114,12 @@ focus:
   - winter-light.gif
   - valentine-light.gif
   - st-patrick-light.gif
+- slug: ha-media-hub
+  name: Media Hub
+  accent: '#ea5f9f'
+  shots:
+  - panel-home.png
+  - panel-details.png
 - slug: ha-smart-comfort
   name: Smart Comfort
   accent: '#26a69a'
@@ -180,6 +186,8 @@ panels:
   shot: panel-overview.png
 - slug: ha-network-panel
   shot: panel-overview.png
+- slug: ha-media-hub
+  shot: panel-home.png
 montage:
 - slug: ha-light-card
   anim: lc-garland.gif
