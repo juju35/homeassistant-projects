@@ -303,6 +303,7 @@ projects:
   summary: One card per kind of device, each with a mini card, and an overview of the whole home. Add a card and it finds the device and its sensors by itself; the illustrations come alive while a device runs.
   highlights:
   - Air purifier, fan, air conditioner, heat pump and humidifier cards, each with a mini card
+  - "Mode and speed from the folded mini card: a round button for the next mode, the speed bar as a slider"
   - "Humidifiers, dehumidifiers and essential oil diffusers: water tank, empty tank and full bucket alerts, large illustrations including the VOCOlinc MistFlow and FlowerBud"
   - "VOCOlinc FlowerBud: mist intensity and a mood light section (brightness, colours) usable while it is off, its cone lit in the light's colour"
   - "Air-to-water heat pumps: hot water tank, three-way valve, defrost and backup heater, Aldes T.One through TOUG included"
@@ -757,9 +758,10 @@ projects:
   - "Air conditioners and fans wait for the covers to close before cooling"
   - "TVOC and formaldehyde per room, with an alert of their own each"
   - "Seasonal targets after the ADEME's guidance, with Bedroom and Bathroom room types"
+  - "Central heating: a valve, boiler relay or circulator switched on while a room calls for heat, with a heat demand sensor"
   homeassistant: 2024.12.0
   manual: https://juju35.github.io/ha-smart-comfort/
-  keywords: "comfort notifications alerts co2 humidity temperature noise pm2.5 pm10 air quality purifier windows lights lighting adaptive presence motion nap night activity log mini card annex cellar garage cave badge yaml sync house rules déshumidificateur dehumidifier douche shower chauffage heating radiateur fil pilote hors-gel frost condensation point de rosée dew point vacances holidays volets covers stores blinds store banne awning protection solaire solar protection façade facade soleil sun vent wind tvoc cov formaldéhyde formaldehyde hcho ademe saison seasonal chambre bedroom salle de bain bathroom"
+  keywords: "comfort notifications alerts co2 humidity temperature noise pm2.5 pm10 air quality purifier windows lights lighting adaptive presence motion nap night activity log mini card annex cellar garage cave badge yaml sync house rules déshumidificateur dehumidifier douche shower chauffage heating radiateur fil pilote hors-gel frost condensation point de rosée dew point vacances holidays volets covers stores blinds store banne awning protection solaire solar protection façade facade soleil sun vent wind tvoc cov formaldéhyde formaldehyde hcho ademe saison seasonal chambre bedroom salle de bain bathroom chauffage central central heating chaudière boiler vanne valve circulateur circulator"
   worksWith:
   - slug: ha-climate-air-card
     why: "Shows the air conditioners, fans and purifiers it drives"
@@ -1303,8 +1305,9 @@ projects:
   - "Plug-and-play solar: Anker Solix, EcoFlow, Zendure, Marstek, Hoymiles Wi-Fi and Beem, panels hung on the balcony of the header's house"
   - "Forecast section: today's production against Forecast.Solar, Solcast or Open-Meteo, ahead or behind, and tomorrow"
   - "Savings: today's self-consumed solar and export valued, this month and this year, with the Tempo red-day banner"
+  - "A Linky meter read by a ZLinky TIC as the grid of a plug-and-play kit"
   homeassistant: 2024.8.0
-  keywords: "solar photovoltaic pv panneaux solaires inverter onduleur battery batterie powerwall enphase solaredge fronius huawei sma growatt apsystems solax goodwe foxess fox ess micro-inverters strings energy clamp ct2 balcon balcony plug and play anker solix ecoflow zendure marstek hoymiles beem prévision forecast économies savings tempo"
+  keywords: "solar photovoltaic pv panneaux solaires inverter onduleur battery batterie powerwall enphase solaredge fronius huawei sma growatt apsystems solax goodwe foxess fox ess micro-inverters strings energy clamp ct2 balcon balcony plug and play anker solix ecoflow zendure marstek hoymiles beem prévision forecast économies savings tempo linky zlinky tic va kva"
   worksWith:
   - slug: ha-zlinky-card
     why: "What the Linky meter draws from the grid"
@@ -1979,11 +1982,12 @@ projects:
   - "The drawing follows the state: dry, too wet, too cold or frost, pot too hot"
   - "Pot temperature and soil moisture against the ideal range of each kind of plant, or your own"
   - "Detail popup: moisture gauge, pot temperature and the last 24 hours"
+  - "Light from a lux or light level sensor, with a Too dark state and its line in the last 24 hours"
   - "Indoor / outdoor filter and an illustrated header with the plants on a shelf"
   - "Any soil sensor: Mi Flora, ESPHome, Zigbee, Ecowitt, Tuya; the Plant integration and Plant Monitor"
   - "Mini card for one plant with a detail button"
   homeassistant: 2024.8.0
-  keywords: "plante plantes plant plants jardin garden houseplant plante d'intérieur arrosage watering humidité du sol soil moisture température du pot mi flora miflora xiaomi plant monitor monstera pilea mojito orchidée orchid olivier tomate basilic succulente cactus variegata"
+  keywords: "plante plantes plant plants jardin garden houseplant plante d'intérieur arrosage watering humidité du sol soil moisture température du pot mi flora miflora xiaomi plant monitor monstera pilea mojito orchidée orchid olivier tomate basilic succulente cactus variegata lumière light lux luminosité trop sombre too dark"
   worksWith:
   - slug: ha-garden-card
     why: "Watering zones for the garden around the pots"
@@ -2019,6 +2023,9 @@ projects:
   - src: mini-card-cold-light.png
     dark: mini-card-cold.png
     caption: "Frost risk"
+    group: Mini card
+  - src: mini-card-shade.png
+    caption: "Too dark"
     group: Mini card
   - src: mini-card-zoom.png
     caption: "Detail view"
@@ -4040,10 +4047,13 @@ projects:
   category: appliances
   icon: mdiPrinter3dNozzle
   accent: '#00ae42'
-  tagline: "Follow and control Bambu Lab, OctoPrint, Klipper and Prusa 3D printers."
+  tagline: "Follow and control Bambu Lab, Creality, OctoPrint, Klipper and Prusa 3D printers."
   summary: "Cards for 3D printers: a drawn printer animated by its state inside a progress ring, the time left and the layers, the temperatures, the Bambu Lab AMS spools, the print thumbnail and camera, and pause, resume and stop buttons."
   highlights:
-  - "Bambu Lab, OctoPrint, Moonraker (Klipper) and PrusaLink, several printers"
+  - "Bambu Lab, Creality, OctoPrint, Moonraker (Klipper) and PrusaLink, several printers"
+  - "Creality printers over their local WebSocket, drawn as themselves (K1, K1 Max, K2, K2 Plus, Ender-3 V3, Hi), with their CFS box and speed modes"
+  - "Any other printer built from its entities"
+  - "A press on a temperature to set its target"
   - "Bambu Lab printers drawn as themselves (A1, A1 mini, P1P, P1S, P2S, X1 Carbon, H2D, H2S, H2C, X2D), the live data on the drawing and the door and top cover opening with their sensors"
   - "The camera through the printer's window, the AMS under the printer with its humidity and drying"
   - "Skip an object of the print, fan speeds, speed profile buttons and the nozzle and build plate fitted"
@@ -4056,7 +4066,7 @@ projects:
   - "Mini card with a detail button showing the full card"
   - "Illustrated workshop header: the toolhead sweeping and the spool turning while printing"
   homeassistant: 2024.8.0
-  keywords: "imprimante 3d 3d printer bambu lab ams octoprint klipper moonraker mainsail fluidd prusa prusalink voron creality prise connectée smart plug power alimentation caméra live camera webrtc filament bobine spool a1 mini p1p p1s p2s x1 carbon x1e h2d h2s h2c x2d ventilateurs fans objets objects skip annuler un objet profil de vitesse speed profile séchage drying double buse dual nozzle"
+  keywords: "imprimante 3d 3d printer bambu lab ams octoprint klipper moonraker mainsail fluidd prusa prusalink voron creality prise connectée smart plug power alimentation caméra live camera webrtc filament bobine spool a1 mini p1p p1s p2s x1 carbon x1e h2d h2s h2c x2d ventilateurs fans objets objects skip annuler un objet profil de vitesse speed profile séchage drying double buse dual nozzle k1 k2 ender cfs ha_creality_ws"
   worksWith:
   - slug: ha-printer-scanner-card
     why: "Paper printers: ink, paper and scans"
@@ -4106,6 +4116,9 @@ projects:
   - src: card-prusalink.png
     caption: "PrusaLink"
     group: Card
+  - src: card-creality.png
+    caption: "Creality with its CFS box"
+    group: Card
   - src: mini-card-moonraker.png
     caption: "Moonraker"
     group: Mini card
@@ -4117,6 +4130,10 @@ projects:
     group: Mini card
   - src: mini-card-prusalink.png
     caption: "PrusaLink"
+    group: Mini card
+  - src: mini-card-creality-light.png
+    dark: mini-card-creality.png
+    caption: "Creality"
     group: Mini card
   - src: mini-card-zoom.png
     caption: "Detail view"
@@ -4149,7 +4166,7 @@ projects:
   - "Alerts tab with buttons to the add-on's page to assign a spool or review a print"
   - "Stock tab: spools in stock and empty per material, the rest gathered when there are many"
   - "Prints tab: last print, weight, cost and energy per day over the last days, previous prints"
-  - "Illustrated header: a shelf of spools, the one in use turning while printing, a badge when spools run low"
+  - "Illustrated header: a quiet shelf of spools at rest; while printing, a big spool in the main material's colour turns and feeds its strand along the progress strip"
   - "Sensors of the add-on found automatically"
   - "Mini card with a detail button showing the full card"
   homeassistant: 2024.8.0
@@ -4189,8 +4206,6 @@ projects:
   animations:
   - src: printing.gif
     caption: "Printing"
-  - src: low.gif
-    caption: "Spools running low"
 - slug: ha-pet-card
   title: Pet Card
   kind: card
@@ -4917,6 +4932,8 @@ projects:
   homeassistant: 2026.11.0
   keywords: "proxmox pve virtual machines vm lxc containers node storage backups snapshot homelab panel admin card mini card proxmox_sensors extended sensors smart disks datastores pbs backup server temperature masquer hide nœuds visibles visible nodes"
   worksWith:
+  - slug: ha-hypervisor-card
+    why: "The ESXi and Nutanix hosts beside Proxmox"
   - slug: ha-docker-card
     why: "The Docker containers running in its VMs"
   - slug: ha-homelab-panel
@@ -10077,7 +10094,7 @@ projects:
   highlights:
   - "Spring, Summer, Autumn and Winter, plus Valentine, St Patrick, Easter, Halloween, Christmas, New Year and Birthday, each in light and dark"
   - "Animated scenery behind every page: a blossoming cherry tree, a beach with a sailboat and a lighthouse, leaves blowing, a snowy chalet, fireworks, balloons"
-  - "Valentine's Day full of hearts, St Patrick's Day with tipsy leprechauns raising their pints by a thatched pub and a four-leaf clover, a scary Halloween with a haunted house, a witch, ghosts and trick-or-treaters, and Christmas with Santa's sleigh crossing the sky over a decorated tree, its star and its presents"
+  - "Valentine's Day full of hearts, St Patrick's Day with tipsy leprechauns raising their pints by a thatched pub and a four-leaf clover, a scary Halloween with a haunted house, a witch on her birch broom with her black cat, zombie hands, ghosts and trick-or-treaters, and Christmas with Santa in his filigree sleigh pulled by galloping reindeer, over a snowy fir with glowing bulbs, its golden star and its presents"
   - "Automation blueprint: the theme of the day at midnight, with Easter computed every year, each special day switchable, and birthdays from a list or a calendar"
   - "An accent colour per period on toggles, selected items and buttons"
   - "Light on the device: only the small moving layer is redrawn; wide screens show more landscape, phones keep the subject in view"
@@ -11158,6 +11175,8 @@ projects:
   homeassistant: 2024.8.0
   keywords: "media server serveur multimédia jellyfin plex emby tautulli sonarr radarr lidarr seerr overseerr jellyseerr streams téléchargements films séries approuver refuser approve decline"
   worksWith:
+  - slug: ha-media-hub
+    why: "The whole media server in a sidebar panel, with Seerr requests"
   - slug: ha-media-card
     why: "The players the streams end on"
   - slug: ha-docker-card
@@ -11779,6 +11798,7 @@ projects:
   - "Chores: the week's chores, done, due or overdue, ticked off from the panel"
   - "Screens: each child's screen time, top apps and their rules, devices with place and battery, school mode, bonus time, Lock, Ring and Locate"
   - "Children merged by first name across Pronote, ONE, Educartable, Skolengo and Family Link"
+  - "School lessons and homework in their subject's colour, cancelled, changed and ongoing lessons badged as on the Pronote card"
   - "Clean empty states when a source is missing, administrators only if you like, 22 languages"
   homeassistant: 2026.11.0
   keywords: "family famille panel panneau enfants children school école pronote ent one educartable skolengo family link temps d'écran screen time mealie bring donetick courses shopping repas meals tâches ménagères chores agenda calendrier calendar poubelles bins saint du jour notes grades moyenne de classe cantine menu présence presence anniversaires birthdays compte à rebours countdown localiser locate"
@@ -12073,3 +12093,140 @@ projects:
     caption: Declining
   - src: scene-idle.gif
     caption: "No data"
+- slug: ha-hypervisor-card
+  title: Hypervisor Card
+  kind: card
+  category: servers
+  icon: mdiServer
+  accent: '#2f80d1'
+  tagline: "VMware ESXi and Nutanix hosts at a glance: CPU, memory, virtual machines, snapshots, datastores and licence."
+  summary: "Cards for a hypervisor: VMware ESXi and vCenter through the ESXi Stats integration, discovered by themselves, and Nutanix or any other hypervisor from entities mapped in YAML. CPU, memory and running VMs gauges with their last 24 hours, the virtual machines with their power, reboot and snapshot buttons, the datastores and the licence, under an animated server rack."
+  highlights:
+  - "VMware ESXi and vCenter through ESXi Stats, every entity discovered automatically"
+  - "Nutanix, Hyper-V, XCP-ng or any other hypervisor from entities mapped in YAML"
+  - "CPU, memory and running VMs gauges with their last 24 hours behind them"
+  - "Datastores, snapshots, uptime and licence tiles, the licence orange 30 days before it expires"
+  - "Virtual machines with filters, alerts first: state, vCPU, memory, IP address and a power button"
+  - "A VM unfolds with its details, Shut down, Power on, Reboot and Snapshot, and its snapshots to delete"
+  - "Datastores and host sections: power policy, maintenance mode, CPU temperature, host reboot and shutdown"
+  - "Confirmation before every action but powering a VM on, actions for administrators only"
+  - "Animated header: a server rack with its virtual machines, coloured by the host's state, by day or night"
+  - Mini card with a detail button showing the full card
+  homeassistant: 2024.8.0
+  keywords: "hyperviseur hypervisor esxi vmware vcenter vsphere esxi stats nutanix prism hyper-v xcp-ng vm machines virtuelles virtual machines snapshots instantanés datastores licence license homelab serveur server"
+  worksWith:
+  - slug: ha-proxmox
+    why: "The Proxmox VE nodes beside the ESXi hosts"
+  - slug: ha-docker-card
+    why: "The Docker containers running in its VMs"
+  - slug: ha-nas-card
+    why: "The NAS its datastores live on"
+  cardTypes:
+  - hypervisor-card
+  - hypervisor-mini-card
+  hero:
+    src: card.png
+    caption: Hypervisor Card
+    group: Card
+  screenshots:
+  - src: card-vms.png
+    caption: "Virtual machines"
+    group: Card
+  - src: card-vm-detail.png
+    caption: "A VM unfolded with its snapshots"
+    group: Card
+  - src: card-datastores.png
+    caption: "Datastores and host"
+    group: Card
+  - src: card-confirm.png
+    caption: "Confirmation before an action"
+    group: Card
+  - src: card-generic.png
+    caption: "Nutanix, from mapped entities"
+    group: Card
+  - src: mini-card.png
+    caption: "Default view"
+    group: Mini card
+  - src: mini-card-zoom.png
+    caption: "Detail view"
+    group: Mini card
+  - src: mini-card-generic.png
+    caption: "Nutanix"
+    group: Mini card
+  animations:
+  - src: card-header.gif
+    caption: "Header"
+  - src: card-gauges.gif
+    caption: "Gauges"
+  - src: card-sections.gif
+    caption: "Sections folding"
+  - src: mini-card-zoom.gif
+    caption: "Mini card unfolding"
+- slug: ha-media-hub
+  title: Media Hub
+  kind: integration
+  withCard: false
+  category: servers
+  icon: mdiTelevisionPlay
+  accent: '#ae3ec9'
+  tagline: "A sidebar panel for the whole media server: browse, search and request from Seerr, see what plays, comes up and downloads."
+  summary: "An integration with a Media sidebar panel open to the whole household. Browse what is new and trending with real posters, search, open a title's page and request it from Seerr in one click; see what plays on Jellyfin, Plex or Emby, what Sonarr, Radarr and Lidarr bring next, what downloads and the server's health. Each user requests as themselves, with an age limit if you like."
+  highlights:
+  - "Home: search, now playing with play and pause, then Recently added, Trending, Popular and Coming to cinemas carousels with real posters"
+  - "Browse films and series by genre and streaming platform"
+  - "A title's page with its backdrop, cast, trailer and Request, the seasons of a series to pick, You may also like"
+  - "A person's page: photo, biography and the titles they are known for"
+  - "Requests with who asked and the quota left; administrators approve, decline, edit, retry or delete them"
+  - "Report a problem from a title, and an Issues tab to resolve or reopen them"
+  - "Calendar of the episodes, films and albums coming up"
+  - "Downloads: Sonarr, Radarr and Lidarr queues, qBittorrent and Transmission transfers and speeds"
+  - "Server: streams with Tautulli's transcodes, storage per folder, libraries and connections, low disk space in red"
+  - "Each Home Assistant user linked to their Seerr account, with an age limit per user"
+  - "The person who asked told when their request is approved, declined or available, through Notify Hub or their phones"
+  - "Actions, events, sensors and a calendar for automations; a badge counting the requests to approve"
+  - "Illustrated header: the living room of the Media Server Card, its television breathing while something plays"
+  manual: https://juju35.github.io/ha-media-hub/
+  homeassistant: 2024.12.0
+  keywords: "media hub panneau multimédia media panel seerr overseerr jellyseerr demandes requests films séries movies series affiches posters tmdb jellyfin plex emby tautulli sonarr radarr lidarr qbittorrent transmission téléchargements downloads contrôle parental parental control"
+  worksWith:
+  - slug: ha-media-server-card
+    why: "Its Approve and Decline buttons call Media Hub's actions"
+  - slug: ha-notify-hub
+    why: "Tells each person when their request is ready"
+  - slug: ha-media-card
+    why: "The players the streams end on"
+  hero:
+    src: panel-home.png
+    caption: Home
+    group: Panel
+  screenshots:
+  - src: panel-search.png
+    caption: "Search"
+    group: Panel
+  - src: panel-details.png
+    caption: "A title's page"
+    group: Panel
+  - src: panel-person.png
+    caption: "A person's page"
+    group: Panel
+  - src: panel-requests.png
+    caption: "Requests"
+    group: Panel
+  - src: panel-issues.png
+    caption: "Issues"
+    group: Panel
+  - src: panel-calendar.png
+    caption: "Calendar"
+    group: Panel
+  - src: panel-downloads.png
+    caption: "Downloads"
+    group: Panel
+  - src: panel-server.png
+    caption: "Server"
+    group: Panel
+  - src: panel-settings.png
+    caption: "Settings"
+    group: Panel
+  animations:
+  - src: panel-header-playing.gif
+    caption: "Header while something plays"
