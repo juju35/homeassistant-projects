@@ -264,26 +264,37 @@ const groups = categories
           <div class="people">
             <h3 class="contrib-h">Thanks to</h3>
             <ul class="people-list">
-              {contributorsByLogin().map((c) => (
+              {contributorsByLogin().map((c) => {
+                // One chip per project (its contributions in the tooltip); a contribution without a project keeps its text
+                const chips = new Map<string, { title: string; texts: string[] }>();
+                const general: string[] = [];
+                for (const item of c.items) {
+                  const p = item.project ? projects.find((x) => x.slug === item.project) : undefined;
+                  if (!p) { general.push(item.contribution); continue; }
+                  const chip = chips.get(p.slug) ?? { title: p.title, texts: [] };
+                  chip.texts.push(item.contribution);
+                  chips.set(p.slug, chip);
+                }
+                return (
                   <li class="person tile">
-                  <span class="avatar" aria-hidden="true">
-                    {c.login[0].toUpperCase()}
-                    <img src={`https://github.com/${c.login}.png?size=96`} alt="" width="40" height="40" loading="lazy" decoding="async" onerror="this.remove()" />
-                  </span>
-                  <span class="who">
-                    <a class="login" href={`https://github.com/${c.login}`} target="_blank" rel="noopener">@{c.login}</a>
-                    {c.items.map((item) => {
-                      const p = item.project ? projects.find((x) => x.slug === item.project) : undefined;
-                      return (
-                        <span class="muted">
-                          {item.contribution}
-                          {p && <> · <a class="on" href={`${import.meta.env.BASE_URL}projects/${p.slug}/`}>{p.title}</a></>}
+                    <span class="avatar" aria-hidden="true">
+                      {c.login[0].toUpperCase()}
+                      <img src={`https://github.com/${c.login}.png?size=96`} alt="" width="40" height="40" loading="lazy" decoding="async" onerror="this.remove()" />
+                    </span>
+                    <span class="who">
+                      <a class="login" href={`https://github.com/${c.login}`} target="_blank" rel="noopener">@{c.login}</a>
+                      {general.map((text) => <span class="muted">{text}</span>)}
+                      {chips.size > 0 && (
+                        <span class="chips">
+                          {[...chips].sort((a, b) => a[1].title.localeCompare(b[1].title)).map(([slug, chip]) => (
+                            <a class="pchip" href={`${import.meta.env.BASE_URL}projects/${slug}/`} title={chip.texts.join("\n")} aria-label={`${chip.title}: ${chip.texts.join("; ")}`}>{chip.title}</a>
+                          ))}
                         </span>
-                      );
-                    })}
-                  </span>
+                      )}
+                    </span>
                   </li>
-              ))}
+                );
+              })}
             </ul>
           </div>
         )}
@@ -644,10 +655,10 @@ const groups = categories
 
   /* Contributions */
   .contrib { margin-top: 40px; scroll-margin-top: 130px; }
-  .contrib-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px; padding: 20px; }
+  .contrib-card { display: grid; gap: 24px; padding: 20px; }
   .contrib-h { margin: 0 0 12px; font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--secondary-text-color); }
-  .people-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-  .person { display: flex; align-items: center; gap: 12px; padding: 10px 12px; }
+  .people-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); align-items: start; gap: 8px; }
+  .person { display: flex; align-items: flex-start; gap: 12px; padding: 10px 12px; }
   /* Initial under the GitHub avatar, left alone if the avatar can't load */
   .avatar {
     position: relative; width: 40px; height: 40px; flex: none; border-radius: 50%; overflow: hidden;
@@ -658,16 +669,19 @@ const groups = categories
   .who { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: 14px; }
   .who .login { font-weight: 500; }
   .who a:hover { text-decoration: underline; }
-  .who .on { color: var(--primary-text-color); white-space: nowrap; }
+  .who .login { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+  .pchip {
+    font-size: 12px; line-height: 18px; padding: 1px 8px; border-radius: 999px; white-space: nowrap;
+    color: var(--primary-text-color); border: 1px solid var(--divider-color); background: var(--card-background-color);
+  }
+  .who .pchip:hover { border-color: var(--primary-color); text-decoration: none; }
   .who .muted { font-size: 13px; }
   .ways-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .way { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; }
   .way b { font-weight: 500; }
   .way p { margin: 4px 0 0; font-size: 13px; line-height: 1.45; }
   .repos { margin-top: 16px; }
-  @media (max-width: 900px) {
-    .contrib-card { grid-template-columns: 1fr; }
-  }
   @media (max-width: 600px) {
     .contrib-card { padding: 16px; }
     .ways-grid { grid-template-columns: 1fr; gap: 12px; }
