@@ -1,6 +1,6 @@
 // Brands index: the brand and integration logos found at the top of the READMEs (logos.ts), gathered across the
 // maintained projects, each with the projects that support it.
-import { current, type Project } from "./projects";
+import { projects, type Project } from "./projects";
 import { getLogos } from "./logos";
 
 export interface Brand {
@@ -19,7 +19,7 @@ let all: Promise<Brand[]> | undefined;
 export function brands(): Promise<Brand[]> {
   all ??= (async () => {
     const map = new Map<string, Brand>();
-    for (const p of current) {
+    for (const p of projects) {
       for (const b of (await getLogos(p)).brands) {
         const id = brandId(b.alt);
         if (!id) continue;

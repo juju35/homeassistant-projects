@@ -1,5 +1,5 @@
 // The latest versions of the maintained projects (home page strip and releases.xml feed), from their changelogs.
-import { current, type Project } from "./projects";
+import { projects, type Project } from "./projects";
 import { getChangelog } from "./changelog";
 import { newest } from "./news.mjs";
 import { latestRelease } from "./releases";
@@ -16,7 +16,7 @@ export interface NewsItem {
 
 export async function news(n: number, perProject = 1): Promise<NewsItem[]> {
   const all = await Promise.all(
-    current.map(async (p) => {
+    projects.map(async (p) => {
       const [log, rel] = await Promise.all([getChangelog(p), latestRelease(p)]);
       return (log?.entries ?? []).slice(0, perProject).map((e) => ({
         project: p, title: p.title, version: e.version, date: e.date ?? "", html: e.html, anchor: e.id,

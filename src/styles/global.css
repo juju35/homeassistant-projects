@@ -172,7 +172,6 @@ code, pre { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, mon
   width: 10px; height: 10px; flex: none; border-radius: 50%;
   background: var(--s); box-shadow: 0 0 0 3px color-mix(in srgb, var(--s) 25%, transparent);
 }
-.status-dot.off { --s: var(--secondary-text-color); }
 
 /* Coloured state line under a name: the kind of project, in its own colour (contrasted like the chips) */
 .kind-line { color: color-mix(in srgb, var(--k, var(--primary-color)), var(--ink) var(--ink-amt)); font-weight: 500; }
@@ -180,7 +179,6 @@ code, pre { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, mon
 .kind-integration { --k: #2f8a4c; }
 .kind-withcard { --k: #7048e8; }
 .kind-theme { --k: #c2387f; }
-.kind-archived { --k: var(--secondary-text-color); }
 
 /* Illustrated header, 90 px like the cards': a sky tinted by --c (day in the light theme, night in the dark one),
    the scene drawn by Scene.astro and a ground bar at the bottom; the header's own row sits on top */

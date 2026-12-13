@@ -67,7 +67,7 @@ const iconFor = (t: string) => {
 
   {
     sections && sections.length ? (
-      <>
+      <div class="doc-layout">
         <nav class="toc" aria-label="Documentation sections">
           {sections.map((s) => (
             <a class="chip neutral" href={`#${s.id}`} data-open={s.id}>
@@ -76,6 +76,7 @@ const iconFor = (t: string) => {
             </a>
           ))}
         </nav>
+        <div class="doc-list">
         {sections.map((s) => (
           <details class="fold ha-card doc" id={s.id} open={s.open}>
             <summary>
@@ -87,7 +88,8 @@ const iconFor = (t: string) => {
             <div class="md" set:html={s.html} />
           </details>
         ))}
-      </>
+        </div>
+      </div>
     ) : (
       <p class="ha-card pad muted">
         The documentation could not be loaded. Read it on <a href={`${repoUrl(project)}#readme`}>GitHub</a>.
@@ -169,6 +171,19 @@ const iconFor = (t: string) => {
       addEventListener("resize", set);
       set();
     }
+    // Wide screens: the table of contents stays beside the documentation and marks the section being read.
+    const chips = [...document.querySelectorAll(".toc .chip[data-open]")];
+    const folds = chips.map((c) => document.getElementById(c.dataset.open)).filter(Boolean);
+    if (folds.length) {
+      const mark = () => {
+        const y = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--subnav-bottom")) || 120) + 24;
+        let cur = null;
+        for (const f of folds) if (f.getBoundingClientRect().top <= y) cur = f.id;
+        for (const c of chips) c.toggleAttribute("aria-current", c.dataset.open === cur);
+      };
+      addEventListener("scroll", mark, { passive: true });
+      mark();
+    }
     // Folding a long section from its stuck title: bring its title back into view instead of landing further down.
     document.addEventListener(
       "toggle",
@@ -207,7 +222,19 @@ const iconFor = (t: string) => {
   .src { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; font-size: 13px; }
   .src:hover { color: var(--primary-text-color); }
   .src :global(svg) { width: 14px; height: 14px; }
+  .doc-layout { display: flex; flex-direction: column; gap: 12px; }
+  .doc-list { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
   .toc { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+  .toc .chip[aria-current] { --c: var(--primary-color); background: color-mix(in srgb, var(--primary-color) 16%, transparent); color: var(--primary-text-color); }
+  /* Wide screens: the contents become a column that stays in view while reading */
+  @media (min-width: 1100px) {
+    .doc-layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 16px; align-items: start; }
+    .toc {
+      position: sticky; top: calc(var(--subnav-bottom, 120px) + 12px); flex-direction: column; flex-wrap: nowrap;
+      gap: 4px; margin: 0; max-height: calc(100vh - var(--subnav-bottom, 120px) - 24px); overflow-y: auto;
+    }
+    .toc .chip { justify-content: flex-start; white-space: normal; text-align: left; }
+  }
   .toc .chip { padding: 4px 12px; font-size: 13px; }
   .toc .chip:hover { background: color-mix(in srgb, var(--secondary-text-color) 22%, transparent); }
   .pad { padding: 16px 20px; }

@@ -5,10 +5,10 @@
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import Scene from "../components/Scene.astro";
-import { categories, current } from "../lib/projects";
+import { categories, projects } from "../lib/projects";
 const base = import.meta.env.BASE_URL;
 const groups = categories
-  .map((c) => ({ ...c, count: current.filter((p) => p.category === c.id).length }))
+  .map((c) => ({ ...c, count: projects.filter((p) => p.category === c.id).length }))
   .filter((g) => g.count);
 ---
 

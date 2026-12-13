@@ -7,7 +7,7 @@ import MadeIn from "../components/MadeIn.astro";
 import Support from "../components/Support.astro";
 import AskAI from "../components/AskAI.astro";
 import Scene from "../components/Scene.astro";
-import { archived, categories, contributors, contributorsByLogin, current, projects, OWNER } from "../lib/projects";
+import { categories, contributors, contributorsByLogin, packs, projects, OWNER } from "../lib/projects";
 import { kindCounts } from "../lib/kinds";
 import ProjectLogo from "../components/ProjectLogo.astro";
 import { news } from "../lib/whats-new";
@@ -15,7 +15,7 @@ import { headline } from "../lib/news.mjs";
 import { formatDate } from "../lib/releases";
 import { brands } from "../lib/brands";
 
-const counts = kindCounts(current);
+const counts = kindCounts(projects);
 const cards = counts.card;
 const integrations = counts.integration;
 const themes = counts.theme;
@@ -25,8 +25,8 @@ const LANGUAGES = 22;
 const base = import.meta.env.BASE_URL;
 // Length of public/video/tour.mp4 (written by video/render.py --site), shown under the player
 const TOUR_MINUTES = 5;
-const animations = current.reduce((n, p) => n + (p.animations?.length ?? 0), 0);
-// Within a category (and in Archived), projects in alphabetical order of their name
+const animations = projects.reduce((n, p) => n + (p.animations?.length ?? 0), 0);
+// Within a category, projects in alphabetical order of their name
 const byTitle = (a: { title: string }, b: { title: string }) =>
   a.title.localeCompare(b.title, "en", { sensitivity: "base", numeric: true });
 // The six latest versions, one per project
@@ -35,11 +35,17 @@ const latest = await news(6);
 const allBrands = await brands();
 const topBrands = [...allBrands].sort((a, b) => b.projects.length - a.projects.length || a.name.localeCompare(b.name, "en")).slice(0, 12);
 const groups = categories
-  .map((c) => ({ ...c, items: current.filter((p) => p.category === c.id).sort(byTitle) }))
+  .map((c) => ({ ...c, items: projects.filter((p) => p.category === c.id).sort(byTitle) }))
   .filter((g) => g.items.length);
 ---
 
 <Base
+  jsonLd={{
+    "@type": "WebSite",
+    name: "Home Assistant projects",
+    author: { "@type": "Person", name: "juju35", url: "https://github.com/juju35" },
+    inLanguage: "en",
+  }}
   title="Home Assistant projects"
   description={`${cards} Lovelace cards, ${integrations} custom integrations and ${themes} ${themes === 1 ? "theme" : "themes"} for Home Assistant, all installable from the Marketplace.`}
 >
@@ -99,21 +105,49 @@ const groups = categories
       </div>
       </div>
     </div>
-    <aside class="ha-card notice" aria-labelledby="notice-title">
-      <span class="logo" style="--c:var(--warning-color)"><Icon name="mdiArchiveArrowDownOutline" /></span>
-      <div>
-        <h2 id="notice-title" class="notice-title">Six projects are now part of System Hub</h2>
-        <p class="muted">
-          The System Monitor cards, Marketplace Refresh, Integration Watchdog, Battery Monitor, Git Sync and Orphan
-          Entities are modules of <a href={`${base}projects/ha-system-hub/`}>System Hub</a>. Their repositories are
-          archived and no longer updated. A module turned on in System Hub takes over the settings of the integration
-          it replaces, and a repair reminds you to remove the old one.
-          They are listed under <a href="#archived">Archived</a>. <a href="https://github.com/juju35/ha-system-hub#migrating">How to migrate</a>
-        </p>
-      </div>
-    </aside>
   </section>
 
+  <div class="sticky">
+  <section class="wrap toolbar" aria-label="Filter projects">
+    <div class="segmented" role="group" aria-label="Type">
+      <button class="seg active" type="button" data-filter="all" aria-pressed="true"><Icon name="mdiViewGridOutline" class="seg-i" /><span class="seg-l">All</span> <span class="n">{projects.length}</span></button>
+      <button class="seg" type="button" data-filter="card" aria-pressed="false"><Icon name="mdiViewDashboardVariant" class="seg-i" /><span class="seg-l">Cards</span> <span class="n">{cards}</span></button>
+      <button class="seg" type="button" data-filter="integration" aria-pressed="false"><Icon name="mdiPuzzle" class="seg-i" /><span class="seg-l">Integrations</span> <span class="n">{integrations}</span></button>
+      <button class="seg" type="button" data-filter="theme" aria-pressed="false"><Icon name="mdiThemeLightDark" class="seg-i" /><span class="seg-l">Themes</span> <span class="n">{themes}</span></button>
+    </div>
+    <button class="sort-btn" type="button" id="sort" data-sort="az" aria-pressed="false" title="Sort by popularity (downloads, then stars)">
+      <Icon name="mdiSortAlphabeticalAscending" class="sort-az" /><Icon name="mdiFire" class="sort-pop" /><Icon name="mdiSortCalendarDescending" class="sort-new" /><span class="sort-l">A–Z</span>
+    </button>
+    <label class="search tile">
+      <Icon name="mdiMagnify" />
+      <input type="search" id="q" placeholder="Search projects, brands, features" autocomplete="off" aria-label="Search a card or an integration" />
+      <kbd class="kbd" aria-hidden="true">/</kbd>
+    </label>
+  </section>
+  <p class="sr-only" id="results" role="status" aria-live="polite"></p>
+
+  <nav class="wrap jump" aria-label="Categories">
+    {groups.map((g) => (
+      <a class="chip neutral" href={`#${g.id}`}><Icon name={g.icon} />{g.label}</a>
+    ))}
+    <a class="chip neutral to-brands" href={`${base}brands/`}><Icon name="mdiTagMultipleOutline" />Brands</a>
+  </nav>
+  </div>
+  <nav class="wrap jump below" aria-label="Categories">
+    {groups.map((g) => (
+      <a class="chip neutral" href={`#${g.id}`}><Icon name={g.icon} />{g.label}</a>
+    ))}
+    <a class="chip neutral to-brands" href={`${base}brands/`}><Icon name="mdiTagMultipleOutline" />Brands</a>
+  </nav>
+  <p class="wrap legend muted">
+    <span><b class="kind-line kind-card">Lovelace card</b> a tile you add to a dashboard</span>
+    <span><b class="kind-line kind-integration">Integration</b> brings devices and data into Home Assistant</span>
+    <span><b class="kind-line kind-withcard">Integration + card</b> both, the card ships with it</span>
+    <span><b class="kind-line kind-theme">Theme</b> changes the look of Home Assistant</span>
+  </p>
+
+  <!-- Hidden while searching or filtering, so the results come right under the filters -->
+  <div class="promo">
   {latest.length > 0 && (
     <section class="wrap news" aria-labelledby="news-title">
       <div class="news-head">
@@ -161,42 +195,35 @@ const groups = categories
     </section>
   )}
 
+  {packs.length > 0 && (
+    <section class="wrap packs" aria-labelledby="packs-title">
+      <h2 class="section-title" id="packs-title"><Icon name="mdiPackageVariant" />Start with a pack</h2>
+      <ul class="pack-list">
+        {packs.map((k) => (
+          <li class="tile pack" style={`--c:${k.accent}`}>
+            <div class="pack-head">
+              <span class="logo sm"><Icon name={k.icon} /></span>
+              <div>
+                <h3 class="pack-name">{k.label}</h3>
+                <p class="muted pack-blurb">{k.blurb}</p>
+              </div>
+            </div>
+            <ul class="pack-items">
+              {k.projects.map((slug) => projects.find((p) => p.slug === slug)!).map((p) => (
+                <li><a class="chip pack-chip" style={`--c:${p.accent}`} href={`${base}projects/${p.slug}/`}><Icon name={p.icon} />{p.title}</a></li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
   <div class="wrap"><AskAI /></div>
 
   <div class="wrap support-slot"><Support /></div>
-
-  <div class="sticky">
-  <section class="wrap toolbar" aria-label="Filter projects">
-    <div class="segmented" role="group" aria-label="Type">
-      <button class="seg active" type="button" data-filter="all" aria-pressed="true"><Icon name="mdiViewGridOutline" class="seg-i" /><span class="seg-l">All</span> <span class="n">{current.length}</span></button>
-      <button class="seg" type="button" data-filter="card" aria-pressed="false"><Icon name="mdiViewDashboardVariant" class="seg-i" /><span class="seg-l">Cards</span> <span class="n">{cards}</span></button>
-      <button class="seg" type="button" data-filter="integration" aria-pressed="false"><Icon name="mdiPuzzle" class="seg-i" /><span class="seg-l">Integrations</span> <span class="n">{integrations}</span></button>
-      <button class="seg" type="button" data-filter="theme" aria-pressed="false"><Icon name="mdiThemeLightDark" class="seg-i" /><span class="seg-l">Themes</span> <span class="n">{themes}</span></button>
-    </div>
-    <button class="sort-btn" type="button" id="sort" data-sort="az" aria-pressed="false" title="Sort by popularity (downloads, then stars)">
-      <Icon name="mdiSortAlphabeticalAscending" class="sort-az" /><Icon name="mdiFire" class="sort-pop" /><Icon name="mdiSortCalendarDescending" class="sort-new" /><span class="sort-l">A–Z</span>
-    </button>
-    <label class="search tile">
-      <Icon name="mdiMagnify" />
-      <input type="search" id="q" placeholder="Search projects, brands, features" autocomplete="off" aria-label="Search a card or an integration" />
-      <kbd class="kbd" aria-hidden="true">/</kbd>
-    </label>
-  </section>
-  <p class="sr-only" id="results" role="status" aria-live="polite"></p>
-
-  <nav class="wrap jump" aria-label="Categories">
-    {groups.map((g) => (
-      <a class="chip neutral" href={`#${g.id}`}><Icon name={g.icon} />{g.label}</a>
-    ))}
-    <a class="chip neutral to-brands" href={`${base}brands/`}><Icon name="mdiTagMultipleOutline" />Brands</a>
-  </nav>
   </div>
-  <nav class="wrap jump below" aria-label="Categories">
-    {groups.map((g) => (
-      <a class="chip neutral" href={`#${g.id}`}><Icon name={g.icon} />{g.label}</a>
-    ))}
-    <a class="chip neutral to-brands" href={`${base}brands/`}><Icon name="mdiTagMultipleOutline" />Brands</a>
-  </nav>
+
 
   <div class="wrap">
     <!-- One card per category: its illustrated header folds and unfolds it (chevron right folded, down unfolded) -->
@@ -221,30 +248,6 @@ const groups = categories
         </div>
       </section>
     ))}
-    {archived.length > 0 && (
-      <section class="ha-card group archived-group" id="archived" data-group style="--c:#6b7280">
-        <h2 class="group-h">
-          <button class="group-toggle" type="button" aria-expanded="true" aria-controls="archived-items">
-            <Scene icons={["mdiArchiveOutline", "mdiPackageVariantClosed", "mdiServer"]}>
-              <span class="logo"><Icon name="mdiArchiveOutline" /></span>
-              <span class="titles">
-                <span class="group-name">Archived<span class="status-dot off"></span></span>
-                <span class="sub"><span class="count">{archived.length}</span> projects · no longer updated</span>
-              </span>
-              <span class="fold-btn" aria-hidden="true"><Icon name="mdiChevronRight" /></span>
-            </Scene>
-          </button>
-        </h2>
-        <div class="group-body" id="archived-items">
-          <p class="muted archived-note">
-            These projects are now modules of <a href={`${base}projects/ha-system-hub/`}>System Hub</a>.
-          </p>
-          <div class="grid">
-            {[...archived].sort(byTitle).map((p) => <ProjectCard project={p} />)}
-          </div>
-        </div>
-      </section>
-    )}
     <div class="empty" id="empty" hidden>
       <span class="logo lg"><Icon name="mdiMagnifyClose" /></span>
       <p class="muted" id="empty-text">No project matches this search.</p>
@@ -341,12 +344,10 @@ const groups = categories
       const words = term.normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/\s+/).filter(Boolean);
       const matches = (c: HTMLElement) => words.every((w) => (" " + c.dataset.search!).includes(" " + w));
       const isKind = (c: HTMLElement, k: string) => inFilter(c.dataset.kind!, k);
-      // Archived projects are listed apart and left out of the counts (see SSR kindCounts(current))
-      const isLive = (c: HTMLElement) => !c.classList.contains("archived");
       for (const c of cards) c.hidden = !(isKind(c, kind) && matches(c));
       // Counts on the type buttons follow the search
-      for (const b of segs) b.querySelector(".n")!.textContent = String(cards.filter((c) => isLive(c) && isKind(c, b.dataset.filter!) && matches(c)).length);
-      const shownTotal = cards.filter((c) => isLive(c) && !c.hidden).length;
+      for (const b of segs) b.querySelector(".n")!.textContent = String(cards.filter((c) => isKind(c, b.dataset.filter!) && matches(c)).length);
+      const shownTotal = cards.filter((c) => !c.hidden).length;
       document.getElementById("results")!.textContent = `${shownTotal} project${shownTotal === 1 ? "" : "s"}`;
       let any = false;
       groups.forEach((g) => {
@@ -359,6 +360,8 @@ const groups = categories
         any ||= !!shown;
       });
       document.getElementById("empty")!.hidden = any;
+      // While searching or filtering, the news, packs, AI and support sections step aside for the results
+      document.body.classList.toggle("filtering", !!term || kind !== "all");
       // Shareable: ?kind=card&q=nas (replaceState, so typing doesn't flood the history)
       const url = new URL(location.href);
       kind === "all" ? url.searchParams.delete("kind") : url.searchParams.set("kind", kind);
@@ -459,11 +462,6 @@ const groups = categories
   .stat { display: flex; align-items: center; gap: 12px; padding: 12px; }
   .stat .v { font-size: 22px; font-weight: 500; line-height: 1.1; }
   .stats-inline { display: none; margin: -4px 0 0; font-size: 13px; }
-  .notice { margin-top: 12px; padding: 16px 20px; display: flex; gap: 14px; align-items: flex-start; }
-  .notice .logo { flex: none; }
-  .notice-title { margin: 2px 0 4px; font-size: 16px; font-weight: 500; }
-  .notice p { margin: 0; font-size: 14px; max-width: 80ch; }
-  .archived-note { font-size: 14px; }
 
   /* What's new: the six latest versions, the whole tile opens the version on its project page */
   .news { margin-top: 16px; }
@@ -533,6 +531,24 @@ const groups = categories
   }
 
   /* Filters stay under the top bar while scrolling */
+  /* Kinds of projects, explained once under the filters */
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: 13px; }
+  .legend b { font-weight: 500; margin-right: 4px; }
+  :global(body.filtering) .promo { display: none; }
+  /* Packs: a few projects that go together for one need */
+  .packs { margin-top: 24px; }
+  .pack-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .pack { display: flex; flex-direction: column; gap: 10px; padding: 14px; }
+  .pack-head { display: flex; gap: 12px; align-items: flex-start; }
+  .pack-head .logo { flex: none; }
+  .pack-name { margin: 0; font-size: 15px; font-weight: 500; }
+  .pack-blurb { margin: 2px 0 0; font-size: 13px; line-height: 1.45; }
+  .pack-items { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .pack-chip { text-decoration: none; font-size: 12.5px; }
+  .pack-chip :global(svg) { width: 14px; height: 14px; }
+  .pack-chip:hover { background: color-mix(in srgb, var(--c) 22%, transparent); }
+  @media (max-width: 900px) { .pack-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .pack-list { grid-template-columns: minmax(0, 1fr); } }
   .sticky {
     position: sticky; top: 61px; z-index: 5; margin-top: 16px; padding: 10px 0 12px;
     background: color-mix(in srgb, var(--primary-background-color) 92%, transparent);
@@ -621,7 +637,6 @@ const groups = categories
   .group-toggle[aria-expanded="true"] .fold-btn :global(svg) { transform: rotate(90deg); }
   .group-toggle:hover .fold-btn { background: var(--card-background-color); }
   .group-body { padding: 16px; }
-  .group-body .archived-note { margin: 0 0 12px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
   .empty { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 56px 0; text-align: center; }
   .empty p { margin: 0; }

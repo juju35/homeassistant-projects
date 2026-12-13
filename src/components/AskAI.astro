@@ -25,15 +25,16 @@ const {
   backupWhy = "The prompt asks for new dashboards only, but an assistant can still make mistakes: with a backup you can restore everything.",
 } = Astro.props;
 const PROMPT = prompt;
-const q = encodeURIComponent(PROMPT);
 
-// Accent of each assistant, deepened for 4.5:1 text on the light theme via --ink
+// Accent of each assistant, deepened for 4.5:1 text on the light theme via --ink. The prompt is written once in the
+// page (the "See the prompt" block): each link gets it appended to `ai` when it is about to be followed (script below),
+// rather than carrying its own URL-encoded copy. Without script, the link opens the assistant with no prompt.
 const ASSISTANTS = [
-  { name: "ChatGPT", svg: chatgpt, c: "#10a37f", href: `https://chat.openai.com/?q=${q}` },
-  { name: "Claude", svg: claude, c: "#d97757", href: `https://claude.ai/new?q=${q}` },
-  { name: "Perplexity", svg: perplexity, c: "#20808d", href: `https://www.perplexity.ai/search/new?q=${q}` },
-  { name: "Gemini", svg: gemini, c: "#4285f4", href: `https://www.google.com/search?udm=50&aep=11&q=${q}` },
-  { name: "Grok", svg: grok, c: "#6b7280", href: `https://x.com/i/grok?text=${q}` },
+  { name: "ChatGPT", svg: chatgpt, c: "#10a37f", ai: "https://chat.openai.com/?q=" },
+  { name: "Claude", svg: claude, c: "#d97757", ai: "https://claude.ai/new?q=" },
+  { name: "Perplexity", svg: perplexity, c: "#20808d", ai: "https://www.perplexity.ai/search/new?q=" },
+  { name: "Gemini", svg: gemini, c: "#4285f4", ai: "https://www.google.com/search?udm=50&aep=11&q=" },
+  { name: "Grok", svg: grok, c: "#6b7280", ai: "https://x.com/i/grok?text=" },
 ];
 ---
 
@@ -59,7 +60,7 @@ const ASSISTANTS = [
 
     <ul class="ai-row">
       {ASSISTANTS.map((a) => (
-        <li><a class="ai-btn" style={`--c:${a.c}`} href={a.href} target="_blank" rel="noopener">
+        <li><a class="ai-btn" style={`--c:${a.c}`} href={a.ai} data-ai={a.ai} target="_blank" rel="noopener">
           <span class="ai-logo" aria-hidden="true" set:html={a.svg} /><span>{a.name}</span><Icon name="mdiOpenInNew" />
         </a></li>
       ))}
@@ -76,6 +77,16 @@ const ASSISTANTS = [
 </section>
 
 <script>
+  // Each assistant link takes the prompt of its block just before it is followed (click, middle click, keyboard,
+  // long press or "copy link" all come after one of these events)
+  for (const a of document.querySelectorAll<HTMLAnchorElement>(".askai .ai-btn[data-ai]")) {
+    const fill = () => {
+      const text = a.closest(".askai")?.querySelector("pre")?.textContent ?? "";
+      a.href = a.dataset.ai! + encodeURIComponent(text);
+    };
+    for (const ev of ["pointerdown", "pointerenter", "focus", "touchstart"]) a.addEventListener(ev, fill, { passive: true });
+    a.addEventListener("click", fill);
+  }
   for (const b of document.querySelectorAll<HTMLButtonElement>(".askai .copy")) {
     b.addEventListener("click", async () => {
       const text = document.getElementById(b.dataset.copy!)?.textContent ?? "";

@@ -60,10 +60,18 @@ const renamed = {
   "ha-home-connect-card": "ha-smart-appliance-card",
   "ha-roborock-card": "ha-vacuum-card",
   "ha-switch": "ha-switch-card",
-  "ha-hacs-refresh": "ha-marketplace-refresh",
+  "ha-hacs-refresh": "ha-system-hub",
   "ha-github-card": "ha-github",
   "ha-renault-card": "ha-vehicle-card",
   "ha-home-camera-card": "ha-camera",
+  // Archived projects, now modules of System Hub: no longer listed, their old pages lead to System Hub
+  "ha-automation-monitor-card": "ha-system-hub",
+  "ha-system-monitor-card": "ha-system-hub",
+  "ha-marketplace-refresh": "ha-system-hub",
+  "ha-integration-watchdog": "ha-system-hub",
+  "ha-battery-monitor": "ha-system-hub",
+  "ha-git-sync": "ha-system-hub",
+  "ha-orphan-entities": "ha-system-hub",
 };
 
 export default defineConfig({

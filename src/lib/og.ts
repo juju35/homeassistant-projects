@@ -22,7 +22,7 @@ const TEXT = "#1c1e21";
 const MUTED = "#5f646c";
 const PRIMARY = "#2563eb";
 const SUCCESS = "#2f8a4c";
-const KIND = { card: "#2563eb", integration: "#2f8a4c", withcard: "#7048e8", theme: "#c2387f", archived: MUTED };
+const KIND = { card: "#2563eb", integration: "#2f8a4c", withcard: "#7048e8", theme: "#c2387f" };
 
 // color-mix(in srgb, a p%, b) for #rrggbb colours (satori and resvg know no color-mix)
 const rgb = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
@@ -154,7 +154,7 @@ async function drawHome() {
 async function drawProject(p: Project) {
   const shot = await hero(p);
   const category = categories.find((c) => c.id === p.category);
-  const kind = p.archived ? KIND.archived : p.kind === "integration" && p.withCard ? KIND.withcard : KIND[p.kind as "card"] ?? PRIMARY;
+  const kind = p.kind === "integration" && p.withCard ? KIND.withcard : KIND[p.kind as "card"] ?? PRIMARY;
   // The screenshot on the right of the body, its top shown, cut by a fade when it is taller than the room
   const box = { w: 400, h: CARD.h - HEADER - 56 };
   const scale = shot ? Math.min(box.w / shot.w, 1.6) : 0;
@@ -162,14 +162,12 @@ async function drawProject(p: Project) {
   const shown = Math.min(sh, box.h);
   return png(
     card(p.accent, [p.icon, ...(category?.scene.slice(1) ?? [])],
-      [pastille(p.icon, p.accent, 88, CARD_BG), titles(p.title, p.title.length > 22 ? 44 : 52, `${kindLabel(p)} · ${category?.label ?? ""}`, kind, p.archived ? MUTED : SUCCESS)],
+      [pastille(p.icon, p.accent, 88, CARD_BG), titles(p.title, p.title.length > 22 ? 44 : 52, `${kindLabel(p)} · ${category?.label ?? ""}`, kind, SUCCESS)],
       h("div", { flex: 1, gap: 36, padding: "28px 40px" },
         h("div", { flex: 1, flexDirection: "column", justifyContent: "space-between", minWidth: 0 },
           h("div", { fontSize: 32, color: TEXT, lineHeight: 1.35 }, p.tagline),
           h("div", { alignItems: "center", gap: 16 },
-            p.archived
-              ? h("div", { alignItems: "center", gap: 8, padding: "8px 16px", borderRadius: 22, background: TILE, color: MUTED, fontSize: 20, fontWeight: 500 }, mdi("mdiArchiveOutline", 24, MUTED), "Archived")
-              : h("div", { alignItems: "center", gap: 8, padding: "8px 16px", borderRadius: 22, background: `${p.accent}29`, color: ink(p.accent), fontSize: 20, fontWeight: 500 }, mdi("mdiStorefrontOutline", 24, ink(p.accent)), "Marketplace"),
+            h("div", { alignItems: "center", gap: 8, padding: "8px 16px", borderRadius: 22, background: `${p.accent}29`, color: ink(p.accent), fontSize: 20, fontWeight: 500 }, mdi("mdiStorefrontOutline", 24, ink(p.accent)), "Marketplace"),
             footer())),
         ...(shot
           ? [h("div", { width: box.w, height: box.h, alignItems: "flex-start", justifyContent: "center", flex: "none" },

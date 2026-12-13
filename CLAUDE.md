@@ -57,7 +57,8 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
 - Icons: home tiles all use the site pastille (`icon` + `accent`); a card's page uses its card icon, an
   integration's page its own README icon, shown whole (never cropped to a circle). For a new project, take
   `icon`/`accent` from its brand icon (integrations) or card pastille.
-- Archived/deprecated projects stay on the site (`archived: true`, optional `replacedBy`).
+- Archived/deprecated projects are **removed** from the site: delete their entry from `projects.yaml` and map their slug to
+  the replacing project in `renamed` (`astro.config.mjs`) so the old page redirects.
 - Projects still being built: `wip: true` (+ optional `wipNote`, what works and what is missing) gives the tile a
   moving hazard-tape « Work in progress » corner ribbon and a « Beta » chip, and the page the illustrated banner
   (`WipBanner.astro` / `WipScene.astro`: sun in a hard hat, crane lowering a panel, battery charging, link to the

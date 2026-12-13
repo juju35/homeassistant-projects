@@ -22,6 +22,17 @@ export interface Category {
   scene: string[];
 }
 
+/** A few projects that go together for one need, shown as a tile on the home page. */
+export interface Pack {
+  id: string;
+  label: string;
+  icon: string;
+  accent: string;
+  blurb: string;
+  /** Slugs of projects, in the order shown. */
+  projects: string[];
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -42,10 +53,6 @@ export interface Project {
   hero?: Shot;
   screenshots?: Shot[];
   animations?: Shot[];
-  /** Archived repository: no more updates, no install link; listed apart and left out of the counts. */
-  archived?: boolean;
-  /** Slug of the project that replaces an archived one. */
-  replacedBy?: string;
   /** Still being built: a "work in progress" ribbon on its tile and a banner on its page. */
   wip?: boolean;
   /** What works already and what is missing, shown in the banner. */
@@ -62,14 +69,12 @@ export interface Contributor {
   project?: string;
 }
 
-const data = load(raw) as { categories: Category[]; projects: Project[]; contributors?: Contributor[] };
+const data = load(raw) as { categories: Category[]; packs?: Pack[]; projects: Project[]; contributors?: Contributor[] };
 
 export const categories = data.categories;
 export const projects = data.projects;
-/** The maintained projects, and the archived ones (listed apart, left out of the counts). */
-export const current = projects.filter((p) => !p.archived);
-export const archived = projects.filter((p) => p.archived);
 export const contributors = data.contributors ?? [];
+export const packs = data.packs ?? [];
 
 /** One entry per person, with every contribution in the order of the list (a person may contribute several times). */
 export const contributorsByLogin = (list: Contributor[] = contributors) => {
@@ -140,6 +145,6 @@ export const caption = (s: Shot) =>
 
 // Class of the coloured state line under a project's name (global.css .kind-*)
 export const kindClass = (p: Project) =>
-  p.archived ? "kind-archived" : p.kind === "integration" && p.withCard ? "kind-withcard" : `kind-${p.kind}`;
+  p.kind === "integration" && p.withCard ? "kind-withcard" : `kind-${p.kind}`;
 
 export const categoryOf = (p: Project) => categories.find((c) => c.id === p.category)!;

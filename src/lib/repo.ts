@@ -1,6 +1,6 @@
 // Repository facts read at build time from the GitHub API: when it was created (the "New" badge) and its stars.
 // Like the releases, an API that can't be reached stops the build unless ALLOW_MISSING_SOURCES is set.
-import { OWNER, current, type Project } from "./projects";
+import { OWNER, projects, type Project } from "./projects";
 import { fetchSource, tolerant } from "./sources";
 
 export interface Repo {
@@ -60,7 +60,7 @@ export const NEW_DAYS = 7;
 export const NEW_MAX = 12;
 let fresh: Promise<Set<string>> | undefined;
 export function newSlugs(now = Date.now()): Promise<Set<string>> {
-  fresh ??= Promise.all(current.map(async (p) => ({ slug: p.slug, r: await repoInfo(p) }))).then(
+  fresh ??= Promise.all(projects.map(async (p) => ({ slug: p.slug, r: await repoInfo(p) }))).then(
     (all) =>
       new Set(
         all

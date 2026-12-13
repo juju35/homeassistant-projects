@@ -10,7 +10,7 @@ const bySlug = (s) => projects.find((p) => p.slug === s);
 
 test("every prompt starts with the backup, and never mentions IPTV", () => {
   assert.match(HOME_PROMPT, /1\. Before changing anything, ask me to make a full Home Assistant backup/);
-  for (const p of projects.filter((x) => !x.archived)) {
+  for (const p of projects) {
     const text = projectPrompt(p);
     assert.match(text, /\n1\. Before changing anything, ask me to make a full Home Assistant backup/, p.slug);
     assert.match(text, new RegExp(`Add from link, paste https://github\\.com/juju35/${p.slug} `), p.slug);

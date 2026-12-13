@@ -79,14 +79,26 @@ const related = projects.flatMap((p) => {
   const theirs = p.worksWith?.find((w) => w.slug === project.slug);
   return mine || theirs ? [{ p, why: mine?.why ?? `${p.title} works with ${project.title}` }] : [];
 });
-// The ready-made prompt that has an AI assistant install and set up this project (none for an archived one).
-const aiPrompt = project.archived ? "" : projectPrompt(project, related.map((r) => r.p.title));
+// The ready-made prompt that has an AI assistant install and set up this project.
+const aiPrompt = projectPrompt(project, related.map((r) => r.p.title));
+// Structured data: a free Home Assistant add-on, by its author, at its latest version
+const jsonLd = {
+  "@type": "SoftwareApplication",
+  name: project.title,
+  description: project.tagline,
+  applicationCategory: "Home automation",
+  applicationSubCategory: kindLabel(project),
+  operatingSystem: `Home Assistant ${project.homeassistant} or newer`,
+  ...(release ? { softwareVersion: release.tag.replace(/^v/, ""), dateModified: release.date.slice(0, 10) } : {}),
+  offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+  author: { "@type": "Person", name: "juju35", url: "https://github.com/juju35" },
+  sameAs: repoUrl(project),
+  isAccessibleForFree: true,
+};
 const aiNoun = isCard ? "cards" : isTheme ? "theme" : "integration";
-// The project that replaces an archived one.
-const replacement = project.replacedBy ? projects.find((p) => p.slug === project.replacedBy) : undefined;
 ---
 
-<Base title={project.title} description={project.tagline} image={`og/${project.slug}.png`}>
+<Base title={project.title} description={project.tagline} image={`og/${project.slug}.png`} jsonLd={jsonLd}>
   <div class="wrap page" style={accent}>
     <a class="back muted" href={base}><Icon name="mdiChevronLeft" /> All projects</a>
 
@@ -98,7 +110,7 @@ const replacement = project.replacedBy ? projects.find((p) => p.slug === project
         <div class="titles">
           <div class="title-row">
             <h1>{project.title}</h1>
-            <span class:list={["status-dot", { off: project.archived }]} title={project.archived ? "Archived" : "Maintained"}></span>
+            <span class="status-dot" title="Maintained"></span>
           </div>
           <div class:list={["sub", "kind-line", kindClass(project)]}>{kindLabel(project)} · {category.label}</div>
         </div>
@@ -111,28 +123,13 @@ const replacement = project.replacedBy ? projects.find((p) => p.slug === project
             </a>
           )}
           <span class="chip neutral"><Icon name="mdiHomeAssistant" /> HA {project.homeassistant}+</span>
-          {project.archived ? (
-            <span class="chip archived-chip"><Icon name="mdiArchiveOutline" /> Archived</span>
-          ) : (
-            <span class="chip" style={accent}><Icon name="mdiStorefrontOutline" /> Marketplace</span>
-          )}
+          <span class="chip" style={accent}><Icon name="mdiStorefrontOutline" /> Marketplace</span>
         </div>
-      {project.archived && (
-        <div class="archived-banner" role="note">
-          <Icon name="mdiArchiveArrowDownOutline" />
-          <p>
-            <b>Archived.</b> {project.title} is now part of{" "}
-            {replacement ? <a href={`${base}projects/${replacement.slug}/`}>{replacement.title}</a> : "another project"}:
-            its repository is no longer updated. Install {replacement?.title ?? "it"} instead, which takes over its settings
-            (<a href="https://github.com/juju35/ha-system-hub#migrating">how to migrate</a>).
-          </p>
-        </div>
-      )}
-      {project.wip && !project.archived && <WipBanner project={project} />}
+      {project.wip && <WipBanner project={project} />}
       <p class="lead">{project.tagline}</p>
       <p class="summary muted">{project.summary}</p>
       <div class="actions">
-        {!project.archived && <MarketplaceBadge project={project} class="head-cta" />}
+        <MarketplaceBadge project={project} class="head-cta" />
         {project.manual && (
           <a class="btn" style={accent} href={project.manual} target="_blank" rel="noopener">
             <Icon name="mdiBookOpenVariant" /> User manual
@@ -161,14 +158,14 @@ const replacement = project.replacedBy ? projects.find((p) => p.slug === project
       <span class="sn-title">{project.title}</span>
       <div class="sn-links">
         <a href="#overview" class="sn-link active" data-spy="overview">Overview</a>
-        <a href="#install" class="sn-link" data-spy="install">Install</a>
+        <a href="#install" class="sn-link" data-spy="install">Quick start</a>
         {aiPrompt && <a href="#ask-ai" class="sn-link" data-spy="ask-ai">Ask AI</a>}
         {hasNetworks && <a href="#cities" class="sn-link" data-spy="cities">Cities</a>}
         {hasGallery && <a href="#gallery" class="sn-link" data-spy="gallery">Gallery <span class="n">{shotCount}</span></a>}
         <a href="#documentation" class="sn-link" data-spy="documentation">Documentation</a>
         {changelog && <a href="#changelog" class="sn-link" data-spy="changelog">Changelog</a>}
       </div>
-      {!project.archived && <MarketplaceBadge project={project} height={36} class="sn-cta" />}
+      <MarketplaceBadge project={project} height={36} class="sn-cta" />
     </nav>
 
     <!-- Hero + side column -->
@@ -178,12 +175,6 @@ const replacement = project.replacedBy ? projects.find((p) => p.slug === project
           project.hero ? (
             <button class="frame hero zoom" type="button" data-open-gallery style={heroStyle} aria-label={`Open the gallery: ${caption(project.hero)}`}>
               <Shot project={project} shot={project.hero} eager />
-              {project.archived && (
-                <span class="tapes" aria-hidden="true">
-                  <span class="tape t1"><span>{"ARCHIVED · NO LONGER UPDATED · ".repeat(8)}</span></span>
-                  <span class="tape t2"><span>{"ARCHIVED · DO NOT INSTALL · ".repeat(8)}</span></span>
-                </span>
-              )}
               {shotCount > 1 && <span class="hint"><Icon name="mdiImageMultiple" /> View all {shotCount}</span>}
             </button>
           ) : (
@@ -200,6 +191,56 @@ const replacement = project.replacedBy ? projects.find((p) => p.slug === project
       </div>
 
       <div class="side">
+        <section class="ha-card pad quick" id="install">
+          <h2 class="section-title"><Icon name="mdiRocketLaunchOutline" /> Quick start</h2>
+          <ol class="steps">
+            <li>
+              <span class="num" style={accent}>1</span>
+              <span>
+                Open the repository in the Marketplace with the <b>Add to Marketplace</b> button above, or add
+                <code>{repoUrl(project).replace("https://", "")}</code> as a custom repository
+                (category <b>{marketplaceCat}</b>).
+              </span>
+            </li>
+            <li>
+              <span class="num" style={accent}>2</span>
+              <span>Download it from the Marketplace.</span>
+            </li>
+            <li>
+              <span class="num" style={accent}>3</span>
+              <span>
+                {
+                  isCard
+                    ? cardTypes.length
+                      ? "Reload the browser and add the card from the dashboard editor, or in YAML:"
+                      : "Reload the browser, then set it up in the dashboard's raw configuration editor."
+                    : isTheme
+                      ? "Reload the browser, then pick the theme in your profile under Themes."
+                      : "Restart Home Assistant and add the integration from Settings → Devices & services."
+                }
+              </span>
+            </li>
+          </ol>
+          {cardTypes.length > 0 && (
+            <div class="qs-yaml">
+              <div class="code tile">
+                <pre><code>{yaml}</code></pre>
+                <button class="icon-btn copy" type="button" data-copy={yaml} aria-label="Copy YAML" title="Copy">
+                  <Icon name="mdiContentCopy" class="i-copy" />
+                  <Icon name="mdiCheck" class="i-done" />
+                </button>
+              </div>
+              {cardTypes.length > 1 && (
+                <div class="types">
+                  <span class="muted">{cardTypes.length} card types:</span>
+                  {cardTypes.map((t) => <span class="chip" style={accent}>{t}</span>)}
+                </div>
+              )}
+            </div>
+          )}
+          {aiPrompt && <p class="ai-hint muted"><Icon name="mdiRobotHappyOutline" /><span>Or <a href="#ask-ai">let an AI assistant</a> install and set it up with you.</span></p>}
+        </section>
+
         <section class="ha-card pad">
           <h2 class="section-title"><Icon name="mdiStarFourPointsOutline" /> Highlights</h2>
           <ul class="highlights">
@@ -271,58 +312,6 @@ const replacement = project.replacedBy ? projects.find((p) => p.slug === project
           )
         }
 
-        {
-          cardTypes.length > 0 && (
-            <section class="ha-card pad">
-              <h2 class="section-title"><Icon name="mdiCardsOutline" /> Cards</h2>
-              <div class="types">
-                {cardTypes.map((t) => (
-                  <span class="chip" style={accent}>{t}</span>
-                ))}
-              </div>
-              <div class="code tile">
-                <pre><code>{yaml}</code></pre>
-                <button class="icon-btn copy" type="button" data-copy={yaml} aria-label="Copy YAML" title="Copy">
-                  <Icon name="mdiContentCopy" class="i-copy" />
-                  <Icon name="mdiCheck" class="i-done" />
-                </button>
-              </div>
-            </section>
-          )
-        }
-
-        <section class="ha-card pad" id="install">
-          <h2 class="section-title"><Icon name="mdiDownloadOutline" /> Install</h2>
-          <ol class="steps">
-            <li>
-              <span class="num" style={accent}>1</span>
-              <span>
-                Open the repository in the Marketplace with the <b>Add to Marketplace</b> button above, or add
-                <code>{repoUrl(project).replace("https://", "")}</code> as a custom repository
-                (category <b>{marketplaceCat}</b>).
-              </span>
-            </li>
-            <li>
-              <span class="num" style={accent}>2</span>
-              <span>Download it from the Marketplace.</span>
-            </li>
-            <li>
-              <span class="num" style={accent}>3</span>
-              <span>
-                {
-                  isCard
-                    ? cardTypes.length
-                      ? "Reload the browser and add the card from the dashboard editor."
-                      : "Reload the browser, then set it up in the dashboard's raw configuration editor."
-                    : isTheme
-                      ? "Reload the browser, then pick the theme in your profile under Themes."
-                      : "Restart Home Assistant and add the integration from Settings → Devices & services."
-                }
-              </span>
-            </li>
-          </ol>
-          {aiPrompt && <p class="ai-hint muted"><Icon name="mdiRobotHappyOutline" /><span>Or <a href="#ask-ai">let an AI assistant</a> install and set it up with you.</span></p>}
-        </section>
       </div>
     </div>
 
@@ -436,32 +425,6 @@ const replacement = project.replacedBy ? projects.find((p) => p.slug === project
 </script>
 
 <style>
-  .archived-chip {
-    --c: #111; background: #f7d117; color: #111; font-weight: 700;
-    border: 2px solid #111; letter-spacing: .06em; text-transform: uppercase;
-  }
-  /* Crime scene tape across the main screenshot of an archived project */
-  .hero:has(.tapes) { overflow: hidden; }
-  .hero:has(.tapes) :global(img) { filter: grayscale(.85) brightness(.92); }
-  .tapes { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
-  .tape {
-    position: absolute; left: -20%; right: -20%; height: 44px;
-    display: flex; align-items: center; overflow: hidden; white-space: nowrap;
-    background: #f7d117; color: #111; box-shadow: 0 4px 14px rgba(0,0,0,.35);
-    border-top: 4px solid #111; border-bottom: 4px solid #111;
-    font: 800 18px/1 system-ui, sans-serif; letter-spacing: .16em;
-  }
-  .tape span { padding-left: 10px; }
-  .t1 { top: 30%; transform: rotate(-8deg); }
-  .t2 { top: 56%; transform: rotate(6deg); }
-  .archived-banner {
-    display: flex; gap: 12px; align-items: flex-start; margin: 0 0 4px; padding: 12px 14px; border-radius: 12px;
-    background: color-mix(in srgb, var(--warning-color) 12%, transparent);
-    border: 1px solid color-mix(in srgb, var(--warning-color) 45%, transparent);
-  }
-  .archived-banner svg { flex: none; width: 22px; height: 22px; color: var(--warning-color); }
-  .archived-banner p { margin: 0; font-size: 14px; }
-
   .page { display: flex; flex-direction: column; gap: 24px; padding-top: 20px; padding-bottom: 8px; }
 
   .back {
@@ -481,7 +444,6 @@ const replacement = project.replacedBy ? projects.find((p) => p.slug === project
   h1 { margin: 0; font-size: 22px; font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; overflow-wrap: anywhere; }
   .intro .sub { font-size: 13px; margin-top: 2px; }
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
-  .archived-banner { margin-top: 12px; }
   .lead { margin: 16px 0 6px; font-size: 18px; line-height: 1.45; max-width: 70ch; }
   .summary { margin: 0; max-width: 75ch; }
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 20px; }
@@ -612,7 +574,8 @@ const replacement = project.replacedBy ? projects.find((p) => p.slug === project
   .chip.rel:hover { background: color-mix(in srgb, var(--secondary-text-color) 22%, transparent); }
 
   /* Cards */
-  .types { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .types { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; font-size: 13px; }
+  .qs-yaml { margin-top: 14px; }
   .code { position: relative; display: flex; align-items: center; }
   .code pre { flex: 1; min-width: 0; margin: 0; padding: 12px 14px; overflow-x: auto; font-size: 13px; }
   .copy { margin-right: 4px; }

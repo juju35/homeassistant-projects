@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { load } from "js-yaml";
 import * as mdi from "@mdi/js";
 
-const { categories, contributors, projects } = load(
+const { categories, contributors, packs, projects } = load(
   readFileSync(new URL("../src/data/projects.yaml", import.meta.url), "utf8"),
 );
 const CUSTOM_ICONS = ["immichLogo", "matterLogo", "proxmoxLogo", "renaultLogo", "familyLinkLogo"]; // src/lib/projects.ts
@@ -42,8 +42,12 @@ test("references point to something that exists", () => {
   for (const p of projects) {
     assert.ok(cats.has(p.category), `${p.slug}: unknown category ${p.category}`);
     for (const w of p.worksWith ?? []) assert.ok(slugs.has(w.slug), `${p.slug}: worksWith ${w.slug}`);
-    if (p.replacedBy) assert.ok(slugs.has(p.replacedBy), `${p.slug}: replacedBy ${p.replacedBy}`);
+    assert.ok(!p.archived && !p.replacedBy, `${p.slug}: archived projects are removed from the site (see CLAUDE.md)`);
     for (const i of images(p)) assert.ok(i.src, `${p.slug}: an image without src`);
+  }
+  for (const k of packs ?? []) {
+    assert.ok(k.projects.length >= 2, `pack ${k.id}: fewer than two projects`);
+    for (const s of k.projects) assert.ok(slugs.has(s), `pack ${k.id}: unknown project ${s}`);
   }
   for (const c of contributors ?? []) {
     if (c.project) assert.ok(slugs.has(c.project), `${c.login}: project ${c.project}`);
@@ -53,6 +57,7 @@ test("references point to something that exists", () => {
 test("every icon exists in @mdi/js (or is a custom icon)", () => {
   const ok = (name) => CUSTOM_ICONS.includes(name) || name in mdi;
   for (const p of projects) assert.ok(ok(p.icon), `${p.slug}: icon ${p.icon}`);
+  for (const k of packs ?? []) assert.ok(ok(k.icon), `pack ${k.id}: icon ${k.icon}`);
   for (const c of categories) {
     for (const i of [c.icon, ...(c.scene ?? [])]) assert.ok(ok(i), `category ${c.id}: icon ${i}`);
   }

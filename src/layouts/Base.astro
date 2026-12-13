@@ -17,12 +17,18 @@ interface Props {
   image?: string;
   /** Keep the page out of search engines and give it no canonical URL (the 404 page, served at any missing path). */
   noindex?: boolean;
+  /** Structured data for search engines (schema.org), merged with the page's URL and share picture. */
+  jsonLd?: Record<string, unknown>;
 }
-const { title, description, image: imagePath = "og.png", noindex = false } = Astro.props;
+const { title, description, image: imagePath = "og.png", noindex = false, jsonLd } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const base = import.meta.env.BASE_URL;
 const pageTitle = title === "Home Assistant projects" ? title : `${title} · Home Assistant projects`;
 const image = new URL(`${base}${await versionedImage(imagePath)}`, Astro.site).href;
+// "<" escaped so a description can never close the script element
+const ld = jsonLd && !noindex
+  ? JSON.stringify({ "@context": "https://schema.org", url: canonical, image, ...jsonLd }).replace(/</g, "\\u003c")
+  : null;
 ---
 
 <!doctype html>
@@ -53,6 +59,7 @@ const image = new URL(`${base}${await versionedImage(imagePath)}`, Astro.site).h
     <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
     <link rel="sitemap" href={`${base}sitemap.xml`} type="application/xml" />
     <link rel="alternate" type="application/atom+xml" title="New versions" href={`${base}releases.xml`} />
+    {ld && <script type="application/ld+json" set:html={ld} />}
     <script is:inline>
       // Before first paint, so the page never flashes the wrong theme.
       try {
