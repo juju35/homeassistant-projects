@@ -3163,7 +3163,7 @@ projects:
   kind: integration
   withCard: true
   category: family
-  icon: mdiShieldAccount
+  icon: familyLinkLogo
   accent: '#9f6ff1'
   tagline: "Google Family Link in Home Assistant: screen time, locks, bonuses and location, with an animated card."
   summary: "Each supervised child and each of their devices: screen time of the day and of the week, the time left, bedtime and school time, the top apps, the battery and the location. Add or revoke a time bonus, lock or unlock, ring a device or send an emergency. The Google session renews itself, cached data rides out Google's hiccups, and a notification asks for a new sign-in only when it is really needed."
@@ -4907,7 +4907,7 @@ projects:
   kind: integration
   withCard: true
   category: servers
-  icon: mdiServer
+  icon: proxmoxLogo
   accent: '#4d596f'
   tagline: A Proxmox sidebar panel and cards for the nodes, virtual machines, containers, storage and backups of Proxmox VE.
   summary: 'An admin panel over the built-in Proxmox VE integration, with the Proxmox logo in the sidebar: your nodes with their rings and 24-hour curves, every virtual machine and LXC container with the action that fits, storage gauges and backups, and cards for your dashboards: a node card, a machine card and their mini cards. It reads the integration''s entities and presses its buttons, with nothing more to configure.'
@@ -5503,7 +5503,7 @@ projects:
   title: Renault Picture
   kind: integration
   category: car
-  icon: mdiCarInfo
+  icon: renaultLogo
   accent: '#4396f1'
   tagline: The official MyRenault picture of each vehicle, as a sensor.
   summary: 'Reads the picture URL already loaded by the core Renault integration and publishes it as a sensor: no credentials, no extra API call. Used by the Vehicle Card.'
