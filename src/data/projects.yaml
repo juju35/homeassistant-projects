@@ -5277,7 +5277,7 @@ projects:
   kind: card
   category: car
   icon: mdiEvStation
-  accent: '#00b16a'
+  accent: '#2f80ed'
   tagline: "An illustrated card for your EV charger: the wallbox, the cable and the car, with energy flowing while it charges."
   summary: "The charger drawn — wallbox, cable and car — with energy flowing along the cable while it charges, the session in three tiles, and the controls: pause or start, the current limit and the cable lock. Pick the charger and the card finds its entities by itself, whatever the integration."
   highlights:
@@ -8311,7 +8311,7 @@ projects:
   kind: card
   category: climate
   icon: mdiWaterBoiler
-  accent: '#e64a19'
+  accent: '#e8590c'
   tagline: The tank illustrated, the hot water above the cold, the showers left, with the modes, boost and away.
   summary: An illustrated card for any water_heater entity, for a plain cumulus switched by a smart plug or a relay, and for a cumulus driven by a PV router, read from its power meter. The tank shows its hot water above the cold, the showers left and the litres at 40 °C; power, energy and mode in three tiles; the modes, boost, away and the target temperature below. A mini card comes with it.
   highlights:
@@ -8619,7 +8619,7 @@ projects:
   kind: card
   category: car
   icon: mdiAirplane
-  accent: '#1565c0'
+  accent: '#2f80ed'
   tagline: An airport departures and arrivals board, under an animated airport where the plane takes off and lands.
   summary: Built on the FlightRadar24 integration, track an airport there and the card discovers its sensors by itself. The next flights with their time, city, flight number and status, under an animated illustration of the airport, the plane taking off on Departures and landing on Arrivals, by day or under the stars. A compact mini card comes with it.
   highlights:
@@ -8691,7 +8691,7 @@ projects:
   kind: card
   category: car
   icon: mdiTrain
-  accent: '#00838f'
+  accent: '#2f7de1'
   tagline: A station departures and arrivals board, under an animated station where a train waits and leaves.
   summary: Reads the sensors of thirteen rail integrations, detected automatically from the entity, DB Infoscreen, National Rail UK, Swiss Transport, GTFS2, Public Transport and more. The next trains with their time, type, destination, platform and status, under an illustration of a station where a train leaves on Departures and comes in on Arrivals, by day or by night. A compact mini card comes with it.
   highlights:
@@ -9989,7 +9989,7 @@ projects:
   kind: theme
   category: themes
   icon: mdiThemeLightDark
-  accent: '#78909c'
+  accent: '#0a84ff'
   tagline: An Apple-style Liquid Glass theme, frosted cards floating over a soft gray gradient, in light and dark.
   summary: 'A theme for Home Assistant with the Apple Liquid Glass look: frosted, translucent cards and side panel floating over a soft gray gradient, in light and dark modes. The glass is kept subtle so cards and panels stay fully legible, with high-contrast text, clear icons and borders that lift every card off the background.'
   highlights:
