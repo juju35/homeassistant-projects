@@ -164,6 +164,78 @@ contributors:
 - login: AymericLeFeyer
   contribution: "Today's lunch until lunchtime, lunch and dinner plates in the week, and the photos of imported Mealie recipes, with the patch"
   project: ha-meal-card
+- login: abdess47
+  contribution: Indevolt and Denky D4 sources, the entity behind every role, every string and panel declared by hand, then grouped by system with a cost per system
+  project: ha-energy-hub
+- login: Rafa-Ross
+  contribution: Strings and panels declared one by one, with the patch
+  project: ha-energy-hub
+- login: ziat007
+  contribution: An optional live export price entity
+  project: ha-energy-hub
+- login: damien51
+  contribution: Solar surplus charging drawn from the panels straight to the battery
+  project: ha-energy-hub
+- login: abdess47
+  contribution: TVOC concentration of the rooms, next to the VOC index
+  project: ha-airing-card
+- login: ziat007
+  contribution: OpenWrt (ubus) and Speedtest.net support, the Insights tab with the names of the DHCP leases, and the internet box device
+  project: ha-network-panel
+- login: Aiglenoir77
+  contribution: NextDNS support
+  project: ha-network-panel
+- login: Aiglenoir77
+  contribution: Arcane support
+  project: ha-homelab-panel
+- login: damien51
+  contribution: Posters never cut short by the image proxy, with the patch
+  project: ha-media-hub
+- login: damien51
+  contribution: The Copy buttons working over plain HTTP
+  project: ha-system-hub
+- login: Matssa56
+  contribution: System Monitor cards with the sensors of your choice
+  project: ha-system-hub
+- login: FredM67
+  contribution: A module turned on takes over the settings of the standalone integration
+  project: ha-system-hub
+- login: Ngouaillier
+  contribution: Notify entities, such as Telegram bots, offered as notification targets
+  project: ha-alarm-card
+- login: Ngouaillier
+  contribution: Notify entities, such as Telegram bots, offered in the notification options
+  project: ha-ent-educartable
+- login: AymericLeFeyer
+  contribution: The first Immich card and mini card, from his code
+  project: ha-immich-card
+- login: AymericLeFeyer
+  contribution: An option to hide the status and centred pills on the mini card
+  project: ha-room-card
+- login: ctournayre
+  contribution: Support of Home Connect Local (homeconnect_ws)
+  project: ha-smart-appliance-card
+- login: mtheli
+  contribution: Card icons aligned with their labels
+  project: ha-smart-appliance-card
+- login: ytorres
+  contribution: Discovery of the fibre Livebox (GPON / SFP), the Arcadyan model and the missed calls count
+  project: ha-internet-box-card
+- login: FredM67
+  contribution: Apparent power of each phase on three-phase meters
+  project: ha-zlinky-card
+- login: FredM67
+  contribution: Metered stages of the heat pump, from the source pump to the heating circulation
+  project: ha-climate-air-card
+- login: FredM67
+  contribution: Solar heating of a PV-routed tank shown as solar, not as peak rate
+  project: ha-water-heater-card
+- login: abdess47
+  contribution: Settings to hide the unavailable and disabled entities, and the visible Proxmox instances
+  project: ha-proxmox
+- login: Redstylt
+  contribution: A zone of room sensors only kept online, with the cause and the fix
+  project: ha-heating-card
 projects:
 - slug: ha-weather-card
   title: Weather Plus Card
