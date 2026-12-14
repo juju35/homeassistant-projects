@@ -3672,7 +3672,7 @@ projects:
   category: appliances
   icon: mdiRobotVacuum
   accent: '#ea0029'
-  tagline: Robot vacuum cards for Roborock, Xiaomi, Dreame, Ecovacs, Dyson, iRobot, SwitchBot, Narwal and Matter robots.
+  tagline: Robot vacuum cards for Roborock, Xiaomi, Dreame, Ecovacs, Dyson, iRobot, SwitchBot, Narwal, Matter and Valetudo robots.
   summary: A drawn device picture matching about 130 models, brand colours, battery, status, current room, cleaning settings and room cleaning, with animations while cleaning, returning or washing the mop.
   highlights:
   - About 130 models recognised, drawn picture per model
@@ -3692,8 +3692,9 @@ projects:
   - iRobot Roomba and Braava robots of the Roomba+ integration, drawn from their model
   - "Dreame: the wash map of the last job beside the live map, full screen on a click"
   - "Narwal robots drawn per model (Flow, Freo, JX) in front of their station, with Empty bin, Wash mop and Dry mop"
+  - "Robots that run Valetudo, over MQTT: their model, errors, rooms to clean and the valetudo-map-card map, fitted to the card and full screen on a click"
   homeassistant: 2024.8.0
-  keywords: "robot vacuum roborock xiaomi mijia dreame ecovacs dyson irobot roomba braava mop map 3d passes passages repeat switchbot k10 k11 k11+ pro k20 fusionplatform s1 s10 s20 s30 omnistation last map dernière carte x50 ultra station base auto-vidage self-wash matter iRobot Roomba Braava roomba_plus Roomba+ wash map narwal flow freo jx"
+  keywords: "robot vacuum roborock xiaomi mijia dreame ecovacs dyson irobot roomba braava mop map 3d passes passages repeat switchbot k10 k11 k11+ pro k20 fusionplatform s1 s10 s20 s30 omnistation last map dernière carte x50 ultra station base auto-vidage self-wash matter iRobot Roomba Braava roomba_plus Roomba+ wash map narwal flow freo jx valetudo mqtt valetudo-map-card mova viomi eureka"
   worksWith:
   - slug: ha-vacuum-map
     why: "Its live Roborock map, drawn in the map section"
@@ -3743,6 +3744,9 @@ projects:
     group: Card
   - src: card-narwal.png
     caption: "Narwal card"
+    group: Card
+  - src: card-valetudo.png
+    caption: "Valetudo card"
     group: Card
   - src: card-narrow.png
     dark: card-narrow-dark.png
