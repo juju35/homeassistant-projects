@@ -43,9 +43,9 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
   fixed **in the project's README**, not here.
 - `src/lib/projects.ts` — `CUSTOM_ICONS` for icons MDI lacks (e.g. `matterLogo`); check an MDI name exists
   in `node_modules/@mdi/js/mdi.js` before using it.
-- `src/data/code-stats.json` — line counts of the stats page (`/stats/`), written by `scripts/code-stats.mjs`
-  (git + cloc); `deploy.yml` recounts before each build and falls back to the committed snapshot. Refresh the
-  snapshot in the same PR when a project is added.
+- `src/data/code-stats.json` — line counts of the stats page (`/stats/`, linked from the top bar and the home page
+  category bar), written by `scripts/code-stats.mjs` (git + cloc); `deploy.yml` recounts before each build and falls
+  back to the committed snapshot. See « Keeping the stats current » below.
 - `astro.config.mjs` — `renamed`: add `"old-name": "new-name"` when a repo is renamed (old page redirects).
 
 ## Editorial rules (decided by the owner — keep them)
@@ -101,7 +101,25 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
    (`versionedImage` in `src/lib/og.ts`, used by `Base.astro`): never link a share picture without it. After a build,
    check the picture of every new or changed project (`dist/og/<slug>.png`: title, tagline, kind, hero) and that
    its page's `og:image` carries a new `?v=`.
-6. `npm test`, background build, PR titled like `feat: add X and this week's new features (#n)`.
+6. **Code statistics**: whenever a project is added, removed (archived) or renamed, rerun `node scripts/code-stats.mjs`
+   and commit the new `src/data/code-stats.json` in the same PR (see « Keeping the stats current »).
+7. `npm test`, background build, PR titled like `feat: add X and this week's new features (#n)`.
+
+## Keeping the stats current
+The stats page must always count **exactly the projects of the site**, and recently.
+- **Every deploy recounts**: the « Code statistics » step of `deploy.yml` overwrites the snapshot before the build. It
+  is `continue-on-error`, so a failure does not stop the deploy but silently publishes the **committed snapshot**:
+  when touching the site, check the date shown on `/stats/` (« counted on … », `generated` in the JSON). If it is
+  older than the last deploy, open the « Code statistics » step of the last `deploy.yml` run, fix the cause (cloc
+  install, a clone that fails, a renamed repo) and refresh the snapshot.
+- **Refresh the committed snapshot** (`node scripts/code-stats.mjs`, needs `cloc`: `npm i -g cloc` or apt) in the same
+  PR as any change to the list of projects — new project, archived project removed, repo renamed (new slug). The
+  unit test fails if the JSON counts a slug that is no longer in `projects.yaml` (archived or IPTV repos must never
+  be counted); a new project missing from the JSON passes but is absent from the page until the next deploy.
+- Also refresh it when changing what is counted (`category()` in `src/lib/code-stats.mjs`, the exclusions in
+  `scripts/code-stats.mjs`) and keep the page text (« Blank lines and comments are left out… ») and the
+  `code-stats.test.mjs` cases in line with those rules.
+- A refresh-only PR is `chore: refresh the code statistics`. Never edit the JSON by hand.
 
 ## Routine: "regenerate the presentation video"
 Everything is in `video/` (see `video/README.md` for the scene list and what to edit):
