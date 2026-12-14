@@ -43,6 +43,9 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
   fixed **in the project's README**, not here.
 - `src/lib/projects.ts` — `CUSTOM_ICONS` for icons MDI lacks (e.g. `matterLogo`); check an MDI name exists
   in `node_modules/@mdi/js/mdi.js` before using it.
+- `src/data/code-stats.json` — line counts of the stats page (`/stats/`), written by `scripts/code-stats.mjs`
+  (git + cloc); `deploy.yml` recounts before each build and falls back to the committed snapshot. Refresh the
+  snapshot in the same PR when a project is added.
 - `astro.config.mjs` — `renamed`: add `"old-name": "new-name"` when a repo is renamed (old page redirects).
 
 ## Editorial rules (decided by the owner — keep them)

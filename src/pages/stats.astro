@@ -1,0 +1,267 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import ProjectLogo from "../components/ProjectLogo.astro";
+import { projects, kindLabel, type Project } from "../lib/projects";
+import { CATEGORIES, ownCode, totals } from "../lib/code-stats.mjs";
+import stats from "../data/code-stats.json";
+
+const base = import.meta.env.BASE_URL;
+const bySlug = new Map(projects.map((p) => [p.slug, p]));
+const rows = stats.projects
+  .filter((r) => bySlug.has(r.slug))
+  .map((r) => ({ ...r, own: ownCode(r), p: bySlug.get(r.slug) as Project }));
+const t = totals(rows);
+const own = ownCode(t);
+const fmt = (n: number) => n.toLocaleString("en-US");
+const short = (n: number) => (n >= 1e6 ? `${(n / 1e6).toFixed(2)} M` : n >= 1e4 ? `${Math.round(n / 1e3)} k` : fmt(n));
+const pct = (n: number, of: number) => `${((100 * n) / of).toFixed(n / of < 0.1 ? 1 : 0)} %`;
+const date = new Date(stats.generated).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+
+const kpis = [
+  { icon: "mdiCodeBraces", label: "Lines of code", value: own, hint: "cards, panels and integrations" },
+  { icon: "mdiTestTube", label: "Lines of tests", value: t.tests, hint: `${(t.tests / own).toFixed(2)} per line of code` },
+  { icon: "mdiTranslate", label: "Lines of translations", value: t.i18n, hint: "every card and integration" },
+  { icon: "mdiFileDocumentMultipleOutline", label: "Files", value: t.files, hint: `${fmt(t.lines)} lines in all` },
+];
+
+// Own code by kind of project
+const kinds = [
+  { id: "card", label: "Lovelace cards", icon: "mdiViewDashboardVariant" },
+  { id: "integration", label: "Integrations", icon: "mdiPuzzle" },
+  { id: "theme", label: "Themes", icon: "mdiPalette" },
+].map((k) => {
+  const list = rows.filter((r) => r.p.kind === k.id);
+  const sum = list.reduce((s, r) => s + r.own, 0);
+  return { ...k, n: list.length, sum, avg: list.length ? Math.round(sum / list.length) : 0 };
+}).filter((k) => k.n);
+
+const sorted = [...rows].sort((a, b) => b.own - a.own);
+const top = sorted.slice(0, 10);
+const median = sorted[Math.floor(sorted.length / 2)].own;
+const langs = Object.entries(t.languages).sort((a, b) => b[1] - a[1]);
+---
+
+<Base title="Code statistics" description={`${short(own)} lines of code, ${short(t.tests)} of tests: the size of the ${rows.length} Home Assistant projects.`}>
+  <section class="wrap head">
+    <h1 class="section-title"><Icon name="mdiChartBar" />Code statistics</h1>
+    <p class="muted lead">The size of the {rows.length} projects, counted on {date}. Blank lines and comments are left out, and so are third-party and generated files.</p>
+  </section>
+
+  <div class="wrap">
+    <ul class="kpis">
+      {kpis.map((k) => (
+        <li class="ha-card kpi">
+          <span class="kpi-i"><Icon name={k.icon} /></span>
+          <span class="kpi-v">{short(k.value)}</span>
+          <span class="kpi-l">{k.label}</span>
+          <span class="muted kpi-h">{k.hint}</span>
+        </li>
+      ))}
+    </ul>
+
+    <section class="ha-card block">
+      <h2 class="block-title"><Icon name="mdiChartDonut" />Where the lines go</h2>
+      <div class="stack" role="img" aria-label={CATEGORIES.map((c) => `${c.label} ${pct(t[c.id], t.lines)}`).join(", ")}>
+        {CATEGORIES.map((c) => <span style={`--w:${(100 * t[c.id]) / t.lines}%;--c:${c.color}`} title={`${c.label}: ${fmt(t[c.id])}`}></span>)}
+      </div>
+      <ul class="legend">
+        {CATEGORIES.map((c) => (
+          <li style={`--c:${c.color}`}><i></i><span>{c.label}</span><b>{short(t[c.id])}</b><span class="muted">{pct(t[c.id], t.lines)}</span></li>
+        ))}
+      </ul>
+    </section>
+
+    <div class="two">
+      <section class="ha-card block">
+        <h2 class="block-title"><Icon name="mdiShape" />By kind</h2>
+        <ul class="kinds">
+          {kinds.map((k) => (
+            <li>
+              <span class="kind-i"><Icon name={k.icon} /></span>
+              <span class="kind-n"><b>{k.label}</b><span class="muted">{k.n} projects · {fmt(k.avg)} lines each on average</span></span>
+              <b class="kind-v">{short(k.sum)}</b>
+            </li>
+          ))}
+        </ul>
+        <p class="muted note">Half of the projects have fewer than {fmt(median)} lines of code.</p>
+      </section>
+
+      <section class="ha-card block">
+        <h2 class="block-title"><Icon name="mdiCodeTags" />Languages</h2>
+        <ul class="bars">
+          {langs.map(([l, n]) => (
+            <li style={`--w:${(100 * n) / langs[0][1]}%`}><span class="bar-l">{l}</span><span class="bar"><i></i></span><b>{short(n)}</b></li>
+          ))}
+        </ul>
+        <p class="muted note">Code of the cards, panels and integrations, tests and translations aside.</p>
+      </section>
+    </div>
+
+    <section class="ha-card block">
+      <h2 class="block-title"><Icon name="mdiTrophyOutline" />Largest projects</h2>
+      <ul class="bars top">
+        {top.map((r) => (
+          <li style={`--w:${(100 * r.own) / top[0].own}%;--c:${r.p.accent}`}>
+            <a class="bar-l" href={`${base}projects/${r.slug}/`}><ProjectLogo project={r.p} size="sm" />{r.p.title}</a>
+            <span class="bar"><i></i></span><b>{short(r.own)}</b>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="ha-card block" id="all">
+      <div class="all-head">
+        <h2 class="block-title"><Icon name="mdiTable" />Every project</h2>
+        <label class="search tile">
+          <Icon name="mdiMagnify" />
+          <input type="search" id="sq" placeholder="Search a project" autocomplete="off" aria-label="Search a project" />
+        </label>
+      </div>
+      <div class="scroll">
+        <table id="st">
+          <thead>
+            <tr>
+              <th data-k="name" scope="col"><button type="button">Project</button></th>
+              <th data-k="own" scope="col" class="num" aria-sort="descending"><button type="button">Code</button></th>
+              <th data-k="tests" scope="col" class="num"><button type="button">Tests</button></th>
+              <th data-k="i18n" scope="col" class="num"><button type="button">Translations</button></th>
+              <th data-k="docs" scope="col" class="num"><button type="button">Docs</button></th>
+              <th data-k="files" scope="col" class="num"><button type="button">Files</button></th>
+            </tr>
+          </thead>
+          <tbody>
+            {sorted.map((r) => (
+              <tr data-name={r.p.title.toLowerCase()} data-own={r.own} data-tests={r.tests} data-i18n={r.i18n} data-docs={r.docs} data-files={r.files} style={`--c:${r.p.accent}`}>
+                <th scope="row"><a href={`${base}projects/${r.slug}/`}><ProjectLogo project={r.p} size="sm" /><span>{r.p.title}<small class="muted">{kindLabel(r.p)}</small></span></a></th>
+                <td class="num">{fmt(r.own)}</td>
+                <td class="num">{fmt(r.tests)}</td>
+                <td class="num">{fmt(r.i18n)}</td>
+                <td class="num">{fmt(r.docs)}</td>
+                <td class="num">{fmt(r.files)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="muted empty" id="sempty" hidden>No project matches this search.</p>
+    </section>
+  </div>
+</Base>
+
+<script>
+  {
+    const table = document.getElementById("st") as HTMLTableElement;
+    const body = table.tBodies[0];
+    const rows = [...body.rows];
+    const q = document.getElementById("sq") as HTMLInputElement;
+    let key = "own";
+    let dir = -1;
+    const sort = () => {
+      const val = (r: HTMLTableRowElement) => (key === "name" ? r.dataset.name! : Number(r.dataset[key]));
+      rows.sort((a, b) => {
+        const x = val(a), y = val(b);
+        return (x < y ? -1 : x > y ? 1 : 0) * dir;
+      });
+      body.append(...rows);
+      for (const th of table.tHead!.rows[0].cells)
+        th.dataset.k === key ? th.setAttribute("aria-sort", dir > 0 ? "ascending" : "descending") : th.removeAttribute("aria-sort");
+    };
+    for (const th of table.tHead!.rows[0].cells)
+      th.querySelector("button")!.addEventListener("click", () => {
+        const k = th.dataset.k!;
+        dir = k === key ? -dir : k === "name" ? 1 : -1;
+        key = k;
+        sort();
+      });
+    q.addEventListener("input", () => {
+      const s = q.value.trim().toLowerCase();
+      for (const r of rows) r.hidden = !!s && !r.dataset.name!.includes(s);
+      document.getElementById("sempty")!.hidden = rows.some((r) => !r.hidden);
+    });
+  }
+</script>
+
+<style>
+  .head { padding-top: 24px; }
+  h1.section-title { font-size: 22px; margin: 0; }
+  h1.section-title :global(svg) { width: 22px; height: 22px; }
+  .lead { margin: 6px 0 0; font-size: 15px; }
+  .kpis { list-style: none; margin: 20px 0 12px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .kpi { padding: 16px; display: grid; grid-template-columns: 40px 1fr; column-gap: 12px; align-items: center; }
+  .kpi-i {
+    grid-row: span 3; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; align-self: start;
+    color: color-mix(in srgb, var(--primary-color), var(--ink) var(--ink-amt)); background: color-mix(in srgb, var(--primary-color) 14%, transparent);
+  }
+  .kpi-i :global(svg) { width: 22px; height: 22px; }
+  .kpi-v { white-space: nowrap; font-size: 26px; font-weight: 500; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .kpi-l { font-size: 14px; font-weight: 500; }
+  .kpi-h { font-size: 12px; }
+  .block { padding: 16px; margin-bottom: 12px; }
+  .block-title { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; font-size: 16px; font-weight: 500; }
+  .block-title :global(svg) { width: 20px; height: 20px; color: var(--secondary-text-color); }
+  .stack { display: flex; height: 18px; border-radius: 9px; overflow: hidden; gap: 2px; }
+  .stack span { width: var(--w); background: var(--c); min-width: 2px; }
+  .legend { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px 16px; font-size: 14px; }
+  .legend li { display: flex; align-items: center; gap: 8px; }
+  .legend i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); flex: none; }
+  .legend b { margin-left: auto; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .legend .muted { width: 44px; text-align: right; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; margin-bottom: 12px; }
+  .two .block { margin: 0; }
+  .kinds { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .kinds li { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 10px; background: var(--secondary-background-color); }
+  .kind-i { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--card-background-color); color: var(--secondary-text-color); }
+  .kind-i :global(svg) { width: 20px; height: 20px; }
+  .kind-n { display: flex; flex-direction: column; font-size: 14px; min-width: 0; }
+  .kind-n b { font-weight: 500; }
+  .kind-n .muted { font-size: 12px; }
+  .kind-v { margin-left: auto; white-space: nowrap; font-size: 18px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .note { margin: 12px 0 0; font-size: 13px; }
+  .bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .bars li { display: grid; grid-template-columns: 110px 1fr 56px; align-items: center; gap: 10px; font-size: 14px; }
+  .bars.top li { grid-template-columns: minmax(150px, 220px) 1fr 56px; }
+  .bars b { white-space: nowrap; text-align: right; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .bar { height: 10px; border-radius: 5px; background: var(--secondary-background-color); overflow: hidden; }
+  .bar i { display: block; height: 100%; width: var(--w); border-radius: 5px; background: var(--c, var(--primary-color)); }
+  .bar-l { display: flex; align-items: center; gap: 8px; min-width: 0; color: var(--primary-text-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar-l :global(.logo.sm), th :global(.logo.sm) { width: 24px; height: 24px; flex: none; }
+  .bar-l :global(.logo.sm svg), th :global(.logo.sm svg) { width: 14px; height: 14px; }
+  .all-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+  .all-head .block-title { margin: 0; }
+  .search {
+    flex: 0 1 280px; display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border-radius: 19px;
+    background: var(--card-background-color); border: 1px solid var(--divider-color); color: var(--secondary-text-color);
+  }
+  .search :global(svg) { width: 20px; height: 20px; flex: none; }
+  .search input { all: unset; flex: 1; min-width: 0; font-size: 14px; color: var(--primary-text-color); }
+  .search:focus-within { border-color: var(--focus-color); outline: 2px solid var(--focus-color); outline-offset: 1px; }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  thead th { text-align: left; border-bottom: 1px solid var(--divider-color); }
+  thead button {
+    all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; padding: 8px 6px;
+    font-size: 13px; font-weight: 500; color: var(--secondary-text-color);
+  }
+  thead button:focus-visible { outline: 2px solid var(--focus-color); border-radius: 6px; }
+  th[aria-sort] button { color: var(--primary-text-color); }
+  th[aria-sort="descending"] button::after { content: "↓"; }
+  th[aria-sort="ascending"] button::after { content: "↑"; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  thead th.num { text-align: right; }
+  tbody tr { border-bottom: 1px solid color-mix(in srgb, var(--divider-color) 60%, transparent); }
+  tbody th, tbody td { padding: 6px; }
+  tbody th { text-align: left; font-weight: 400; }
+  tbody th a { display: flex; align-items: center; gap: 10px; color: var(--primary-text-color); }
+  tbody th span { display: flex; flex-direction: column; }
+  tbody th small { font-size: 12px; }
+  .empty { padding: 24px 0; text-align: center; }
+  @media (max-width: 600px) {
+    .kpis { grid-template-columns: 1fr 1fr; }
+    .kpi { grid-template-columns: 1fr; }
+    .kpi-i { grid-row: auto; margin-bottom: 8px; }
+    .bars.top li { grid-template-columns: minmax(0, 1fr) 70px 48px; }
+    .search { flex: 1 1 100%; }
+    tbody td:nth-child(5), thead th:nth-child(5), tbody td:nth-child(6), thead th:nth-child(6) { display: none; }
+  }
+</style>

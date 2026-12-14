@@ -1,0 +1,2264 @@
+{
+ "generated": "2026-12-14",
+ "projects": [
+  {
+   "slug": "ha-weather-card",
+   "files": 105,
+   "lines": 14136,
+   "comments": 923,
+   "frontend": 3461,
+   "python": 39,
+   "shared": 897,
+   "i18n": 5480,
+   "tests": 3117,
+   "docs": 616,
+   "config": 526,
+   "languages": {
+    "JavaScript": 4358,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-uv-card",
+   "files": 83,
+   "lines": 4879,
+   "comments": 586,
+   "frontend": 1846,
+   "python": 39,
+   "shared": 0,
+   "i18n": 222,
+   "tests": 1712,
+   "docs": 487,
+   "config": 573,
+   "languages": {
+    "JavaScript": 1846,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-climate-air-card",
+   "files": 107,
+   "lines": 19542,
+   "comments": 1703,
+   "frontend": 4641,
+   "python": 39,
+   "shared": 2893,
+   "i18n": 6169,
+   "tests": 3995,
+   "docs": 1285,
+   "config": 520,
+   "languages": {
+    "JavaScript": 7534,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-smart-comfort",
+   "files": 246,
+   "lines": 52098,
+   "comments": 2631,
+   "frontend": 6838,
+   "python": 9246,
+   "shared": 0,
+   "i18n": 26160,
+   "tests": 6987,
+   "docs": 2040,
+   "config": 827,
+   "languages": {
+    "Python": 9246,
+    "JavaScript": 6470,
+    "CSS": 283,
+    "Astro": 85
+   }
+  },
+  {
+   "slug": "ha-heating-card",
+   "files": 85,
+   "lines": 12041,
+   "comments": 939,
+   "frontend": 4520,
+   "python": 39,
+   "shared": 0,
+   "i18n": 4050,
+   "tests": 2123,
+   "docs": 763,
+   "config": 546,
+   "languages": {
+    "JavaScript": 4520,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-room-card",
+   "files": 243,
+   "lines": 20495,
+   "comments": 1477,
+   "frontend": 5863,
+   "python": 39,
+   "shared": 1533,
+   "i18n": 6962,
+   "tests": 4154,
+   "docs": 1424,
+   "config": 520,
+   "languages": {
+    "JavaScript": 7396,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-scene-card",
+   "files": 75,
+   "lines": 5271,
+   "comments": 502,
+   "frontend": 2232,
+   "python": 39,
+   "shared": 0,
+   "i18n": 1190,
+   "tests": 833,
+   "docs": 443,
+   "config": 534,
+   "languages": {
+    "JavaScript": 2232,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-energy-card",
+   "files": 82,
+   "lines": 8115,
+   "comments": 734,
+   "frontend": 3379,
+   "python": 39,
+   "shared": 0,
+   "i18n": 2048,
+   "tests": 1516,
+   "docs": 623,
+   "config": 510,
+   "languages": {
+    "JavaScript": 3379,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-energy-hub",
+   "files": 178,
+   "lines": 27238,
+   "comments": 1338,
+   "frontend": 3517,
+   "python": 5418,
+   "shared": 0,
+   "i18n": 12471,
+   "tests": 3297,
+   "docs": 1215,
+   "config": 1320,
+   "languages": {
+    "JavaScript": 3149,
+    "Python": 5418,
+    "CSS": 283,
+    "Astro": 85
+   }
+  },
+  {
+   "slug": "ha-zlinky-card",
+   "files": 71,
+   "lines": 8622,
+   "comments": 708,
+   "frontend": 2471,
+   "python": 39,
+   "shared": 0,
+   "i18n": 2840,
+   "tests": 2137,
+   "docs": 619,
+   "config": 516,
+   "languages": {
+    "JavaScript": 2471,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-hilo-card",
+   "files": 68,
+   "lines": 5034,
+   "comments": 350,
+   "frontend": 1568,
+   "python": 39,
+   "shared": 0,
+   "i18n": 1916,
+   "tests": 660,
+   "docs": 335,
+   "config": 516,
+   "languages": {
+    "JavaScript": 1568,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-cover-card",
+   "files": 79,
+   "lines": 8982,
+   "comments": 734,
+   "frontend": 3153,
+   "python": 39,
+   "shared": 0,
+   "i18n": 2862,
+   "tests": 1688,
+   "docs": 714,
+   "config": 526,
+   "languages": {
+    "JavaScript": 3153,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-utility-meter-card",
+   "files": 74,
+   "lines": 5665,
+   "comments": 536,
+   "frontend": 2614,
+   "python": 39,
+   "shared": 0,
+   "i18n": 599,
+   "tests": 1363,
+   "docs": 524,
+   "config": 526,
+   "languages": {
+    "JavaScript": 2614,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-tempo-card",
+   "files": 74,
+   "lines": 5452,
+   "comments": 469,
+   "frontend": 2228,
+   "python": 39,
+   "shared": 0,
+   "i18n": 1190,
+   "tests": 1012,
+   "docs": 456,
+   "config": 527,
+   "languages": {
+    "JavaScript": 2228,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-ecowatt-card",
+   "files": 75,
+   "lines": 5515,
+   "comments": 462,
+   "frontend": 2281,
+   "python": 39,
+   "shared": 0,
+   "i18n": 1410,
+   "tests": 858,
+   "docs": 399,
+   "config": 528,
+   "languages": {
+    "JavaScript": 2281,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-plant-card",
+   "files": 74,
+   "lines": 6741,
+   "comments": 426,
+   "frontend": 3041,
+   "python": 39,
+   "shared": 0,
+   "i18n": 1696,
+   "tests": 922,
+   "docs": 510,
+   "config": 533,
+   "languages": {
+    "JavaScript": 3041,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-pool-card",
+   "files": 77,
+   "lines": 9013,
+   "comments": 625,
+   "frontend": 3323,
+   "python": 39,
+   "shared": 0,
+   "i18n": 3302,
+   "tests": 1190,
+   "docs": 633,
+   "config": 526,
+   "languages": {
+    "JavaScript": 3323,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-vivarium-card",
+   "files": 76,
+   "lines": 10219,
+   "comments": 564,
+   "frontend": 3766,
+   "python": 39,
+   "shared": 0,
+   "i18n": 4292,
+   "tests": 887,
+   "docs": 723,
+   "config": 512,
+   "languages": {
+    "JavaScript": 3766,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-garden-card",
+   "files": 76,
+   "lines": 6767,
+   "comments": 562,
+   "frontend": 2721,
+   "python": 39,
+   "shared": 0,
+   "i18n": 1784,
+   "tests": 1159,
+   "docs": 538,
+   "config": 526,
+   "languages": {
+    "JavaScript": 2721,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-waste-card",
+   "files": 75,
+   "lines": 5304,
+   "comments": 498,
+   "frontend": 2124,
+   "python": 39,
+   "shared": 0,
+   "i18n": 1190,
+   "tests": 1014,
+   "docs": 411,
+   "config": 526,
+   "languages": {
+    "JavaScript": 2124,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-presence-card",
+   "files": 78,
+   "lines": 6527,
+   "comments": 651,
+   "frontend": 2096,
+   "python": 39,
+   "shared": 0,
+   "i18n": 1256,
+   "tests": 2077,
+   "docs": 544,
+   "config": 515,
+   "languages": {
+    "JavaScript": 2096,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-tracker-card",
+   "files": 76,
+   "lines": 5590,
+   "comments": 492,
+   "frontend": 2361,
+   "python": 39,
+   "shared": 0,
+   "i18n": 1322,
+   "tests": 904,
+   "docs": 438,
+   "config": 526,
+   "languages": {
+    "JavaScript": 2361,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-findmy",
+   "files": 83,
+   "lines": 11022,
+   "comments": 358,
+   "frontend": 21,
+   "python": 2267,
+   "shared": 0,
+   "i18n": 6338,
+   "tests": 1406,
+   "docs": 335,
+   "config": 655,
+   "languages": {
+    "Python": 2267,
+    "JavaScript": 21
+   }
+  },
+  {
+   "slug": "ha-alarm-card",
+   "files": 144,
+   "lines": 18892,
+   "comments": 1008,
+   "frontend": 5239,
+   "python": 394,
+   "shared": 0,
+   "i18n": 8826,
+   "tests": 3086,
+   "docs": 682,
+   "config": 665,
+   "languages": {
+    "JavaScript": 5239,
+    "Python": 394
+   }
+  },
+  {
+   "slug": "ha-smartlock-card",
+   "files": 80,
+   "lines": 8093,
+   "comments": 745,
+   "frontend": 2543,
+   "python": 39,
+   "shared": 0,
+   "i18n": 1982,
+   "tests": 2195,
+   "docs": 626,
+   "config": 708,
+   "languages": {
+    "JavaScript": 2543,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-opening-card",
+   "files": 79,
+   "lines": 6907,
+   "comments": 434,
+   "frontend": 2276,
+   "python": 39,
+   "shared": 0,
+   "i18n": 2796,
+   "tests": 831,
+   "docs": 432,
+   "config": 533,
+   "languages": {
+    "JavaScript": 2276,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-camera",
+   "files": 147,
+   "lines": 18969,
+   "comments": 1298,
+   "frontend": 6342,
+   "python": 563,
+   "shared": 0,
+   "i18n": 6076,
+   "tests": 4461,
+   "docs": 880,
+   "config": 647,
+   "languages": {
+    "JavaScript": 6342,
+    "Python": 563
+   }
+  },
+  {
+   "slug": "ha-baby-monitor-card",
+   "files": 77,
+   "lines": 8300,
+   "comments": 640,
+   "frontend": 2329,
+   "python": 39,
+   "shared": 814,
+   "i18n": 2864,
+   "tests": 1328,
+   "docs": 392,
+   "config": 534,
+   "languages": {
+    "JavaScript": 3143,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-tapo",
+   "files": 85,
+   "lines": 9951,
+   "comments": 344,
+   "frontend": 21,
+   "python": 2590,
+   "shared": 0,
+   "i18n": 3839,
+   "tests": 2325,
+   "docs": 376,
+   "config": 800,
+   "languages": {
+    "Python": 2590,
+    "JavaScript": 21
+   }
+  },
+  {
+   "slug": "ha-family-link",
+   "files": 130,
+   "lines": 23244,
+   "comments": 706,
+   "frontend": 2155,
+   "python": 3670,
+   "shared": 0,
+   "i18n": 13964,
+   "tests": 1784,
+   "docs": 588,
+   "config": 1083,
+   "languages": {
+    "JavaScript": 2155,
+    "Python": 3670
+   }
+  },
+  {
+   "slug": "ha-doorbell-card",
+   "files": 75,
+   "lines": 6993,
+   "comments": 602,
+   "frontend": 2835,
+   "python": 39,
+   "shared": 0,
+   "i18n": 2071,
+   "tests": 1028,
+   "docs": 494,
+   "config": 526,
+   "languages": {
+    "JavaScript": 2835,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-smart-appliance-card",
+   "files": 88,
+   "lines": 11919,
+   "comments": 964,
+   "frontend": 3972,
+   "python": 39,
+   "shared": 0,
+   "i18n": 3368,
+   "tests": 3130,
+   "docs": 895,
+   "config": 515,
+   "languages": {
+    "JavaScript": 3972,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-vacuum-card",
+   "files": 100,
+   "lines": 13760,
+   "comments": 1187,
+   "frontend": 4531,
+   "python": 39,
+   "shared": 0,
+   "i18n": 3852,
+   "tests": 3594,
+   "docs": 1228,
+   "config": 516,
+   "languages": {
+    "JavaScript": 4531,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-vacuum-map",
+   "files": 108,
+   "lines": 6880,
+   "comments": 595,
+   "frontend": 2090,
+   "python": 1690,
+   "shared": 0,
+   "i18n": 662,
+   "tests": 1432,
+   "docs": 427,
+   "config": 579,
+   "languages": {
+    "JavaScript": 2056,
+    "Python": 1690,
+    "HTML": 34
+   }
+  },
+  {
+   "slug": "ha-mower-card",
+   "files": 81,
+   "lines": 7232,
+   "comments": 689,
+   "frontend": 3003,
+   "python": 39,
+   "shared": 0,
+   "i18n": 2070,
+   "tests": 1089,
+   "docs": 491,
+   "config": 540,
+   "languages": {
+    "JavaScript": 3003,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-printer-scanner-card",
+   "files": 87,
+   "lines": 10069,
+   "comments": 701,
+   "frontend": 2891,
+   "python": 39,
+   "shared": 0,
+   "i18n": 3676,
+   "tests": 2170,
+   "docs": 783,
+   "config": 510,
+   "languages": {
+    "JavaScript": 2891,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-hp",
+   "files": 84,
+   "lines": 8857,
+   "comments": 399,
+   "frontend": 21,
+   "python": 2018,
+   "shared": 0,
+   "i18n": 4388,
+   "tests": 1313,
+   "docs": 418,
+   "config": 699,
+   "languages": {
+    "Python": 2018,
+    "JavaScript": 21
+   }
+  },
+  {
+   "slug": "ha-3d-printer-card",
+   "files": 80,
+   "lines": 10038,
+   "comments": 778,
+   "frontend": 4130,
+   "python": 39,
+   "shared": 0,
+   "i18n": 3148,
+   "tests": 1586,
+   "docs": 608,
+   "config": 527,
+   "languages": {
+    "JavaScript": 4130,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-filament-card",
+   "files": 74,
+   "lines": 5650,
+   "comments": 436,
+   "frontend": 2089,
+   "python": 39,
+   "shared": 0,
+   "i18n": 1740,
+   "tests": 886,
+   "docs": 370,
+   "config": 526,
+   "languages": {
+    "JavaScript": 2089,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-pet-card",
+   "files": 77,
+   "lines": 7685,
+   "comments": 598,
+   "frontend": 3048,
+   "python": 39,
+   "shared": 0,
+   "i18n": 2246,
+   "tests": 1242,
+   "docs": 563,
+   "config": 547,
+   "languages": {
+    "JavaScript": 3048,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-internet-box-card",
+   "files": 131,
+   "lines": 10896,
+   "comments": 1100,
+   "frontend": 3686,
+   "python": 39,
+   "shared": 0,
+   "i18n": 2053,
+   "tests": 3474,
+   "docs": 925,
+   "config": 719,
+   "languages": {
+    "JavaScript": 3686,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-speedtest-card",
+   "files": 77,
+   "lines": 5589,
+   "comments": 474,
+   "frontend": 2287,
+   "python": 39,
+   "shared": 0,
+   "i18n": 1476,
+   "tests": 831,
+   "docs": 429,
+   "config": 527,
+   "languages": {
+    "JavaScript": 2287,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-router-card",
+   "files": 96,
+   "lines": 7760,
+   "comments": 669,
+   "frontend": 2918,
+   "python": 39,
+   "shared": 0,
+   "i18n": 2326,
+   "tests": 1419,
+   "docs": 503,
+   "config": 555,
+   "languages": {
+    "JavaScript": 2918,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-nas-card",
+   "files": 85,
+   "lines": 10155,
+   "comments": 898,
+   "frontend": 3435,
+   "python": 39,
+   "shared": 0,
+   "i18n": 2114,
+   "tests": 3220,
+   "docs": 822,
+   "config": 525,
+   "languages": {
+    "JavaScript": 3435,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-switch-card",
+   "files": 68,
+   "lines": 6756,
+   "comments": 656,
+   "frontend": 2251,
+   "python": 39,
+   "shared": 0,
+   "i18n": 1564,
+   "tests": 1836,
+   "docs": 540,
+   "config": 526,
+   "languages": {
+    "JavaScript": 2251,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-docker-card",
+   "files": 89,
+   "lines": 8642,
+   "comments": 742,
+   "frontend": 2738,
+   "python": 39,
+   "shared": 0,
+   "i18n": 1898,
+   "tests": 2719,
+   "docs": 702,
+   "config": 546,
+   "languages": {
+    "JavaScript": 2738,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-dns-filter-card",
+   "files": 81,
+   "lines": 5600,
+   "comments": 500,
+   "frontend": 2162,
+   "python": 39,
+   "shared": 0,
+   "i18n": 1542,
+   "tests": 911,
+   "docs": 430,
+   "config": 516,
+   "languages": {
+    "JavaScript": 2162,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-reverse-proxy",
+   "files": 120,
+   "lines": 14872,
+   "comments": 1027,
+   "frontend": 1874,
+   "python": 2444,
+   "shared": 0,
+   "i18n": 5656,
+   "tests": 3307,
+   "docs": 853,
+   "config": 738,
+   "languages": {
+    "JavaScript": 1874,
+    "Python": 2444
+   }
+  },
+  {
+   "slug": "ha-proxmox",
+   "files": 115,
+   "lines": 10972,
+   "comments": 788,
+   "frontend": 3768,
+   "python": 880,
+   "shared": 0,
+   "i18n": 3436,
+   "tests": 1773,
+   "docs": 501,
+   "config": 614,
+   "languages": {
+    "JavaScript": 3768,
+    "Python": 880
+   }
+  },
+  {
+   "slug": "ha-ups-card",
+   "files": 78,
+   "lines": 6749,
+   "comments": 510,
+   "frontend": 2453,
+   "python": 39,
+   "shared": 0,
+   "i18n": 2224,
+   "tests": 1043,
+   "docs": 463,
+   "config": 527,
+   "languages": {
+    "JavaScript": 2453,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-uptime-card",
+   "files": 84,
+   "lines": 6904,
+   "comments": 570,
+   "frontend": 2522,
+   "python": 39,
+   "shared": 0,
+   "i18n": 1829,
+   "tests": 1506,
+   "docs": 480,
+   "config": 528,
+   "languages": {
+    "JavaScript": 2522,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-certificate-card",
+   "files": 80,
+   "lines": 4922,
+   "comments": 487,
+   "frontend": 1887,
+   "python": 39,
+   "shared": 0,
+   "i18n": 1146,
+   "tests": 870,
+   "docs": 416,
+   "config": 564,
+   "languages": {
+    "JavaScript": 1887,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-seedbox-card",
+   "files": 80,
+   "lines": 6163,
+   "comments": 513,
+   "frontend": 2384,
+   "python": 39,
+   "shared": 0,
+   "i18n": 1608,
+   "tests": 1154,
+   "docs": 430,
+   "config": 548,
+   "languages": {
+    "JavaScript": 2384,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-ev-charger-card",
+   "files": 93,
+   "lines": 7488,
+   "comments": 653,
+   "frontend": 1963,
+   "python": 39,
+   "shared": 925,
+   "i18n": 2116,
+   "tests": 1398,
+   "docs": 481,
+   "config": 566,
+   "languages": {
+    "JavaScript": 2888,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-vehicle-card",
+   "files": 107,
+   "lines": 12623,
+   "comments": 1333,
+   "frontend": 3663,
+   "python": 39,
+   "shared": 0,
+   "i18n": 4492,
+   "tests": 2791,
+   "docs": 1080,
+   "config": 558,
+   "languages": {
+    "JavaScript": 3663,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-renault-picture",
+   "files": 62,
+   "lines": 2312,
+   "comments": 197,
+   "frontend": 21,
+   "python": 366,
+   "shared": 0,
+   "i18n": 638,
+   "tests": 499,
+   "docs": 346,
+   "config": 442,
+   "languages": {
+    "Python": 366,
+    "JavaScript": 21
+   }
+  },
+  {
+   "slug": "ha-orange-internet-on-the-move",
+   "files": 65,
+   "lines": 3555,
+   "comments": 167,
+   "frontend": 21,
+   "python": 565,
+   "shared": 0,
+   "i18n": 1679,
+   "tests": 552,
+   "docs": 279,
+   "config": 459,
+   "languages": {
+    "Python": 565,
+    "JavaScript": 21
+   }
+  },
+  {
+   "slug": "ha-vehicle-consumption",
+   "files": 148,
+   "lines": 25850,
+   "comments": 1512,
+   "frontend": 2070,
+   "python": 3445,
+   "shared": 0,
+   "i18n": 13070,
+   "tests": 5708,
+   "docs": 746,
+   "config": 811,
+   "languages": {
+    "Python": 3445,
+    "JavaScript": 2070
+   }
+  },
+  {
+   "slug": "ha-carburants-france",
+   "files": 116,
+   "lines": 15439,
+   "comments": 1171,
+   "frontend": 3141,
+   "python": 2603,
+   "shared": 0,
+   "i18n": 4946,
+   "tests": 3182,
+   "docs": 935,
+   "config": 632,
+   "languages": {
+    "JavaScript": 3141,
+    "Python": 2603
+   }
+  },
+  {
+   "slug": "ha-calendar-card",
+   "files": 77,
+   "lines": 9347,
+   "comments": 727,
+   "frontend": 3486,
+   "python": 39,
+   "shared": 0,
+   "i18n": 2444,
+   "tests": 2274,
+   "docs": 606,
+   "config": 498,
+   "languages": {
+    "JavaScript": 3486,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-todo-card",
+   "files": 84,
+   "lines": 7221,
+   "comments": 592,
+   "frontend": 3281,
+   "python": 39,
+   "shared": 0,
+   "i18n": 1718,
+   "tests": 1154,
+   "docs": 503,
+   "config": 526,
+   "languages": {
+    "JavaScript": 3281,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-timer-card",
+   "files": 78,
+   "lines": 5818,
+   "comments": 508,
+   "frontend": 2462,
+   "python": 39,
+   "shared": 0,
+   "i18n": 1410,
+   "tests": 936,
+   "docs": 437,
+   "config": 534,
+   "languages": {
+    "JavaScript": 2462,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-parcel",
+   "files": 116,
+   "lines": 11044,
+   "comments": 843,
+   "frontend": 2010,
+   "python": 1164,
+   "shared": 0,
+   "i18n": 3752,
+   "tests": 2712,
+   "docs": 732,
+   "config": 674,
+   "languages": {
+    "JavaScript": 2010,
+    "Python": 1164
+   }
+  },
+  {
+   "slug": "ha-wifi-card",
+   "files": 68,
+   "lines": 5664,
+   "comments": 488,
+   "frontend": 1753,
+   "python": 39,
+   "shared": 0,
+   "i18n": 1256,
+   "tests": 1552,
+   "docs": 559,
+   "config": 505,
+   "languages": {
+    "JavaScript": 1753,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-wero-card",
+   "files": 69,
+   "lines": 4930,
+   "comments": 459,
+   "frontend": 1524,
+   "python": 39,
+   "shared": 0,
+   "i18n": 882,
+   "tests": 1435,
+   "docs": 534,
+   "config": 516,
+   "languages": {
+    "JavaScript": 1524,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-media-card",
+   "files": 75,
+   "lines": 6821,
+   "comments": 683,
+   "frontend": 3396,
+   "python": 39,
+   "shared": 0,
+   "i18n": 464,
+   "tests": 1691,
+   "docs": 683,
+   "config": 548,
+   "languages": {
+    "JavaScript": 3396,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-public-transport",
+   "files": 141,
+   "lines": 18033,
+   "comments": 968,
+   "frontend": 1989,
+   "python": 3923,
+   "shared": 0,
+   "i18n": 5648,
+   "tests": 3093,
+   "docs": 924,
+   "config": 2456,
+   "languages": {
+    "JavaScript": 1989,
+    "Python": 3923
+   }
+  },
+  {
+   "slug": "ha-saint-of-the-day",
+   "files": 109,
+   "lines": 5773,
+   "comments": 548,
+   "frontend": 1257,
+   "python": 458,
+   "shared": 0,
+   "i18n": 1586,
+   "tests": 1054,
+   "docs": 414,
+   "config": 1004,
+   "languages": {
+    "JavaScript": 1257,
+    "Python": 458
+   }
+  },
+  {
+   "slug": "ha-pronote-card",
+   "files": 87,
+   "lines": 8053,
+   "comments": 553,
+   "frontend": 3552,
+   "python": 39,
+   "shared": 0,
+   "i18n": 2247,
+   "tests": 1177,
+   "docs": 502,
+   "config": 536,
+   "languages": {
+    "JavaScript": 3552,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-ent-skolengo",
+   "files": 87,
+   "lines": 7832,
+   "comments": 570,
+   "frontend": 3583,
+   "python": 39,
+   "shared": 0,
+   "i18n": 2049,
+   "tests": 1178,
+   "docs": 447,
+   "config": 536,
+   "languages": {
+    "JavaScript": 3583,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-stock-card",
+   "files": 79,
+   "lines": 5647,
+   "comments": 480,
+   "frontend": 2173,
+   "python": 39,
+   "shared": 0,
+   "i18n": 1424,
+   "tests": 1012,
+   "docs": 451,
+   "config": 548,
+   "languages": {
+    "JavaScript": 2173,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-github",
+   "files": 176,
+   "lines": 15066,
+   "comments": 1505,
+   "frontend": 4728,
+   "python": 2527,
+   "shared": 0,
+   "i18n": 2666,
+   "tests": 3674,
+   "docs": 802,
+   "config": 669,
+   "languages": {
+    "JavaScript": 4728,
+    "Python": 2527
+   }
+  },
+  {
+   "slug": "ha-system-hub",
+   "files": 529,
+   "lines": 130131,
+   "comments": 6684,
+   "frontend": 19935,
+   "python": 16255,
+   "shared": 0,
+   "i18n": 67122,
+   "tests": 22021,
+   "docs": 1898,
+   "config": 2900,
+   "languages": {
+    "JavaScript": 19567,
+    "Python": 16255,
+    "CSS": 283,
+    "Astro": 85
+   }
+  },
+  {
+   "slug": "ha-backup-card",
+   "files": 77,
+   "lines": 5523,
+   "comments": 509,
+   "frontend": 2305,
+   "python": 39,
+   "shared": 0,
+   "i18n": 1190,
+   "tests": 1036,
+   "docs": 426,
+   "config": 527,
+   "languages": {
+    "JavaScript": 2305,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-school-canteen",
+   "files": 77,
+   "lines": 8552,
+   "comments": 319,
+   "frontend": 536,
+   "python": 1507,
+   "shared": 0,
+   "i18n": 3608,
+   "tests": 1939,
+   "docs": 375,
+   "config": 587,
+   "languages": {
+    "JavaScript": 536,
+    "Python": 1507
+   }
+  },
+  {
+   "slug": "ha-family-day-card",
+   "files": 82,
+   "lines": 6418,
+   "comments": 549,
+   "frontend": 2466,
+   "python": 39,
+   "shared": 0,
+   "i18n": 1498,
+   "tests": 972,
+   "docs": 466,
+   "config": 977,
+   "languages": {
+    "JavaScript": 2466,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-remote-card",
+   "files": 71,
+   "lines": 5653,
+   "comments": 447,
+   "frontend": 2217,
+   "python": 39,
+   "shared": 0,
+   "i18n": 1520,
+   "tests": 915,
+   "docs": 435,
+   "config": 527,
+   "languages": {
+    "JavaScript": 2217,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-sky-card",
+   "files": 83,
+   "lines": 6020,
+   "comments": 499,
+   "frontend": 2578,
+   "python": 39,
+   "shared": 0,
+   "i18n": 1652,
+   "tests": 806,
+   "docs": 415,
+   "config": 530,
+   "languages": {
+    "JavaScript": 2578,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-device-card",
+   "files": 77,
+   "lines": 7008,
+   "comments": 472,
+   "frontend": 2272,
+   "python": 39,
+   "shared": 0,
+   "i18n": 2796,
+   "tests": 936,
+   "docs": 438,
+   "config": 527,
+   "languages": {
+    "JavaScript": 2272,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-maintenance",
+   "files": 153,
+   "lines": 9386,
+   "comments": 643,
+   "frontend": 2452,
+   "python": 1576,
+   "shared": 0,
+   "i18n": 3216,
+   "tests": 654,
+   "docs": 705,
+   "config": 783,
+   "languages": {
+    "Python": 1576,
+    "JavaScript": 2084,
+    "CSS": 283,
+    "Astro": 85
+   }
+  },
+  {
+   "slug": "ha-assist-card",
+   "files": 74,
+   "lines": 5475,
+   "comments": 466,
+   "frontend": 2318,
+   "python": 39,
+   "shared": 0,
+   "i18n": 1300,
+   "tests": 892,
+   "docs": 398,
+   "config": 528,
+   "languages": {
+    "JavaScript": 2318,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-rain-card",
+   "files": 79,
+   "lines": 4950,
+   "comments": 474,
+   "frontend": 1769,
+   "python": 39,
+   "shared": 0,
+   "i18n": 1366,
+   "tests": 843,
+   "docs": 405,
+   "config": 528,
+   "languages": {
+    "JavaScript": 1769,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-safety-card",
+   "files": 96,
+   "lines": 7493,
+   "comments": 711,
+   "frontend": 1379,
+   "python": 39,
+   "shared": 1591,
+   "i18n": 2294,
+   "tests": 1157,
+   "docs": 446,
+   "config": 587,
+   "languages": {
+    "JavaScript": 2970,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-water-heater-card",
+   "files": 96,
+   "lines": 8218,
+   "comments": 660,
+   "frontend": 1945,
+   "python": 39,
+   "shared": 1004,
+   "i18n": 2706,
+   "tests": 1220,
+   "docs": 442,
+   "config": 862,
+   "languages": {
+    "JavaScript": 2949,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-ent-one",
+   "files": 118,
+   "lines": 15408,
+   "comments": 812,
+   "frontend": 3321,
+   "python": 2368,
+   "shared": 0,
+   "i18n": 6951,
+   "tests": 1521,
+   "docs": 571,
+   "config": 676,
+   "languages": {
+    "JavaScript": 3321,
+    "Python": 2368
+   }
+  },
+  {
+   "slug": "ha-ent-educartable",
+   "files": 115,
+   "lines": 24036,
+   "comments": 964,
+   "frontend": 3644,
+   "python": 3458,
+   "shared": 0,
+   "i18n": 13578,
+   "tests": 1858,
+   "docs": 534,
+   "config": 964,
+   "languages": {
+    "JavaScript": 3644,
+    "Python": 3458
+   }
+  },
+  {
+   "slug": "ha-flight-board-card",
+   "files": 80,
+   "lines": 5583,
+   "comments": 476,
+   "frontend": 1951,
+   "python": 39,
+   "shared": 0,
+   "i18n": 1514,
+   "tests": 971,
+   "docs": 424,
+   "config": 684,
+   "languages": {
+    "JavaScript": 1951,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-train-board-card",
+   "files": 94,
+   "lines": 7423,
+   "comments": 630,
+   "frontend": 2665,
+   "python": 39,
+   "shared": 0,
+   "i18n": 1584,
+   "tests": 1931,
+   "docs": 579,
+   "config": 625,
+   "languages": {
+    "JavaScript": 2665,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-light-card",
+   "files": 84,
+   "lines": 6699,
+   "comments": 564,
+   "frontend": 1753,
+   "python": 39,
+   "shared": 931,
+   "i18n": 2074,
+   "tests": 951,
+   "docs": 417,
+   "config": 534,
+   "languages": {
+    "JavaScript": 2684,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-house-rules",
+   "files": 186,
+   "lines": 23433,
+   "comments": 1725,
+   "frontend": 3167,
+   "python": 6317,
+   "shared": 0,
+   "i18n": 8214,
+   "tests": 3231,
+   "docs": 1698,
+   "config": 806,
+   "languages": {
+    "JavaScript": 2799,
+    "Python": 6317,
+    "CSS": 283,
+    "Astro": 85
+   }
+  },
+  {
+   "slug": "ha-notify-hub",
+   "files": 165,
+   "lines": 15963,
+   "comments": 1063,
+   "frontend": 3069,
+   "python": 3675,
+   "shared": 0,
+   "i18n": 5746,
+   "tests": 1561,
+   "docs": 1080,
+   "config": 832,
+   "languages": {
+    "JavaScript": 2701,
+    "Python": 3675,
+    "CSS": 283,
+    "Astro": 85
+   }
+  },
+  {
+   "slug": "ha-scheduler-card",
+   "files": 89,
+   "lines": 11554,
+   "comments": 845,
+   "frontend": 4154,
+   "python": 39,
+   "shared": 0,
+   "i18n": 3818,
+   "tests": 2399,
+   "docs": 610,
+   "config": 534,
+   "languages": {
+    "JavaScript": 4154,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-power-device-card",
+   "files": 82,
+   "lines": 15089,
+   "comments": 1106,
+   "frontend": 3493,
+   "python": 39,
+   "shared": 1337,
+   "i18n": 6316,
+   "tests": 2561,
+   "docs": 718,
+   "config": 625,
+   "languages": {
+    "JavaScript": 4830,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-water-pump-card",
+   "files": 83,
+   "lines": 6266,
+   "comments": 519,
+   "frontend": 1426,
+   "python": 39,
+   "shared": 862,
+   "i18n": 2140,
+   "tests": 877,
+   "docs": 388,
+   "config": 534,
+   "languages": {
+    "JavaScript": 2288,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-console-card",
+   "files": 83,
+   "lines": 7502,
+   "comments": 606,
+   "frontend": 1681,
+   "python": 39,
+   "shared": 1000,
+   "i18n": 2888,
+   "tests": 899,
+   "docs": 379,
+   "config": 616,
+   "languages": {
+    "JavaScript": 2681,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-zigbee-card",
+   "files": 81,
+   "lines": 7613,
+   "comments": 546,
+   "frontend": 2821,
+   "python": 39,
+   "shared": 0,
+   "i18n": 2443,
+   "tests": 1317,
+   "docs": 453,
+   "config": 540,
+   "languages": {
+    "JavaScript": 2821,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-matter-card",
+   "files": 78,
+   "lines": 7157,
+   "comments": 588,
+   "frontend": 2634,
+   "python": 39,
+   "shared": 0,
+   "i18n": 2278,
+   "tests": 1253,
+   "docs": 419,
+   "config": 534,
+   "languages": {
+    "JavaScript": 2634,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-zwave-card",
+   "files": 79,
+   "lines": 6757,
+   "comments": 563,
+   "frontend": 2548,
+   "python": 39,
+   "shared": 0,
+   "i18n": 1905,
+   "tests": 1312,
+   "docs": 420,
+   "config": 533,
+   "languages": {
+    "JavaScript": 2548,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-bluetooth-card",
+   "files": 78,
+   "lines": 6439,
+   "comments": 588,
+   "frontend": 2425,
+   "python": 39,
+   "shared": 0,
+   "i18n": 1902,
+   "tests": 1139,
+   "docs": 383,
+   "config": 551,
+   "languages": {
+    "JavaScript": 2425,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-cloud-card",
+   "files": 79,
+   "lines": 6567,
+   "comments": 497,
+   "frontend": 2241,
+   "python": 39,
+   "shared": 0,
+   "i18n": 2312,
+   "tests": 1019,
+   "docs": 417,
+   "config": 539,
+   "languages": {
+    "JavaScript": 2241,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-liquid-glass",
+   "files": 20,
+   "lines": 740,
+   "comments": 59,
+   "frontend": 7,
+   "python": 39,
+   "shared": 0,
+   "i18n": 0,
+   "tests": 0,
+   "docs": 219,
+   "config": 475,
+   "languages": {
+    "Python": 39,
+    "JavaScript": 7
+   }
+  },
+  {
+   "slug": "ha-neutral",
+   "files": 20,
+   "lines": 722,
+   "comments": 52,
+   "frontend": 7,
+   "python": 39,
+   "shared": 0,
+   "i18n": 0,
+   "tests": 0,
+   "docs": 200,
+   "config": 476,
+   "languages": {
+    "Python": 39,
+    "JavaScript": 7
+   }
+  },
+  {
+   "slug": "ha-christmas",
+   "files": 22,
+   "lines": 1985,
+   "comments": 220,
+   "frontend": 7,
+   "python": 566,
+   "shared": 0,
+   "i18n": 0,
+   "tests": 0,
+   "docs": 243,
+   "config": 1169,
+   "languages": {
+    "Python": 566,
+    "JavaScript": 7
+   }
+  },
+  {
+   "slug": "ha-seasons",
+   "files": 27,
+   "lines": 6884,
+   "comments": 726,
+   "frontend": 7,
+   "python": 2929,
+   "shared": 0,
+   "i18n": 0,
+   "tests": 0,
+   "docs": 404,
+   "config": 3544,
+   "languages": {
+    "Python": 2929,
+    "JavaScript": 7
+   }
+  },
+  {
+   "slug": "ha-dashboard-header",
+   "files": 37,
+   "lines": 4937,
+   "comments": 416,
+   "frontend": 3050,
+   "python": 39,
+   "shared": 0,
+   "i18n": 0,
+   "tests": 610,
+   "docs": 712,
+   "config": 526,
+   "languages": {
+    "JavaScript": 3050,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-wall-panel",
+   "files": 99,
+   "lines": 13428,
+   "comments": 1205,
+   "frontend": 8671,
+   "python": 179,
+   "shared": 0,
+   "i18n": 2885,
+   "tests": 738,
+   "docs": 432,
+   "config": 523,
+   "languages": {
+    "JavaScript": 8671,
+    "Python": 179
+   }
+  },
+  {
+   "slug": "ha-solar-forecast-card",
+   "files": 76,
+   "lines": 5670,
+   "comments": 543,
+   "frontend": 1400,
+   "python": 39,
+   "shared": 820,
+   "i18n": 1544,
+   "tests": 994,
+   "docs": 339,
+   "config": 534,
+   "languages": {
+    "JavaScript": 2220,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-solar-roof-card",
+   "files": 76,
+   "lines": 5192,
+   "comments": 524,
+   "frontend": 1179,
+   "python": 39,
+   "shared": 812,
+   "i18n": 1346,
+   "tests": 915,
+   "docs": 367,
+   "config": 534,
+   "languages": {
+    "JavaScript": 1991,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-solar-router-card",
+   "files": 76,
+   "lines": 5043,
+   "comments": 510,
+   "frontend": 1212,
+   "python": 39,
+   "shared": 759,
+   "i18n": 1302,
+   "tests": 860,
+   "docs": 337,
+   "config": 534,
+   "languages": {
+    "JavaScript": 1971,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-tank-card",
+   "files": 76,
+   "lines": 5714,
+   "comments": 526,
+   "frontend": 1339,
+   "python": 39,
+   "shared": 760,
+   "i18n": 1765,
+   "tests": 927,
+   "docs": 350,
+   "config": 534,
+   "languages": {
+    "JavaScript": 2099,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-meal-card",
+   "files": 77,
+   "lines": 6704,
+   "comments": 602,
+   "frontend": 1653,
+   "python": 39,
+   "shared": 845,
+   "i18n": 2050,
+   "tests": 1212,
+   "docs": 371,
+   "config": 534,
+   "languages": {
+    "JavaScript": 2498,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-chores-card",
+   "files": 76,
+   "lines": 5339,
+   "comments": 518,
+   "frontend": 1271,
+   "python": 39,
+   "shared": 839,
+   "i18n": 1348,
+   "tests": 967,
+   "docs": 341,
+   "config": 534,
+   "languages": {
+    "JavaScript": 2110,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-countdown-card",
+   "files": 77,
+   "lines": 5165,
+   "comments": 534,
+   "frontend": 1208,
+   "python": 39,
+   "shared": 826,
+   "i18n": 1270,
+   "tests": 924,
+   "docs": 364,
+   "config": 534,
+   "languages": {
+    "JavaScript": 2034,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-sports-card",
+   "files": 77,
+   "lines": 5103,
+   "comments": 502,
+   "frontend": 1260,
+   "python": 39,
+   "shared": 764,
+   "i18n": 1324,
+   "tests": 858,
+   "docs": 324,
+   "config": 534,
+   "languages": {
+    "JavaScript": 2024,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-pc-card",
+   "files": 82,
+   "lines": 5890,
+   "comments": 536,
+   "frontend": 1434,
+   "python": 39,
+   "shared": 810,
+   "i18n": 1766,
+   "tests": 955,
+   "docs": 352,
+   "config": 534,
+   "languages": {
+    "JavaScript": 2244,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-media-server-card",
+   "files": 76,
+   "lines": 6251,
+   "comments": 552,
+   "frontend": 1540,
+   "python": 39,
+   "shared": 816,
+   "i18n": 1896,
+   "tests": 1013,
+   "docs": 413,
+   "config": 534,
+   "languages": {
+    "JavaScript": 2356,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-immich-card",
+   "files": 78,
+   "lines": 5328,
+   "comments": 458,
+   "frontend": 2227,
+   "python": 39,
+   "shared": 0,
+   "i18n": 1498,
+   "tests": 684,
+   "docs": 352,
+   "config": 528,
+   "languages": {
+    "JavaScript": 2227,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-mailbox-card",
+   "files": 76,
+   "lines": 5514,
+   "comments": 517,
+   "frontend": 1263,
+   "python": 39,
+   "shared": 749,
+   "i18n": 1720,
+   "tests": 878,
+   "docs": 331,
+   "config": 534,
+   "languages": {
+    "JavaScript": 2012,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-routine-card",
+   "files": 77,
+   "lines": 5581,
+   "comments": 506,
+   "frontend": 1292,
+   "python": 39,
+   "shared": 754,
+   "i18n": 1781,
+   "tests": 822,
+   "docs": 357,
+   "config": 536,
+   "languages": {
+    "JavaScript": 2046,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-timeline-card",
+   "files": 77,
+   "lines": 5252,
+   "comments": 506,
+   "frontend": 1264,
+   "python": 39,
+   "shared": 780,
+   "i18n": 1368,
+   "tests": 956,
+   "docs": 310,
+   "config": 535,
+   "languages": {
+    "JavaScript": 2044,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-guest-card",
+   "files": 77,
+   "lines": 5409,
+   "comments": 484,
+   "frontend": 1331,
+   "python": 39,
+   "shared": 468,
+   "i18n": 1808,
+   "tests": 894,
+   "docs": 335,
+   "config": 534,
+   "languages": {
+    "JavaScript": 1799,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-tide-card",
+   "files": 76,
+   "lines": 5330,
+   "comments": 557,
+   "frontend": 1308,
+   "python": 39,
+   "shared": 986,
+   "i18n": 1214,
+   "tests": 916,
+   "docs": 332,
+   "config": 535,
+   "languages": {
+    "JavaScript": 2294,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-tv-guide-card",
+   "files": 77,
+   "lines": 5445,
+   "comments": 544,
+   "frontend": 1288,
+   "python": 39,
+   "shared": 819,
+   "i18n": 1412,
+   "tests": 1002,
+   "docs": 349,
+   "config": 536,
+   "languages": {
+    "JavaScript": 2107,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-airing-card",
+   "files": 78,
+   "lines": 7910,
+   "comments": 609,
+   "frontend": 1348,
+   "python": 39,
+   "shared": 1101,
+   "i18n": 3106,
+   "tests": 1383,
+   "docs": 399,
+   "config": 534,
+   "languages": {
+    "JavaScript": 2449,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-energy-ranking-card",
+   "files": 76,
+   "lines": 8309,
+   "comments": 755,
+   "frontend": 1988,
+   "python": 39,
+   "shared": 973,
+   "i18n": 2490,
+   "tests": 1868,
+   "docs": 417,
+   "config": 534,
+   "languages": {
+    "JavaScript": 2961,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-family-panel",
+   "files": 98,
+   "lines": 9447,
+   "comments": 427,
+   "frontend": 2643,
+   "python": 484,
+   "shared": 0,
+   "i18n": 4587,
+   "tests": 806,
+   "docs": 306,
+   "config": 621,
+   "languages": {
+    "JavaScript": 2643,
+    "Python": 484
+   }
+  },
+  {
+   "slug": "ha-vehicle-panel",
+   "files": 137,
+   "lines": 10297,
+   "comments": 437,
+   "frontend": 3145,
+   "python": 309,
+   "shared": 0,
+   "i18n": 5153,
+   "tests": 625,
+   "docs": 383,
+   "config": 682,
+   "languages": {
+    "JavaScript": 3145,
+    "Python": 309
+   }
+  },
+  {
+   "slug": "ha-homelab-panel",
+   "files": 111,
+   "lines": 11938,
+   "comments": 576,
+   "frontend": 3556,
+   "python": 803,
+   "shared": 0,
+   "i18n": 5546,
+   "tests": 1027,
+   "docs": 368,
+   "config": 638,
+   "languages": {
+    "JavaScript": 3556,
+    "Python": 803
+   }
+  },
+  {
+   "slug": "ha-network-panel",
+   "files": 121,
+   "lines": 11156,
+   "comments": 628,
+   "frontend": 3101,
+   "python": 918,
+   "shared": 0,
+   "i18n": 4622,
+   "tests": 1321,
+   "docs": 380,
+   "config": 814,
+   "languages": {
+    "JavaScript": 3101,
+    "Python": 918
+   }
+  },
+  {
+   "slug": "ha-social-stats",
+   "files": 114,
+   "lines": 9968,
+   "comments": 571,
+   "frontend": 1806,
+   "python": 1308,
+   "shared": 0,
+   "i18n": 4497,
+   "tests": 1338,
+   "docs": 374,
+   "config": 645,
+   "languages": {
+    "JavaScript": 1806,
+    "Python": 1308
+   }
+  },
+  {
+   "slug": "ha-hypervisor-card",
+   "files": 79,
+   "lines": 6956,
+   "comments": 554,
+   "frontend": 2917,
+   "python": 39,
+   "shared": 0,
+   "i18n": 2318,
+   "tests": 740,
+   "docs": 393,
+   "config": 549,
+   "languages": {
+    "JavaScript": 2917,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-media-hub",
+   "files": 145,
+   "lines": 17099,
+   "comments": 839,
+   "frontend": 3064,
+   "python": 2979,
+   "shared": 0,
+   "i18n": 8208,
+   "tests": 1226,
+   "docs": 810,
+   "config": 812,
+   "languages": {
+    "JavaScript": 2696,
+    "Python": 2979,
+    "CSS": 283,
+    "Astro": 85
+   }
+  }
+ ]
+}
