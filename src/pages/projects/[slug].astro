@@ -225,7 +225,7 @@ const aiNoun = isCard ? "cards" : isTheme ? "theme" : "integration";
             <div class="qs-yaml">
               <div class="code tile">
                 <pre><code>{yaml}</code></pre>
-                <button class="icon-btn copy" type="button" data-copy={yaml} aria-label="Copy YAML" title="Copy">
+                <button class="icon-btn copy" type="button" data-copy-yaml={yaml} aria-label="Copy YAML" title="Copy">
                   <Icon name="mdiContentCopy" class="i-copy" />
                   <Icon name="mdiCheck" class="i-done" />
                 </button>
@@ -409,11 +409,11 @@ const aiNoun = isCard ? "cards" : isTheme ? "theme" : "integration";
   spy();
 
   // Copy the YAML snippet.
-  for (const btn of document.querySelectorAll<HTMLButtonElement>("button.copy")) {
+  for (const btn of document.querySelectorAll<HTMLButtonElement>("button[data-copy-yaml]")) {
     let timer: number | undefined;
     btn.addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(btn.dataset.copy ?? "");
+        await navigator.clipboard.writeText(btn.dataset.copyYaml ?? "");
         btn.classList.add("done");
         announce("Copied");
         clearTimeout(timer);

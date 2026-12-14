@@ -58,7 +58,28 @@ for (const [vpName, vp] of VIEWPORTS) {
         if (r.url().startsWith(origin) && r.status() >= 400 && !r.url().endsWith("/404.html"))
           problems.push(`${where}: ${r.status()} ${r.url().slice(origin.length)}`);
       });
+      // Record clipboard writes without changing the system clipboard or requiring browser permissions.
+      const checkPrompt = name === "weather-card" && vpName === "desktop" && scheme === "light";
+      if (checkPrompt) {
+        await page.addInitScript(() => {
+          window.clipboardWrites = [];
+          Object.defineProperty(navigator, "clipboard", { value: {
+            writeText: async (text) => { window.clipboardWrites.push(text); },
+          } });
+        });
+      }
       await page.goto(origin + BASE + path, { waitUntil: "load" });
+      if (checkPrompt) {
+        const prompt = page.locator(".askai .prompt");
+        await prompt.locator("summary").click();
+        const expected = await prompt.locator("pre").textContent();
+        await prompt.getByRole("button", { name: "Copy", exact: true }).click();
+        const writes = await page.evaluate(() => window.clipboardWrites);
+        if (!expected?.trim() || writes.length !== 1 || writes[0] !== expected) {
+          problems.push(`${where}: Copy must write only the full AI prompt, once`);
+        }
+        await prompt.locator("summary").click();
+      }
       await page.evaluate(() => document.fonts.ready);
       const { scroll, width, height } = await page.evaluate(() => ({
         scroll: document.documentElement.scrollWidth,
