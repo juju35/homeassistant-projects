@@ -239,6 +239,11 @@ contributors:
 - login: jlejeune
   contribution: Support of the robots that run Valetudo, with their rooms and the valetudo-map-card map
   project: ha-vacuum-card
+- login: PaulinL
+  contribution: "This site: the Copy button of the AI prompt on project pages, with the patch"
+- login: fermaud
+  contribution: Fan and swing modes of a Versatile Thermostat read as its underlying climate translates them, with the patch
+  project: ha-heating-card
 projects:
 - slug: ha-weather-card
   title: Weather Plus Card
