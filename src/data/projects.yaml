@@ -236,6 +236,9 @@ contributors:
 - login: Redstylt
   contribution: A zone of room sensors only kept online, with the cause and the fix
   project: ha-heating-card
+- login: jlejeune
+  contribution: Support of the robots that run Valetudo, with their rooms and the valetudo-map-card map
+  project: ha-vacuum-card
 projects:
 - slug: ha-weather-card
   title: Weather Plus Card
