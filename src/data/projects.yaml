@@ -1149,8 +1149,9 @@ projects:
   - "Room overview in a tiles layout, as large as Home Assistant's tiles, easier to tap on a phone"
   - "Air pressure on the Environment cards and in the room's readings"
   - "A long press on a room's lights opens their settings: switch, brightness, white and colours"
+  - "Rooms and floors of the overviews in the order set in Home Assistant (`sort: ha`)"
   homeassistant: 2024.8.0
-  keywords: "room area leak door window motion presence lights plugs switch environment co2 humidity scenes philips hue pièce room card area zone thermostat climate volets covers media lecteur électroménager appliances lave-linge washer indicateurs indicators serrure lock nuki verrou photo picture image icône icon hide_status volet roulant roller shutter radiateur radiator climatiseur split pompe à chaleur heat pump sans fenêtre no window étage floor group_by puissance pièce room power pression atmosphérique air pressure baromètre barometer tuiles tiles"
+  keywords: "room area leak door window motion presence lights plugs switch environment co2 humidity scenes philips hue pièce room card area zone thermostat climate volets covers media lecteur électroménager appliances lave-linge washer indicateurs indicators serrure lock nuki verrou photo picture image icône icon hide_status volet roulant roller shutter radiateur radiator climatiseur split pompe à chaleur heat pump sans fenêtre no window étage floor group_by puissance pièce room power pression atmosphérique air pressure baromètre barometer tuiles tiles ordre order tri sort réorganiser reorder"
   worksWith:
   - slug: ha-opening-card
     why: "Each door and window drawn, with its lock, handle and today's openings"
@@ -1554,9 +1555,10 @@ projects:
   - Batteries of the Energy dashboard read with their charge, name and usable capacity (Home Assistant 2026.12)
   - "Strings and panels grouped by system, so two arrays stay apart, and the installation cost declared per system in the payback"
   - "Past days rebuilt from the recorder's long-term statistics, so the history starts before Energy Hub was added"
+  - "On a phone, the energy flow drawn top to bottom, and sales and battery charging below zero on the day's chart"
   homeassistant: 2024.12.0
   manual: https://juju35.github.io/ha-energy-hub/
-  keywords: "solar photovoltaïque photovoltaic pv panneaux solaires onduleur inverter batterie battery cellules cells bms écrêtage clipping ombrage shading encrassement soiling pertes losses autoconsommation self-consumption rendement amortissement payback enphase huawei solaredge fronius sma solax solarman victron powerwall opendtu anker solix ecoflow zendure marstek indevolt hoymiles zlinky linky denky tasmota teleinfo solcast forecast.solar comparateur offres tarif edf tempo zen week-end zen flex heures creuses rte tempo irradiance ensoleillement météo weather nébulosité ecowitt weatherflow indevolt denky hoymiles s-miles hibattery gros consommateurs large consumers borne de recharge ev charger wallbox pompe à chaleur heat pump climatisation chauffe-eau water heater compteur séparé separate meter second tarif foxess modbus fusionsolar fusionsolarplus strings chaînes orientation azimut azimuth inclinaison tilt kwc kwp capacité capacity prix de revente export price spot injection surplus système systems plusieurs installations multi-system coût par système"
+  keywords: "solar photovoltaïque photovoltaic pv panneaux solaires onduleur inverter batterie battery cellules cells bms écrêtage clipping ombrage shading encrassement soiling pertes losses autoconsommation self-consumption rendement amortissement payback enphase huawei solaredge fronius sma solax solarman victron powerwall opendtu anker solix ecoflow zendure marstek indevolt hoymiles zlinky linky denky tasmota teleinfo solcast forecast.solar comparateur offres tarif edf tempo zen week-end zen flex heures creuses rte tempo irradiance ensoleillement météo weather nébulosité ecowitt weatherflow indevolt denky hoymiles s-miles hibattery gros consommateurs large consumers borne de recharge ev charger wallbox pompe à chaleur heat pump climatisation chauffe-eau water heater compteur séparé separate meter second tarif foxess modbus fusionsolar fusionsolarplus strings chaînes orientation azimut azimuth inclinaison tilt kwc kwp capacité capacity prix de revente export price spot injection surplus système systems plusieurs installations multi-system coût par système téléphone mobile phone"
   worksWith:
   - slug: ha-energy-card
     why: "The live power flow on a dashboard"
@@ -1572,6 +1574,10 @@ projects:
     caption: Overview
     group: Panel
   screenshots:
+  - src: light-overview-mobile.png
+    dark: dark-overview-mobile.png
+    caption: Overview on a phone
+    group: Panel
   - src: light-overview-30d.png
     dark: dark-overview-30d.png
     caption: Production over 30 days
@@ -11585,8 +11591,9 @@ projects:
   - "Administrators only, light and dark themes, phones and desktops, 22 languages"
   - "Settings › Devices: hide a device, read any of its figures from another entity (Beszel, Glances…) or add one the panel missed"
   - "Proxmox host package updates in Needs attention, and any alert dismissed with a ✕, restored from the foot of the card"
+  - "Arcane as a Docker source: its environments as hosts, their compose projects as stacks to start or stop"
   homeassistant: 2026.11.0
-  keywords: "homelab panel panneau proxmox vm lxc docker portainer containers conteneurs nas ugreen synology qnap ups onduleur nut apcupsd uptime kuma reverse proxy certificats certificates sauvegardes backups serveur server mises à jour updates paquets packages ignorer dismiss alertes alerts"
+  keywords: "homelab panel panneau proxmox vm lxc docker portainer containers conteneurs nas ugreen synology qnap ups onduleur nut apcupsd uptime kuma reverse proxy certificats certificates sauvegardes backups serveur server mises à jour updates paquets packages ignorer dismiss alertes alerts arcane compose stacks"
   worksWith:
   - slug: ha-proxmox
     why: "Proxmox VE on dashboards and in its own panel"
@@ -11658,8 +11665,9 @@ projects:
   - "Name aliases, DHCP leases and reservations (Static badge) and your IPv4 networks; OpenWrt nodes through openwrt_ubus"
   - UniFi Insights as a source for Wi-Fi networks and switches, and the internet box chosen by hand (an OPNsense router…)
   - "UniFi WAN as a speed test source: the test run by the UniFi gateway itself, not limited by the Home Assistant host"
+  - "NextDNS as a DNS source: queries, blocked share and its protections, beside AdGuard Home and Pi-hole"
   homeassistant: 2026.11.0
-  keywords: "network réseau panel panneau box internet freebox livebox sfr bbox fritzbox starlink routeur router unifi tp-link deco omada opnsense pfsense switch wifi appareils devices adguard pi-hole dns speedtest débit reverse proxy topologie topology ip externe external ip jitter gigue perte de paquets packet loss certificat certificate firmware mise à jour UniFi Insights OPNsense unifi wan passerelle gateway"
+  keywords: "network réseau panel panneau box internet freebox livebox sfr bbox fritzbox starlink routeur router unifi tp-link deco omada opnsense pfsense switch wifi appareils devices adguard pi-hole dns speedtest débit reverse proxy topologie topology ip externe external ip jitter gigue perte de paquets packet loss certificat certificate firmware mise à jour UniFi Insights OPNsense unifi wan passerelle gateway nextdns"
   worksWith:
   - slug: ha-internet-box-card
     why: "The internet box on a dashboard"
@@ -11723,8 +11731,9 @@ projects:
   - Mini card for one account, unfolding to the full card
   - Sensors of other integrations added to the cards with their own platform and goal
   - Keys and tokens entered in the UI, redacted in the diagnostics
+  - "Instagram through Instagram Login or Facebook Login, and new credentials at any time without losing the history"
   homeassistant: 2024.12.0
-  keywords: "social réseaux sociaux followers abonnés subscribers youtube instagram tiktok créateur creator influenceur vues views likes posts objectif goal statistiques statistics"
+  keywords: "social réseaux sociaux followers abonnés subscribers youtube instagram tiktok créateur creator influenceur vues views likes posts objectif goal statistiques statistics facebook meta reconfigurer reconfigure"
   worksWith:
   - slug: ha-github
     why: "The stars and followers of your GitHub repositories"
@@ -11849,9 +11858,10 @@ projects:
   - "The person who asked told when their request is approved, declined or available, through Notify Hub or their phones"
   - "Actions, events, sensors and a calendar for automations; a badge counting the requests to approve"
   - "Illustrated header: the living room of the Media Server Card, its television breathing while something plays"
+  - "Downloads: SABnzbd and NZBGet queues, and for the administrators the recent history of finished and failed jobs"
   manual: https://juju35.github.io/ha-media-hub/
   homeassistant: 2024.12.0
-  keywords: "media hub panneau multimédia media panel seerr overseerr jellyseerr demandes requests films séries movies series affiches posters tmdb jellyfin plex emby tautulli sonarr radarr lidarr qbittorrent transmission téléchargements downloads contrôle parental parental control"
+  keywords: "media hub panneau multimédia media panel seerr overseerr jellyseerr demandes requests films séries movies series affiches posters tmdb jellyfin plex emby tautulli sonarr radarr lidarr qbittorrent transmission téléchargements downloads contrôle parental parental control sabnzbd nzbget usenet historique history"
   worksWith:
   - slug: ha-media-server-card
     why: "Its Approve and Decline buttons call Media Hub's actions"
