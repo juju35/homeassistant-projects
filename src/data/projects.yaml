@@ -890,6 +890,8 @@ projects:
     why: "Lights on presence and the naps, shared"
   - slug: ha-airing-card
     why: "Whether to air each room now"
+  - slug: ha-home-efficiency-card
+    why: "Room cooling rates and envelope grade from its temperature and climate entities"
   cardTypes:
   - smart-comfort-card
   - smart-comfort-mini-card
@@ -1026,6 +1028,10 @@ projects:
     why: "The oil, propane or pellets left in the tank"
   - slug: ha-pellet-stock-card
     why: "Bagged pellet stock, autonomy, order deadline and season budget beside the stove"
+  - slug: ha-firewood-card
+    why: "Firewood batch seasoning, ready-to-burn stock and burn logging beside the stove"
+  - slug: ha-home-efficiency-card
+    why: "Measures each room's heat-loss rate while the heating is off"
   - slug: ha-hilo-card
     why: "Hilo's peak events, when it turns the thermostats down"
   cardTypes:
@@ -3008,6 +3014,8 @@ projects:
     why: "The other sensors of each room"
   - slug: ha-timeline-card
     why: "When each door and window opened today"
+  - slug: ha-home-efficiency-card
+    why: "Window contact sensors exclude aired intervals from cooling measurements"
   cardTypes:
   - opening-card
   - opening-mini-card
@@ -3458,6 +3466,9 @@ projects:
   - "WashData: washers, dryers and dishwashers watched through their smart plug, with the phase, the recognised program, the finish time, Pause and Stop"
   homeassistant: 2024.8.0
   keywords: "home connect home connect local bosch siemens neff gaggenau constructa miele smartthings samsung lg thinq whirlpool maytag kitchenaid matter dishwasher washer washing machine dryer oven microwave hob coffee hood fridge freezer wine styler appliance localthings hon haier candy hoover prise connectée commandes départ différé delayed start fin différée finish in start in eau water litres liters consommation essorage spin réglages settings lessive detergent washdata"
+  worksWith:
+  - slug: ha-freezer-card
+    why: "Dedicated freezer monitoring with door openings and 30-day excursion analytics"
   cardTypes:
   - smart-appliance-card
   - smart-appliance-mini-card
@@ -5966,6 +5977,8 @@ projects:
     why: "Appointments and things to do, side by side"
   - slug: ha-meal-card
     why: "The shopping list next to the week's meals"
+  - slug: ha-home-autonomy-card
+    why: "Receives restock items in one tap from upcoming supply purchases"
   cardTypes:
   - todo-card
   - todo-mini-card
@@ -6716,6 +6729,9 @@ projects:
   - "Illustrated stock exchange header: candlesticks and a ticker tape, green or red with the day"
   homeassistant: 2024.8.0
   keywords: "bourse action stock market quote portfolio yahoo finance crypto index etf"
+  worksWith:
+  - slug: ha-home-autonomy-card
+    why: "Household supply autonomy overview with forecast budget and shopping list"
   cardTypes:
   - stock-card
   - stock-mini-card
@@ -7734,6 +7750,8 @@ projects:
     why: "The printers whose ink and toner it follows"
   - slug: ha-vehicle-panel
     why: "The cars' tasks in the Vehicles panel"
+  - slug: ha-home-maintenance-card
+    why: "Standalone card option for helper-based equipment tracking and annual expense logs"
   cardTypes:
   - maintenance-card
   hero:
@@ -8577,6 +8595,8 @@ projects:
     why: "The robot vacuum whose rooms the lights follow"
   - slug: ha-smart-appliance-card
     why: "The appliances it powers back on"
+  - slug: ha-freezer-card
+    why: "Detailed freezer temperature, door openings and 30-day excursion log"
   cardTypes:
   - house-rules-card
   - house-rules-mini-card
@@ -8859,6 +8879,8 @@ projects:
     why: "Appliances with an integration of their own"
   - slug: ha-energy-ranking-card
     why: "Every plug ranked by its energy"
+  - slug: ha-freezer-card
+    why: "Freezer temperature tracking, door openings and 30-day warm excursion analytics"
   cardTypes:
   - power-device-card
   - power-device-mini-card
@@ -11351,6 +11373,8 @@ projects:
     why: "Purifiers and fans once the windows are closed"
   - slug: ha-room-card
     why: "Each room's CO₂ and humidity in full"
+  - slug: ha-home-efficiency-card
+    why: "Weather-normalized room cooling rates alongside airing guidance"
   cardTypes:
   - airing-card
   - airing-mini-card
@@ -11950,6 +11974,10 @@ projects:
     why: "Silo and tank level tracking alongside bagged stock"
   - slug: ha-water-softener-card
     why: "Tracks the softener brine tank and regenerations alongside the salt bag stock"
+  - slug: ha-firewood-card
+    why: "Cordwood batch seasoning and moisture tracking alongside bagged pellets"
+  - slug: ha-home-autonomy-card
+    why: "Aggregates pellet autonomy with the rest of your household supplies"
   cardTypes:
   - pellet-stock-card
   - pellet-stock-mini-card
@@ -12004,6 +12032,10 @@ projects:
     why: "The water meter feeding the softener"
   - slug: ha-pellet-stock-card
     why: "Bagged salt stock tracking beside the brine tank"
+  - slug: ha-home-autonomy-card
+    why: "Aggregates salt autonomy alongside your other household supplies"
+  - slug: ha-home-maintenance-card
+    why: "Tracks softener service intervals and parts budget in the maintenance queue"
   cardTypes:
   - water-softener-card
   - water-softener-mini-card
@@ -12033,3 +12065,250 @@ projects:
   animations:
   - src: regen.gif
     caption: "Active regeneration"
+- slug: ha-home-autonomy-card
+  title: Home Autonomy Card
+  kind: card
+  category: everyday
+  icon: mdiHomeClock
+  accent: '#0d9488'
+  tagline: "Household stock autonomy: soonest stockouts, forecast budget and one-tap shopping list."
+  summary: "Cards for household autonomy across all your supplies (pellets, softener salt, rainwater, filters, ink, coffee beans, batteries): an illustrated supply shelf header, resources sorted by estimated stockout date, upcoming purchases with forecast budget, autonomous consumption estimation from Home Assistant history, and one-tap addition to your shopping list."
+  highlights:
+  - "Illustrated 90 px supply shelf header reflecting your soonest-to-deplete items"
+  - "Aggregates explicit or auto-discovered stock and autonomy sensors sorted by days left"
+  - "Highlights warning and critical thresholds as stockouts approach"
+  - "Next purchases checklist with live forecast budget in your Home Assistant currency"
+  - "One-tap Add to shopping list targeting todo or shopping_list entities"
+  - "Autonomous history mode: derives daily consumption from 30-day stock decreases"
+  - "Visual editor for general options and thresholds"
+  - "Mini card with a circular autonomy ring, quick add-to-list action and zoom to the full card"
+  homeassistant: 2024.8.0
+  keywords: "autonomy autonomie stock supplies consommables restock réapprovisionnement shopping list liste courses budget rupture stockout pellets granulés sel salt filtre filter"
+  worksWith:
+  - slug: ha-pellet-stock-card
+    why: "Tracks detailed pallet stock and season budget for wood pellets"
+  - slug: ha-water-softener-card
+    why: "Tracks brine tank salt stock and regenerations"
+  - slug: ha-firewood-card
+    why: "Tracks firewood batch seasoning and ready-to-burn autonomy"
+  - slug: ha-todo-card
+    why: "Displays and manages the shopping list filled from upcoming purchases"
+  - slug: ha-stock-card
+    why: "Detailed stock overview alongside household autonomy days"
+  cardTypes:
+  - home-autonomy-card
+  - home-autonomy-mini-card
+  hero:
+    src: card.png
+    caption: "Default view"
+    group: Card
+  screenshots:
+  - src: card-ok.png
+    caption: "Stocked"
+    group: Card
+  - src: card-warn.png
+    caption: "Warning state"
+    group: Card
+  - src: card-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: mini-card.png
+    caption: "Default view"
+    group: Mini card
+  - src: mini-card-zoom.png
+    caption: "Detail view"
+    group: Mini card
+  animations:
+  - src: alert.gif
+    caption: "Critical stock alert"
+- slug: ha-home-efficiency-card
+  title: Home Efficiency Card
+  kind: card
+  category: climate
+  icon: mdiHomeThermometer
+  accent: '#0284c7'
+  tagline: "Weather-normalized thermal efficiency: room heat-loss ranking, envelope grade and cooling history."
+  summary: "Cards to measure and compare how fast each room loses heat when heating is off and windows are closed: an illustrated cross-section house envelope header, cooling rates normalized to 10 °C indoor-outdoor delta, thermal time constant τ, overall 0–100 score and A–E grade, room ranking and a 30-day measurement dot-strip derived autonomously from Home Assistant history."
+  highlights:
+  - "Illustrated 90 px cross-section house header with per-room heat-loss tinting"
+  - "Isolates closed-window, heating-off cooling segments automatically from 30-day history"
+  - "Normalizes cooling rates to 10 °C indoor-outdoor delta and computes thermal constant τ"
+  - "Overall 0–100 envelope score and A–E thermal grade across all rooms"
+  - "Ranks rooms from best insulated to fastest heat loss with warning and critical thresholds"
+  - "30-day measurement dot-strip timeline and live cooling measurement animation"
+  - "Visual editor with climate and temperature auto-discovery"
+  - "Mini card with a circular thermal grade ring, best vs weakest room and zoom to the full card"
+  homeassistant: 2024.8.0
+  keywords: "efficiency efficacité thermique thermal insulation isolation heat loss déperdition cooling refroidissement envelope enveloppe dpe grade score climate thermostat"
+  worksWith:
+  - slug: ha-heating-card
+    why: "The thermostats and radiators whose off-cycles feed the cooling measurements"
+  - slug: ha-opening-card
+    why: "Window contact sensors used to exclude aired intervals"
+  - slug: ha-airing-card
+    why: "Room ventilation and airing guidance alongside thermal loss"
+  - slug: ha-smart-comfort
+    why: "Room climate entities and comfort management"
+  cardTypes:
+  - home-efficiency-card
+  - home-efficiency-mini-card
+  hero:
+    src: card.png
+    caption: "Default view"
+    group: Card
+  screenshots:
+  - src: card-ok.png
+    caption: "Well insulated"
+    group: Card
+  - src: card-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: mini-card.png
+    caption: "Default view"
+    group: Mini card
+  - src: mini-card-zoom.png
+    caption: "Detail view"
+    group: Mini card
+  animations:
+  - src: measuring.gif
+    caption: "Active cooling measurement"
+- slug: ha-firewood-card
+  title: Firewood Card
+  kind: card
+  category: energy
+  icon: mdiCampfire
+  accent: '#b45309'
+  tagline: "Firewood batch seasoning, moisture estimation, ready-to-burn stock, autonomy and burn logging."
+  summary: "Cards for firewood management batch by batch: an illustrated two-bay woodshed header colored by seasoning readiness, wood species drying curves or measured moisture probes, ready-to-burn vs drying breakdown, season autonomy derived from history, and one-tap burn logging with 5-second undo."
+  highlights:
+  - "Illustrated 90 px woodshed header with log ends colored by seasoning readiness"
+  - "Track multiple batches by cut date, species (oak, beech, hornbeam, ash, birch, pine) and volume"
+  - "Measured moisture probe support or exponential seasoning curve with remaining months until dry"
+  - "Ready-to-burn vs drying stock breakdown, lowest batch moisture and season autonomy"
+  - "Autonomous history mode: derives monthly burn rate from 30-day volume decreases"
+  - "One-tap Log wood burned drawer with step presets and 5-second undo"
+  - "Visual editor for single-pile setup and compact mode"
+  - "Mini card with a circular ready-stock ring, quick -step burn action and zoom to the full card"
+  homeassistant: 2024.8.0
+  keywords: "firewood bois chauffage bûches logs stère stere cord séchage seasoning humidité moisture poêle stove cheminée fireplace insert oak chêne beech hêtre"
+  worksWith:
+  - slug: ha-heating-card
+    why: "The wood stove or insert fed by the firewood stock"
+  - slug: ha-pellet-stock-card
+    why: "Bagged pellet stock tracking alongside cordwood batches"
+  - slug: ha-home-autonomy-card
+    why: "Includes firewood season autonomy in the household restock overview"
+  cardTypes:
+  - firewood-card
+  - firewood-mini-card
+  hero:
+    src: card.png
+    caption: "Default view"
+    group: Card
+  screenshots:
+  - src: card-warn.png
+    caption: "Low dry stock"
+    group: Card
+  - src: card-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: mini-card.png
+    caption: "Default view"
+    group: Mini card
+  - src: mini-card-zoom.png
+    caption: "Detail view"
+    group: Mini card
+  animations:
+  - src: drying.gif
+    caption: "Active seasoning"
+- slug: ha-freezer-card
+  title: Freezer Card
+  kind: card
+  category: appliances
+  icon: mdiFridge
+  accent: '#039be5'
+  tagline: "Freezer temperature monitoring, door openings, warm excursions and 30-day incident history."
+  summary: "Cards for upright and chest freezers: an illustrated freezer header with digital temperature readout and escaping cold mist when the door opens, daily and 30-day door opening counts, open-door warnings, autonomous 30-day temperature excursion analytics (duration, peak temperature, incident list) and a 30-day dot-strip."
+  highlights:
+  - "Illustrated 90 px upright or chest freezer header with live temperature and frost display"
+  - "Door-opening counter (today and 30 days) with configurable door-left-open alert"
+  - "Autonomous 30-day temperature excursion detection above warning and critical thresholds"
+  - "Reports total excursion time, longest incident duration, peak temperature and recent log"
+  - "30-day incident dot-strip timeline and live escaping cold mist animation"
+  - "Optional smart-plug power sensor alongside temperature and door contact sensors"
+  - "Visual editor with device entity auto-detection"
+  - "Mini card with a circular thermal safety ring, excursion count and zoom to the full card"
+  homeassistant: 2024.8.0
+  keywords: "freezer congélateur chest coffre upright armoire temperature température door porte excursion froid cold food safety chaîne du froid smart plug"
+  worksWith:
+  - slug: ha-power-device-card
+    why: "Compressor duty cycle and smart-plug energy beside temperature analytics"
+  - slug: ha-smart-appliance-card
+    why: "Connected fridge-freezers with native brand integrations"
+  - slug: ha-house-rules
+    why: "Freezer guard alerts when power drops or temperature rises"
+  cardTypes:
+  - freezer-card
+  - freezer-mini-card
+  hero:
+    src: card.png
+    caption: "Default view"
+    group: Card
+  screenshots:
+  - src: card-open.png
+    caption: "Door open"
+    group: Card
+  - src: card-crit.png
+    caption: "Critical excursion"
+    group: Card
+  - src: card-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: mini-card.png
+    caption: "Default view"
+    group: Mini card
+  - src: mini-card-zoom.png
+    caption: "Detail view"
+    group: Mini card
+  animations:
+  - src: door-open.gif
+    caption: "Door open"
+- slug: ha-home-maintenance-card
+  title: Home Maintenance Card
+  kind: card
+  category: maintenance
+  icon: mdiWrenchClock
+  accent: '#37977d'
+  tagline: "Equipment service queue, elapsed time or meter tracking, parts and annual budget."
+  summary: "Standalone Lovelace card for home equipment maintenance using standard helpers and sensors: an illustrated 90 px toolbox header with equipment illustrations (ventilation, AC, pellets, softener, vacuum, purifier, coffee, osmosis, pool), a service queue ranked by elapsed fraction across date, cumulative meter or remaining-life modes, confirmed service recording, annual parts budget and JSON log export."
+  highlights:
+  - "Illustrated 90 px header with a toolbox gauge and per-equipment illustrations"
+  - "Three tracking modes: calendar days, cumulative meter usage or remaining filter life"
+  - "Service queue sorted by elapsed interval fraction with overdue highlighting"
+  - "Confirmed service action updating date helpers, meter baselines or reset buttons"
+  - "Parts references, annual spending vs budget and JSON export of the local log"
+  - "Visual editor, YAML configuration, narrow layout and 22 languages"
+  homeassistant: 2024.8.0
+  keywords: "maintenance entretien service révision filter filtre ventilation vmc ac clim pellet granulés softener adoucisseur vacuum aspirateur purifier purificateur coffee café osmosis osmoseur pool piscine budget parts pièces"
+  worksWith:
+  - slug: ha-maintenance
+    why: "Full integration with automatic consumable discovery, daily reminders and calendar"
+  - slug: ha-water-softener-card
+    why: "Detailed brine tank salt stock and regeneration history"
+  - slug: ha-pellet-stock-card
+    why: "Pellet pallet stock, burn rate and order deadlines"
+  - slug: ha-pool-card
+    why: "Pool water temperature, filtration and treatment tracking"
+  cardTypes:
+  - home-maintenance-card
+  hero:
+    src: card.png
+    caption: "Default view"
+    group: Card
+  screenshots:
+  - src: card-narrow.png
+    caption: "Narrow"
+    group: Card
+  animations:
+  - src: maintenance.gif
+    caption: "Equipment queue"

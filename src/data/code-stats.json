@@ -1233,18 +1233,18 @@
   {
    "slug": "ha-system-hub",
    "files": 570,
-   "lines": 179223,
-   "comments": 7392,
-   "frontend": 21467,
-   "python": 21844,
+   "lines": 180027,
+   "comments": 7406,
+   "frontend": 21676,
+   "python": 21924,
    "shared": 0,
-   "i18n": 104082,
-   "tests": 25134,
-   "docs": 2448,
+   "i18n": 104335,
+   "tests": 25370,
+   "docs": 2474,
    "config": 4248,
    "languages": {
-    "JavaScript": 21099,
-    "Python": 21844,
+    "JavaScript": 21308,
+    "Python": 21924,
     "CSS": 283,
     "Astro": 85
    }
@@ -2291,6 +2291,91 @@
    "config": 517,
    "languages": {
     "JavaScript": 2419,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-home-autonomy-card",
+   "files": 70,
+   "lines": 4549,
+   "comments": 249,
+   "frontend": 2253,
+   "python": 39,
+   "shared": 0,
+   "i18n": 1080,
+   "tests": 441,
+   "docs": 239,
+   "config": 497,
+   "languages": {
+    "JavaScript": 2253,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-home-efficiency-card",
+   "files": 70,
+   "lines": 4357,
+   "comments": 240,
+   "frontend": 2084,
+   "python": 39,
+   "shared": 0,
+   "i18n": 1058,
+   "tests": 444,
+   "docs": 235,
+   "config": 497,
+   "languages": {
+    "JavaScript": 2084,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-firewood-card",
+   "files": 70,
+   "lines": 4632,
+   "comments": 245,
+   "frontend": 2171,
+   "python": 39,
+   "shared": 0,
+   "i18n": 1278,
+   "tests": 410,
+   "docs": 237,
+   "config": 497,
+   "languages": {
+    "JavaScript": 2171,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-freezer-card",
+   "files": 70,
+   "lines": 4581,
+   "comments": 241,
+   "frontend": 2091,
+   "python": 39,
+   "shared": 0,
+   "i18n": 1278,
+   "tests": 448,
+   "docs": 228,
+   "config": 497,
+   "languages": {
+    "JavaScript": 2091,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-home-maintenance-card",
+   "files": 65,
+   "lines": 3264,
+   "comments": 190,
+   "frontend": 1390,
+   "python": 39,
+   "shared": 0,
+   "i18n": 992,
+   "tests": 127,
+   "docs": 219,
+   "config": 497,
+   "languages": {
+    "JavaScript": 1390,
     "Python": 39
    }
   }
