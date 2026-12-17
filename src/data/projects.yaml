@@ -2815,7 +2815,6 @@ projects:
   - Light on Apple, 15 minutes between Find My network fetches
   - "23 languages: French, English, German, Spanish, Italian, Dutch and more"
   homeassistant: 2026.6.0
-  wip: true
   wipNote: "Every part is covered by tests; it still needs to be tried on real iCloud accounts and AirTags."
   keywords: "localiser find my apple icloud airtag airtags airpods iphone ipad mac apple watch traceur balise tag clés objet perdu tracker mode perdu lost mode faire sonner play sound localisation position device tracker famille family sharing"
   worksWith:
