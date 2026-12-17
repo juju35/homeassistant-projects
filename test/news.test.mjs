@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { atom, headline, newest } from "../src/lib/news.mjs";
+import { atom, featureCount, featured, headline, isMajorRelease, isNotable, newest } from "../src/lib/news.mjs";
 
 test("headline takes the first Features item", () => {
   const html = "<h4>Fixes</h4><ul><li>A fix</li></ul><h4>Features</h4><ul><li>New <strong>panel</strong> &amp; card</li><li>b</li></ul>";
@@ -50,4 +50,33 @@ test("newest orders same-day versions by release time", () => {
     2,
   );
   assert.deepEqual(out.map((i) => i.title), ["B", "A"]);
+});
+
+test("isNotable keeps Features and Breaking releases and skips fix-only patches", () => {
+  assert.equal(isNotable("<h3>Features</h3><ul><li>New panel</li></ul>"), true);
+  assert.equal(isNotable("<h3>Breaking changes</h3><ul><li>Renamed option</li></ul>"), true);
+  assert.equal(isNotable("<h3>Fixes</h3><ul><li>Minor bugfix</li></ul>"), false);
+  assert.equal(isNotable("<h3>Maintenance</h3><ul><li>Bump deps</li></ul>"), false);
+});
+
+test("featureCount and isMajorRelease identify major feature updates", () => {
+  const twoFeats = "<h3>Features</h3><ul><li>One</li><li>Two</li></ul>";
+  const oneFeat = "<h3>Features</h3><ul><li>One</li></ul>";
+  assert.equal(featureCount(twoFeats), 2);
+  assert.equal(isMajorRelease("1.5.0", twoFeats), true);
+  assert.equal(isMajorRelease("2.0.0", oneFeat), true);
+  assert.equal(isMajorRelease("1.5.0", oneFeat), false);
+});
+
+test("featured puts new projects and major feature additions ahead of minor updates and drops fixes", () => {
+  const out = featured(
+    [
+      { title: "Fix Only", version: "1.2.1", date: "2026-12-17", at: "2026-12-17T23:00:00Z", html: "<h3>Fixes</h3><ul><li>Fix</li></ul>" },
+      { title: "Minor Feat", version: "1.2.0", date: "2026-12-17", at: "2026-12-17T22:00:00Z", html: "<h3>Features</h3><ul><li>Small option</li></ul>" },
+      { title: "Major Feat", version: "1.5.0", date: "2026-12-17", at: "2026-12-17T20:00:00Z", html: "<h3>Features</h3><ul><li>A</li><li>B</li></ul>" },
+      { title: "New Card", version: "0.1.0", date: "2026-12-17", at: "2026-12-17T18:00:00Z", isNew: true, html: "<h3>Features</h3><ul><li>First release</li></ul>" },
+    ],
+    3,
+  );
+  assert.deepEqual(out.map((i) => i.title), ["Major Feat", "New Card", "Minor Feat"]);
 });
