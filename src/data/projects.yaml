@@ -274,6 +274,8 @@ projects:
     why: "Watering zones that follow the rain"
   - slug: ha-tide-card
     why: "The tide at the seaside"
+  - slug: ha-laundry-card
+    why: "Outdoor laundry drying forecast and clothesline timer driven by hourly weather"
   cardTypes:
   - weather-plus-card
   - weather-plus-mini-card
@@ -460,6 +462,8 @@ projects:
     why: "Thermostats and radiators, which moved there from these cards"
   - slug: ha-airing-card
     why: "Whether to open the windows or run the purifier"
+  - slug: ha-condensation-card
+    why: "Dehumidifiers and fans to lower indoor humidity when condensation risk rises"
   cardTypes:
   - climate-air-overview-card
   - climate-air-purifier-card
@@ -890,6 +894,12 @@ projects:
     why: "Lights on presence and the naps, shared"
   - slug: ha-airing-card
     why: "Whether to air each room now"
+  - slug: ha-home-efficiency-card
+    why: "Room cooling rates and envelope grade from its temperature and climate entities"
+  - slug: ha-solar-shading-card
+    why: "Window solar exposure timeline and passive heat gains per facade"
+  - slug: ha-condensation-card
+    why: "Dew-point condensation ranking alongside room humidity and dehumidifier alerts"
   cardTypes:
   - smart-comfort-card
   - smart-comfort-mini-card
@@ -1026,6 +1036,10 @@ projects:
     why: "The oil, propane or pellets left in the tank"
   - slug: ha-pellet-stock-card
     why: "Bagged pellet stock, autonomy, order deadline and season budget beside the stove"
+  - slug: ha-firewood-card
+    why: "Firewood batch seasoning, ready-to-burn stock and burn logging beside the stove"
+  - slug: ha-home-efficiency-card
+    why: "Measures each room's heat-loss rate while the heating is off"
   - slug: ha-hilo-card
     why: "Hilo's peak events, when it turns the thermostats down"
   cardTypes:
@@ -1779,6 +1793,8 @@ projects:
   worksWith:
   - slug: ha-opening-card
     why: "Doors, windows and their locks; its overview shows the garage doors and gates read only"
+  - slug: ha-solar-shading-card
+    why: "Window solar exposure and suggested shutter closure positions"
   cardTypes:
   - cover-card
   - cover-mini-card
@@ -3008,6 +3024,8 @@ projects:
     why: "The other sensors of each room"
   - slug: ha-timeline-card
     why: "When each door and window opened today"
+  - slug: ha-home-efficiency-card
+    why: "Window contact sensors exclude aired intervals from cooling measurements"
   cardTypes:
   - opening-card
   - opening-mini-card
@@ -3458,6 +3476,11 @@ projects:
   - "WashData: washers, dryers and dishwashers watched through their smart plug, with the phase, the recognised program, the finish time, Pause and Stop"
   homeassistant: 2024.8.0
   keywords: "home connect home connect local bosch siemens neff gaggenau constructa miele smartthings samsung lg thinq whirlpool maytag kitchenaid matter dishwasher washer washing machine dryer oven microwave hob coffee hood fridge freezer wine styler appliance localthings hon haier candy hoover prise connectée commandes départ différé delayed start fin différée finish in start in eau water litres liters consommation essorage spin réglages settings lessive detergent washdata"
+  worksWith:
+  - slug: ha-freezer-card
+    why: "Dedicated freezer monitoring with door openings and 30-day excursion analytics"
+  - slug: ha-laundry-card
+    why: "Outdoor drying windows and electricity savings beside connected washers and dryers"
   cardTypes:
   - smart-appliance-card
   - smart-appliance-mini-card
@@ -5966,6 +5989,8 @@ projects:
     why: "Appointments and things to do, side by side"
   - slug: ha-meal-card
     why: "The shopping list next to the week's meals"
+  - slug: ha-home-autonomy-card
+    why: "Receives restock items in one tap from upcoming supply purchases"
   cardTypes:
   - todo-card
   - todo-mini-card
@@ -6716,6 +6741,9 @@ projects:
   - "Illustrated stock exchange header: candlesticks and a ticker tape, green or red with the day"
   homeassistant: 2024.8.0
   keywords: "bourse action stock market quote portfolio yahoo finance crypto index etf"
+  worksWith:
+  - slug: ha-home-autonomy-card
+    why: "Household supply autonomy overview with forecast budget and shopping list"
   cardTypes:
   - stock-card
   - stock-mini-card
@@ -7565,6 +7593,8 @@ projects:
     why: "The UV index"
   - slug: ha-tide-card
     why: "The tides the moon drives"
+  - slug: ha-solar-shading-card
+    why: "Direct sunlight exposure across each window from sun azimuth and elevation"
   cardTypes:
   - sky-card
   - sky-mini-card
@@ -7734,6 +7764,8 @@ projects:
     why: "The printers whose ink and toner it follows"
   - slug: ha-vehicle-panel
     why: "The cars' tasks in the Vehicles panel"
+  - slug: ha-home-maintenance-card
+    why: "Standalone card option for helper-based equipment tracking and annual expense logs"
   cardTypes:
   - maintenance-card
   hero:
@@ -7845,6 +7877,8 @@ projects:
     why: "The weather of the day"
   - slug: ha-sky-card
     why: "The sun and the moon"
+  - slug: ha-laundry-card
+    why: "Rain alerts before bringing the laundry in from the clothesline"
   cardTypes:
   - rain-card
   - rain-mini-card
@@ -8577,6 +8611,8 @@ projects:
     why: "The robot vacuum whose rooms the lights follow"
   - slug: ha-smart-appliance-card
     why: "The appliances it powers back on"
+  - slug: ha-freezer-card
+    why: "Detailed freezer temperature, door openings and 30-day excursion log"
   cardTypes:
   - house-rules-card
   - house-rules-mini-card
@@ -8859,6 +8895,10 @@ projects:
     why: "Appliances with an integration of their own"
   - slug: ha-energy-ranking-card
     why: "Every plug ranked by its energy"
+  - slug: ha-freezer-card
+    why: "Freezer temperature tracking, door openings and 30-day warm excursion analytics"
+  - slug: ha-laundry-card
+    why: "Washer completion tracking and tumble-dryer energy cost comparison"
   cardTypes:
   - power-device-card
   - power-device-mini-card
@@ -11351,6 +11391,10 @@ projects:
     why: "Purifiers and fans once the windows are closed"
   - slug: ha-room-card
     why: "Each room's CO₂ and humidity in full"
+  - slug: ha-home-efficiency-card
+    why: "Weather-normalized room cooling rates alongside airing guidance"
+  - slug: ha-condensation-card
+    why: "Window dew-point margin and 24-hour humidity exposure when deciding to air"
   cardTypes:
   - airing-card
   - airing-mini-card
@@ -11950,6 +11994,10 @@ projects:
     why: "Silo and tank level tracking alongside bagged stock"
   - slug: ha-water-softener-card
     why: "Tracks the softener brine tank and regenerations alongside the salt bag stock"
+  - slug: ha-firewood-card
+    why: "Cordwood batch seasoning and moisture tracking alongside bagged pellets"
+  - slug: ha-home-autonomy-card
+    why: "Aggregates pellet autonomy with the rest of your household supplies"
   cardTypes:
   - pellet-stock-card
   - pellet-stock-mini-card
@@ -12004,6 +12052,10 @@ projects:
     why: "The water meter feeding the softener"
   - slug: ha-pellet-stock-card
     why: "Bagged salt stock tracking beside the brine tank"
+  - slug: ha-home-autonomy-card
+    why: "Aggregates salt autonomy alongside your other household supplies"
+  - slug: ha-home-maintenance-card
+    why: "Tracks softener service intervals and parts budget in the maintenance queue"
   cardTypes:
   - water-softener-card
   - water-softener-mini-card
@@ -12033,3 +12085,375 @@ projects:
   animations:
   - src: regen.gif
     caption: "Active regeneration"
+- slug: ha-home-autonomy-card
+  title: Home Autonomy Card
+  kind: card
+  category: everyday
+  icon: mdiHomeClock
+  accent: '#0d9488'
+  tagline: "Household stock autonomy: soonest stockouts, forecast budget and one-tap shopping list."
+  summary: "Cards for household autonomy across all your supplies (pellets, softener salt, rainwater, filters, ink, coffee beans, batteries): an illustrated supply shelf header, resources sorted by estimated stockout date, upcoming purchases with forecast budget, autonomous consumption estimation from Home Assistant history, and one-tap addition to your shopping list."
+  highlights:
+  - "Illustrated 90 px supply shelf header reflecting your soonest-to-deplete items"
+  - "Aggregates explicit or auto-discovered stock and autonomy sensors sorted by days left"
+  - "Highlights warning and critical thresholds as stockouts approach"
+  - "Next purchases checklist with live forecast budget in your Home Assistant currency"
+  - "One-tap Add to shopping list targeting todo or shopping_list entities"
+  - "Autonomous history mode: derives daily consumption from 30-day stock decreases"
+  - "Visual editor for general options and thresholds"
+  - "Mini card with a circular autonomy ring, quick add-to-list action and zoom to the full card"
+  homeassistant: 2024.8.0
+  keywords: "autonomy autonomie stock supplies consommables restock réapprovisionnement shopping list liste courses budget rupture stockout pellets granulés sel salt filtre filter"
+  worksWith:
+  - slug: ha-pellet-stock-card
+    why: "Tracks detailed pallet stock and season budget for wood pellets"
+  - slug: ha-water-softener-card
+    why: "Tracks brine tank salt stock and regenerations"
+  - slug: ha-firewood-card
+    why: "Tracks firewood batch seasoning and ready-to-burn autonomy"
+  - slug: ha-todo-card
+    why: "Displays and manages the shopping list filled from upcoming purchases"
+  - slug: ha-stock-card
+    why: "Detailed stock overview alongside household autonomy days"
+  cardTypes:
+  - home-autonomy-card
+  - home-autonomy-mini-card
+  hero:
+    src: card.png
+    caption: "Default view"
+    group: Card
+  screenshots:
+  - src: card-ok.png
+    caption: "Stocked"
+    group: Card
+  - src: card-warn.png
+    caption: "Warning state"
+    group: Card
+  - src: card-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: mini-card.png
+    caption: "Default view"
+    group: Mini card
+  - src: mini-card-zoom.png
+    caption: "Detail view"
+    group: Mini card
+  animations:
+  - src: alert.gif
+    caption: "Critical stock alert"
+- slug: ha-home-efficiency-card
+  title: Home Efficiency Card
+  kind: card
+  category: climate
+  icon: mdiHomeThermometer
+  accent: '#0284c7'
+  tagline: "Weather-normalized thermal efficiency: room heat-loss ranking, envelope grade and cooling history."
+  summary: "Cards to measure and compare how fast each room loses heat when heating is off and windows are closed: an illustrated cross-section house envelope header, cooling rates normalized to 10 °C indoor-outdoor delta, thermal time constant τ, overall 0–100 score and A–E grade, room ranking and a 30-day measurement dot-strip derived autonomously from Home Assistant history."
+  highlights:
+  - "Illustrated 90 px cross-section house header with per-room heat-loss tinting"
+  - "Isolates closed-window, heating-off cooling segments automatically from 30-day history"
+  - "Normalizes cooling rates to 10 °C indoor-outdoor delta and computes thermal constant τ"
+  - "Overall 0–100 envelope score and A–E thermal grade across all rooms"
+  - "Ranks rooms from best insulated to fastest heat loss with warning and critical thresholds"
+  - "30-day measurement dot-strip timeline and live cooling measurement animation"
+  - "Visual editor with climate and temperature auto-discovery"
+  - "Mini card with a circular thermal grade ring, best vs weakest room and zoom to the full card"
+  homeassistant: 2024.8.0
+  keywords: "efficiency efficacité thermique thermal insulation isolation heat loss déperdition cooling refroidissement envelope enveloppe dpe grade score climate thermostat"
+  worksWith:
+  - slug: ha-heating-card
+    why: "The thermostats and radiators whose off-cycles feed the cooling measurements"
+  - slug: ha-opening-card
+    why: "Window contact sensors used to exclude aired intervals"
+  - slug: ha-airing-card
+    why: "Room ventilation and airing guidance alongside thermal loss"
+  - slug: ha-smart-comfort
+    why: "Room climate entities and comfort management"
+  - slug: ha-solar-shading-card
+    why: "Window solar exposure and passive heat gains beside room heat-loss rates"
+  - slug: ha-condensation-card
+    why: "Surface temperature margin above dew point alongside thermal efficiency"
+  cardTypes:
+  - home-efficiency-card
+  - home-efficiency-mini-card
+  hero:
+    src: card.png
+    caption: "Default view"
+    group: Card
+  screenshots:
+  - src: card-ok.png
+    caption: "Well insulated"
+    group: Card
+  - src: card-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: mini-card.png
+    caption: "Default view"
+    group: Mini card
+  - src: mini-card-zoom.png
+    caption: "Detail view"
+    group: Mini card
+  animations:
+  - src: measuring.gif
+    caption: "Active cooling measurement"
+- slug: ha-firewood-card
+  title: Firewood Card
+  kind: card
+  category: energy
+  icon: mdiCampfire
+  accent: '#b45309'
+  tagline: "Firewood batch seasoning, moisture estimation, ready-to-burn stock, autonomy and burn logging."
+  summary: "Cards for firewood management batch by batch: an illustrated two-bay woodshed header colored by seasoning readiness, wood species drying curves or measured moisture probes, ready-to-burn vs drying breakdown, season autonomy derived from history, and one-tap burn logging with 5-second undo."
+  highlights:
+  - "Illustrated 90 px woodshed header with log ends colored by seasoning readiness"
+  - "Track multiple batches by cut date, species (oak, beech, hornbeam, ash, birch, pine) and volume"
+  - "Measured moisture probe support or exponential seasoning curve with remaining months until dry"
+  - "Ready-to-burn vs drying stock breakdown, lowest batch moisture and season autonomy"
+  - "Autonomous history mode: derives monthly burn rate from 30-day volume decreases"
+  - "One-tap Log wood burned drawer with step presets and 5-second undo"
+  - "Visual editor for single-pile setup and compact mode"
+  - "Mini card with a circular ready-stock ring, quick -step burn action and zoom to the full card"
+  homeassistant: 2024.8.0
+  keywords: "firewood bois chauffage bûches logs stère stere cord séchage seasoning humidité moisture poêle stove cheminée fireplace insert oak chêne beech hêtre"
+  worksWith:
+  - slug: ha-heating-card
+    why: "The wood stove or insert fed by the firewood stock"
+  - slug: ha-pellet-stock-card
+    why: "Bagged pellet stock tracking alongside cordwood batches"
+  - slug: ha-home-autonomy-card
+    why: "Includes firewood season autonomy in the household restock overview"
+  cardTypes:
+  - firewood-card
+  - firewood-mini-card
+  hero:
+    src: card.png
+    caption: "Default view"
+    group: Card
+  screenshots:
+  - src: card-warn.png
+    caption: "Low dry stock"
+    group: Card
+  - src: card-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: mini-card.png
+    caption: "Default view"
+    group: Mini card
+  - src: mini-card-zoom.png
+    caption: "Detail view"
+    group: Mini card
+  animations:
+  - src: drying.gif
+    caption: "Active seasoning"
+- slug: ha-freezer-card
+  title: Freezer Card
+  kind: card
+  category: appliances
+  icon: mdiFridge
+  accent: '#039be5'
+  tagline: "Freezer temperature monitoring, door openings, warm excursions and 30-day incident history."
+  summary: "Cards for upright and chest freezers: an illustrated freezer header with digital temperature readout and escaping cold mist when the door opens, daily and 30-day door opening counts, open-door warnings, autonomous 30-day temperature excursion analytics (duration, peak temperature, incident list) and a 30-day dot-strip."
+  highlights:
+  - "Illustrated 90 px upright or chest freezer header with live temperature and frost display"
+  - "Door-opening counter (today and 30 days) with configurable door-left-open alert"
+  - "Autonomous 30-day temperature excursion detection above warning and critical thresholds"
+  - "Reports total excursion time, longest incident duration, peak temperature and recent log"
+  - "30-day incident dot-strip timeline and live escaping cold mist animation"
+  - "Optional smart-plug power sensor alongside temperature and door contact sensors"
+  - "Visual editor with device entity auto-detection"
+  - "Mini card with a circular thermal safety ring, excursion count and zoom to the full card"
+  homeassistant: 2024.8.0
+  keywords: "freezer congélateur chest coffre upright armoire temperature température door porte excursion froid cold food safety chaîne du froid smart plug"
+  worksWith:
+  - slug: ha-power-device-card
+    why: "Compressor duty cycle and smart-plug energy beside temperature analytics"
+  - slug: ha-smart-appliance-card
+    why: "Connected fridge-freezers with native brand integrations"
+  - slug: ha-house-rules
+    why: "Freezer guard alerts when power drops or temperature rises"
+  cardTypes:
+  - freezer-card
+  - freezer-mini-card
+  hero:
+    src: card.png
+    caption: "Default view"
+    group: Card
+  screenshots:
+  - src: card-open.png
+    caption: "Door open"
+    group: Card
+  - src: card-crit.png
+    caption: "Critical excursion"
+    group: Card
+  - src: card-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: mini-card.png
+    caption: "Default view"
+    group: Mini card
+  - src: mini-card-zoom.png
+    caption: "Detail view"
+    group: Mini card
+  animations:
+  - src: door-open.gif
+    caption: "Door open"
+- slug: ha-home-maintenance-card
+  title: Home Maintenance Card
+  kind: card
+  category: maintenance
+  icon: mdiWrenchClock
+  accent: '#37977d'
+  tagline: "Equipment service queue, elapsed time or meter tracking, parts and annual budget."
+  summary: "Standalone Lovelace card for home equipment maintenance using standard helpers and sensors: an illustrated 90 px toolbox header with equipment illustrations (ventilation, AC, pellets, softener, vacuum, purifier, coffee, osmosis, pool), a service queue ranked by elapsed fraction across date, cumulative meter or remaining-life modes, confirmed service recording, annual parts budget and JSON log export."
+  highlights:
+  - "Illustrated 90 px header with a toolbox gauge and per-equipment illustrations"
+  - "Three tracking modes: calendar days, cumulative meter usage or remaining filter life"
+  - "Service queue sorted by elapsed interval fraction with overdue highlighting"
+  - "Confirmed service action updating date helpers, meter baselines or reset buttons"
+  - "Parts references, annual spending vs budget and JSON export of the local log"
+  - "Visual editor, YAML configuration, narrow layout and 22 languages"
+  homeassistant: 2024.8.0
+  keywords: "maintenance entretien service révision filter filtre ventilation vmc ac clim pellet granulés softener adoucisseur vacuum aspirateur purifier purificateur coffee café osmosis osmoseur pool piscine budget parts pièces"
+  worksWith:
+  - slug: ha-maintenance
+    why: "Full integration with automatic consumable discovery, daily reminders and calendar"
+  - slug: ha-water-softener-card
+    why: "Detailed brine tank salt stock and regeneration history"
+  - slug: ha-pellet-stock-card
+    why: "Pellet pallet stock, burn rate and order deadlines"
+  - slug: ha-pool-card
+    why: "Pool water temperature, filtration and treatment tracking"
+  cardTypes:
+  - home-maintenance-card
+  hero:
+    src: card.png
+    caption: "Default view"
+    group: Card
+  screenshots:
+  - src: card-narrow.png
+    caption: "Narrow"
+    group: Card
+  animations:
+  - src: maintenance.gif
+    caption: "Equipment queue"
+- slug: ha-laundry-card
+  title: Laundry Card
+  kind: card
+  category: everyday
+  icon: mdiTshirtCrew
+  accent: '#398cbe'
+  tagline: "Outdoor laundry drying forecast, drying method comparison and clothesline tracker."
+  summary: "Two cards to plan outdoor laundry drying from hourly weather forecasts: an illustrated 90 px clothesline header swaying in the wind, hourly 0–100 drying score and best start window, indoor vs outdoor vs tumble-dryer time and electricity cost comparison, rain alerts, washer completion status and a live Clothesline card to track a hung load until it is dry."
+  highlights:
+  - "Two cards: Laundry planner and live Clothesline tracker sharing each load"
+  - "Illustrated 90 px clothesline header with laundry swaying in the wind"
+  - "Scores hourly forecasts (0–100) to recommend the best outdoor drying window today"
+  - "Compares outdoor, indoor and tumble-dryer drying times and electricity savings per load"
+  - "Rain warnings from precipitation probability, weather condition and freezing risk"
+  - "Optional washer completion sensor, visual editor, narrow layout and 22 languages"
+  homeassistant: 2024.8.0
+  keywords: "laundry linge séchage étendoir clothesline sèche-linge dryer machine à laver washer météo weather pluie rain prévisions forecast économies savings"
+  worksWith:
+  - slug: ha-weather-card
+    why: "The weather forecast driving the hourly drying windows"
+  - slug: ha-rain-card
+    why: "Minute-by-minute rain alerts before bringing the laundry in"
+  - slug: ha-smart-appliance-card
+    why: "Washer cycle status and smart dryer tracking"
+  - slug: ha-power-device-card
+    why: "Washer and dryer smart-plug cycles and energy cost"
+  cardTypes:
+  - laundry-card
+  - clothesline-card
+  hero:
+    src: card.png
+    caption: "Default view"
+    group: Laundry
+  screenshots:
+  - src: card-narrow.png
+    caption: "Narrow"
+    group: Laundry
+  - src: clothesline.png
+    caption: "Live session"
+    group: Clothesline
+  animations:
+  - src: breeze.gif
+    caption: "Favourable drying window"
+- slug: ha-solar-shading-card
+  title: Solar Shading Card
+  kind: card
+  category: climate
+  icon: mdiWhiteBalanceSunny
+  accent: '#d69327'
+  tagline: "Window solar exposure timeline, obstruction modeling, shutter advice and passive heat gains."
+  summary: "Illustrated Lovelace card to track direct sunlight across multiple windows throughout the day: an illustrated 90 px daylight header with suggested shutter position, per-window compass orientation and horizon/obstacle profiles, five-minute exposure chart, overheating shading guidance, passive winter heat-gain alerts and read-only cover position comparison."
+  highlights:
+  - "Illustrated 90 px header showing daylight progress and suggested shutter position"
+  - "Multi-window facade planner with compass azimuth, fixed horizon and obstacle sectors"
+  - "Five-minute daily solar exposure chart with half-hour bars and clear sun intervals"
+  - "Overheating closure guidance above threshold and passive heat-gain hints when cool"
+  - "Read-only comparison against current cover position in percent closed"
+  - "Visual editor, YAML configuration, narrow layout and 22 languages"
+  homeassistant: 2024.8.0
+  keywords: "solar shading ensoleillement soleil sun volets shutters stores blinds rideaux curtains façade facade azimut azimuth surchauffe overheating apports solaires heat gain"
+  worksWith:
+  - slug: ha-cover-card
+    why: "Controls the shutters and external blinds compared by the card"
+  - slug: ha-sky-card
+    why: "Sun azimuth, elevation and daylight times throughout the day"
+  - slug: ha-smart-comfort
+    why: "Automatic solar protection of shutters and blinds per facade"
+  - slug: ha-home-efficiency-card
+    why: "Measures each room's thermal envelope alongside solar gains"
+  cardTypes:
+  - solar-shading-card
+  hero:
+    src: card.png
+    caption: "Default view"
+    group: Card
+  screenshots:
+  - src: card-narrow.png
+    caption: "Narrow"
+    group: Card
+  animations:
+  - src: shading.gif
+    caption: "Direct solar exposure"
+- slug: ha-condensation-card
+  title: Condensation Card
+  kind: card
+  category: climate
+  icon: mdiWaterPercent
+  accent: '#3196bf'
+  tagline: "Window condensation risk ranking, dew point margin, 24-hour humidity exposure and airing advice."
+  summary: "Illustrated Lovelace card ranking rooms by surface temperature margin above the dew point: an illustrated 90 px window header with droplets growing as condensation approaches, measured glass probe or single/double/triple glazing surface estimates, 24-hour prolonged humidity exposure bars from Recorder history and outdoor dew-point ventilation guidance."
+  highlights:
+  - "Illustrated 90 px header with window droplets intensifying near the dew point"
+  - "Ranks rooms by condensation risk, dew point margin and sustained high humidity"
+  - "Uses a glass surface probe or estimates it from single, double or triple glazing"
+  - "24-hour humidity exposure bars showing cumulative hours above threshold and coverage"
+  - "Outdoor vs indoor dew-point comparison to advise when airing helps dry the room"
+  - "Visual editor, YAML configuration, narrow layout and 22 languages"
+  homeassistant: 2024.8.0
+  keywords: "condensation point de rosée dew point humidité humidity moisissure mould vitrage glazing fenêtre window surface temperature marge margin aération airing"
+  worksWith:
+  - slug: ha-airing-card
+    why: "Complete indoor/outdoor airing guidance when condensation risk rises"
+  - slug: ha-smart-comfort
+    why: "Condensation alerts and dehumidifier automation per room"
+  - slug: ha-home-efficiency-card
+    why: "Room heat-loss ranking beside surface temperature margins"
+  - slug: ha-climate-air-card
+    why: "Dehumidifiers and fans to lower room humidity"
+  cardTypes:
+  - condensation-card
+  hero:
+    src: card.png
+    caption: "Default view"
+    group: Card
+  screenshots:
+  - src: card-narrow.png
+    caption: "Narrow"
+    group: Card
+  animations:
+  - src: condensation.gif
+    caption: "High condensation risk"
