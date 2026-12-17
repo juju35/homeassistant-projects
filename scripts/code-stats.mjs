@@ -30,11 +30,13 @@ async function count(slug, root) {
   await run("git", ["-C", dir, "checkout", "-q"]);
   const { stdout } = await run(
     "cloc",
-    ["--quiet", "--json", "--by-file", `--exclude-dir=${EXCLUDE_DIRS}`, `--not-match-f=${NOT_FILES}`, "."],
+    ["--quiet", "--json", "--by-file", "--timeout=0", `--exclude-dir=${EXCLUDE_DIRS}`, `--not-match-f=${NOT_FILES}`, "."],
     { cwd: dir, maxBuffer: 256 * 1024 * 1024 },
   );
   await rm(dir, { recursive: true, force: true });
-  const files = JSON.parse(stdout || "{}");
+  const start = stdout.indexOf("{");
+  const end = stdout.lastIndexOf("}");
+  const files = JSON.parse(start >= 0 && end >= start ? stdout.slice(start, end + 1) : "{}");
   const row = { slug, files: 0, lines: 0, comments: 0, frontend: 0, python: 0, shared: 0, i18n: 0, tests: 0, docs: 0, config: 0, languages: {} };
   for (const [file, v] of Object.entries(files)) {
     if (file === "header" || file === "SUM") continue;
