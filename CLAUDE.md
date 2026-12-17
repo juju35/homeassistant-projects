@@ -75,6 +75,10 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
   category). Check rendering in **Safari/WebKit**. Keep share pictures, home-screen icons, the official
   Marketplace badge colour and the rounded Buy Me a Coffee button. No mention of the owner's city.
 - Visual reworks: propose design options to choose from before implementing.
+- **What's new** (`src/lib/whats-new.ts`, `src/lib/news.mjs`, `src/pages/index.astro`): the home page section must highlight
+  **new projects** (badged `New` via `newSlugs()`) and **major feature additions** (`### Features` / `### Breaking changes`,
+  with multi-feature and `x.0.0` releases ranked ahead of small single-item tweaks). Never let fix-only or maintenance patch
+  releases (`### Fixes`, `1.0.1`…) crowd out new projects or feature releases.
 
 ## Routine: "update the site with the news and the new projects"
 1. Clone the sources: for each slug of `projects.yaml` (and any new repo), skipping archived repos, fetch

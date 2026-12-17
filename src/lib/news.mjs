@@ -15,12 +15,62 @@ export function headline(html, max = 120) {
   return t.length > max ? `${t.slice(0, max - 1).replace(/[\s,.;:–-]+\S*$/, "")}…` : t;
 }
 
+const NOTABLE_HEADING = /<h\d[^>]*>[^<]*(?:feature|breaking)[^<]*<\/h\d>/i;
+const NOTABLE_SECTION = /<h(\d)[^>]*>[^<]*(?:feature|breaking)[^<]*<\/h\1>([\s\S]*?)(?=<h\d[^>]*>|$)/gi;
+
+/** True when a changelog version introduces features or breaking changes (fix-only patches return false). */
+export function isNotable(html = "") {
+  return NOTABLE_HEADING.test(html);
+}
+
+/** Number of items under Features / Breaking sections of a changelog version. */
+export function featureCount(html = "") {
+  let total = 0;
+  for (const [, , body] of html.matchAll(NOTABLE_SECTION)) {
+    total += (body.match(/<li>/gi) ?? []).length;
+  }
+  return total;
+}
+
+/** True for major version bumps (x.0.0), breaking changes, or multi-feature releases (2+ feature items). */
+export function isMajorRelease(version = "", html = "") {
+  if (/^\d+\.0\.0(?:[-+]|$)/.test(version.replace(/^v/, ""))) return true;
+  if (/<h\d[^>]*>[^<]*breaking[^<]*<\/h\d>/i.test(html)) return true;
+  return featureCount(html) >= 2;
+}
+
 /** Newest first (by `at`, the release time when known, else `date`), then by title; undated entries are left out. */
 export function newest(items, n) {
   const key = (i) => i.at || i.date;
   return items
     .filter((i) => i.date)
     .sort((a, b) => b.date.localeCompare(a.date) || key(b).localeCompare(key(a)) || a.title.localeCompare(b.title))
+    .slice(0, n);
+}
+
+/** Curated "What's new" selection: keeps only new projects and feature/breaking releases (never fix-only patches),
+ *  putting new projects and major feature additions ahead of single-item minor updates on the same day. */
+export function featured(items, n) {
+  const key = (i) => i.at || i.date;
+  const tier = (i) => (i.isNew || i.isMajor || isMajorRelease(i.version, i.html) ? 2 : 1);
+  const count = (i) => i.features ?? featureCount(i.html);
+  const seen = new Set();
+  return items
+    .filter((i) => i.date && (i.isNew || isNotable(i.html)))
+    .sort(
+      (a, b) =>
+        b.date.localeCompare(a.date) ||
+        tier(b) - tier(a) ||
+        count(b) - count(a) ||
+        key(b).localeCompare(key(a)) ||
+        a.title.localeCompare(b.title),
+    )
+    .filter((i) => {
+      const id = i.project?.slug ?? i.title;
+      if (seen.has(id)) return false;
+      seen.add(id);
+      return true;
+    })
     .slice(0, n);
 }
 

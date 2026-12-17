@@ -10,9 +10,10 @@ import Scene from "../components/Scene.astro";
 import { categories, contributors, contributorsByLogin, packs, projects, OWNER } from "../lib/projects";
 import { kindCounts } from "../lib/kinds";
 import ProjectLogo from "../components/ProjectLogo.astro";
-import { news } from "../lib/whats-new";
+import { featuredNews } from "../lib/whats-new";
 import { headline } from "../lib/news.mjs";
 import { formatDate } from "../lib/releases";
+import { newSlugs } from "../lib/repo";
 import { brands } from "../lib/brands";
 
 const counts = kindCounts(projects);
@@ -29,8 +30,8 @@ const animations = projects.reduce((n, p) => n + (p.animations?.length ?? 0), 0)
 // Within a category, projects in alphabetical order of their name
 const byTitle = (a: { title: string }, b: { title: string }) =>
   a.title.localeCompare(b.title, "en", { sensitivity: "base", numeric: true });
-// The six latest versions, one per project
-const latest = await news(6);
+// New projects and major feature releases, at most one per project
+const [latest, fresh] = await Promise.all([featuredNews(12), newSlugs()]);
 // The brands most projects support, and how many there are in all
 const allBrands = await brands();
 const topBrands = [...allBrands].sort((a, b) => b.projects.length - a.projects.length || a.name.localeCompare(b.name, "en")).slice(0, 12);
@@ -163,6 +164,7 @@ const groups = categories
             <div class="news-text">
               <a class="news-link" href={`${base}projects/${n.project.slug}/#${n.anchor}`}>
                 <span class="news-name">{n.title}</span>
+                {fresh.has(n.project.slug) && <span class="chip news-new" title="New project">New</span>}
                 <span class="chip news-v" style={`--c:${n.project.accent}`}>{n.version}</span>
               </a>
               <span class="news-when muted">{formatDate(`${n.date}T00:00:00Z`)}</span>
@@ -476,7 +478,7 @@ const groups = categories
   .stat .v { font-size: 22px; font-weight: 500; line-height: 1.1; }
   .stats-inline { display: none; margin: -4px 0 0; font-size: 13px; }
 
-  /* What's new: the six latest versions, the whole tile opens the version on its project page */
+  /* What's new: new projects and major feature releases, the whole tile opens the version on its project page */
   .news { margin-top: 16px; }
   .news-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
   .news-head .section-title { margin: 0; }
@@ -493,6 +495,7 @@ const groups = categories
   .news-item:has(.news-link:focus-visible) { outline: 2px solid var(--focus-color); outline-offset: 2px; }
   .news-name { font-weight: 500; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .news-v { flex: none; padding: 1px 8px; font-size: 12px; }
+  .news-new { flex: none; padding: 1px 7px; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--card-background-color); background: var(--success-color); }
   .news-when { font-size: 12px; }
   .news-line {
     font-size: 13px; line-height: 1.4; color: var(--secondary-text-color); margin-top: 2px;
