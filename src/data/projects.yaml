@@ -6871,26 +6871,31 @@ projects:
   tagline: 'The care of your Home Assistant in one admin panel: resources, updates, backups, logs, security, devices and Git.'
   summary: 'One integration and one sidebar panel for everything that keeps Home Assistant healthy: System Monitor resources, Home Assistant''s own containers, the database, security, logs, every update, backups, the integration sentinel, silent devices, batteries, Git versioning, failed automations and cleanup. Each feature is a module you turn on or off, in five groups, with a Status tab that sums them up.'
   highlights:
-  - 'Status tab: an emblem, the points to check and a score, each area by group; the sidebar icon follows the status'
+  - 'Status tab: an emblem, the points to check and a score (capped at 60 on critical failures), each group with its own score and To handle first listing points gained per fix; the sidebar icon follows the status'
   - "Panel in five groups: System, Security, Reliability, Maintenance and Devices, the modules as sub-tabs, ordered as you like"
   - 'Resources: System Monitor sensors, reload the configuration, restart Home Assistant or reboot the host, each confirmed, from the panel or the System Monitor card'
+  - "Host health (Supervisor): unhealthy and unsupported reasons, Resolution Center fixes (Apply / Dismiss), pending reboots, disk wear, clock sync and Raspberry Pi under-voltage"
   - "The panel's buttons and shortcuts chosen in the settings: File editor, Marketplace, Settings, Integrations, Logs, Developer tools"
   - 'Containers: Home Assistant Core, the Supervisor and every add-on, with state, version, CPU and memory; monitoring only'
-  - 'Database: size and growth of SQLite, MariaDB or PostgreSQL, its tables, retention and the devices that write the most, each unfolding to its entities, purge their history or copy the recorder exclusion, purge and repack'
+  - 'Database: size and growth of SQLite, MariaDB or PostgreSQL, its tables, retention, devices that write the most (with purge and recorder exclusion) and orphaned long-term statistics removed together'
   - "Database, advised configuration: the integrations writing many states nobody reads, ticked and turned into recorder exclusions with wildcards, and the states a day saved"
-  - "Security, a group of its own: Logins, Accounts, Add-ons & config and Outbound, refused logins, 2FA, tokens to revoke, add-ons not protected, credentials in clear"
+  - "Security, a group of its own: Logins, Accounts (with active app and browser sessions and Sign out), Add-ons & config (with Backup copy detection and ignored YAML paths) and Outbound"
   - Outbound connections of Home Assistant by integration, a host new for an integration flagged until marked known
-  - Security card and mini card, what needs a look the worst first
+  - Security card and mini card, what needs a look the worst first, with one-tap acknowledgement right on the card
   - 'Logs: errors and warnings grouped by integration, with their traceback, reload or ignore'
+  - 'Reliability → Configuration: invalid automations and scripts with Edit, expired integration sign-ins, and retrying or failed integrations'
   - 'Updates: Home Assistant, add-ons, devices and the Marketplace in one tab, Update all with an optional backup first and a live install progress'
   - The updates card can list the system updates too (Core, Supervisor, OS, apps, firmware) above the Marketplace ones
-  - 'Backups: the last one, the next one, each location and the last 30 days, Back up now'
-  - 'Sentinel: reloads the integrations whose entities are all unavailable, power cycles through a smart plug'
+  - 'Backups: the last one, the next one, each location and the last 30 days, Back up now, or choose Proxmox VE VM backups as the source'
+  - 'Sentinel: reloads the integrations whose entities are all unavailable, power cycles through a smart plug with per-rule and shared-gateway thresholds'
   - "Silent devices: ZHA, Zigbee2MQTT, Z-Wave, Matter, ESPHome, deCONZ and Bluetooth devices not heard from, and weak signals, with a map of the Zigbee, Matter, Z-Wave and Bluetooth networks"
+  - "Devices → House: floor-by-floor plan and list of devices with Put away, Connections map (gateways, Zigbee/Z-Wave/Matter/Thread paths, UniFi/Omada Wi-Fi APs and switch ports, Freebox LAN), and Dependencies explorer (Sources, Used by, Compare paths, Entity ID change and removal impact previews)"
   - "Bluetooth network: the adapters and proxies with their slots, each device under the scanner Home Assistant uses, and a Who hears whom grid showing where a proxy is missing"
-  - Batteries, Versioning (Git) of the configuration, failed automations and Cleanup of orphan entities and devices
+  - "Automations: built-in failure tracking from traces (no external integration needed), per-trigger retries, conditional labels, inactive automations, plus Why didn't it run?, Dry run and Code audit"
+  - "Batteries (with optional label filtering), Versioning (Git) of the configuration, and Cleanup of orphan entities, broken references and Leftovers (unused resources, www/ files, blueprints, labels, areas and floors)"
   - One card and one mini card for every module, status cards included, the visual editor picking the module first
   - A module turned on takes over the settings of the standalone integration it replaces
+  - "Administration actions: 65 admin actions to manage areas, floors, labels, categories, entities, devices, integrations, users, dashboards, Repairs, Z-Wave routes and logs"
   - Diagnostics of every module, secrets redacted; 23 languages
   - "Illustrated header on every module card, each with its own animated scene in the colour of its status"
   - "Each tab's illustrated banner as the panel's top bar, which can be hidden for everyone or non-admins"
@@ -6900,15 +6905,15 @@ projects:
   - "Disk wear: the share of the host's SSD or eMMC rated life already used (Home Assistant 2026.12)"
   - "Startup: how long Home Assistant takes to start and each integration's setup time against its usual one, the slower ones flagged"
   - "Updates: the breaking changes of the new Home Assistant release that concern your integrations, before Update all"
-  - "Cleanup: automations, scripts, scenes and dashboards pointing at an entity that no longer exists, with the entity it was probably renamed to"
+  - "Cleanup: automations, scripts, scenes, dashboards, helpers, templates and YAML groups pointing at a missing entity, action, area or trigger ID, with rename suggestions"
   - "Disk forecast: the day each disk would be full and the folders growing the most; certificates with their days left"
-  - "Inactive automations; the firmware of every Zigbee, Matter, Z-Wave, Thread and ESPHome device and where it stands, updates installed one at a time"
+  - "Firmware of every Zigbee, Matter, Z-Wave, Thread and ESPHome device and where it stands, updates installed one at a time"
   - "Maintenance mode pausing notifications, reloads and the night's purge, and a weekly health report"
   - "Alert channels: each kind of alert as a persistent notification, to notify actions, both or neither, and a system_hub_alert event for automations"
   - "Z-Wave network map read from Z-Wave JS UI over MQTT too, each node with its security, route and round trip"
   homeassistant: 2024.12.0
   manual: https://juju35.github.io/ha-system-hub/
-  keywords: "system monitor containers add-ons supervisor database recorder security logs updates backups sentinel watchdog reload silent devices zigbee batteries git versioning automations cleanup orphans panel admin modules status mesh map zwave z-wave js bluetooth ble proxy proxies qui entend qui who hears whom recorder exclude entity_globs configuration conseillée advised configuration réseau maillage sécurité security connexions sortantes outbound raccourcis shortcuts purge nettoyage fichiers files mcp_backups disk wear usure disque SSD eMMC durée de vie démarrage startup lenteur slow breaking changes changements incompatibles références cassées broken references renommée renamed prévision disque disk forecast certificats certificates automations inactives inactive firmware micrologiciel ota mode maintenance rapport hebdomadaire weekly report z-wave js ui zwave-js-ui zwavejs2mqtt mqtt"
+  keywords: "system monitor containers add-ons supervisor database recorder security logs updates backups sentinel watchdog reload silent devices zigbee batteries git versioning automations cleanup orphans panel admin modules status mesh map zwave z-wave js bluetooth ble proxy proxies qui entend qui who hears whom recorder exclude entity_globs configuration conseillée advised configuration réseau maillage sécurité security connexions sortantes outbound raccourcis shortcuts purge nettoyage fichiers files mcp_backups disk wear usure disque SSD eMMC durée de vie démarrage startup lenteur slow breaking changes changements incompatibles références cassées broken references renommée renamed prévision disque disk forecast certificats certificates automations inactives inactive firmware micrologiciel ota mode maintenance rapport hebdomadaire weekly report z-wave js ui zwave-js-ui zwavejs2mqtt mqtt host health supervisor resolution center configuration invalid sign-in expired sessions sign out orphaned statistics statistiques orphelines leftovers résidus www blueprints house plan connections dependencies compare paths entity id change impact preview why didn't it run dry run code audit administration actions proxmox backup unifi omada thread"
   worksWith:
   - slug: ha-docker-card
     why: "The other Docker containers of the homelab"
@@ -7210,26 +7215,58 @@ projects:
     dark: orphans-mini-dark.png
     caption: Cleanup mini card
     group: Cleanup cards
-  - src: card-automation-monitor.png
-    dark: card-automation-monitor-dark.png
+  - src: card-automations.png
+    dark: card-automations-dark.png
     caption: Automations card
     group: Automations cards
-  - src: card-automation-monitor-open.png
-    dark: card-automation-monitor-open-dark.png
+  - src: card-automations-open.png
+    dark: card-automations-open-dark.png
     caption: Lists unfolded
     group: Automations cards
-  - src: card-automation-monitor-ok.png
-    dark: card-automation-monitor-ok-dark.png
+  - src: card-automations-ok.png
+    dark: card-automations-ok-dark.png
     caption: All good
     group: Automations cards
-  - src: card-automation-monitor-mini.png
-    dark: card-automation-monitor-mini-dark.png
+  - src: card-automations-mini.png
+    dark: card-automations-mini-dark.png
     caption: Automations mini card
     group: Automations cards
-  - src: card-automation-monitor-mini-zoom.png
-    dark: card-automation-monitor-mini-zoom-dark.png
+  - src: card-automations-mini-ok.png
+    dark: card-automations-mini-ok-dark.png
+    caption: Mini card, all good
+    group: Automations cards
+  - src: card-automations-mini-zoom.png
+    dark: card-automations-mini-zoom-dark.png
     caption: Mini card zoomed in
     group: Automations cards
+  - src: status-score.png
+    dark: status-score-dark.png
+    caption: "Status, health score"
+    group: Panel
+  - src: panel-house.png
+    dark: panel-house-dark.png
+    caption: "House, plan of the home"
+    group: Panel
+  - src: panel-house-device.png
+    dark: panel-house-device-dark.png
+    caption: "House, device dialog"
+    group: Panel
+  - src: panel-house-list.png
+    dark: panel-house-list-dark.png
+    caption: "House, list of devices to watch"
+    group: Panel
+  - src: panel-house-connections.png
+    dark: panel-house-connections-dark.png
+    caption: "House, Connections map"
+    group: Panel
+  - src: panel-house-dependencies.png
+    dark: panel-house-dependencies-dark.png
+    caption: "House, Dependencies"
+    group: Panel
+  - src: panel-house-comparison.png
+    dark: panel-house-comparison-dark.png
+    caption: "House, Compare dependencies"
+    group: Panel
   - src: panel-git-sync-diff.png
     dark: panel-git-sync-diff-dark.png
     caption: "Versioning: view changes"
@@ -7258,6 +7295,10 @@ projects:
     caption: "Batteries due"
   - src: header-status.gif
     caption: "Status banner, critical"
+  - src: header-automations.gif
+    caption: "Automations banner"
+  - src: header-security.gif
+    caption: "Security banner"
   - src: header-marketplace-installing.gif
     caption: "Updates banner, installing"
   - src: header-git-sync.gif
@@ -9776,20 +9817,22 @@ projects:
   category: themes
   icon: mdiLeaf
   accent: '#2f8f5b'
-  tagline: "A theme that changes with the seasons, plus Valentine's Day, St Patrick's Day, Easter, Halloween, Christmas, New Year and birthdays, with animated scenery behind every page."
-  summary: "Eleven themes for Home Assistant, each in light and dark: spring, summer, autumn and winter, then Valentine's Day, St Patrick's Day, Easter, Halloween, Christmas, New Year and birthdays. An animated landscape sits behind every page, from a cherry tree in bloom to tipsy leprechauns, a haunted house or fireworks over a city, and an automation blueprint switches to the theme of the day on its own. The header and side panel keep the calm look of the Neutral theme, and the status palette of the ha-* cards stays readable over the scenery."
+  tagline: "Thirty-three themes that change with the seasons, birthdays, wedding anniversaries, festivals and calendar holidays, with animated scenery behind every page."
+  summary: "Thirty-three themes for Home Assistant, each in light and dark: spring, summer, autumn and winter, Valentine's Day, St Patrick's Day, Easter, Halloween, Christmas, New Year and birthdays — plus wedding anniversaries, Lunar New Year, Diwali, Ramadan and Eid, Hanukkah, King's Day, Pride and fifteen calendar holidays from Saint Nicholas to Holi when switched on. An animated landscape sits behind every page, from a cherry tree in bloom to tipsy leprechauns, a haunted house, a dragon dance or Paris on Bastille Day, and an automation blueprint switches to the theme of the day on its own. The header and side panel keep the calm look of the Neutral theme, and the status palette of the ha-* cards stays readable over the scenery."
   highlights:
-  - "Spring, Summer, Autumn and Winter, plus Valentine, St Patrick, Easter, Halloween, Christmas, New Year and Birthday, each in light and dark"
-  - "Animated scenery behind every page: a blossoming cherry tree, a beach with a sailboat and a lighthouse, leaves blowing, a snowy chalet, fireworks, balloons"
+  - "Thirty-three themes, each in light and dark: the four seasons, Valentine, St Patrick, Easter, Halloween, Christmas, New Year and Birthday, plus Wedding, six optional festivals and fifteen calendar holidays"
+  - "Animated scenery behind every page: a blossoming cherry tree, a beach with a sailboat and a lighthouse, autumn leaves blowing, snowy mountains with skiers and a chalet, fireworks over a city, an indoor birthday party"
   - "Valentine's Day full of hearts, St Patrick's Day with tipsy leprechauns raising their pints by a thatched pub and a four-leaf clover, a scary Halloween with a haunted house, a witch on her birch broom with her black cat, zombie hands, ghosts and trick-or-treaters, and Christmas with Santa in his filigree sleigh pulled by galloping reindeer, over a snowy fir with glowing bulbs, its golden star and its presents"
-  - "Automation blueprint: the theme of the day at midnight, with Easter computed every year, each special day switchable, and birthdays from a list or a calendar"
+  - "Optional festivals (off by default): wedding anniversaries, Lunar New Year (pagoda and dragon dance), Diwali (haveli, diyas and rangoli), Ramadan and Eid (mosque and iftar table), Hanukkah (lit hanukkiah and dreidels), King's Day (Amsterdam canals) and Pride (parade float and rainbow crosswalk)"
+  - "Fifteen optional calendar holidays: Saint Nicholas, Saint Lucy, Epiphany, Candlemas, Carnival, May Day, Mother's Day and Father's Day (by country), Fête de la Musique, Bastille Day, Back to School, Oktoberfest, Thanksgiving, Day of the Dead and Holi"
+  - "Automation blueprint: the theme of the day at midnight, with Easter computed every year, moving festivals from astronomical tables (2027 – 2045), each special day switchable, and birthdays and wedding anniversaries from dates or a calendar"
   - "An accent colour per period on toggles, selected items and buttons"
   - "Light on the device: only the small moving layer is redrawn; wide screens show more landscape, phones keep the subject in view"
   - "Lite versions with the same scenery, still, for wall panels and low-power devices"
   - "Self-contained: the scenery is embedded in the theme, nothing to copy to /local/"
   - "The status palette of the ha-* cards, readable over every scenery"
   homeassistant: 2026.12.0
-  keywords: "theme thème seasons saisons saisonnier seasonal printemps spring été summer automne autumn fall hiver winter saint-valentin valentine's day valentin cœurs hearts saint-patrick st patrick's day lutin leprechaun trèfle shamrock clover bière beer pub pâques easter halloween citrouille pumpkin fantôme ghost sorcière witch noël christmas nouvel an new year anniversaire birthday blueprint automatique animated animé lite light dark clair sombre"
+  keywords: "theme thème seasons saisons saisonnier seasonal printemps spring été summer automne autumn fall hiver winter saint-valentin valentine's day valentin cœurs hearts saint-patrick st patrick's day lutin leprechaun trèfle shamrock clover bière beer pub pâques easter halloween citrouille pumpkin fantôme ghost sorcière witch noël christmas nouvel an new year anniversaire birthday wedding mariage anniversaire de mariage lunar new year nouvel an lunaire chinois dragon pagoda pagode diwali haveli diya rangoli ramadan eid aïd mosquée mosque iftar hanukkah hanoucca hanukkiah dreidel king's day kings day koningsdag amsterdam pride fiertés saint-nicolas saint nicholas père fouettard saint-lucie saint lucy lucia épiphanie epiphany galette des rois chandeleur candlemas crêpe carnaval carnival mardi gras 1er mai may day muguet fête des mères mothers day fête des pères fathers day fête de la musique music day 14 juillet bastille day tour eiffel eiffel tower rentrée back to school oktoberfest thanksgiving dinde turkey jour des morts day of the dead ofrenda holi blueprint automatique animated animé lite light dark clair sombre"
   animations:
   - src: spring-light.gif
     dark: spring-dark.gif
@@ -9824,6 +9867,72 @@ projects:
   - src: birthday-light.gif
     dark: birthday-dark.gif
     caption: "Birthday"
+  - src: wedding-light.gif
+    dark: wedding-dark.gif
+    caption: "Wedding"
+  - src: lunar-new-year-light.gif
+    dark: lunar-new-year-dark.gif
+    caption: "Lunar New Year"
+  - src: diwali-light.gif
+    dark: diwali-dark.gif
+    caption: "Diwali"
+  - src: ramadan-light.gif
+    dark: ramadan-dark.gif
+    caption: "Ramadan"
+  - src: hanukkah-light.gif
+    dark: hanukkah-dark.gif
+    caption: "Hanukkah"
+  - src: kings-day-light.gif
+    dark: kings-day-dark.gif
+    caption: "King's Day"
+  - src: pride-light.gif
+    dark: pride-dark.gif
+    caption: "Pride"
+  - src: saint-nicholas-light.gif
+    dark: saint-nicholas-dark.gif
+    caption: "Saint Nicholas"
+  - src: saint-lucy-light.gif
+    dark: saint-lucy-dark.gif
+    caption: "Saint Lucy"
+  - src: epiphany-light.gif
+    dark: epiphany-dark.gif
+    caption: "Epiphany"
+  - src: candlemas-light.gif
+    dark: candlemas-dark.gif
+    caption: "Candlemas"
+  - src: carnival-light.gif
+    dark: carnival-dark.gif
+    caption: "Carnival"
+  - src: may-day-light.gif
+    dark: may-day-dark.gif
+    caption: "May Day"
+  - src: mothers-day-light.gif
+    dark: mothers-day-dark.gif
+    caption: "Mother's Day"
+  - src: fathers-day-light.gif
+    dark: fathers-day-dark.gif
+    caption: "Father's Day"
+  - src: music-day-light.gif
+    dark: music-day-dark.gif
+    caption: "Fête de la Musique"
+  - src: bastille-day-light.gif
+    dark: bastille-day-dark.gif
+    caption: "Bastille Day"
+  - src: back-to-school-light.gif
+    dark: back-to-school-dark.gif
+    caption: "Back to School"
+  - src: oktoberfest-light.gif
+    dark: oktoberfest-dark.gif
+    caption: "Oktoberfest"
+  - src: thanksgiving-light.gif
+    dark: thanksgiving-dark.gif
+    caption: "Thanksgiving"
+  - src: day-of-the-dead-light.gif
+    dark: day-of-the-dead-dark.gif
+    caption: "Day of the Dead"
+  - src: holi-light.gif
+    dark: holi-dark.gif
+    caption: "Holi"
   worksWith:
   - slug: ha-christmas
     why: "Its Starry Night scenery for December, and two more Christmas looks"
@@ -9833,39 +9942,138 @@ projects:
     why: "Illustrated banners that keep their own scenes over the themes"
   hero:
     src: spring-light.png
+    dark: spring-dark.png
     caption: Spring
     group: Seasons
   screenshots:
   - src: summer-light.png
+    dark: summer-dark.png
     caption: Summer
     group: Seasons
   - src: autumn-light.png
+    dark: autumn-dark.png
     caption: Autumn
     group: Seasons
   - src: winter-light.png
+    dark: winter-dark.png
     caption: Winter
     group: Seasons
   - src: valentine-light.png
+    dark: valentine-dark.png
     caption: Valentine's Day
     group: Special days
   - src: st-patrick-light.png
+    dark: st-patrick-dark.png
     caption: St Patrick's Day
     group: Special days
   - src: easter-light.png
+    dark: easter-dark.png
     caption: Easter
     group: Special days
   - src: halloween-light.png
+    dark: halloween-dark.png
     caption: Halloween
     group: Special days
   - src: christmas-light.png
+    dark: christmas-dark.png
     caption: Christmas
     group: Special days
   - src: new-year-light.png
+    dark: new-year-dark.png
     caption: New Year
     group: Special days
   - src: birthday-light.png
+    dark: birthday-dark.png
     caption: Birthday
     group: Special days
+  - src: wedding-light.png
+    dark: wedding-dark.png
+    caption: Wedding
+    group: Special days
+  - src: lunar-new-year-light.png
+    dark: lunar-new-year-dark.png
+    caption: Lunar New Year
+    group: Festivals
+  - src: diwali-light.png
+    dark: diwali-dark.png
+    caption: Diwali
+    group: Festivals
+  - src: ramadan-light.png
+    dark: ramadan-dark.png
+    caption: Ramadan
+    group: Festivals
+  - src: hanukkah-light.png
+    dark: hanukkah-dark.png
+    caption: Hanukkah
+    group: Festivals
+  - src: kings-day-light.png
+    dark: kings-day-dark.png
+    caption: King's Day
+    group: Festivals
+  - src: pride-light.png
+    dark: pride-dark.png
+    caption: Pride
+    group: Festivals
+  - src: saint-nicholas-light.png
+    dark: saint-nicholas-dark.png
+    caption: Saint Nicholas
+    group: Calendar holidays
+  - src: saint-lucy-light.png
+    dark: saint-lucy-dark.png
+    caption: Saint Lucy
+    group: Calendar holidays
+  - src: epiphany-light.png
+    dark: epiphany-dark.png
+    caption: Epiphany
+    group: Calendar holidays
+  - src: candlemas-light.png
+    dark: candlemas-dark.png
+    caption: Candlemas
+    group: Calendar holidays
+  - src: carnival-light.png
+    dark: carnival-dark.png
+    caption: Carnival
+    group: Calendar holidays
+  - src: may-day-light.png
+    dark: may-day-dark.png
+    caption: May Day
+    group: Calendar holidays
+  - src: mothers-day-light.png
+    dark: mothers-day-dark.png
+    caption: Mother's Day
+    group: Calendar holidays
+  - src: fathers-day-light.png
+    dark: fathers-day-dark.png
+    caption: Father's Day
+    group: Calendar holidays
+  - src: music-day-light.png
+    dark: music-day-dark.png
+    caption: Fête de la Musique
+    group: Calendar holidays
+  - src: bastille-day-light.png
+    dark: bastille-day-dark.png
+    caption: Bastille Day
+    group: Calendar holidays
+  - src: back-to-school-light.png
+    dark: back-to-school-dark.png
+    caption: Back to School
+    group: Calendar holidays
+  - src: oktoberfest-light.png
+    dark: oktoberfest-dark.png
+    caption: Oktoberfest
+    group: Calendar holidays
+  - src: thanksgiving-light.png
+    dark: thanksgiving-dark.png
+    caption: Thanksgiving
+    group: Calendar holidays
+  - src: day-of-the-dead-light.png
+    dark: day-of-the-dead-dark.png
+    caption: Day of the Dead
+    group: Calendar holidays
+  - src: holi-light.png
+    dark: holi-dark.png
+    caption: Holi
+    group: Calendar holidays
 
 - slug: ha-dashboard-header
   title: Dashboard Header
