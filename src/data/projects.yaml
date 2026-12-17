@@ -1024,6 +1024,8 @@ projects:
     why: "Air conditioners, fans and purifiers; the thermostats moved here from it"
   - slug: ha-tank-card
     why: "The oil, propane or pellets left in the tank"
+  - slug: ha-pellet-stock-card
+    why: "Bagged pellet stock, autonomy, order deadline and season budget beside the stove"
   - slug: ha-hilo-card
     why: "Hilo's peak events, when it turns the thermostats down"
   cardTypes:
@@ -10483,6 +10485,8 @@ projects:
     why: "The heating the tank feeds"
   - slug: ha-utility-meter-card
     why: "Gas, water and electricity meters next to the tank"
+  - slug: ha-pellet-stock-card
+    why: "Bagged pellet stock tracked alongside bulk tank level"
   cardTypes:
   - tank-card
   - tank-mini-card
@@ -11916,3 +11920,58 @@ projects:
   animations:
   - src: panel-header-playing.gif
     caption: "Header while something plays"
+- slug: ha-pellet-stock-card
+  title: Pellet Stock Card
+  kind: card
+  category: energy
+  icon: mdiFire
+  accent: '#c26d1f'
+  tagline: "Pellet and bulk stock: pallet level, burn rate, autonomy, order deadline and season budget."
+  summary: "Cards for a pellet stove or boiler without a connected hopper, or any bulk stock tracked with helpers: a stylized pallet that empties bag by bag, burn rate, autonomy, estimated stockout and order deadlines, quantity needed until the end of the season, season budget and a 12-week consumption chart. Works with your own template sensors or standalone from Home Assistant history, with one-tap bag intake and 5-second undo."
+  highlights:
+  - "Illustrated 90 px header with a pallet of bags that empties as stock drops"
+  - "Burn rate, autonomy, estimated stockout date and order deadline highlighted when approaching"
+  - "Quantity to order until the end of the season and season budget (cost per day, spent and remaining)"
+  - "12-week consumption bar chart over the heating season"
+  - "Autonomous mode: derives burn rate, deadlines and chart directly from Home Assistant history"
+  - "One-tap I took a bag action with optional confirmation and 5-second undo"
+  - "Pallet delivered action and quick edit drawer for stock, delivery delay and pallet price"
+  - "Presets for pellets, water softener salt, firewood, heating oil, kibble or any custom unit"
+  - "Mini card with a circular stock ring, -1 quick action and zoom to the full card"
+  homeassistant: 2024.8.0
+  keywords: "pellet granulés stock palette pallet sac bag poêle stove chaudière boiler autonomie autonomy rupture stockout commande order budget sel salt bois wood fioul oil croquettes kibble"
+  worksWith:
+  - slug: ha-heating-card
+    why: "The pellet stove or boiler fed by the bag stock"
+  - slug: ha-tank-card
+    why: "Silo and tank level tracking alongside bagged stock"
+  cardTypes:
+  - pellet-stock-card
+  - pellet-stock-mini-card
+  hero:
+    src: card-warn.png
+    caption: "Warning state"
+    group: Card
+  screenshots:
+  - src: card.png
+    caption: "Comfortable stock"
+    group: Card
+  - src: card-crit.png
+    caption: "Critical state"
+    group: Card
+  - src: card-salt-light.png
+    dark: card-salt.png
+    caption: "Softener salt preset"
+    group: Card
+  - src: card-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: mini-card.png
+    caption: "Default view"
+    group: Mini card
+  - src: mini-card-zoom.png
+    caption: "Detail view"
+    group: Mini card
+  animations:
+  - src: crit-pulse.gif
+    caption: "Critical threshold pulse"
