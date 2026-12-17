@@ -1233,18 +1233,18 @@
   {
    "slug": "ha-system-hub",
    "files": 570,
-   "lines": 180027,
-   "comments": 7406,
-   "frontend": 21676,
-   "python": 21924,
+   "lines": 181100,
+   "comments": 7419,
+   "frontend": 21707,
+   "python": 22147,
    "shared": 0,
-   "i18n": 104335,
-   "tests": 25370,
-   "docs": 2474,
-   "config": 4248,
+   "i18n": 104979,
+   "tests": 25521,
+   "docs": 2481,
+   "config": 4265,
    "languages": {
-    "JavaScript": 21308,
-    "Python": 21924,
+    "JavaScript": 21339,
+    "Python": 22147,
     "CSS": 283,
     "Astro": 85
    }
@@ -1785,17 +1785,17 @@
   {
    "slug": "ha-dashboard-header",
    "files": 37,
-   "lines": 4950,
-   "comments": 416,
-   "frontend": 3052,
+   "lines": 4968,
+   "comments": 417,
+   "frontend": 3054,
    "python": 39,
    "shared": 0,
    "i18n": 0,
-   "tests": 617,
-   "docs": 716,
+   "tests": 628,
+   "docs": 721,
    "config": 526,
    "languages": {
-    "JavaScript": 3052,
+    "JavaScript": 3054,
     "Python": 39
    }
   },
@@ -2108,17 +2108,17 @@
   {
    "slug": "ha-airing-card",
    "files": 78,
-   "lines": 7987,
-   "comments": 620,
-   "frontend": 1348,
+   "lines": 8090,
+   "comments": 628,
+   "frontend": 1351,
    "python": 39,
-   "shared": 1115,
-   "i18n": 3106,
-   "tests": 1431,
-   "docs": 414,
+   "shared": 1125,
+   "i18n": 3150,
+   "tests": 1472,
+   "docs": 419,
    "config": 534,
    "languages": {
-    "JavaScript": 2463,
+    "JavaScript": 2476,
     "Python": 39
    }
   },
@@ -2376,6 +2376,57 @@
    "config": 497,
    "languages": {
     "JavaScript": 1390,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-laundry-card",
+   "files": 64,
+   "lines": 3479,
+   "comments": 189,
+   "frontend": 1418,
+   "python": 39,
+   "shared": 0,
+   "i18n": 1168,
+   "tests": 161,
+   "docs": 196,
+   "config": 497,
+   "languages": {
+    "JavaScript": 1418,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-solar-shading-card",
+   "files": 64,
+   "lines": 3072,
+   "comments": 186,
+   "frontend": 1321,
+   "python": 39,
+   "shared": 0,
+   "i18n": 926,
+   "tests": 103,
+   "docs": 186,
+   "config": 497,
+   "languages": {
+    "JavaScript": 1321,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-condensation-card",
+   "files": 64,
+   "lines": 2900,
+   "comments": 185,
+   "frontend": 1263,
+   "python": 39,
+   "shared": 0,
+   "i18n": 816,
+   "tests": 96,
+   "docs": 189,
+   "config": 497,
+   "languages": {
+    "JavaScript": 1263,
     "Python": 39
    }
   }

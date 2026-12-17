@@ -274,6 +274,8 @@ projects:
     why: "Watering zones that follow the rain"
   - slug: ha-tide-card
     why: "The tide at the seaside"
+  - slug: ha-laundry-card
+    why: "Outdoor laundry drying forecast and clothesline timer driven by hourly weather"
   cardTypes:
   - weather-plus-card
   - weather-plus-mini-card
@@ -460,6 +462,8 @@ projects:
     why: "Thermostats and radiators, which moved there from these cards"
   - slug: ha-airing-card
     why: "Whether to open the windows or run the purifier"
+  - slug: ha-condensation-card
+    why: "Dehumidifiers and fans to lower indoor humidity when condensation risk rises"
   cardTypes:
   - climate-air-overview-card
   - climate-air-purifier-card
@@ -892,6 +896,10 @@ projects:
     why: "Whether to air each room now"
   - slug: ha-home-efficiency-card
     why: "Room cooling rates and envelope grade from its temperature and climate entities"
+  - slug: ha-solar-shading-card
+    why: "Window solar exposure timeline and passive heat gains per facade"
+  - slug: ha-condensation-card
+    why: "Dew-point condensation ranking alongside room humidity and dehumidifier alerts"
   cardTypes:
   - smart-comfort-card
   - smart-comfort-mini-card
@@ -1785,6 +1793,8 @@ projects:
   worksWith:
   - slug: ha-opening-card
     why: "Doors, windows and their locks; its overview shows the garage doors and gates read only"
+  - slug: ha-solar-shading-card
+    why: "Window solar exposure and suggested shutter closure positions"
   cardTypes:
   - cover-card
   - cover-mini-card
@@ -3469,6 +3479,8 @@ projects:
   worksWith:
   - slug: ha-freezer-card
     why: "Dedicated freezer monitoring with door openings and 30-day excursion analytics"
+  - slug: ha-laundry-card
+    why: "Outdoor drying windows and electricity savings beside connected washers and dryers"
   cardTypes:
   - smart-appliance-card
   - smart-appliance-mini-card
@@ -7581,6 +7593,8 @@ projects:
     why: "The UV index"
   - slug: ha-tide-card
     why: "The tides the moon drives"
+  - slug: ha-solar-shading-card
+    why: "Direct sunlight exposure across each window from sun azimuth and elevation"
   cardTypes:
   - sky-card
   - sky-mini-card
@@ -7863,6 +7877,8 @@ projects:
     why: "The weather of the day"
   - slug: ha-sky-card
     why: "The sun and the moon"
+  - slug: ha-laundry-card
+    why: "Rain alerts before bringing the laundry in from the clothesline"
   cardTypes:
   - rain-card
   - rain-mini-card
@@ -8881,6 +8897,8 @@ projects:
     why: "Every plug ranked by its energy"
   - slug: ha-freezer-card
     why: "Freezer temperature tracking, door openings and 30-day warm excursion analytics"
+  - slug: ha-laundry-card
+    why: "Washer completion tracking and tumble-dryer energy cost comparison"
   cardTypes:
   - power-device-card
   - power-device-mini-card
@@ -11375,6 +11393,8 @@ projects:
     why: "Each room's CO₂ and humidity in full"
   - slug: ha-home-efficiency-card
     why: "Weather-normalized room cooling rates alongside airing guidance"
+  - slug: ha-condensation-card
+    why: "Window dew-point margin and 24-hour humidity exposure when deciding to air"
   cardTypes:
   - airing-card
   - airing-mini-card
@@ -12149,6 +12169,10 @@ projects:
     why: "Room ventilation and airing guidance alongside thermal loss"
   - slug: ha-smart-comfort
     why: "Room climate entities and comfort management"
+  - slug: ha-solar-shading-card
+    why: "Window solar exposure and passive heat gains beside room heat-loss rates"
+  - slug: ha-condensation-card
+    why: "Surface temperature margin above dew point alongside thermal efficiency"
   cardTypes:
   - home-efficiency-card
   - home-efficiency-mini-card
@@ -12312,3 +12336,124 @@ projects:
   animations:
   - src: maintenance.gif
     caption: "Equipment queue"
+- slug: ha-laundry-card
+  title: Laundry Card
+  kind: card
+  category: everyday
+  icon: mdiTshirtCrew
+  accent: '#398cbe'
+  tagline: "Outdoor laundry drying forecast, drying method comparison and clothesline tracker."
+  summary: "Two cards to plan outdoor laundry drying from hourly weather forecasts: an illustrated 90 px clothesline header swaying in the wind, hourly 0–100 drying score and best start window, indoor vs outdoor vs tumble-dryer time and electricity cost comparison, rain alerts, washer completion status and a live Clothesline card to track a hung load until it is dry."
+  highlights:
+  - "Two cards: Laundry planner and live Clothesline tracker sharing each load"
+  - "Illustrated 90 px clothesline header with laundry swaying in the wind"
+  - "Scores hourly forecasts (0–100) to recommend the best outdoor drying window today"
+  - "Compares outdoor, indoor and tumble-dryer drying times and electricity savings per load"
+  - "Rain warnings from precipitation probability, weather condition and freezing risk"
+  - "Optional washer completion sensor, visual editor, narrow layout and 22 languages"
+  homeassistant: 2024.8.0
+  keywords: "laundry linge séchage étendoir clothesline sèche-linge dryer machine à laver washer météo weather pluie rain prévisions forecast économies savings"
+  worksWith:
+  - slug: ha-weather-card
+    why: "The weather forecast driving the hourly drying windows"
+  - slug: ha-rain-card
+    why: "Minute-by-minute rain alerts before bringing the laundry in"
+  - slug: ha-smart-appliance-card
+    why: "Washer cycle status and smart dryer tracking"
+  - slug: ha-power-device-card
+    why: "Washer and dryer smart-plug cycles and energy cost"
+  cardTypes:
+  - laundry-card
+  - clothesline-card
+  hero:
+    src: card.png
+    caption: "Default view"
+    group: Laundry
+  screenshots:
+  - src: card-narrow.png
+    caption: "Narrow"
+    group: Laundry
+  - src: clothesline.png
+    caption: "Live session"
+    group: Clothesline
+  animations:
+  - src: breeze.gif
+    caption: "Favourable drying window"
+- slug: ha-solar-shading-card
+  title: Solar Shading Card
+  kind: card
+  category: climate
+  icon: mdiWhiteBalanceSunny
+  accent: '#d69327'
+  tagline: "Window solar exposure timeline, obstruction modeling, shutter advice and passive heat gains."
+  summary: "Illustrated Lovelace card to track direct sunlight across multiple windows throughout the day: an illustrated 90 px daylight header with suggested shutter position, per-window compass orientation and horizon/obstacle profiles, five-minute exposure chart, overheating shading guidance, passive winter heat-gain alerts and read-only cover position comparison."
+  highlights:
+  - "Illustrated 90 px header showing daylight progress and suggested shutter position"
+  - "Multi-window facade planner with compass azimuth, fixed horizon and obstacle sectors"
+  - "Five-minute daily solar exposure chart with half-hour bars and clear sun intervals"
+  - "Overheating closure guidance above threshold and passive heat-gain hints when cool"
+  - "Read-only comparison against current cover position in percent closed"
+  - "Visual editor, YAML configuration, narrow layout and 22 languages"
+  homeassistant: 2024.8.0
+  keywords: "solar shading ensoleillement soleil sun volets shutters stores blinds rideaux curtains façade facade azimut azimuth surchauffe overheating apports solaires heat gain"
+  worksWith:
+  - slug: ha-cover-card
+    why: "Controls the shutters and external blinds compared by the card"
+  - slug: ha-sky-card
+    why: "Sun azimuth, elevation and daylight times throughout the day"
+  - slug: ha-smart-comfort
+    why: "Automatic solar protection of shutters and blinds per facade"
+  - slug: ha-home-efficiency-card
+    why: "Measures each room's thermal envelope alongside solar gains"
+  cardTypes:
+  - solar-shading-card
+  hero:
+    src: card.png
+    caption: "Default view"
+    group: Card
+  screenshots:
+  - src: card-narrow.png
+    caption: "Narrow"
+    group: Card
+  animations:
+  - src: shading.gif
+    caption: "Direct solar exposure"
+- slug: ha-condensation-card
+  title: Condensation Card
+  kind: card
+  category: climate
+  icon: mdiWaterPercent
+  accent: '#3196bf'
+  tagline: "Window condensation risk ranking, dew point margin, 24-hour humidity exposure and airing advice."
+  summary: "Illustrated Lovelace card ranking rooms by surface temperature margin above the dew point: an illustrated 90 px window header with droplets growing as condensation approaches, measured glass probe or single/double/triple glazing surface estimates, 24-hour prolonged humidity exposure bars from Recorder history and outdoor dew-point ventilation guidance."
+  highlights:
+  - "Illustrated 90 px header with window droplets intensifying near the dew point"
+  - "Ranks rooms by condensation risk, dew point margin and sustained high humidity"
+  - "Uses a glass surface probe or estimates it from single, double or triple glazing"
+  - "24-hour humidity exposure bars showing cumulative hours above threshold and coverage"
+  - "Outdoor vs indoor dew-point comparison to advise when airing helps dry the room"
+  - "Visual editor, YAML configuration, narrow layout and 22 languages"
+  homeassistant: 2024.8.0
+  keywords: "condensation point de rosée dew point humidité humidity moisissure mould vitrage glazing fenêtre window surface temperature marge margin aération airing"
+  worksWith:
+  - slug: ha-airing-card
+    why: "Complete indoor/outdoor airing guidance when condensation risk rises"
+  - slug: ha-smart-comfort
+    why: "Condensation alerts and dehumidifier automation per room"
+  - slug: ha-home-efficiency-card
+    why: "Room heat-loss ranking beside surface temperature margins"
+  - slug: ha-climate-air-card
+    why: "Dehumidifiers and fans to lower room humidity"
+  cardTypes:
+  - condensation-card
+  hero:
+    src: card.png
+    caption: "Default view"
+    group: Card
+  screenshots:
+  - src: card-narrow.png
+    caption: "Narrow"
+    group: Card
+  animations:
+  - src: condensation.gif
+    caption: "High condensation risk"
