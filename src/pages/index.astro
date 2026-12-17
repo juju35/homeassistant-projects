@@ -7,6 +7,7 @@ import MadeIn from "../components/MadeIn.astro";
 import Support from "../components/Support.astro";
 import AskAI from "../components/AskAI.astro";
 import Scene from "../components/Scene.astro";
+import MobileHeroBanner from "../components/MobileHeroBanner.astro";
 import { categories, contributors, contributorsByLogin, packs, projects, OWNER } from "../lib/projects";
 import { kindCounts } from "../lib/kinds";
 import ProjectLogo from "../components/ProjectLogo.astro";
@@ -89,16 +90,7 @@ const [bannerLight, bannerDark] = await Promise.all([
           if (getComputedStyle(i).display !== "none") { i.fetchPriority = "high"; i.loading = "eager"; }
       </script>
       <div class="hero-mobile-head" aria-hidden="true">
-        <Scene icons={["mdiHomeOutline", "mdiSolarPanel", "mdiCarHatchback"]} class="no-fold">
-          <span class="logo"><Icon name="mdiHomeAssistant" /></span>
-          <div class="titles">
-            <div class="hero-title">
-              <span class="hero-h1">Home Assistant projects</span>
-              <span class="status-dot" title="All maintained"></span>
-            </div>
-            <div class="sub hero-sub kind-line" style="--k:var(--success-color)">All on the Marketplace · by {OWNER}</div>
-          </div>
-        </Scene>
+        <MobileHeroBanner />
       </div>
       <div class="hero-body">
       <div class="hero-intro">
@@ -499,10 +491,9 @@ const [bannerLight, bannerDark] = await Promise.all([
   .hero-card { overflow: hidden; }
   .hero-banner { border-bottom: 1px solid var(--divider-color); }
   .banner-img { width: 100%; height: auto; }
-  .hero-mobile-head { display: none; }
+  .hero-mobile-head { display: none; border-bottom: 1px solid var(--divider-color); }
   .hero-title { display: flex; align-items: center; gap: 10px; }
   .hero-body { padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 16px; }
-  .hero-h1 { margin: 0; font-size: clamp(20px, 3.2vw, 24px); font-weight: 500; line-height: 1.15; letter-spacing: -0.01em; }
   @media (max-width: 600px) {
     .hero-banner { display: none; }
     .hero-mobile-head { display: block; }

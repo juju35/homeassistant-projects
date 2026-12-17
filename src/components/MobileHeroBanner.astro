@@ -1,0 +1,254 @@
+---
+// Simplified, less-dense mobile fallback of the juju35/juju35 banner (max-width: 600px),
+// keeping the same visual elements (solar house, wind turbine, living room, plant, 5 domain bars)
+// and switching smoothly between day and night with the site's theme.
+---
+
+<svg
+  class="mhb"
+  viewBox="0 0 600 180"
+  width="600"
+  height="180"
+  role="img"
+  aria-label="juju35 — Home Assistant projects"
+>
+  <defs>
+    <linearGradient id="mhb-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--mhb-sky-top)" />
+      <stop offset="100%" stop-color="var(--mhb-sky-bot)" />
+    </linearGradient>
+    <linearGradient id="mhb-wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eab05c" />
+      <stop offset="55%" stop-color="#cf822b" />
+      <stop offset="100%" stop-color="#a55d17" />
+    </linearGradient>
+    <linearGradient id="mhb-glow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffd54f" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#ffd54f" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <!-- Sky -->
+  <rect x="0" y="0" width="600" height="146" fill="url(#mhb-sky)" />
+
+  <!-- Hills -->
+  <path
+    d="M0 120 Q110 92 220 112 T430 104 T600 116 V146 H0 Z"
+    fill="var(--mhb-hill-back)"
+  />
+  <path
+    d="M0 130 Q140 108 280 126 T520 118 T600 128 V146 H0 Z"
+    fill="var(--mhb-hill-front)"
+  />
+
+  <!-- Day sky: clouds + sun -->
+  <g class="mhb-day">
+    <path d="M132 34a10 10 0 0 1 19-3 8 8 0 0 1 11 7H128a7 7 0 0 1 4-4Z" fill="#fff" opacity="0.72" />
+    <path d="M446 38a11 11 0 0 1 21-3 8 8 0 0 1 12 7H441a7 7 0 0 1 5-4Z" fill="#fff" opacity="0.72" />
+    <circle cx="80" cy="36" r="11" fill="#ffc400" />
+    <g stroke="#ffc400" stroke-width="2.2" stroke-linecap="round">
+      <line x1="80" y1="18" x2="80" y2="21" />
+      <line x1="80" y1="51" x2="80" y2="54" />
+      <line x1="62" y1="36" x2="65" y2="36" />
+      <line x1="95" y1="36" x2="98" y2="36" />
+      <line x1="67" y1="23" x2="70" y2="26" />
+      <line x1="90" y1="46" x2="93" y2="49" />
+      <line x1="93" y1="23" x2="90" y2="26" />
+      <line x1="70" y1="46" x2="67" y2="49" />
+    </g>
+  </g>
+
+  <!-- Night sky: moon + stars -->
+  <g class="mhb-night">
+    <path d="M84 26a11 11 0 1 0 11 14 9 9 0 0 1-11-14Z" fill="#fef3c7" />
+    <g fill="#fff" opacity="0.85">
+      <circle cx="34" cy="24" r="1.2" />
+      <circle cx="145" cy="20" r="1.4" />
+      <circle cx="195" cy="36" r="1" />
+      <circle cx="408" cy="22" r="1.2" />
+      <circle cx="468" cy="32" r="1.3" />
+      <circle cx="536" cy="18" r="1.1" />
+      <circle cx="572" cy="40" r="1.2" />
+    </g>
+  </g>
+
+  <!-- Left scene: tree, solar house, wind turbine -->
+  <g>
+    <!-- Tree -->
+    <rect x="21" y="114" width="5" height="32" rx="2" fill="#6d4c3d" />
+    <circle cx="23.5" cy="100" r="17" fill="#7bc434" />
+    <circle cx="17" cy="106" r="10" fill="#68b028" opacity="0.45" />
+
+    <!-- House -->
+    <rect x="52" y="96" width="66" height="50" fill="#2b557f" />
+    <rect x="58" y="69" width="9" height="17" rx="1.5" fill="#7e8d9c" />
+    <polygon points="44,98 85,68 126,98" fill="#ef5323" />
+    <!-- Solar panels on roof -->
+    <g transform="translate(71 76)">
+      <polygon points="0,12 12,0 32,0 24,12" fill="#1870dc" stroke="#8dc7ff" stroke-width="1" />
+      <line x1="11" y1="6" x2="27" y2="6" stroke="#8dc7ff" stroke-width="0.8" />
+      <line x1="17" y1="0" x2="11" y2="12" stroke="#8dc7ff" stroke-width="0.8" />
+    </g>
+    <!-- Windows & door -->
+    <rect x="59" y="110" width="16" height="16" rx="2" fill="#ffd043" stroke="#1d3c5c" stroke-width="1.5" />
+    <line x1="67" y1="110" x2="67" y2="126" stroke="#1d3c5c" stroke-width="1.2" />
+    <line x1="59" y1="118" x2="75" y2="118" stroke="#1d3c5c" stroke-width="1.2" />
+    <rect x="79" y="114" width="13" height="32" rx="1.5" fill="#15b39c" />
+    <circle cx="89" cy="130" r="1.4" fill="#d9faf4" />
+    <rect x="96" y="110" width="16" height="16" rx="2" fill="#ffd043" stroke="#1d3c5c" stroke-width="1.5" />
+    <line x1="104" y1="110" x2="104" y2="126" stroke="#1d3c5c" stroke-width="1.2" />
+    <line x1="96" y1="118" x2="112" y2="118" stroke="#1d3c5c" stroke-width="1.2" />
+
+    <!-- Bushes -->
+    <circle cx="42" cy="139" r="9" fill="#5aa823" />
+    <circle cx="51" cy="141" r="7" fill="#6ac02b" />
+    <circle cx="122" cy="140" r="8" fill="#5aa823" />
+
+    <!-- Wind turbine -->
+    <rect x="148" y="88" width="4" height="58" rx="1.5" fill="#eef3f8" />
+    <g fill="#f7fafc" stroke="#cfdbe6" stroke-width="0.6">
+      <ellipse cx="150" cy="74" rx="2.3" ry="14" />
+      <ellipse cx="161" cy="94" rx="2.3" ry="14" transform="rotate(120 161 94)" />
+      <ellipse cx="139" cy="94" rx="2.3" ry="14" transform="rotate(240 139 94)" />
+    </g>
+    <circle cx="150" cy="88" r="3" fill="#dce6f0" />
+  </g>
+
+  <!-- Center: Home Assistant house mark + juju35 + subtitle -->
+  <g text-anchor="middle">
+    <!-- HA logo house -->
+    <path
+      d="M300 16 320 33v18a4 4 0 0 1-4 4h-32a4 4 0 0 1-4-4V33Z"
+      fill="#18bcf2"
+    />
+    <g stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none">
+      <line x1="300" y1="54" x2="300" y2="30" />
+      <line x1="300" y1="45" x2="292" y2="38" />
+      <line x1="300" y1="41" x2="308" y2="35" />
+    </g>
+    <g fill="#fff">
+      <circle cx="300" cy="29" r="2.7" />
+      <circle cx="292" cy="38" r="2.4" />
+      <circle cx="308" cy="35" r="2.4" />
+    </g>
+
+    <text
+      x="300"
+      y="90"
+      font-family="Roboto, system-ui, sans-serif"
+      font-size="33"
+      font-weight="700"
+      letter-spacing="-0.5"
+      fill="var(--mhb-title)"
+    >juju35</text>
+    <text
+      x="300"
+      y="112"
+      font-family="Roboto, system-ui, sans-serif"
+      font-size="13.5"
+      font-weight="500"
+      fill="var(--mhb-sub)"
+    >Home Assistant projects</text>
+  </g>
+
+  <!-- Right scene: armchair, floor lamp, robot vacuum, potted plant -->
+  <g>
+    <!-- Night glow behind lamp -->
+    <polygon class="mhb-night" points="502,94 522,94 532,146 492,146" fill="url(#mhb-glow)" />
+
+    <!-- Purple armchair -->
+    <rect x="448" y="140" width="4" height="6" rx="1" fill="#8b5a2b" />
+    <rect x="480" y="140" width="4" height="6" rx="1" fill="#8b5a2b" />
+    <rect x="448" y="112" width="36" height="22" rx="6" fill="#7c2eb3" />
+    <rect x="444" y="121" width="9" height="20" rx="4" fill="#9342cc" />
+    <rect x="479" y="121" width="9" height="20" rx="4" fill="#9342cc" />
+    <rect x="451" y="129" width="30" height="12" rx="3" fill="#9d4ed6" />
+
+    <!-- Floor lamp -->
+    <rect x="505" y="143" width="14" height="3" rx="1.5" fill="#9aa4b2" />
+    <rect x="510.7" y="94" width="2.6" height="50" fill="#cbd5e1" />
+    <polygon points="504,76 520,76 525,95 499,95" fill="#ffc933" />
+
+    <!-- Robot vacuum -->
+    <ellipse cx="539" cy="142" rx="14" ry="4.5" fill="#3a4149" />
+    <ellipse cx="539" cy="139" rx="14" ry="3.8" fill="#525b66" />
+    <circle cx="545" cy="138.5" r="1.2" fill="#ef4444" />
+
+    <!-- Potted plant -->
+    <g stroke="#5ea826" stroke-width="2" stroke-linecap="round">
+      <line x1="572" y1="126" x2="564" y2="96" />
+      <line x1="574" y1="126" x2="574" y2="88" />
+      <line x1="576" y1="126" x2="584" y2="98" />
+    </g>
+    <g fill="#73c233">
+      <ellipse cx="562" cy="96" rx="4.5" ry="2.5" transform="rotate(-30 562 96)" />
+      <ellipse cx="568" cy="108" rx="4.5" ry="2.5" transform="rotate(20 568 108)" />
+      <ellipse cx="574" cy="88" rx="3.5" ry="5.5" />
+      <ellipse cx="585" cy="98" rx="4.5" ry="2.5" transform="rotate(25 585 98)" />
+      <ellipse cx="579" cy="110" rx="4.5" ry="2.5" transform="rotate(-25 579 110)" />
+    </g>
+    <polygon points="562,124 586,124 582,146 566,146" fill="#e06d1b" />
+    <rect x="560" y="121" width="28" height="5" rx="2" fill="#ed7d2b" />
+  </g>
+
+  <!-- Wood ground shelf -->
+  <rect x="0" y="146" width="600" height="6" fill="url(#mhb-wood)" />
+
+  <!-- Lower shelf with 5 minimal domain progress pills -->
+  <rect x="0" y="152" width="600" height="28" fill="var(--mhb-shelf)" />
+  <g transform="translate(26 159)">
+    <rect x="0" y="0" width="98" height="14" rx="7" fill="var(--mhb-pill)" />
+    <rect x="10" y="4.5" width="52" height="5" rx="2.5" fill="#f5b700" />
+    <rect x="112" y="0" width="98" height="14" rx="7" fill="var(--mhb-pill)" />
+    <rect x="122" y="4.5" width="44" height="5" rx="2.5" fill="#10d68a" />
+    <rect x="224" y="0" width="98" height="14" rx="7" fill="var(--mhb-pill)" />
+    <rect x="234" y="4.5" width="58" height="5" rx="2.5" fill="#ef5350" />
+    <rect x="336" y="0" width="98" height="14" rx="7" fill="var(--mhb-pill)" />
+    <rect x="346" y="4.5" width="48" height="5" rx="2.5" fill="#0ea5e9" />
+    <rect x="448" y="0" width="98" height="14" rx="7" fill="var(--mhb-pill)" />
+    <rect x="458" y="4.5" width="56" height="5" rx="2.5" fill="#4ade80" />
+  </g>
+</svg>
+
+<style>
+  .mhb {
+    display: block;
+    width: 100%;
+    height: auto;
+    --mhb-sky-top: #93ccff;
+    --mhb-sky-bot: #e6f3ff;
+    --mhb-hill-back: #c4e1fc;
+    --mhb-hill-front: #b0d6fb;
+    --mhb-title: #0b2d52;
+    --mhb-sub: #476482;
+    --mhb-shelf: #f7f4ef;
+    --mhb-pill: #e7e5e0;
+  }
+  .mhb-night { display: none; }
+  :root[data-theme="dark"] .mhb {
+    --mhb-sky-top: #071936;
+    --mhb-sky-bot: #0c2752;
+    --mhb-hill-back: #0b2c5c;
+    --mhb-hill-front: #092147;
+    --mhb-title: #ffffff;
+    --mhb-sub: #b7cae2;
+    --mhb-shelf: #0b1c38;
+    --mhb-pill: #1a2d4c;
+  }
+  :root[data-theme="dark"] .mhb .mhb-day { display: none; }
+  :root[data-theme="dark"] .mhb .mhb-night { display: block; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .mhb {
+      --mhb-sky-top: #071936;
+      --mhb-sky-bot: #0c2752;
+      --mhb-hill-back: #0b2c5c;
+      --mhb-hill-front: #092147;
+      --mhb-title: #ffffff;
+      --mhb-sub: #b7cae2;
+      --mhb-shelf: #0b1c38;
+      --mhb-pill: #1a2d4c;
+    }
+    :root:not([data-theme="light"]) .mhb .mhb-day { display: none; }
+    :root:not([data-theme="light"]) .mhb .mhb-night { display: block; }
+  }
+</style>
