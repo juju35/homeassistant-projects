@@ -1924,6 +1924,9 @@ projects:
   cardTypes:
   - utility-meter-card
   - utility-meter-mini-card
+  worksWith:
+  - slug: ha-water-softener-card
+    why: "Treated water consumption and salt regenerations downstream of the water meter"
   hero:
     src: card.png
     caption: "Utility Meter Card"
@@ -11945,6 +11948,8 @@ projects:
     why: "The pellet stove or boiler fed by the bag stock"
   - slug: ha-tank-card
     why: "Silo and tank level tracking alongside bagged stock"
+  - slug: ha-water-softener-card
+    why: "Tracks the softener brine tank and regenerations alongside the salt bag stock"
   cardTypes:
   - pellet-stock-card
   - pellet-stock-mini-card
@@ -11975,3 +11980,56 @@ projects:
   animations:
   - src: crit-pulse.gif
     caption: "Critical threshold pulse"
+- slug: ha-water-softener-card
+  title: Water Softener Card
+  kind: card
+  category: appliances
+  icon: mdiWaterSync
+  accent: '#0284c7'
+  tagline: "Water softener salt stock, autonomy, regenerations, treated water and smart-plug detection."
+  summary: "Cards for a water softener, including non-connected units monitored with a smart plug and salt helpers: an illustrated resin column and brine tank whose salt bed empties as salt is consumed, salt autonomy and next refill date, last regeneration and average interval, treated water, a 30-day regeneration dot-strip, live regeneration animation and a one-tap refill drawer with 5-second undo."
+  highlights:
+  - "Illustrated 90 px header with resin column, valve head and brine tank salt bed"
+  - "Salt percentage, remaining weight in kg, autonomy and next refill date"
+  - "Last regeneration age, average interval, treated water and regeneration count"
+  - "30-day regeneration dot-strip timeline and live regeneration animation"
+  - "Autonomous mode: derives regeneration strip, interval and autonomy from smart-plug power and salt history"
+  - "One-tap I refilled drawer (+1 bag, +2 bags, -/+ 5 kg) with 5-second undo"
+  - "Visual editor with device auto-detection for smart plugs and softener entities"
+  - "Mini card with a circular salt ring, quick refill action and zoom to the full card"
+  homeassistant: 2024.8.0
+  keywords: "water softener adoucisseur eau sel salt saumure brine régénération regeneration résine resin smart plug prise connectée autonomie autonomy"
+  worksWith:
+  - slug: ha-utility-meter-card
+    why: "The water meter feeding the softener"
+  - slug: ha-pellet-stock-card
+    why: "Bagged salt stock tracking beside the brine tank"
+  cardTypes:
+  - water-softener-card
+  - water-softener-mini-card
+  hero:
+    src: card.png
+    caption: "Default view"
+    group: Card
+  screenshots:
+  - src: card-warn.png
+    caption: "Low salt"
+    group: Card
+  - src: card-crit.png
+    caption: "Salt critical"
+    group: Card
+  - src: card-regen.png
+    caption: "Regenerating"
+    group: Card
+  - src: card-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: mini-card.png
+    caption: "Default view"
+    group: Mini card
+  - src: mini-card-zoom.png
+    caption: "Detail view"
+    group: Mini card
+  animations:
+  - src: regen.gif
+    caption: "Active regeneration"

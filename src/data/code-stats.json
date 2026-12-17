@@ -2276,6 +2276,23 @@
     "JavaScript": 2332,
     "Python": 39
    }
+  },
+  {
+   "slug": "ha-water-softener-card",
+   "files": 70,
+   "lines": 5570,
+   "comments": 271,
+   "frontend": 2419,
+   "python": 39,
+   "shared": 0,
+   "i18n": 1784,
+   "tests": 560,
+   "docs": 251,
+   "config": 517,
+   "languages": {
+    "JavaScript": 2419,
+    "Python": 39
+   }
   }
  ]
 }
