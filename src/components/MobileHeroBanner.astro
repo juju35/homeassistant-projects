@@ -1,0 +1,45 @@
+---
+// Less-dense mobile fallback built directly from the juju35/juju35 light & dark banners
+// (keeps the solar house, wind turbine, title and living room without the outer tree, plants or bottom bars).
+import { OWNER } from "../lib/projects";
+import { mobileBannerSet } from "../lib/optimize";
+
+const [light, dark] = await Promise.all([
+  mobileBannerSet(`https://raw.githubusercontent.com/${OWNER}/${OWNER}/main/banner-light.png`),
+  mobileBannerSet(`https://raw.githubusercontent.com/${OWNER}/${OWNER}/main/banner-dark.png`),
+]);
+---
+
+<div class="mhb has-dark">
+  <img
+    class="shot-light mhb-img"
+    src={light.src}
+    srcset={light.srcset}
+    sizes="(max-width: 600px) calc(100vw - 32px), 600px"
+    alt="juju35 — Home Assistant projects"
+    width={light.width ?? 1406}
+    height={light.height ?? 366}
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
+  />
+  <img
+    class="shot-dark mhb-img"
+    src={dark.src}
+    srcset={dark.srcset}
+    sizes="(max-width: 600px) calc(100vw - 32px), 600px"
+    alt="juju35 — Home Assistant projects"
+    width={dark.width ?? 1406}
+    height={dark.height ?? 366}
+    loading="lazy"
+    decoding="async"
+  />
+</div>
+<script is:inline>
+  for (const i of document.currentScript.previousElementSibling.querySelectorAll("img"))
+    if (getComputedStyle(i).display !== "none") { i.fetchPriority = "high"; i.loading = "eager"; }
+</script>
+
+<style>
+  .mhb-img { width: 100%; height: auto; }
+</style>
