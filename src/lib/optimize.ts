@@ -157,3 +157,99 @@ export const thumbUrl = (url: string) => optimizedUrl(url, THUMB_WIDTH);
 
 /** Large version for the viewer: the original width, capped at 1600px. */
 export const fullUrl = (url: string) => optimizedUrl(url, FULL_WIDTH);
+
+const MOBILE_BANNER_W = 1406;
+const MOBILE_BANNER_H = 366;
+const mobileBuffers = new Map<string, Promise<Buffer | null>>();
+
+function fadeRightMask(w: number, h: number, fadeR: number): Buffer {
+  const stop = (((w - fadeR) / w) * 100).toFixed(1);
+  return Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="white" stop-opacity="1"/><stop offset="${stop}%" stop-color="white" stop-opacity="1"/><stop offset="100%" stop-color="black" stop-opacity="0"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#g)"/></svg>`,
+  );
+}
+
+/** Recompose the 2172×510 juju35 banner into a less-dense 1406×366 mobile banner (house + wind turbine + title + living room). */
+function composeMobileBanner(url: string): Promise<Buffer | null> {
+  if (!mobileBuffers.has(url)) {
+    mobileBuffers.set(
+      url,
+      (async () => {
+        try {
+          const [size, buf] = await Promise.all([imageSize(url), source(url)]);
+          if (!size || !buf || size.w < 1682 || size.h < MOBILE_BANNER_H) return null;
+          sharp ??= (await import("sharp")).default;
+          const leftW = 479;
+          const mrW = 982;
+          const overlap = 55;
+          const leftRaw = await sharp(buf).extract({ left: 176, top: 0, width: leftW, height: MOBILE_BANNER_H }).toBuffer();
+          const leftMasked = await sharp(leftRaw)
+            .ensureAlpha()
+            .composite([{ input: fadeRightMask(leftW, MOBILE_BANNER_H, 50), blend: "dest-in" }])
+            .png()
+            .toBuffer();
+          const mrRaw = await sharp(buf).extract({ left: 700, top: 0, width: mrW, height: MOBILE_BANNER_H }).toBuffer();
+          return await sharp(mrRaw)
+            .extend({ left: leftW - overlap, background: { r: 0, g: 0, b: 0, alpha: 0 } })
+            .composite([{ input: leftMasked, left: 0, top: 0 }])
+            .png()
+            .toBuffer();
+        } catch (e) {
+          console.warn(`[optimize] could not compose mobile banner from ${url} (${e})`);
+          return null;
+        }
+      })(),
+    );
+  }
+  return mobileBuffers.get(url)!;
+}
+
+/** Responsive WebP `src` / `srcset` for the simplified mobile banner built from `url`. */
+export async function mobileBannerSet(
+  url: string,
+  { widths = [480, 800, 1200] }: { widths?: number[] } = {},
+): Promise<OptimizedSet> {
+  const composed = await composeMobileBanner(url);
+  if (!composed) return { src: url };
+  sharp ??= (await import("sharp")).default;
+  if (!enabled) {
+    const devBuf = await sharp(composed).resize({ width: 800, withoutEnlargement: true }).webp({ quality: QUALITY }).toBuffer();
+    return {
+      src: `data:image/webp;base64,${devBuf.toString("base64")}`,
+      width: MOBILE_BANNER_W,
+      height: MOBILE_BANNER_H,
+    };
+  }
+  const ws = widths.filter((w) => w <= MOBILE_BANNER_W);
+  const urls = await Promise.all(
+    ws.map(async (w) => {
+      const hash = createHash("sha1").update(composed).update(`${VERSION}/${QUALITY}/${w}/mobile`).digest("hex").slice(0, 10);
+      const stem = (url.split("/").pop() ?? "img").replace(/\.\w+$/, "").replace(/[^\w-]/g, "_");
+      const name = `${stem}-mobile-${w}-${hash}.webp`;
+      const file = join(CACHE_DIR, name);
+      if (!files.has(name)) {
+        files.set(
+          name,
+          existsSync(file)
+            ? Promise.resolve()
+            : limited(async () => {
+                sharp ??= (await import("sharp")).default;
+                const data = await sharp(composed).resize({ width: w, withoutEnlargement: true }).webp({ quality: QUALITY }).toBuffer();
+                await mkdir(CACHE_DIR, { recursive: true });
+                await writeFile(`${file}.tmp`, data);
+                await rename(`${file}.tmp`, file);
+              }),
+        );
+      }
+      await files.get(name);
+      used.add(name);
+      return OUT + name;
+    }),
+  );
+  return {
+    src: urls[0],
+    srcset: urls.map((u, i) => `${u} ${ws[i]}w`).join(", "),
+    width: MOBILE_BANNER_W,
+    height: MOBILE_BANNER_H,
+  };
+}
