@@ -24,7 +24,8 @@ Contents: [1. Before writing code](#1-before-writing-code) · [2. Creating the r
 [12. Tests](#12-tests) · [13. Lint and CI](#13-lint-and-ci) · [14. Versions and releases](#14-versions-and-releases) ·
 [15. README](#15-readme) · [16. CLAUDE.md](#16-claudemd) · [17. User manual](#17-user-manual) ·
 [18. Adding it to this site](#18-adding-it-to-this-site) · [19. Issues and contributions](#19-issues-and-contributions) ·
-[20. Checklist](#20-checklist)
+[20. Roadmap, rename, archive, Marketplace catalogue](#20-roadmap-rename-archive-marketplace-catalogue) ·
+[21. Changes across all the repos](#21-changes-across-all-the-repos) · [22. Checklist](#22-checklist)
 
 ---
 
@@ -211,6 +212,9 @@ Every card has an illustrated header (style « flight / train board »):
 - **Minimum Home Assistant** in `hacs.json` (`homeassistant`), tested in CI (§13). Recent HA needs Python 3.14.
 - Brand icon `brand/icon.png` (+ `@2x`, `logo`): the common style — **rounded tile with a family gradient, white glyph,
   round accent badge**; the sidebar MDI icon uses the same pictogram. The icon is also shown at the top of the README.
+- When MDI has no fitting pictogram (a brand logo), the integration registers its own **iconset**
+  (`<domain>:logo`, a small frontend module loaded with `add_extra_js_url`) used by the sidebar item, the panel and the
+  cards — e.g. `family_link:logo`. Real logos are used where they exist (Proxmox, Renault).
 - A card shipped by an integration lives in `src/`, is assembled into `custom_components/<domain>/frontend/` and served
   with `StaticPathConfig` + `add_extra_js_url` (versioned `?v=<version>`), so no separate resource is needed.
 - Admin-only actions and websocket endpoints when they change configuration or expose personal data; throttle actions
@@ -266,8 +270,10 @@ alarm, calendar, to-do, House Rules…) and the dashboard banners of `ha-dashboa
 - **Themes** (`kind: theme` on the site, Marketplace category *Theme*): light and dark, the charter's status palette,
   readable cards and panels; keep `ha-panel-background` in mind for seasonal backgrounds.
 - **Dashboard plugins** (no card type, e.g. `ha-dashboard-header`): Marketplace category *Dashboard*; scene ids in
-  English (`bathroom`, `garden`…) with French names as aliases; no ☰ sidebar button in the banner; optional per-path
-  config for add-on (ingress) pages.
+  English (`bathroom`, `garden`, `updates`…) with French names as aliases; no ☰ sidebar button in the banner; banners
+  also on **subviews** by default (breadcrumb as subtitle, `subviews: false` to keep the native bar), on built-in panels
+  (`/energy`…) and add-on (ingress) pages through a per-path config (`dashboard_header.panels:`). A new scene reuses
+  the device drawings of the cards and follows the header charter (§6) and the folding rules above.
 
 ## 10. Translations
 
@@ -351,9 +357,12 @@ Jobs needing apt run in a Debian 12 container. `dependabot.yml`: github-actions 
   README, lint, CLAUDE.md, docs: **no bump, no CHANGELOG entry, no version in the title**.
 - A bump updates every place in **one commit** — the `Version consistency` job fails otherwise:
   - card repo: `CHANGELOG.md` + `package.json` + `package-lock.json` (`npm install`);
-  - integration: `CHANGELOG.md` + `manifest.json` + `const.py` (`VERSION`);
-  - integration with a panel: + the panel JS version constant (checked by the « Read version » step of `release.yml`:
-    a mismatch makes the release fail silently, no tag).
+  - integration: `CHANGELOG.md` + `manifest.json` + `const.py` (`VERSION: Final`, where the repo has one);
+  - integration shipping a card: + the card's JS version constant in `src/` (e.g. `PARCEL_CARD_VERSION`), checked by
+    `Version consistency` and by « Read version » in `release.yml`;
+  - integration with a panel: + the panel JS version constant (e.g. `SYSTEM_HUB_PANEL_VERSION`), checked by the
+    « Read version » step of `release.yml` **only** — a mismatch passes the PR but makes the release fail silently (no
+    tag). Add it to `Version consistency` in a new repo so the PR fails instead.
 - `CHANGELOG.md`: `## X.Y.Z - YYYY-MM-DD`, then `### Features` | `### Fixes` | `### Performance` | `### Maintenance`
   (`### Breaking changes` when needed) — this site reads those headings for « What's new ».
 - **Commits / PR titles**: English, Conventional Commits, imperative, lower case, ≤ 72 chars; a bumping PR carries the
@@ -431,7 +440,38 @@ When the v1 is out (or as `wip: true` while in beta):
   never for an idea or an issue. Same rule for the site's `contributors`.
 - Refused requests (hide the icon, hide the subtitle…) get a short answer with a card-mod example.
 
-## 20. Checklist
+## 20. Roadmap, rename, archive, Marketplace catalogue
+
+- **Roadmap**: each project keeps its detailed ideas in its own `ROADMAP.md`; only the high-level themes go to this
+  site's `src/data/roadmap.yaml` (→ the site's roadmap page and `ROADMAP.md`).
+- **Rename** a repo (e.g. a single-brand card going multi-brand): GitHub redirects the old URL, but also update the
+  homepage, the README badges and links, `package.json` / `manifest.json` URLs, the CHANGELOG entry, and on this site
+  the slug in `projects.yaml` + `"old": "new"` in `renamed` (`astro.config.mjs`) + the code statistics. Published card
+  types and the integration domain **do not change**.
+- **Archive** a repo replaced by another: deprecation notice at the top of its README pointing to the replacement, a
+  Repairs alert in a standalone integration, removal from the Marketplace, the replacement takes over its settings
+  silently; on this site, delete its entry (and `worksWith` / `packs` references) and map it in `renamed`. Archived repos
+  never appear on the site.
+- **Marketplace catalogue**: once stable, the repo can be submitted to the default list (`hacs/default`): it needs a
+  release, a passing HACS action, `hacs.json` complete (`country` for France-only projects) and, for integrations,
+  `categories` in the manifest and a brand icon.
+
+## 21. Changes across all the repos
+
+A convention decided for every `ha-*` repo (a lint rule, a workflow, a README section…) is rolled out the same way:
+
+- the **same branch name** in every repo (`ci/…`, `docs/…`, `test/…`), **one PR per repo**, merged when its CI is green;
+- the plan, the list of repos and the progress are kept in **`juju35/ha-review`** (README, `progress.json`, patches,
+  `scripts/run.sh`), so the campaign can be resumed after an interruption;
+- repos that cannot be pushed from the session get a zip of patches with a `run.sh` that applies them, pushes the
+  branch, opens the PR and merges it once green;
+- each repo's `CLAUDE.md` is updated in the same PR, and **this guide too**, so new repos start with the convention;
+- no bump unless what users install changes (§14).
+
+The owner reviews feature PRs (and their release) before they are merged; maintenance roll-outs may be merged on green
+CI when he asked for it.
+
+## 22. Checklist
 
 - [ ] Design variant chosen; name and card types checked (no clash with an existing repo or type)
 - [ ] Repo created: description and topics per §2, homepage on this site, squash only (title + description), rulesets, App secrets
@@ -449,4 +489,6 @@ When the v1 is out (or as `wip: true` while in beta):
 - [ ] CHANGELOG `## 1.0.0 - date`, versions consistent everywhere
 - [ ] README in the order of §15, own logo, brand logos, Marketplace install, Buy Me a Coffee
 - [ ] CLAUDE.md (and `AGENT.md` for integrations); user manual if needed
+- [ ] Version constants of the card / panel JS in step with the manifest
+- [ ] `ROADMAP.md` for the project's own ideas
 - [ ] Entry on this site, roadmap entry removed, stats and video refreshed
