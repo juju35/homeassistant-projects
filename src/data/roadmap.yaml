@@ -171,10 +171,10 @@ items:
   - id: system-hub-guided-repairs
     type: improvement
     project: ha-system-hub
-    title: Guided repairs and deeper checks
+    title: Snoozed and excluded findings
     category: maintenance
-    status: planned
-    summary: "Broken references fixed with a preview, a backup and a check afterwards; templates and configuration reviewed; findings snoozed or excluded"
+    status: in-progress
+    summary: "Cleanup findings snoozed for a while or until they change, excluded by label, type or source, and an alert when one appears, comes back or clears"
   - id: system-hub-network-health
     type: improvement
     project: ha-system-hub
