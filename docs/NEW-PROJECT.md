@@ -92,7 +92,8 @@ gh repo edit juju35/<repo> \
   --description "Lovelace card for … in Home Assistant: …" \
   --homepage "https://juju35.github.io/homeassistant-projects/projects/<repo>/" \
   --add-topic home-assistant,homeassistant,hacs,smart-home,lovelace,lovelace-card,custom-card,<brand>,<device> \
-  --enable-squash-merge --disable-merge-commit --disable-rebase-merge --delete-branch-on-merge
+  --enable-squash-merge --enable-merge-commit=false --enable-rebase-merge=false --delete-branch-on-merge \
+  --enable-discussions=false
 gh api -X PATCH repos/juju35/<repo> -f squash_merge_commit_title=PR_TITLE -f squash_merge_commit_message=PR_BODY
 ```
 
