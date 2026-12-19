@@ -64,9 +64,11 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
   titles are skipped. Never post them by hand; for projects missed (workflow down, added before it existed) run
   `gh workflow run announce.yml -f slugs="ha-a ha-b"`. Preview a post with `node scripts/announce.mjs --slugs ha-x --dry-run`.
 - `scripts/announce-news.mjs` + `.github/workflows/announce-news.yml` — the weekly **« What's new: <date> »** digest in
-  Announcements (Sundays): every feature release since the previous digest (fix-only patches left out, `x.0.0` and
-  multi-feature releases first, marked ⭐), read from the site's `releases.xml`. Automatic; for a catch-up run
-  `gh workflow run announce-news.yml -f since=YYYY-MM-DD`. Preview with `node scripts/announce-news.mjs --dry-run --feed dist/releases.xml`.
+  Announcements (Sundays), kept short and readable: first **🆕 New projects** (added to `projects.yaml` since the previous
+  digest: name, kind, tagline, link to its page), then **✨ Updated**, **one line per project** (newest version linked,
+  first sentence of its main new feature, `(+N more)`), from the site's `releases.xml`; fix-only patches left out.
+  Automatic; a re-run the same day rewrites that day's post. Catch-up: `gh workflow run announce-news.yml -f since=YYYY-MM-DD`.
+  Preview: `node scripts/announce-news.mjs --dry-run --feed dist/releases.xml --since YYYY-MM-DD`.
 - `src/data/discussions.yaml` + `scripts/seed-discussions.mjs` + `.github/workflows/seed-discussions.yml` — the example
   posts of each Discussions category (welcome in General, how to ask and how to install in Q&A with a marked answer, how
   to suggest in Ideas, how to share in Show and tell). Edit the YAML and run the workflow by hand
