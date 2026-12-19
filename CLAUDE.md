@@ -67,8 +67,7 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
   Announcements (Sundays), kept short and readable: first **🆕 New projects** (added to `projects.yaml` since the previous
   digest: name, kind, tagline, link to its page), then **✨ Updated**, **one line per project** (newest version linked,
   first sentence of its main new feature, `(+N more)`), from the site's `releases.xml`; fix-only patches left out.
-  Automatic, one post a day at most (the workflow token can't edit a posted digest: fix it on GitHub). Catch-up: `gh workflow run announce-news.yml -f since=YYYY-MM-DD`.
-  Preview: `node scripts/announce-news.mjs --dry-run --feed dist/releases.xml --since YYYY-MM-DD`.
+  Automatic, one post a day at most. Catch-up and redo: see the routine « post or redo the what's new digest » below.
 - `src/data/discussions.yaml` + `scripts/seed-discussions.mjs` + `.github/workflows/seed-discussions.yml` — the example
   posts of each Discussions category (welcome in General, how to ask and how to install in Q&A with a marked answer, how
   to suggest in Ideas, how to share in Show and tell). Edit the YAML and run the workflow by hand
@@ -154,6 +153,24 @@ The stats page must always count **exactly the projects of the site**, and recen
   `scripts/code-stats.mjs`) and keep the page text (« Blank lines and comments are left out… ») and the
   `code-stats.test.mjs` cases in line with those rules.
 - A refresh-only PR is `chore: refresh the code statistics`. Never edit the JSON by hand.
+
+## Routine: "post or redo the what's new digest"
+Announcements are posted by the workflows (author `github-actions`), never by hand. Nobody can **edit** such a post
+afterwards: the workflow token gets `FORBIDDEN` on `updateDiscussion`, and GitHub shows no edit button on a bot's post,
+even to the owner. To change one, **delete it and post it again**:
+1. **Preview first**, in the log of a dry run (the sandbox cannot read the site's feed):
+   `gh workflow run announce-news.yml -f since=YYYY-MM-DD -f dry_run=true`, then read the post in the run's log
+   (`gh run view <id> --log`). Locally, after a build: `node scripts/announce-news.mjs --dry-run --feed dist/releases.xml --since YYYY-MM-DD`.
+   Fix the format in `scripts/announce-news.mjs` (+ `test/announce-news.test.mjs`) and merge before going on.
+2. **Delete the old post** (it is permanent: ask the owner first, naming the discussion number and title). Only a person
+   signed in as juju35 can: on its page, « Delete discussion », then confirm. Neither the workflow token nor the
+   sandbox's API access can delete it.
+3. **Post again**: `gh workflow run announce-news.yml -f since=YYYY-MM-DD` (the same start date as the deleted post). The
+   run skips the day when a « What's new: <today> » post still exists, so check the old one is really gone. Then read
+   the run's log for the new URL (`… new, … updated: https://github.com/…/discussions/<n>`) and open it.
+
+The same goes for a new-project announcement (`announce.yml`): delete it, then
+`gh workflow run announce.yml -f slugs="ha-x"`; a title still present is skipped.
 
 ## Routine: "regenerate the presentation video"
 Everything is in `video/` (see `video/README.md` for the scene list and what to edit):
