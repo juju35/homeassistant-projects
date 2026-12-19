@@ -50,15 +50,51 @@ Contents: [1. Before writing code](#1-before-writing-code) · [2. Creating the r
 
 The owner creates the repository; the v1 is then pushed on a branch and opened as a PR.
 
-1. `gh repo create juju35/<repo> --public --description "…"` — description in English, **no city**, then:
-   - topics (≤ 20): `home-assistant`, `hacs`, `lovelace` / `custom-integration`, the brands, the device kind;
-   - **homepage** = its page on this site: `https://juju35.github.io/homeassistant-projects/projects/<repo>/`;
-   - merge options: **squash only**, commit message = **PR title + description**, delete branch on merge.
+1. `gh repo create juju35/<repo> --public --description "…"`, then set the **description**, **topics** and
+   **homepage** as described in [Description and topics](#description-and-topics), and the merge options:
+   **squash only**, commit message = **PR title + description**, delete branch on merge.
 2. **Rulesets** — copy the three of `ha-room-card` (main protected with required checks, `v*` tags reserved to the
    release workflow, no force push). `ha-room-card` is the model, not older repos with a classic branch protection.
 3. **Secrets** `APP_ID` / `APP_PRIVATE_KEY` of the `juju35-screenshots` GitHub App (the bot that commits screenshots
    on PR branches).
 4. An empty initial commit on `main`, then the v1 on a branch (`feat/v1`) and a PR.
+
+### Description and topics
+
+The GitHub « About » box is what people see in search results and on the Marketplace list: it says what the user gets,
+in one sentence.
+
+- **Description** — English, one sentence, ≤ ~150 characters, **no trailing period**, **no city**, no emoji, no version.
+  It starts with what the project *is* for Home Assistant, then what it does, then a colon list of the main
+  things it covers. Same idea as the pitch under the README logo and the `package.json` `description` (cards):
+  - card: `Compact Lovelace cards for Home Assistant, room by room: sensors, lights, plugs and an overview of every room`
+  - integration: `Home Assistant integration for Parcel: track and add deliveries, with a bundled Lovelace card`
+  - multi-brand card: `Lovelace card for robot vacuums in Home Assistant: Roborock, Xiaomi, Dreame, Ecovacs, …`
+  - panel / integration with a panel: say « with a sidebar panel » (and « and Lovelace cards » when it ships some);
+  - theme: `Home Assistant theme …`; dashboard plugin: `Illustrated header banners for Home Assistant dashboards …`.
+  When the project grows (new devices, a panel), update the description with it.
+- **Topics** — lower case, hyphenated, **at most 20** (GitHub's limit), most important first:
+  1. platform: `home-assistant`, `homeassistant`, `hacs` (still the topic people search for), `smart-home`;
+  2. type: cards → `lovelace`, `lovelace-card`, `custom-card`, `homeassistant-frontend`, `dashboard`;
+     integrations → `hacs-integration`, `home-assistant-custom`, `custom-integration` (+ `lovelace-card` when it ships a
+     card, `sidebar-panel` for a panel); themes → `home-assistant-theme`, `theme`;
+  3. every **supported brand / integration** (`roborock`, `dreame`, `proxmox`, `zigbee`, `matter`…);
+  4. the **device kinds and use cases** (`robot-vacuum`, `smart-plug`, `package-tracking`, `door-sensor`…);
+  5. France-only projects: `france` (+ the French term people search for when there is one, e.g. `edf-tempo`).
+  No personal names, no `juju35`, no topic for an integration the project does not support. Keep them in step with
+  `keywords` of the project's `projects.yaml` entry on this site (which also carries the French search terms).
+- **Website (homepage)** — always the project's page on this site:
+  `https://juju35.github.io/homeassistant-projects/projects/<repo>/` (a manual, if any, is linked from the README, not
+  here). On a rename, update it to the new slug.
+
+```sh
+gh repo edit juju35/<repo> \
+  --description "Lovelace card for … in Home Assistant: …" \
+  --homepage "https://juju35.github.io/homeassistant-projects/projects/<repo>/" \
+  --add-topic home-assistant,homeassistant,hacs,smart-home,lovelace,lovelace-card,custom-card,<brand>,<device> \
+  --enable-squash-merge --disable-merge-commit --disable-rebase-merge --delete-branch-on-merge
+gh api -X PATCH repos/juju35/<repo> -f squash_merge_commit_title=PR_TITLE -f squash_merge_commit_message=PR_BODY
+```
 
 Commits on these repos are made with the **juju35** identity (`juju35 <julienstephan29@gmail.com>`), never an
 assistant identity; never force-push.
@@ -191,8 +227,7 @@ Sidebar panels of integrations (`async_register_built_in_panel`, `require_admin`
 - **Layout** of the `ha-ent-one` panel: a **full-width illustrated header** as the top bar (title, status pill, round
   buttons), **text tabs under it**, active tab underlined, the tab in the URL, **Settings tab last**. Group tabs open
   their first sub-tab; inputs, sorting and searches reset on tab change.
-- **On scroll**, like `ha-dashboard-header`: the illustrated bar folds into a sticky compact bar with the tabs as round
-  icon-only pills (large and small screens); the top bar icon is shown on small screens (< 600 px) too.
+- **Folding on scroll and on a compact screen** — see [Folding banners](#folding-banners-scroll-and-compact-screens).
 - The panel **draws its own content** (it does not embed the Lovelace cards), optimised for speed and layout.
 - **Contrast** « Scène vivante »: deeper soft shadow in light mode, raised cards with an edge in dark mode, tinted lines.
 - **Page background transparent** (`:host` / `.page`), not `--primary-background-color`, so a theme's
@@ -203,6 +238,28 @@ Sidebar panels of integrations (`async_register_built_in_panel`, `require_admin`
   `add_extra_js_url`, fallback for the old `<a>` sidebar), coloured by the worst state.
 - Filters as pills limited to active items when there are many entries.
 - The panel's JS carries its own version constant (`<NAME>_PANEL_VERSION`), bumped with the rest (§14).
+
+### Folding banners (scroll and compact screens)
+
+Every illustrated top bar — panels of integrations (System Hub, Smart Comfort, ENT ONE, GitHub, Caméras, Proxmox,
+alarm, calendar, to-do, House Rules…) and the dashboard banners of `ha-dashboard-header` — behaves the same way:
+
+- **Unfolded** at the top of the page: the 90 px illustrated scene (title, status pill, round buttons), the text tabs
+  under it (active underlined).
+- **On scroll**, as soon as the page moves, the scene **folds into a compact sticky bar**: the icon, the title and the
+  status pill on one line, the tabs turned into **round icon-only pills** (the active one tinted with the accent).
+  Scrolling back to the top unfolds it again. The same behaviour on large and small screens.
+- **Compact screens**: the top bar **icon stays visible on small screens (< 600 px)**. Dashboard banners also have a
+  compact variant (tabs as pills, no scene): `ha-dashboard-header` switches to it by itself below a width with
+  `mode: auto` + `compact_below: <px>`; a new banner or panel offers the same choice rather than squeezing the 90 px
+  scene onto a phone.
+- Where too many buttons would not fit on a small screen, show **one button for the active choice** that opens the
+  others (e.g. the alarm modes).
+- The compact bar keeps an **opaque background** (it covers the content) while the page background stays transparent;
+  folding must not make the content jump nor redraw the tab.
+- The tab stays in the URL; folding never changes the active tab, nor hides tabs (« hide the top bar » hides the scene
+  only).
+- Check both states (folded / unfolded), light and dark, in WebKit, at phone width.
 
 ## 9. Themes and dashboard plugins
 
@@ -377,13 +434,13 @@ When the v1 is out (or as `wip: true` while in beta):
 ## 20. Checklist
 
 - [ ] Design variant chosen; name and card types checked (no clash with an existing repo or type)
-- [ ] Repo created: description, topics, homepage, squash only (title + description), rulesets, App secrets
+- [ ] Repo created: description and topics per §2, homepage on this site, squash only (title + description), rulesets, App secrets
 - [ ] Layout of §3; MIT licence holder `juju35`; no `dist/` committed
 - [ ] Charter: tiles 10 px, 40 px pastille, status pill, no filled button, 90 px illustrated header with ground bar,
       day/night from the theme, light + dark, checked in WebKit
 - [ ] Mini card + detail button, visual editor (« both » / « YAML only »), `pickerDefine()` previews
 - [ ] Integration: manifest `categories`, `VERSION` in `const.py`, brand icon in the common style, min HA tested
-- [ ] Panel: illustrated top bar + tabs, Settings last, folding on scroll, transparent background, sidebar badge
+- [ ] Panel: illustrated top bar + tabs, Settings last, folds on scroll and on compact screens (icon pills), transparent background, sidebar badge
 - [ ] 22 languages, English-only bundle + split files
 - [ ] Screenshots generated by the bot, light/dark, mock data, one GIF per animation, `check_screenshots.py` green
 - [ ] Unit tests (node and/or pytest), charter test, min-HA job
