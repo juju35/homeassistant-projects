@@ -167,7 +167,7 @@ items:
     title: Automation diagnostics
     category: maintenance
     status: planned
-    summary: "Why an automation did not run and every decision of the Sentinel, with traces, logbook and history on one timeline"
+    summary: "Why an automation did not run, with its traces, logbook and history on one timeline and its conditions previewed without running anything"
   - id: system-hub-network-health
     type: improvement
     project: ha-system-hub
