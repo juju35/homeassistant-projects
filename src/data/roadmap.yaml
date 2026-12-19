@@ -167,7 +167,7 @@ items:
     title: Network health in depth
     category: maintenance
     status: in-progress
-    summary: "Zigbee, Z-Wave, Matter, Thread and ESPHome health, a check for one failing device and single points of failure backed by network evidence"
+    summary: "Zigbee, Z-Wave, Matter, Thread and ESPHome health, a Zigbee reconfiguration for one failing device and single points of failure backed by network evidence"
   - id: system-hub-data-quality
     type: improvement
     project: ha-system-hub
