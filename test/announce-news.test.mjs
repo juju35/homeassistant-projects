@@ -42,6 +42,11 @@ test("the digest puts new projects first, then one short line per updated projec
   assert.equal(title("2026-12-19"), "What's new: 19 December 2026");
 });
 
+test("a short line drops asides in parentheses, even unclosed ones", () => {
+  assert.equal(short("<h3>Features</h3><ul><li>Gas bottles (bottles): butane and propane</li></ul>"), "Gas bottles: butane and propane");
+  assert.equal(short("<h3>Features</h3><ul><li>Weather scene: add wind_threshold (default 30 km/h; more</li></ul>"), "Weather scene: add wind_threshold");
+});
+
 test("a short line keeps the first sentence only", () => {
   assert.equal(short("<h3>Features</h3><ul><li>New camera layout. It shows more: and more</li></ul>"), "New camera layout");
 });

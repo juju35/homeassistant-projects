@@ -67,7 +67,7 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
   Announcements (Sundays), kept short and readable: first **🆕 New projects** (added to `projects.yaml` since the previous
   digest: name, kind, tagline, link to its page), then **✨ Updated**, **one line per project** (newest version linked,
   first sentence of its main new feature, `(+N more)`), from the site's `releases.xml`; fix-only patches left out.
-  Automatic; a re-run the same day rewrites that day's post. Catch-up: `gh workflow run announce-news.yml -f since=YYYY-MM-DD`.
+  Automatic, one post a day at most (the workflow token can't edit a posted digest: fix it on GitHub). Catch-up: `gh workflow run announce-news.yml -f since=YYYY-MM-DD`.
   Preview: `node scripts/announce-news.mjs --dry-run --feed dist/releases.xml --since YYYY-MM-DD`.
 - `src/data/discussions.yaml` + `scripts/seed-discussions.mjs` + `.github/workflows/seed-discussions.yml` — the example
   posts of each Discussions category (welcome in General, how to ask and how to install in Q&A with a marked answer, how
