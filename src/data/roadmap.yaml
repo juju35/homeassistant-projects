@@ -158,3 +158,55 @@ items:
     category: network
     status: planned
     summary: "The history of the connection's outages and the provider's availability, month by month"
+
+
+  # System Hub (details in its ROADMAP.md)
+  - id: system-hub-plug-powered-devices
+    type: improvement
+    project: ha-system-hub
+    title: Devices powered by a switched plug
+    category: maintenance
+    status: planned
+    summary: "Devices behind a smart plug that is switched off are expected to be down: no reload, no silent-device alert, no notification"
+  - id: system-hub-diagnostics
+    type: improvement
+    project: ha-system-hub
+    title: Outage and automation diagnostics
+    category: maintenance
+    status: planned
+    summary: "Why devices dropped together, why an automation did not run and why the Sentinel acted or not, on one timeline"
+  - id: system-hub-guided-repairs
+    type: improvement
+    project: ha-system-hub
+    title: Guided repairs and deeper checks
+    category: maintenance
+    status: planned
+    summary: "Broken references fixed with a preview, a backup and a check afterwards; templates and configuration reviewed; findings snoozed or excluded"
+  - id: system-hub-network-health
+    type: improvement
+    project: ha-system-hub
+    title: Network health in depth
+    category: maintenance
+    status: planned
+    summary: "Zigbee, Z-Wave, Matter, Thread and ESPHome health, a check for one failing device and single points of failure backed by network evidence"
+  - id: system-hub-data-quality
+    type: improvement
+    project: ha-system-hub
+    title: Energy and statistics quality
+    category: maintenance
+    status: planned
+    summary: "Gaps, jumps and unit problems in Energy and long-term statistics, with corrections previewed and imported data kept"
+  - id: system-hub-access-voice-debug
+    type: improvement
+    project: ha-system-hub
+    title: Access, voice and debug sessions
+    category: maintenance
+    status: planned
+    summary: "An admin audit of sessions and exposed access, Assist pipeline health and time-limited debug logging restored by itself"
+  - id: system-hub-maintenance-workflows
+    type: improvement
+    project: ha-system-hub
+    title: Maintenance workflows
+    category: maintenance
+    status: planned
+    summary: "Inventory and helper reviews, safer backups and updates, maintenance windows, health events for automations and a richer weekly report"

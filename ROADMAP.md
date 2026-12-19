@@ -86,3 +86,15 @@ the project concerned.
 | Idea | What | Status |
 |---|---|---|
 | **Domain availability** — [ha-certificate-card](https://github.com/juju35/ha-certificate-card) | Domains with their expiry, DNS records and whether they answer, in one list | Planned |
+
+### Maintenance
+
+| Idea | What | Status |
+|---|---|---|
+| **Devices powered by a switched plug** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Devices behind a smart plug that is switched off are expected to be down: no reload, no silent-device alert, no notification | Planned |
+| **Outage and automation diagnostics** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Why devices dropped together, why an automation did not run and why the Sentinel acted or not, on one timeline | Planned |
+| **Guided repairs and deeper checks** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Broken references fixed with a preview, a backup and a check afterwards; templates and configuration reviewed; findings snoozed or excluded | Planned |
+| **Network health in depth** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Zigbee, Z-Wave, Matter, Thread and ESPHome health, a check for one failing device and single points of failure backed by network evidence | Planned |
+| **Energy and statistics quality** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Gaps, jumps and unit problems in Energy and long-term statistics, with corrections previewed and imported data kept | Planned |
+| **Access, voice and debug sessions** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | An admin audit of sessions and exposed access, Assist pipeline health and time-limited debug logging restored by itself | Planned |
+| **Maintenance workflows** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Inventory and helper reviews, safer backups and updates, maintenance windows, health events for automations and a richer weekly report | Planned |
