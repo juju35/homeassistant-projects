@@ -86,3 +86,32 @@ the project concerned.
 | Idea | What | Status |
 |---|---|---|
 | **Domain availability** — [ha-certificate-card](https://github.com/juju35/ha-certificate-card) | Domains with their expiry, DNS records and whether they answer, in one list | Planned |
+
+### Maintenance
+
+| Idea | What | Status |
+|---|---|---|
+| **Devices powered by a switched plug** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Declare the devices behind a smart plug: when it is off they are expected to be down, with no reload, silent-device alert or notification | Planned |
+| **YAML dashboards edited on disk** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Pick up a YAML dashboard changed on disk without waiting for Home Assistant to reload it | Planned |
+| **Outage diagnosis** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | When devices drop: the first one affected, how many went with it, repeated disconnects, integration errors at the time, and why the Sentinel acted or not | Planned |
+| **Why an automation did not run** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Traces, logbook and history on one timeline: missed triggers, failed conditions, invalid targets and stopped runs, with a condition preview that calls nothing | Planned |
+| **Guided repairs** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Replace or remove a broken reference with a preview and a diff, a backup first and a check afterwards; YAML stays a link to the editor | Planned |
+| **Template review** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | An on-demand check of templates: restricted functions, numbers compared with text, impossible conditions, undefined variables and stale attributes, without running them | Planned |
+| **More configuration checks** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Split device references, device triggers, mismatched action domains, unknown condition or trigger types, invalid icons, missing views and themes, with the exact path | Planned |
+| **Unused items, checked twice** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Before calling something unused, review it against dynamic references, YAML and incomplete inventories | Planned |
+| **Single points of failure** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Name a relay as a single point of failure only with evidence from the network itself, not from dependency paths alone | Planned |
+| **Snooze and exclude findings** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Snooze a finding for a while, exclude by label or rule with the reason shown, and get notified when a finding appears, comes back or clears | Planned |
+| **Network health in depth** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Zigbee routes and weak links, Z-Wave node health, Matter reachability, the Thread network inventory and ESPHome logs in Silent devices | Planned |
+| **Fix one device** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | A connectivity check for one failing device and, where supported, a confirmed re-interview or reconfiguration, with its outcome recorded | Planned |
+| **Energy data quality** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Check Energy sources, solar forecasts, units and statistics: gaps, sudden jumps, loads that never stop, use by area or device, and the impact of changing a source | Planned |
+| **Statistics maintenance** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Storage per statistic, unit changes and historical corrections previewed with their time range and an export, imported and Energy data kept | Planned |
+| **Temporary debug sessions** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Debug logging for one integration for a set time, the level restored by itself, a redacted report, and a scoped MQTT listener | Planned |
+| **Access review** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Sessions, reauthentications, new devices, exposed entities, voice and cloud access in one admin audit, with the effect of revoking shown first | Planned |
+| **Assist health** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Voice pipelines checked: dependencies, preferred engines, recent failures and sentence matching, without acting on devices | Planned |
+| **Inventory review** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Empty floors and areas, unused labels, blueprints and integrations, obsolete customizations, each with its evidence of use before any removal | Planned |
+| **Helpers and groups** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Source chains, invalid members, sampling windows, thresholds and schedules of helpers, with membership changes previewed | Planned |
+| **Dashboards and resources** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Which cards use each resource and icon, unusable local icons, publicly served files, and a repair preview with a restore point per view or card | Planned |
+| **Safer backups and updates** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Retention previewed by location, the last good backup protected, blueprint updates reviewed and compatibility warnings before a batch update | Planned |
+| **Maintenance windows** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Pause chosen automations for a while, see the time left, and restore exactly what was changed, even after a restart | Planned |
+| **Health events for automations** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Events for stale, flapping and recovered devices, integration failures, repairs and updates, with cooldowns to avoid notification storms | Planned |
+| **Richer weekly report** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Recurring faults, high-impact dependencies, open repairs and recovery rates, each linked to its view | Planned |
