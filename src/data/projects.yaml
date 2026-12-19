@@ -4231,13 +4231,67 @@ projects:
   worksWith:
   - slug: ha-printer-scanner-card
     why: "Shows its printers, with their last values while off and the Scan section"
+- slug: ha-workshop-panel
+  title: Workshop
+  kind: integration
+  withCard: false
+  category: appliances
+  icon: mdiHammerWrench
+  accent: '#31817a'
+  tagline: "The maker's workshop in one sidebar panel: 3D and resin printers, lasers, CNC, dryers and extractors, their materials, jobs, costs and upkeep."
+  summary: "An integration with a Workshop panel: the machines of the integrations you already use are found by themselves and drawn as themselves on an illustrated bench, with what runs and when it ends, the spools loaded in each machine and the stock, every job with its cost, the upkeep each machine needs, and automations around them."
+  highlights:
+  - "Machines found by themselves: Bambu Lab, OctoPrint, Moonraker (Klipper), PrusaLink, Creality, Snapmaker, Elegoo, Anycubic, Dremel and xTool"
+  - "Any other machine built from its entities: a diode laser on a smart plug, a CNC, a filament dryer, an extractor"
+  - "Illustrated top bar: the workshop's bench with each machine drawn by brand and model, animated while it works"
+  - "Workshop tab: key numbers, alerts, the bench, what runs sorted by the nearest end and today's timeline"
+  - "Loaded materials: AMS, CFS and ACE units with their humidity and spools, the stock of Spoolman and Filament Manager, spools running low"
+  - "Every job recorded with its duration, material, energy and wear cost; totals of the day, 7 days, 30 days and the month"
+  - "Upkeep tasks per machine by hours of use, jobs or days, suggested for each kind of machine, marked done in one click"
+  - "Plug turned off once the machine has cooled down, extractors running with the laser"
+  - "Notifications at the end of a job with a camera picture, on errors and on low stock"
+  - "A job goes on through a warning or a short loss of connection"
+  - "Sensors for dashboards and automations, and the count of running machines and alerts on the sidebar"
+  homeassistant: 2024.12.0
+  keywords: "atelier workshop maker imprimante 3d 3d printer résine resin laser graveur engraver cnc fraiseuse séchoir filament dryer extracteur extractor fume extractor bambu lab octoprint klipper moonraker prusalink creality snapmaker elegoo anycubic dremel xtool spoolman filament manager ams cfs ace bobine spool stock coût cost énergie energy entretien upkeep maintenance historique history jobs travaux prise connectée smart plug"
+  worksWith:
+  - slug: ha-3d-printer-card
+    why: "A printer on a dashboard, with the same drawings"
+  - slug: ha-filament-card
+    why: "The Filament Manager stock on a dashboard"
+  hero:
+    src: workshop.png
+    caption: "Workshop"
+    group: Panel
+  screenshots:
+  - src: machines.png
+    caption: "Machines"
+    group: Panel
+  - src: materials.png
+    caption: "Materials"
+    group: Panel
+  - src: history.png
+    caption: "History and costs"
+    group: Panel
+  - src: upkeep.png
+    caption: "Upkeep"
+    group: Panel
+  - src: settings.png
+    caption: "Settings"
+    group: Panel
+  - src: phone.png
+    caption: "Phone"
+    group: Panel
+  animations:
+  - src: header-animated.gif
+    caption: "The bench at work"
 - slug: ha-3d-printer-card
   title: 3D Printer Card
   kind: card
   category: appliances
   icon: mdiPrinter3dNozzle
   accent: '#00ae42'
-  tagline: "Follow and control Bambu Lab, Creality, Snapmaker, OctoPrint, Klipper and Prusa 3D printers."
+  tagline: "Follow and control Bambu Lab, Creality, Snapmaker, Elegoo, Anycubic, Dremel, OctoPrint, Klipper and Prusa 3D printers."
   summary: "Cards for 3D printers: a drawn printer animated by its state inside a progress ring, the time left and the layers, the temperatures, the Bambu Lab AMS spools, the print thumbnail and camera, and pause, resume and stop buttons."
   highlights:
   - "Bambu Lab, Creality, Snapmaker, OctoPrint, Moonraker (Klipper) and PrusaLink, several printers"
@@ -4256,13 +4310,19 @@ projects:
   - "Mini card with a detail button showing the full card"
   - "Illustrated workshop header: the toolhead sweeping and the spool turning while printing"
   - "Snapmaker U1 tool changer and Snapmaker 2.0 (A150, A250, A350), J1 and Artisan drawn as themselves, with four-toolhead spools and enclosure"
+  - "Elegoo Centauri Carbon and Neptune 4 drawn as themselves, with the Canvas slots and the one in use"
+  - "Anycubic Kobra 2, Kobra 3 and Kobra S1 drawn as themselves, with the ACE units' slots and temperature"
+  - "Dremel 3D20, 3D40 and 3D45 drawn as themselves, with their camera and door"
+  - "Estimated cost of the job from the filament and electricity prices"
   homeassistant: 2024.8.0
-  keywords: "imprimante 3d 3d printer bambu lab ams octoprint klipper moonraker mainsail fluidd prusa prusalink voron creality snapmaker u1 artisan j1 a350 prise connectée smart plug power alimentation caméra live camera webrtc filament bobine spool a1 mini p1p p1s p2s x1 carbon x1e h2d h2s h2c x2d ventilateurs fans objets objects skip annuler un objet profil de vitesse speed profile séchage drying double buse dual nozzle k1 k2 ender cfs ha_creality_ws"
+  keywords: "imprimante 3d 3d printer bambu lab ams octoprint klipper moonraker mainsail fluidd prusa prusalink voron creality snapmaker u1 artisan j1 a350 prise connectée smart plug power alimentation caméra live camera webrtc filament bobine spool a1 mini p1p p1s p2s x1 carbon x1e h2d h2s h2c x2d ventilateurs fans objets objects skip annuler un objet profil de vitesse speed profile séchage drying double buse dual nozzle k1 k2 ender cfs ha_creality_ws elegoo centauri carbon neptune canvas anycubic kobra kobra s1 ace pro dremel 3d45 3d40 3d20 coût cost prix price"
   worksWith:
   - slug: ha-printer-scanner-card
     why: "Paper printers: ink, paper and scans"
   - slug: ha-filament-card
     why: "The filament stock, spools running low and the print log of Filament Manager"
+  - slug: ha-workshop-panel
+    why: "The whole workshop in a panel: every machine, materials, jobs, costs and upkeep"
   cardTypes:
   - printer-3d-card
   - printer-3d-mini-card
@@ -4316,6 +4376,16 @@ projects:
   - src: card-snapmaker-a350-light.png
     dark: card-snapmaker-a350.png
     caption: "Snapmaker 2.0 A350"
+    group: Card
+  - src: card-elegoo.png
+    caption: "Elegoo Centauri Carbon with its Canvas"
+    group: Card
+  - src: card-anycubic-light.png
+    dark: card-anycubic.png
+    caption: "Anycubic Kobra 3 with its ACE"
+    group: Card
+  - src: card-dremel.png
+    caption: "Dremel 3D45"
     group: Card
   - src: mini-card-moonraker.png
     caption: "Moonraker"
@@ -4375,6 +4445,8 @@ projects:
   worksWith:
   - slug: ha-3d-printer-card
     why: "The printer itself: camera, temperatures, AMS and controls"
+  - slug: ha-workshop-panel
+    why: "The whole workshop in a panel, with the Filament Manager stock"
   cardTypes:
   - filament-card
   - filament-mini-card
