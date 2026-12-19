@@ -159,172 +159,54 @@ items:
     status: planned
     summary: "The history of the connection's outages and the provider's availability, month by month"
 
-  # System Hub
+
+  # System Hub (details in its ROADMAP.md)
   - id: system-hub-plug-powered-devices
     type: improvement
     project: ha-system-hub
     title: Devices powered by a switched plug
     category: maintenance
     status: planned
-    summary: "Declare the devices behind a smart plug: when it is off they are expected to be down, with no reload, silent-device alert or notification"
-  - id: system-hub-yaml-dashboard-changes
+    summary: "Devices behind a smart plug that is switched off are expected to be down: no reload, no silent-device alert, no notification"
+  - id: system-hub-diagnostics
     type: improvement
     project: ha-system-hub
-    title: YAML dashboards edited on disk
+    title: Outage and automation diagnostics
     category: maintenance
     status: planned
-    summary: "Pick up a YAML dashboard changed on disk without waiting for Home Assistant to reload it"
-  - id: system-hub-outage-diagnosis
-    type: improvement
-    project: ha-system-hub
-    title: Outage diagnosis
-    category: maintenance
-    status: planned
-    summary: "When devices drop: the first one affected, how many went with it, repeated disconnects, integration errors at the time, and why the Sentinel acted or not"
-  - id: system-hub-automation-diagnostics
-    type: improvement
-    project: ha-system-hub
-    title: Why an automation did not run
-    category: maintenance
-    status: planned
-    summary: "Traces, logbook and history on one timeline: missed triggers, failed conditions, invalid targets and stopped runs, with a condition preview that calls nothing"
+    summary: "Why devices dropped together, why an automation did not run and why the Sentinel acted or not, on one timeline"
   - id: system-hub-guided-repairs
     type: improvement
     project: ha-system-hub
-    title: Guided repairs
+    title: Guided repairs and deeper checks
     category: maintenance
     status: planned
-    summary: "Replace or remove a broken reference with a preview and a diff, a backup first and a check afterwards; YAML stays a link to the editor"
-  - id: system-hub-template-review
-    type: improvement
-    project: ha-system-hub
-    title: Template review
-    category: maintenance
-    status: planned
-    summary: "An on-demand check of templates: restricted functions, numbers compared with text, impossible conditions, undefined variables and stale attributes, without running them"
-  - id: system-hub-configuration-coverage
-    type: improvement
-    project: ha-system-hub
-    title: More configuration checks
-    category: maintenance
-    status: planned
-    summary: "Split device references, device triggers, mismatched action domains, unknown condition or trigger types, invalid icons, missing views and themes, with the exact path"
-  - id: system-hub-usage-coverage
-    type: improvement
-    project: ha-system-hub
-    title: Unused items, checked twice
-    category: maintenance
-    status: planned
-    summary: "Before calling something unused, review it against dynamic references, YAML and incomplete inventories"
-  - id: system-hub-physical-redundancy
-    type: improvement
-    project: ha-system-hub
-    title: Single points of failure
-    category: maintenance
-    status: planned
-    summary: "Name a relay as a single point of failure only with evidence from the network itself, not from dependency paths alone"
-  - id: system-hub-issue-lifecycle
-    type: improvement
-    project: ha-system-hub
-    title: Snooze and exclude findings
-    category: maintenance
-    status: planned
-    summary: "Snooze a finding for a while, exclude by label or rule with the reason shown, and get notified when a finding appears, comes back or clears"
-  - id: system-hub-network-detail
+    summary: "Broken references fixed with a preview, a backup and a check afterwards; templates and configuration reviewed; findings snoozed or excluded"
+  - id: system-hub-network-health
     type: improvement
     project: ha-system-hub
     title: Network health in depth
     category: maintenance
     status: planned
-    summary: "Zigbee routes and weak links, Z-Wave node health, Matter reachability, the Thread network inventory and ESPHome logs in Silent devices"
-  - id: system-hub-targeted-troubleshooting
+    summary: "Zigbee, Z-Wave, Matter, Thread and ESPHome health, a check for one failing device and single points of failure backed by network evidence"
+  - id: system-hub-data-quality
     type: improvement
     project: ha-system-hub
-    title: Fix one device
+    title: Energy and statistics quality
     category: maintenance
     status: planned
-    summary: "A connectivity check for one failing device and, where supported, a confirmed re-interview or reconfiguration, with its outcome recorded"
-  - id: system-hub-energy-quality
+    summary: "Gaps, jumps and unit problems in Energy and long-term statistics, with corrections previewed and imported data kept"
+  - id: system-hub-access-voice-debug
     type: improvement
     project: ha-system-hub
-    title: Energy data quality
+    title: Access, voice and debug sessions
     category: maintenance
     status: planned
-    summary: "Check Energy sources, solar forecasts, units and statistics: gaps, sudden jumps, loads that never stop, use by area or device, and the impact of changing a source"
-  - id: system-hub-recorder-maintenance
+    summary: "An admin audit of sessions and exposed access, Assist pipeline health and time-limited debug logging restored by itself"
+  - id: system-hub-maintenance-workflows
     type: improvement
     project: ha-system-hub
-    title: Statistics maintenance
+    title: Maintenance workflows
     category: maintenance
     status: planned
-    summary: "Storage per statistic, unit changes and historical corrections previewed with their time range and an export, imported and Energy data kept"
-  - id: system-hub-temporary-diagnostics
-    type: improvement
-    project: ha-system-hub
-    title: Temporary debug sessions
-    category: maintenance
-    status: planned
-    summary: "Debug logging for one integration for a set time, the level restored by itself, a redacted report, and a scoped MQTT listener"
-  - id: system-hub-access-review
-    type: improvement
-    project: ha-system-hub
-    title: Access review
-    category: maintenance
-    status: planned
-    summary: "Sessions, reauthentications, new devices, exposed entities, voice and cloud access in one admin audit, with the effect of revoking shown first"
-  - id: system-hub-assist-health
-    type: improvement
-    project: ha-system-hub
-    title: Assist health
-    category: maintenance
-    status: planned
-    summary: "Voice pipelines checked: dependencies, preferred engines, recent failures and sentence matching, without acting on devices"
-  - id: system-hub-inventory-review
-    type: improvement
-    project: ha-system-hub
-    title: Inventory review
-    category: maintenance
-    status: planned
-    summary: "Empty floors and areas, unused labels, blueprints and integrations, obsolete customizations, each with its evidence of use before any removal"
-  - id: system-hub-helpers-groups
-    type: improvement
-    project: ha-system-hub
-    title: Helpers and groups
-    category: maintenance
-    status: planned
-    summary: "Source chains, invalid members, sampling windows, thresholds and schedules of helpers, with membership changes previewed"
-  - id: system-hub-dashboards-resources
-    type: improvement
-    project: ha-system-hub
-    title: Dashboards and resources
-    category: maintenance
-    status: planned
-    summary: "Which cards use each resource and icon, unusable local icons, publicly served files, and a repair preview with a restore point per view or card"
-  - id: system-hub-backups-updates
-    type: improvement
-    project: ha-system-hub
-    title: Safer backups and updates
-    category: maintenance
-    status: planned
-    summary: "Retention previewed by location, the last good backup protected, blueprint updates reviewed and compatibility warnings before a batch update"
-  - id: system-hub-maintenance-windows
-    type: improvement
-    project: ha-system-hub
-    title: Maintenance windows
-    category: maintenance
-    status: planned
-    summary: "Pause chosen automations for a while, see the time left, and restore exactly what was changed, even after a restart"
-  - id: system-hub-health-events
-    type: improvement
-    project: ha-system-hub
-    title: Health events for automations
-    category: maintenance
-    status: planned
-    summary: "Events for stale, flapping and recovered devices, integration failures, repairs and updates, with cooldowns to avoid notification storms"
-  - id: system-hub-weekly-report-insights
-    type: improvement
-    project: ha-system-hub
-    title: Richer weekly report
-    category: maintenance
-    status: planned
-    summary: "Recurring faults, high-impact dependencies, open repairs and recovery rates, each linked to its view"
+    summary: "Inventory and helper reviews, safer backups and updates, maintenance windows, health events for automations and a richer weekly report"
