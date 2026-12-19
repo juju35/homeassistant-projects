@@ -164,10 +164,10 @@ items:
   - id: system-hub-diagnostics
     type: improvement
     project: ha-system-hub
-    title: Outage and automation diagnostics
+    title: Automation diagnostics
     category: maintenance
     status: planned
-    summary: "Why devices dropped together, why an automation did not run and why the Sentinel acted or not, on one timeline"
+    summary: "Why an automation did not run and every decision of the Sentinel, with traces, logbook and history on one timeline"
   - id: system-hub-guided-repairs
     type: improvement
     project: ha-system-hub
