@@ -2,6 +2,8 @@
 // The roadmap: ideas not built yet (src/data/roadmap.yaml), one card per category like the home page
 // (« Rayons illustrés »), new projects first, then the improvements of existing projects with a link to them.
 import Base from "../layouts/Base.astro";
+import Community from "../components/Community.astro";
+import { categoryUrl } from "../lib/community";
 import Icon from "../components/Icon.astro";
 import ProjectLogo from "../components/ProjectLogo.astro";
 import Scene from "../components/Scene.astro";
@@ -29,7 +31,7 @@ const plural = (n: number, w: string) => `${n} ${w}${n > 1 ? "s" : ""}`;
 <Base title="Roadmap" description={`What comes next: ${plural(news, "new project")} and ${plural(improvements, "improvement")} of the Home Assistant projects.`}>
   <section class="wrap head">
     <h1 class="section-title"><Icon name="mdiMapMarkerPath" />Roadmap</h1>
-    <p class="muted lead">What comes next: {plural(news, "new project")} and {plural(improvements, "improvement")} of existing ones, not built yet. Have an idea? Open an issue on the project concerned.</p>
+    <p class="muted lead">What comes next: {plural(news, "new project")} and {plural(improvements, "improvement")} of existing ones, not built yet. Have an idea? Share it in the <a href={categoryUrl("ideas")} target="_blank" rel="noopener">discussions</a>.</p>
     <nav class="jump" aria-label="Categories">
       {groups.map((g) => <a class="chip neutral" href={`#${g.id}`}><Icon name={g.icon} />{g.label}</a>)}
     </nav>
@@ -75,6 +77,7 @@ const plural = (n: number, w: string) => `${n} ${w}${n > 1 ? "s" : ""}`;
         </ul>
       </section>
     ))}
+    <Community term="roadmap" lead="An idea for a new card or integration, or for one that exists? Vote and comment below, or open it in the discussions." />
   </div>
 </Base>
 

@@ -17,6 +17,7 @@ import { formatDate } from "../lib/releases";
 import { newSlugs } from "../lib/repo";
 import { brands } from "../lib/brands";
 import { optimizedSet } from "../lib/optimize";
+import { DISCUSSIONS, categoryUrl } from "../lib/community";
 
 const counts = kindCounts(projects);
 const cards = counts.card;
@@ -347,10 +348,17 @@ const [bannerLight, bannerDark] = await Promise.all([
             </div>
             <div class="way" style="--c:#f5a623">
               <span class="logo sm"><Icon name="mdiLightbulbOnOutline" /></span>
-              <div><b>Suggest an idea</b><p class="muted">A brand to support, an option, a new card: issues are open for ideas too.</p></div>
+              <div><b>Suggest an idea</b><p class="muted">A brand to support, an option, a new card: share it in the <a href={categoryUrl("ideas")} target="_blank" rel="noopener">discussions</a>.</p></div>
+            </div>
+            <div class="way" style="--c:#7e57c2">
+              <span class="logo sm"><Icon name="mdiForumOutline" /></span>
+              <div><b>Ask and share</b><p class="muted">Questions, tips and your own dashboards: <a href={categoryUrl("q-a")} target="_blank" rel="noopener">Q&amp;A</a> and <a href={categoryUrl("show-and-tell")} target="_blank" rel="noopener">Show and tell</a>.</p></div>
             </div>
           </div>
-          <a class="btn ghost repos" href={`https://github.com/${OWNER}?tab=repositories`} target="_blank" rel="noopener"><Icon name="mdiGithub" /> Every repository on GitHub</a>
+          <div class="c-links">
+            <a class="btn ghost repos" href={`https://github.com/${OWNER}?tab=repositories`} target="_blank" rel="noopener"><Icon name="mdiGithub" /> Every repository on GitHub</a>
+            <a class="btn ghost repos" href={DISCUSSIONS} target="_blank" rel="noopener"><Icon name="mdiForumOutline" /> Join the discussions</a>
+          </div>
         </div>
       </div>
     </section>
@@ -720,11 +728,12 @@ const [bannerLight, bannerDark] = await Promise.all([
   }
   .who .pchip:hover { border-color: var(--primary-color); text-decoration: none; }
   .who .muted { font-size: 13px; }
-  .ways-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .ways-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .way { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; }
   .way b { font-weight: 500; }
   .way p { margin: 4px 0 0; font-size: 13px; line-height: 1.45; }
-  .repos { margin-top: 16px; }
+  .c-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .way p a { color: var(--primary-color); }
   @media (max-width: 600px) {
     .contrib-card { padding: 16px; }
     .ways-grid { grid-template-columns: 1fr; gap: 12px; }

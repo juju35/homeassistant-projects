@@ -1,0 +1,101 @@
+---
+// Questions, ideas and comments: the GitHub Discussions of the site, and the page's own comment thread (Giscus).
+// Bugs go to the issues of the project's repository, so they reach the right place.
+import Icon from "./Icon.astro";
+import { DISCUSSIONS, GISCUS, giscusReady, newDiscussion } from "../lib/community";
+
+interface Props {
+  /** The page's comment thread: one discussion per term (the project's slug, « roadmap »…), kept across renames. */
+  term: string;
+  /** Pre-filled title of a new question or idea (the project's name). */
+  subject?: string;
+  /** « Report a bug »: the issue chooser of the project's repository. Left out on pages without a project. */
+  bugUrl?: string;
+  /** The line under the title. */
+  lead?: string;
+}
+const { term, subject, bugUrl, lead = "Ask a question, share your setup or suggest an idea: the discussions are open to everyone." } = Astro.props;
+const prefix = subject ? `${subject}: ` : "";
+---
+
+<section class="community" id="community" aria-labelledby="community-title">
+  <div class="c-head">
+    <h2 class="section-title" id="community-title"><Icon name="mdiForumOutline" />Community</h2>
+    <a class="src muted" href={DISCUSSIONS} target="_blank" rel="noopener">All discussions <Icon name="mdiOpenInNew" /></a>
+  </div>
+  <div class="ha-card c-card">
+    <p class="muted c-lead">{lead}</p>
+    <div class="c-actions">
+      <a class="btn" style="--c:#41bdf5" href={newDiscussion("q-a", prefix)} target="_blank" rel="noopener"><Icon name="mdiCommentQuestionOutline" /> Ask a question</a>
+      <a class="btn" style="--c:#f5a623" href={newDiscussion("ideas", prefix)} target="_blank" rel="noopener"><Icon name="mdiLightbulbOnOutline" /> Suggest an idea</a>
+      {bugUrl && <a class="btn" style="--c:#db4437" href={bugUrl} target="_blank" rel="noopener"><Icon name="mdiBugOutline" /> Report a bug</a>}
+    </div>
+    {bugUrl && <p class="c-note muted"><Icon name="mdiInformationOutline" /><span>Something broken? Report it as an issue on the project's repository, with your Home Assistant version: questions and ideas belong in the discussions.</span></p>}
+    {giscusReady() && (
+      <div
+        class="giscus-slot"
+        data-repo={GISCUS.repo}
+        data-repo-id={GISCUS.repoId}
+        data-category={GISCUS.category}
+        data-category-id={GISCUS.categoryId}
+        data-term={term}
+      ></div>
+    )}
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const slot = document.querySelector(".giscus-slot");
+    if (!slot) return;
+    const ORIGIN = "https://giscus.app";
+    // The site's theme switch: system, light or dark
+    const theme = () => {
+      const t = document.documentElement.dataset.theme;
+      return t === "light" ? "noborder_light" : t === "dark" ? "noborder_dark" : "preferred_color_scheme";
+    };
+    const load = () => {
+      const s = document.createElement("script");
+      s.src = `${ORIGIN}/client.js`;
+      s.async = true;
+      s.crossOrigin = "anonymous";
+      const attrs = {
+        repo: slot.dataset.repo, "repo-id": slot.dataset.repoId,
+        category: slot.dataset.category, "category-id": slot.dataset.categoryId,
+        mapping: "specific", term: slot.dataset.term, strict: "1",
+        "reactions-enabled": "1", "emit-metadata": "0", "input-position": "top",
+        theme: theme(), lang: "en", loading: "lazy",
+      };
+      for (const [k, v] of Object.entries(attrs)) s.setAttribute(`data-${k}`, v);
+      slot.append(s);
+      // Follow the theme switch without reloading the thread
+      new MutationObserver(() => {
+        const frame = slot.querySelector("iframe.giscus-frame");
+        frame?.contentWindow?.postMessage({ giscus: { setConfig: { theme: theme() } } }, ORIGIN);
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    };
+    // Nothing is fetched from giscus.app until the reader gets near the end of the page
+    if (!("IntersectionObserver" in window)) return load();
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); load(); }
+    }, { rootMargin: "600px 0px" });
+    io.observe(slot);
+  })();
+</script>
+
+<style>
+  .community { margin-top: 8px; scroll-margin-top: 130px; display: flex; flex-direction: column; gap: 12px; }
+  .c-head { display: flex; align-items: center; gap: 12px; }
+  .c-head .section-title { margin: 0; }
+  .src { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; font-size: 13px; }
+  .src:hover { color: var(--primary-text-color); }
+  .src :global(svg) { width: 14px; height: 14px; }
+  .c-card { padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 14px; }
+  .c-lead { margin: 0; font-size: 14px; }
+  .c-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .c-note { display: flex; align-items: flex-start; gap: 6px; margin: 0; font-size: 13px; }
+  .c-note :global(svg) { width: 16px; height: 16px; flex: none; margin-top: 1px; }
+  .giscus-slot { min-height: 120px; padding-top: 14px; border-top: 1px solid var(--divider-color); }
+  .giscus-slot :global(.giscus), .giscus-slot :global(.giscus-frame) { width: 100%; }
+  @media (max-width: 600px) { .c-card { padding: 14px 16px 16px; } }
+</style>

@@ -7,6 +7,7 @@ import "../styles/global.css";
 import Icon from "../components/Icon.astro";
 import { OWNER } from "../lib/projects";
 import { versionedImage } from "../lib/og";
+import { DISCUSSIONS } from "../lib/community";
 const LINKEDIN = "https://www.linkedin.com/in/julien-stephan-70a5522b/";
 const COFFEE = "https://buymeacoffee.com/julienstep9";
 
@@ -84,6 +85,7 @@ const ld = jsonLd && !noindex
           <a class="brands-btn" href={`${base}brands/`} title="Every brand and integration, and the projects that support it" aria-label="Brands"><Icon name="mdiTagMultipleOutline" /><span>Brands</span></a>
           <a class="brands-btn stats-btn" href={`${base}stats/`} title="Code statistics of every project" aria-label="Code statistics"><Icon name="mdiChartBar" /><span>Stats</span></a>
           <a class="brands-btn roadmap-btn" href={`${base}roadmap/`} title="What comes next: new projects and improvements" aria-label="Roadmap"><Icon name="mdiMapMarkerPath" /><span>Roadmap</span></a>
+          <a class="brands-btn community-btn" href={DISCUSSIONS} target="_blank" rel="noopener" title="Questions, ideas and setups: the GitHub discussions" aria-label="Community"><Icon name="mdiForumOutline" /><span>Community</span></a>
           <a class="coffee-btn" href={COFFEE} target="_blank" rel="noopener" title="Buy me a coffee">
             <svg class="coffee-cup" aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="#0D0C22" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M6.9 10.2 8.2 21.1c.1.6.5.9 1 .9h5.6c.5 0 .9-.3 1-.9l1.3-10.9" fill="#fff"/><path d="M7.4 12.6c1.6-.7 3.3.5 4.9-.1 1.4-.6 2.7-.6 4.1-.2L16.7 10.2H7.3Z" fill="#FFDD00" stroke="none"/><rect x="5.3" y="7.4" width="13.4" height="2.9" rx="1.45" fill="#FFDD00"/><path d="M8.4 7.3V5.6c0-.9 1.6-1.9 3.6-1.9s3.6 1 3.6 1.9v1.7" fill="#FFDD00"/></g></svg><span>Buy me a coffee</span>
           </a>
@@ -105,7 +107,7 @@ const ld = jsonLd && !noindex
     </button>
 
     <footer class="wrap footer muted">
-      <span>Made by <a href={`https://github.com/${OWNER}`}>{OWNER}</a> (<a href={LINKEDIN} rel="me noopener">LinkedIn</a>) · Every project is free and open source · <a href={`${base}#contributing`}>Contributions</a> · <a href={`${base}brands/`}>Brands</a> · <a href={`${base}stats/`}>Code statistics</a> · <a href={`${base}roadmap/`}>Roadmap</a></span>
+      <span>Made by <a href={`https://github.com/${OWNER}`}>{OWNER}</a> (<a href={LINKEDIN} rel="me noopener">LinkedIn</a>) · Every project is free and open source · <a href={`${base}#contributing`}>Contributions</a> · <a href={`${base}brands/`}>Brands</a> · <a href={`${base}stats/`}>Code statistics</a> · <a href={`${base}roadmap/`}>Roadmap</a> · <a href={DISCUSSIONS} rel="noopener">Community</a></span>
       <span>Not affiliated with Home Assistant or the brands shown</span>
     </footer>
 
@@ -193,6 +195,8 @@ const ld = jsonLd && !noindex
   @media (max-width: 520px) { .github { display: none; } }
   /* The Roadmap pill leaves the top bar on the narrowest phones (still in the footer and the home category bar) */
   @media (max-width: 400px) { .roadmap-btn { display: none; } }
+  /* The Community pill too, a little earlier (still in the footer and the home Contributions section) */
+  @media (max-width: 440px) { .community-btn { display: none; } }
   /* Buy Me a Coffee, on every page: the official button (yellow pill, the take-away cup, Cookie lettering in BMC navy) */
   .coffee-btn {
     display: inline-flex; align-items: center; gap: 5px; flex: none; height: 36px; padding: 0 16px 0 10px; margin-right: 6px;
