@@ -5,8 +5,11 @@ import { load } from "js-yaml";
 export const ROADMAP_TYPES = ["new", "improvement"];
 export const ROADMAP_STATUSES = ["planned", "in-progress"];
 
+/** The entries of a roadmap.yaml text (the site imports it with `?raw`, the scripts and tests read the file). */
+export const parseRoadmap = (text) => load(text)?.items ?? [];
+
 export function loadRoadmap(url = new URL("../data/roadmap.yaml", import.meta.url)) {
-  return load(readFileSync(url, "utf8")).items ?? [];
+  return parseRoadmap(readFileSync(url, "utf8"));
 }
 
 const STATUS_LABEL = { planned: "Planned", "in-progress": "In progress" };
