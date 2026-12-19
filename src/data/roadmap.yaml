@@ -166,7 +166,7 @@ items:
     project: ha-system-hub
     title: Automation diagnostics
     category: maintenance
-    status: planned
+    status: in-progress
     summary: "Why an automation did not run, with its traces, logbook and history on one timeline and its conditions previewed without running anything"
   - id: system-hub-network-health
     type: improvement
