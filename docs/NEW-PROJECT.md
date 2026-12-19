@@ -57,7 +57,9 @@ The owner creates the repository; the v1 is then pushed on a branch and opened a
    release workflow, no force push). `ha-room-card` is the model, not older repos with a classic branch protection.
 3. **Secrets** `APP_ID` / `APP_PRIVATE_KEY` of the `juju35-screenshots` GitHub App (the bot that commits screenshots
    on PR branches).
-4. An empty initial commit on `main`, then the v1 on a branch (`feat/v1`) and a PR.
+4. An initial commit on `main` holding the **`LICENSE`** (MIT, holder `juju35`) — not an empty one: the HACS validation
+   reads the licence of the default branch, so with an empty `main` it fails on the v1 PR until the merge. Then the v1
+   on a branch (`feat/v1`) and a PR.
 
 ### Description and topics
 
@@ -208,7 +210,10 @@ Every card has an illustrated header (style « flight / train board »):
 - Python ≥ 3.12 target (`ruff` `target-version = "py312"`, line length 120), `config_flow`, a coordinator, `diagnostics.py`
   (redact secrets), `repairs` when something needs the user, `services.yaml` + `icons.json`.
 - `manifest.json`: `codeowners: ["@juju35"]`, `documentation` / `issue_tracker` on the repo, `integration_type`,
-  `iot_class`, **`categories`** (Marketplace category, mandatory), `version`.
+  `iot_class`, **`categories`** (Marketplace category, mandatory), `version`. Take the category **from Home Assistant's
+  list** (https://contributors.home-assistant.io/core/integrations/categories/, e.g. `diy_makers`,
+  `computers_network.printers`, `energy.solar_batteries`): an invented one (`3d_printing`) passes hassfest but fails the
+  HACS validation.
 - `const.py`: `VERSION: Final = "X.Y.Z"` kept equal to the manifest.
 - **Minimum Home Assistant** in `hacs.json` (`homeassistant`), tested in CI (§13). Recent HA needs Python 3.14.
 - Brand icon `brand/icon.png` (+ `@2x`, `logo`): the common style — **rounded tile with a family gradient, white glyph,
@@ -217,6 +222,18 @@ Every card has an illustrated header (style « flight / train board »):
   with `StaticPathConfig` + `add_extra_js_url` (versioned `?v=<version>`), so no separate resource is needed.
 - Admin-only actions and websocket endpoints when they change configuration or expose personal data; throttle actions
   that hit a cloud API.
+- **No deprecated registry calls**: iterate the devices of an integration with `dr.async_entries_for_config_entry()` per
+  config entry (or `async_entries_for_device`), never `device_registry.devices.values()` / `.items()`; link a
+  sub-device with `via_device_id`, not `via_device`. The test harness turns these warnings into failures on recent HA
+  while the minimum-HA job still passes, so run the latest-HA job before pushing.
+- **What must survive a restart is stored** (`Store`): open jobs, what an automation still has to undo (a plug to turn
+  off, a fan it turned on and until when), the last notification sent. In-memory state is lost at every restart.
+- **Long-running counters** (hours of use, energy integrated from a power sensor) cap each interval between two
+  evaluations (~2 × the update interval): a gap while Home Assistant was stopped is not counted.
+- **State from a status entity first**: a warning or error sensor (Bambu Lab HMS, a binary `error`) is an **alert**, it
+  never overrides a status that still says the machine works — otherwise a warning ends the job. A device that goes
+  `unavailable` for a short while (Wi-Fi, reload) keeps its job (grace period), it is not « cancelled ».
+- Never rescale a value by guessing (`progress <= 1 → × 100`): read the integration's unit.
 - When the project replaces other integrations, take over their settings silently — never offer to uninstall them, and
   do not name them in commits or the CHANGELOG.
 - Features that cost resources (hooks, scans) are **optional modules / toggles**, on by default only when they cost
@@ -234,7 +251,11 @@ Sidebar panels of integrations (`async_register_built_in_panel`, `require_admin`
 - **Contrast** « Scène vivante »: deeper soft shadow in light mode, raised cards with an edge in dark mode, tinted lines.
 - **Page background transparent** (`:host` / `.page`), not `--primary-background-color`, so a theme's
   `ha-panel-background` (HA 2026.12+) shows behind; the sticky tab bar stays opaque.
-- Optional « hide the top bar » setting (everyone / non-admins only), tabs never hidden.
+- Optional « hide the top bar » setting (everyone / non-admins only — only « everyone » when the panel is
+  `require_admin`), tabs never hidden.
+- **Forms are never redrawn under the user**: a live update skips the redraw while a field has the focus **or** a form
+  holds a changed, unsaved field (`value !== defaultValue`, `checked !== defaultChecked`, options' `defaultSelected`);
+  after a save, redraw on purpose so the form is clean again.
 - **Sidebar badge**: a count pill on the panel's sidebar item, modelled on HA's notifications counter (item found by
   `sidebar-panel-<path>`, native badge with start/end slots for folded/unfolded sidebar, module loaded on every page via
   `add_extra_js_url`, fallback for the old `<a>` sidebar), coloured by the worst state.
@@ -309,7 +330,11 @@ alarm, calendar, to-do, House Rules…) and the dashboard banners of `ha-dashboa
   picker (`pickerDefine`, stub config), updates (no full redraw / scroll jump on a state change).
 - **Integrations** — `pytest` with `pytest-homeassistant-custom-component` (`asyncio_mode = "auto"`): init/unload, config
   flow, coordinator, entities, services, diagnostics, translations, the card layout, and the workflows themselves
-  (e.g. version places in `release.yml`). A second job runs them on the **minimum HA** of `hacs.json`.
+  (e.g. version places in `release.yml`). A second job runs them on the **minimum HA** of `hacs.json`. Cover what must
+  survive a restart (unload, set up again, the stored state is read back) and the edge cases of §7 (warning while
+  working, short loss of connection, restart gap).
+- **Integrations with a panel** — also `node --test test/*.test.mjs` on the assembled panel, in its own **Panel tests**
+  job of `validate.yml` (build the frontend first): every tab renders, no `undefined` / `NaN`, forms kept on update.
 - Tests must not depend on the current date or time (freeze it).
 
 ## 13. Lint and CI
@@ -333,7 +358,7 @@ only new dead code fails).
 
 | Workflow | Runs | Jobs |
 |---|---|---|
-| `validate.yml` | push/PR on main, weekly, `workflow_call` | **Version consistency**, Hassfest, Tests (latest HA), Tests (minimum HA), Card tests, Translation split |
+| `validate.yml` | push/PR on main, weekly, `workflow_call` | **Version consistency**, Hassfest, Tests (latest HA), Tests (minimum HA), Card tests / Panel tests, Translation split |
 | `lint.yml` | push/PR, `workflow_call` | pre-commit, Ruff and Biome with **annotations in the PR**, Duplication (jscpd), Dead code (vulture) — all blocking |
 | `hacs.yml` | push/PR, weekly | HACS/Marketplace validation (`category: plugin` / `integration` / `theme`) |
 | `screenshots.yml` | PR on sources + manual | render and commit captures with the App token |
@@ -388,6 +413,27 @@ English only, **always parseable by this site** (it renders its sections as the 
 12. `## Screenshots` (with `### Animations`), every capture with its dark twin, bounded `width`/`height`.
 13. `## How it works`, `## Development` (+ `### Releasing`), `## Translations`, `## License`, `## Support`
     (Buy Me a Coffee button).
+
+**Start from the README of a reference repo of the same kind and diff its section list** before opening the PR
+(`grep -n '^##' README.md` on both): `ha-smart-comfort` for an integration with a panel, `ha-room-card` for a card.
+Details that were missed before:
+
+- **Brand logos** row: every supported brand that has a logo (`images/<brand>.png`, the Home Assistant brands repo
+  `home-assistant/brands` or the integration's own `brand/icon.png` when the repo has none), each inside
+  `<a href="<brand site>">`, `height="48"`; the same logos at `width="16"` in the « Supported integrations » table.
+- **Installation**: the whole section inside `<!-- ha-marketplace:exclude-start -->` … `-end -->`, worded as the
+  reference: « Click the button below to add the repository directly », the button, « Then click **Install** and
+  restart Home Assistant », « Or manually » with the 4 numbered steps, then `### Manual`.
+- **How it works** of an integration ends with « To debug: » and the `logger:` YAML for `custom_components.<domain>`.
+- **Development**: the commands in a `bash` block, a paragraph on the source layout and the Screenshots workflow; **Releasing**:
+  the numbered steps naming **every** place of the version (manifest, `const.py`, the panel constant, CHANGELOG).
+- **Translations**: the sentence « … follow the language of Home Assistant », a `| Language | Code |` table of the
+  22 languages (French first), « Contributions for additional languages are welcome! ».
+- **License**: `[MIT](https://github.com/juju35/<repo>/blob/main/LICENSE)` — **absolute links only** (`LICENSE`,
+  `CHANGELOG.md`…): relative ones break on this site and in the Marketplace.
+- **Support**: « If you find this project useful, you can support its development: » then the **image button**
+  `<a href="https://buymeacoffee.com/julienstep9"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="50"></a>`
+  — not the shields badge (that one is only in the badge row).
 
 The site skips Installation, Screenshots, Development and Translations; anything else is shown on the project page.
 `hacs.json`: `name`, `render_readme: true`, `filename`, `homeassistant` (minimum); `"country": ["FR"]` (or FR/BE/CH) for
@@ -452,12 +498,14 @@ When the v1 is out (or as `wip: true` while in beta):
 ## 20. Checklist
 
 - [ ] Design variant chosen; name and card types checked (no clash with an existing repo or type)
-- [ ] Repo created: description and topics per §2, homepage on this site, squash only (title + description), rulesets, App secrets
+- [ ] Repo created: description and topics per §2, homepage on this site, squash only (title + description), rulesets, App
+      secrets, `LICENSE` in the initial commit
 - [ ] Layout of §3; MIT licence holder `juju35`; no `dist/` committed
 - [ ] Charter: tiles 10 px, 40 px pastille, status pill, no filled button, 90 px illustrated header with ground bar,
       day/night from the theme, light + dark, checked in WebKit
 - [ ] Mini card + detail button, visual editor (« both » / « YAML only »), `pickerDefine()` previews
-- [ ] Integration: manifest `categories`, `VERSION` in `const.py`, brand icon in the common style, min HA tested
+- [ ] Integration: manifest `categories` from HA's list, `VERSION` in `const.py`, brand icon in the common style, min HA
+      and latest HA tested, no deprecated registry calls, restart-proof state
 - [ ] Panel: illustrated top bar + tabs, Settings last, folds on scroll and on compact screens (icon pills), transparent background, sidebar badge
 - [ ] 22 languages, English-only bundle + split files
 - [ ] Screenshots generated by the bot, light/dark, mock data, one GIF per animation, `check_screenshots.py` green
@@ -466,6 +514,7 @@ When the v1 is out (or as `wip: true` while in beta):
 - [ ] Workflows of §13, Dependabot
 - [ ] `ISSUE_TEMPLATE/config.yml` contact links to the site's Discussions (§19), Discussions left off on the repo
 - [ ] CHANGELOG `## 1.0.0 - date`, versions consistent everywhere
-- [ ] README in the order of §15, own logo, brand logos, Marketplace install, Buy Me a Coffee
+- [ ] README in the order of §15 and diffed against the reference repo: own logo, linked brand logos, Marketplace install
+      in exclude markers, debug YAML, translations table, absolute links, Buy Me a Coffee image button
 - [ ] CLAUDE.md (and `AGENT.md` for integrations); user manual if needed
 - [ ] Entry on this site, roadmap entry removed, stats and video refreshed
