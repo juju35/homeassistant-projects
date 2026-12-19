@@ -100,7 +100,7 @@ items:
     project: ha-tank-card
     title: Gas bottles
     category: energy
-    status: planned
+    status: in-progress
     summary: "Butane and propane bottles: estimated level, autonomy and the changeover valve"
   - id: septic-tank
     type: improvement
@@ -114,7 +114,7 @@ items:
     project: ha-pool-card
     title: Spa heating and bath cost
     category: outdoor
-    status: planned
+    status: in-progress
     summary: "Spa heating time to temperature, filtration and the cost of a bath"
   - id: load-shedding-margin
     type: improvement
@@ -128,14 +128,14 @@ items:
     project: ha-utility-meter-card
     title: Abnormal and continuous water use
     category: energy
-    status: planned
+    status: in-progress
     summary: "Water flowing without a break during the day too, and use far above the usual"
   - id: internet-quality-by-use
     type: improvement
     project: ha-speedtest-card
     title: Connection quality by use
     category: network
-    status: planned
+    status: in-progress
     summary: "Whether the connection is good enough for streaming, remote work and gaming"
   - id: domain-availability
     type: improvement
@@ -149,7 +149,7 @@ items:
     project: ha-printer-scanner-card
     title: Spare cartridges stock
     category: appliances
-    status: planned
+    status: in-progress
     summary: "The spare ink and toner cartridges at home, and how long they last at your pace"
   - id: internet-outages
     type: improvement
