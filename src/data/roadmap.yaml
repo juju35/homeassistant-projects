@@ -182,6 +182,13 @@ items:
     category: maintenance
     status: planned
     summary: "An admin audit of sessions and exposed access, Assist pipeline health and time-limited debug logging restored by itself"
+  - id: system-hub-early-warnings
+    type: improvement
+    project: ha-system-hub
+    title: Early warnings and safer cleanup
+    category: maintenance
+    status: planned
+    summary: "Frozen sensors and state storms caught live, Marketplace repositories gone stale or archived, and a recycle bin for bulk removals"
   - id: system-hub-maintenance-workflows
     type: improvement
     project: ha-system-hub
