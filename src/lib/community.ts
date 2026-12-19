@@ -18,8 +18,8 @@ export const newDiscussion = (c: Category, title?: string) =>
  */
 export const GISCUS = {
   repo: COMMUNITY_REPO,
-  repoId: "",
+  repoId: "R_kgDOVditow",
   category: "Comments",
-  categoryId: "",
+  categoryId: "DIC_kwDOVdito84DN2ba",
 };
 export const giscusReady = () => Boolean(GISCUS.repoId && GISCUS.categoryId);
