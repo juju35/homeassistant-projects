@@ -92,7 +92,7 @@ the project concerned.
 | Idea | What | Status |
 |---|---|---|
 | **Automation diagnostics** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Why an automation did not run and every decision of the Sentinel, with traces, logbook and history on one timeline | Planned |
-| **Guided repairs and deeper checks** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Broken references fixed with a preview, a backup and a check afterwards; templates and configuration reviewed; findings snoozed or excluded | Planned |
+| **Snoozed and excluded findings** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Cleanup findings snoozed for a while or until they change, excluded by label, type or source, and an alert when one appears, comes back or clears | In progress |
 | **Network health in depth** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Zigbee, Z-Wave, Matter, Thread and ESPHome health, a check for one failing device and single points of failure backed by network evidence | Planned |
 | **Energy and statistics quality** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Gaps, jumps and unit problems in Energy and long-term statistics, with corrections previewed and imported data kept | Planned |
 | **Access, voice and debug sessions** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | An admin audit of sessions and exposed access, Assist pipeline health and time-limited debug logging restored by itself | Planned |
