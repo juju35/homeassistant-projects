@@ -1,0 +1,35 @@
+name: Announce what's new
+
+# Weekly « What's new » digest in the « Announcements » category of the Discussions: the feature releases of the
+# projects since the previous digest (fix-only patches left out), read from the site's releases.xml feed.
+# Run by hand for a catch-up, with an optional start date.
+on:
+  schedule:
+    - cron: "37 16 * * 0" # Sundays, 16:37 UTC
+  workflow_dispatch:
+    inputs:
+      since:
+        description: "Start date YYYY-MM-DD (default: the previous digest)"
+        required: false
+
+permissions:
+  contents: read
+  discussions: write
+
+concurrency:
+  group: announce
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - name: Post the digest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SINCE: ${{ inputs.since }}
+        run: node scripts/announce-news.mjs ${SINCE:+--since "$SINCE"}
