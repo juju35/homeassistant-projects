@@ -194,6 +194,9 @@ contributors:
 - login: damien51
   contribution: The Copy buttons working over plain HTTP
   project: ha-system-hub
+- login: damien51
+  contribution: Co-author of the first version of the Workshop panel
+  project: ha-workshop-panel
 - login: Matssa56
   contribution: System Monitor cards with the sensors of your choice
   project: ha-system-hub
