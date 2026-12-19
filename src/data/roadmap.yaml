@@ -1,0 +1,160 @@
+# The roadmap: ideas that are not built yet.
+# - type: new          → a project of its own, `id` is its future repo name (must not be in projects.yaml yet)
+# - type: improvement  → added to an existing project, `project` is its slug (must be in projects.yaml)
+# - category: one of the categories of projects.yaml
+# - status: planned | in-progress (remove the entry once it ships: the project page or its changelog takes over)
+# ROADMAP.md is generated from this file: `node scripts/roadmap.mjs` (a unit test checks it is in sync).
+items:
+  # New projects
+  - id: ha-garage-card
+    type: new
+    title: Garage Card
+    category: home
+    status: planned
+    summary: "An illustrated garage: its doors, the vehicles parked inside, occupancy, lights and alerts in one scene"
+  - id: ha-greenhouse-card
+    type: new
+    title: Greenhouse Card
+    category: outdoor
+    status: planned
+    summary: "An illustrated greenhouse: temperature, humidity, ventilation, watering and growing conditions"
+  - id: ha-vegetable-garden-card
+    type: new
+    title: Vegetable Garden Card
+    category: outdoor
+    status: planned
+    summary: "The vegetable garden plot by plot: what is sown or planted, the calendar of care and the harvest log"
+  - id: ha-chicken-coop-card
+    type: new
+    title: Chicken Coop Card
+    category: outdoor
+    status: planned
+    summary: "The chicken coop: automatic door, eggs laid, feed and water levels"
+  - id: ha-beehive-card
+    type: new
+    title: Beehive Card
+    category: outdoor
+    status: planned
+    summary: "Each beehive: its weight, temperature and humidity, and how its activity evolves"
+  - id: ha-compost-card
+    type: new
+    title: Compost Card
+    category: outdoor
+    status: planned
+    summary: "The compost bin: temperature, moisture, when to turn it and how far it has matured"
+  - id: ha-frost-card
+    type: new
+    title: Frost Card
+    category: outdoor
+    status: planned
+    summary: "Ground frost risk for the coming nights, and when to protect your plantings"
+  - id: ha-standby-card
+    type: new
+    title: Standby Card
+    category: energy
+    status: planned
+    summary: "The home's standby power: its baseload, the devices left on standby and what they cost in a year"
+  - id: ha-energy-budget-card
+    type: new
+    title: Energy Budget Card
+    category: energy
+    status: planned
+    summary: "A monthly energy budget: the projected bill and the overruns, month after month"
+  - id: ha-heating-cost-card
+    type: new
+    title: Heating Cost Card
+    category: energy
+    status: planned
+    summary: "The cost of heat compared by energy: electricity, heat pump, gas, oil, pellets and wood"
+  - id: ha-subscriptions-card
+    type: new
+    title: Subscriptions Card
+    category: everyday
+    status: planned
+    summary: "Your digital subscriptions: the next renewals, the monthly and yearly budget, trials that end"
+
+  # Improvements of existing projects
+  - id: coffee-machine-beans
+    type: improvement
+    project: ha-smart-appliance-card
+    title: Coffee machine consumption
+    category: appliances
+    status: planned
+    summary: "Beans and water used, cups made and the descaling countdown of coffee machines"
+  - id: water-treatment
+    type: improvement
+    project: ha-water-softener-card
+    title: Water filters and reverse osmosis
+    category: appliances
+    status: planned
+    summary: "Filter cartridges and reverse osmosis units beside the softener: litres filtered and life left"
+  - id: fireplace-sessions
+    type: improvement
+    project: ha-heating-card
+    title: Fireplace and wood stove sessions
+    category: climate
+    status: planned
+    summary: "Fires lit, flue temperatures and the next chimney sweep for wood stoves and fireplaces"
+  - id: gas-bottles
+    type: improvement
+    project: ha-tank-card
+    title: Gas bottles
+    category: energy
+    status: planned
+    summary: "Butane and propane bottles: estimated level, autonomy and the changeover valve"
+  - id: septic-tank
+    type: improvement
+    project: ha-tank-card
+    title: Septic tank
+    category: home
+    status: planned
+    summary: "A septic tank that fills up: its level estimated from the water meter, and when to empty it"
+  - id: spa-heating-cost
+    type: improvement
+    project: ha-pool-card
+    title: Spa heating and bath cost
+    category: outdoor
+    status: planned
+    summary: "Spa heating time to temperature, filtration and the cost of a bath"
+  - id: load-shedding-margin
+    type: improvement
+    project: ha-house-rules
+    title: Power margin and load shedding
+    category: energy
+    status: planned
+    summary: "The margin left before the subscribed power is exceeded, and the loads that were shed"
+  - id: continuous-water-flow
+    type: improvement
+    project: ha-utility-meter-card
+    title: Abnormal and continuous water use
+    category: energy
+    status: planned
+    summary: "Water flowing without a break during the day too, and use far above the usual"
+  - id: internet-quality-by-use
+    type: improvement
+    project: ha-speedtest-card
+    title: Connection quality by use
+    category: network
+    status: planned
+    summary: "Whether the connection is good enough for streaming, remote work and gaming"
+  - id: domain-availability
+    type: improvement
+    project: ha-certificate-card
+    title: Domain availability
+    category: servers
+    status: planned
+    summary: "Domains with their expiry, DNS records and whether they answer, in one list"
+  - id: spare-ink-stock
+    type: improvement
+    project: ha-printer-scanner-card
+    title: Spare cartridges stock
+    category: appliances
+    status: planned
+    summary: "The spare ink and toner cartridges at home, and how long they last at your pace"
+  - id: internet-outages
+    type: improvement
+    project: ha-internet-box-card
+    title: Internet outages history
+    category: network
+    status: planned
+    summary: "The history of the connection's outages and the provider's availability, month by month"
