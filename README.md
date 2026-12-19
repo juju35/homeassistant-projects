@@ -36,6 +36,8 @@ The HTML of the READMEs and CHANGELOGs is sanitized at build time (`src/lib/read
 
 ## Add a project
 
+Starting a new `ha-*` repository? Follow [docs/NEW-PROJECT.md](docs/NEW-PROJECT.md): graphic charter, repo layout, cards, illustrated headers, integrations, panels, translations, screenshots, tests, CI, releases and README.
+
 1. Add an entry to `src/data/projects.yaml`.
 2. Make sure the referenced images exist in the repository's `screenshots/` folder on `main`.
 3. Open a pull request.

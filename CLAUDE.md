@@ -49,6 +49,8 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
 - `src/data/roadmap.yaml` — ideas not built yet (`new` projects and `improvement`s of a listed project); `ROADMAP.md`
   is generated from it (`node scripts/roadmap.mjs`, checked by `test/roadmap.test.mjs`). When a roadmap project ships,
   remove its entry in the same PR that adds it to `projects.yaml` (the test fails otherwise).
+- `docs/NEW-PROJECT.md` — the guide for creating a new `ha-*` repo (charter, layout, cards, headers, integrations,
+  panels, translations, screenshots, tests, CI, releases, README). Update it when the owner decides a new convention.
 - `astro.config.mjs` — `renamed`: add `"old-name": "new-name"` when a repo is renamed (old page redirects).
 
 ## Editorial rules (decided by the owner — keep them)
