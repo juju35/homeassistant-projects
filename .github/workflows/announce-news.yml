@@ -11,6 +11,10 @@ on:
       since:
         description: "Start date YYYY-MM-DD (default: the previous digest)"
         required: false
+      dry_run:
+        description: "Print the post in the log instead of posting it"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -36,4 +40,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           SINCE: ${{ inputs.since }}
-        run: node scripts/announce-news.mjs ${SINCE:+--since "$SINCE"}
+          DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: node scripts/announce-news.mjs ${SINCE:+--since "$SINCE"} $DRY

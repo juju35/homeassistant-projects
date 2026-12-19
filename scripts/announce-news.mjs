@@ -51,9 +51,10 @@ export function pick(items, since) {
   );
 }
 
-/** A short line: the first sentence of the headline, at most `max` characters. */
+/** A short line: the first sentence of the headline, without asides in parentheses, at most `max` characters. */
 export function short(html, max = 90) {
-  const h = headline(html, 300).split(/(?<=[.!?])\s|;\s| — /)[0].replace(/[.:]$/, "");
+  let h = headline(html, 300).split(/(?<=[.!?])\s|;\s| — /)[0];
+  h = h.replace(/\s*\([^()]*\)/g, "").replace(/\s*\([^)]*$/, "").replace(/[.:,]$/, "").trim();
   return h.length > max ? `${h.slice(0, max - 1).replace(/[\s,.;:–-]+\S*$/, "")}…` : h;
 }
 
@@ -128,16 +129,13 @@ async function main() {
     const [owner, name] = (process.env.GITHUB_REPOSITORY ?? "juju35/homeassistant-projects").split("/");
     r = gql(
       `query($o:String!,$n:String!){repository(owner:$o,name:$n){id discussionCategories(first:25){nodes{id name}}
-        discussions(first:100,orderBy:{field:CREATED_AT,direction:DESC}){nodes{id title createdAt category{name}}}}}`,
+        discussions(first:100,orderBy:{field:CREATED_AT,direction:DESC}){nodes{title createdAt category{name}}}}}`,
       { o: owner, n: name },
     ).repository;
     const last = r.discussions.nodes.find((d) => d.category?.name === "Announcements" && d.title.startsWith(PREFIX));
-    if (last?.title === title(today)) {
-      // Today's digest already posted: rewrite it (layout change, catch-up), starting from the digest before it
-      r.update = last.id;
-      const prev = r.discussions.nodes.find((d) => d !== last && d.category?.name === "Announcements" && d.title.startsWith(PREFIX));
-      since ??= prev?.createdAt.slice(0, 10);
-    } else since ??= last?.createdAt.slice(0, 10);
+    // One digest a day; the workflow token can't edit a posted one (edit it on GitHub if needed)
+    if (last?.title === title(today)) return console.log(`Today's digest is already posted: ${last.title}`);
+    since ??= last?.createdAt.slice(0, 10);
   }
   since ??= new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
 
@@ -147,13 +145,6 @@ async function main() {
   const t = title(today);
   const b = body(items, since, fresh);
   if (dry) return console.log(`# ${t}\n\n${b}`);
-  if (r.update) {
-    const u = gql(
-      `mutation($d:ID!,$b:String!){updateDiscussion(input:{discussionId:$d,body:$b}){discussion{url}}}`,
-      { d: r.update, b },
-    ).updateDiscussion.discussion;
-    return console.log(`${fresh.length} new, ${items.length} updated: ${u.url}`);
-  }
   const cat = r.discussionCategories.nodes.find((c) => c.name === "Announcements");
   if (!cat) throw new Error("No « Announcements » category in the Discussions");
   const d = gql(
