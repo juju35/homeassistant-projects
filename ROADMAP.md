@@ -93,5 +93,5 @@ the project concerned.
 |---|---|---|
 | **Network health in depth** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Zigbee, Z-Wave, Matter, Thread and ESPHome health, a Zigbee reconfiguration for one failing device and single points of failure backed by network evidence | In progress |
 | **Energy and statistics quality** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Gaps, jumps and unit problems in Energy and long-term statistics, with corrections previewed and imported data kept | Planned |
-| **Access, voice and debug sessions** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | An admin audit of sessions and exposed access, Assist pipeline health and time-limited debug logging restored by itself | Planned |
+| **Access and voice health** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | An admin audit of sessions and exposed access, and Assist pipeline health checked without running device actions | Planned |
 | **Maintenance workflows** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Inventory and helper reviews, safer backups and updates, maintenance windows, health events for automations and a richer weekly report | Planned |

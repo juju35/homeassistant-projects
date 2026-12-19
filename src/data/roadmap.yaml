@@ -178,10 +178,10 @@ items:
   - id: system-hub-access-voice-debug
     type: improvement
     project: ha-system-hub
-    title: Access, voice and debug sessions
+    title: Access and voice health
     category: maintenance
     status: planned
-    summary: "An admin audit of sessions and exposed access, Assist pipeline health and time-limited debug logging restored by itself"
+    summary: "An admin audit of sessions and exposed access, and Assist pipeline health checked without running device actions"
   - id: system-hub-maintenance-workflows
     type: improvement
     project: ha-system-hub
