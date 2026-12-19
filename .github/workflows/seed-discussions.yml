@@ -1,0 +1,25 @@
+name: Seed the discussions
+
+# Posts the example discussions of src/data/discussions.yaml (welcome, how to ask, how to suggest, how to share…).
+# Run by hand; posts already there (same title in the same category) are skipped, so a re-run only adds new ones.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  discussions: write
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Post the example discussions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/seed-discussions.mjs
