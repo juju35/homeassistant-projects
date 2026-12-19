@@ -1,0 +1,452 @@
+# Creating a new ha-* project
+
+The reference for starting a new `ha-*` repository (card, integration, integration with a panel, theme or dashboard
+plugin) so that it looks, builds, tests and ships like every other project of this site. It gathers the conventions
+decided over the life of the projects; when a rule here and an existing repo disagree, the rule wins and the repo is
+fixed.
+
+Good models to copy from, by type:
+
+| Type | Model repo | Why |
+|---|---|---|
+| Card (several card types) | `ha-room-card` | ES modules per card, i18n split, rulesets, reference CLAUDE.md |
+| Card with illustrated header | `ha-flight-board-card`, `ha-train-board-card` | the header charter (90 px scene, ground bar, night mode) |
+| Standalone integration + card | `ha-parcel` | `custom_components/` + frontend built from `src/`, pytest, card tests |
+| Integration + sidebar panel | `ha-smart-comfort`, `ha-ent-one` | panel tabs, sidebar badge, user manual on GitHub Pages |
+| Theme | `ha-neutral` | the charter palette as a Home Assistant theme |
+| Dashboard plugin | `ha-dashboard-header` | header banners of dashboards and panels |
+
+Contents: [1. Before writing code](#1-before-writing-code) · [2. Creating the repository](#2-creating-the-repository) ·
+[3. Layout of a repo](#3-layout-of-a-repo) · [4. Graphic charter](#4-graphic-charter) ·
+[5. Cards](#5-cards) · [6. Illustrated headers](#6-illustrated-headers) · [7. Integrations](#7-integrations) ·
+[8. Panels](#8-panels) · [9. Themes and dashboard plugins](#9-themes-and-dashboard-plugins) ·
+[10. Translations](#10-translations) · [11. Screenshots and animations](#11-screenshots-and-animations) ·
+[12. Tests](#12-tests) · [13. Lint and CI](#13-lint-and-ci) · [14. Versions and releases](#14-versions-and-releases) ·
+[15. README](#15-readme) · [16. CLAUDE.md](#16-claudemd) · [17. User manual](#17-user-manual) ·
+[18. Adding it to this site](#18-adding-it-to-this-site) · [19. Issues and contributions](#19-issues-and-contributions) ·
+[20. Checklist](#20-checklist)
+
+---
+
+## 1. Before writing code
+
+- **Design first.** A new card, a new panel or a visual rework starts with 2–3 rendering proposals (mockups) to choose
+  from; nothing is implemented before a variant is picked. Mixed choices (« A + the list of C ») are common: note them in
+  the PR description.
+- **Check the roadmap** (`src/data/roadmap.yaml` of this repo): if the idea is listed, the PR that adds the project to
+  `projects.yaml` removes it there.
+- **Pick the right home.** Each device or need lives in **one** repo: before creating one, check an existing card does
+  not already cover it (e.g. a booster pump belongs to `ha-water-pump-card`, not `ha-power-device-card`). Prefer
+  widening an existing multi-brand card over a new single-brand one.
+- **Name** — `ha-<thing>-card` for a card repo, `ha-<thing>` for an integration, `ha-<thing>-panel` for a panel-only
+  project (not `-hub`, unless it is an integration that groups modules, like System Hub). Generic, multi-brand names
+  (`ha-vacuum-card`, `ha-nas-card`, `ha-internet-box-card`), not one vendor, when more brands can follow.
+- **Card type names**: `custom:X-card` is the full card, `custom:X-mini-card` its compact version; other cards keep
+  their own name. A published type is **never renamed** (it would break users' dashboards), even on a name clash.
+- **Independence**: every `ha-*` repo stands alone. No shared package, no cross-repo import, no central reusable CI
+  workflow — duplicating a helper is fine.
+
+## 2. Creating the repository
+
+The owner creates the repository; the v1 is then pushed on a branch and opened as a PR.
+
+1. `gh repo create juju35/<repo> --public --description "…"`, then set the **description**, **topics** and
+   **homepage** as described in [Description and topics](#description-and-topics), and the merge options:
+   **squash only**, commit message = **PR title + description**, delete branch on merge.
+2. **Rulesets** — copy the three of `ha-room-card` (main protected with required checks, `v*` tags reserved to the
+   release workflow, no force push). `ha-room-card` is the model, not older repos with a classic branch protection.
+3. **Secrets** `APP_ID` / `APP_PRIVATE_KEY` of the `juju35-screenshots` GitHub App (the bot that commits screenshots
+   on PR branches).
+4. An empty initial commit on `main`, then the v1 on a branch (`feat/v1`) and a PR.
+
+### Description and topics
+
+The GitHub « About » box is what people see in search results and on the Marketplace list: it says what the user gets,
+in one sentence.
+
+- **Description** — English, one sentence, ≤ ~150 characters, **no trailing period**, **no city**, no emoji, no version.
+  It starts with what the project *is* for Home Assistant, then what it does, then a colon list of the main
+  things it covers. Same idea as the pitch under the README logo and the `package.json` `description` (cards):
+  - card: `Compact Lovelace cards for Home Assistant, room by room: sensors, lights, plugs and an overview of every room`
+  - integration: `Home Assistant integration for Parcel: track and add deliveries, with a bundled Lovelace card`
+  - multi-brand card: `Lovelace card for robot vacuums in Home Assistant: Roborock, Xiaomi, Dreame, Ecovacs, …`
+  - panel / integration with a panel: say « with a sidebar panel » (and « and Lovelace cards » when it ships some);
+  - theme: `Home Assistant theme …`; dashboard plugin: `Illustrated header banners for Home Assistant dashboards …`.
+  When the project grows (new devices, a panel), update the description with it.
+- **Topics** — lower case, hyphenated, **at most 20** (GitHub's limit), most important first:
+  1. platform: `home-assistant`, `homeassistant`, `hacs` (still the topic people search for), `smart-home`;
+  2. type: cards → `lovelace`, `lovelace-card`, `custom-card`, `homeassistant-frontend`, `dashboard`;
+     integrations → `hacs-integration`, `home-assistant-custom`, `custom-integration` (+ `lovelace-card` when it ships a
+     card, `sidebar-panel` for a panel); themes → `home-assistant-theme`, `theme`;
+  3. every **supported brand / integration** (`roborock`, `dreame`, `proxmox`, `zigbee`, `matter`…);
+  4. the **device kinds and use cases** (`robot-vacuum`, `smart-plug`, `package-tracking`, `door-sensor`…);
+  5. France-only projects: `france` (+ the French term people search for when there is one, e.g. `edf-tempo`).
+  No personal names, no `juju35`, no topic for an integration the project does not support. Keep them in step with
+  `keywords` of the project's `projects.yaml` entry on this site (which also carries the French search terms).
+- **Website (homepage)** — always the project's page on this site:
+  `https://juju35.github.io/homeassistant-projects/projects/<repo>/` (a manual, if any, is linked from the README, not
+  here). On a rename, update it to the new slug.
+
+```sh
+gh repo edit juju35/<repo> \
+  --description "Lovelace card for … in Home Assistant: …" \
+  --homepage "https://juju35.github.io/homeassistant-projects/projects/<repo>/" \
+  --add-topic home-assistant,homeassistant,hacs,smart-home,lovelace,lovelace-card,custom-card,<brand>,<device> \
+  --enable-squash-merge --disable-merge-commit --disable-rebase-merge --delete-branch-on-merge
+gh api -X PATCH repos/juju35/<repo> -f squash_merge_commit_title=PR_TITLE -f squash_merge_commit_message=PR_BODY
+```
+
+Commits on these repos are made with the **juju35** identity (`juju35 <julienstephan29@gmail.com>`), never an
+assistant identity; never force-push.
+
+## 3. Layout of a repo
+
+```text
+.github/
+  ISSUE_TEMPLATE/{bug_report,feature_request}.md
+  actions/build-frontend/action.yml   # integrations: npm ci + scripts/build-frontend.mjs
+  scripts/{jscpd-annotate.mjs,release-notes.sh}
+  workflows/{validate,lint,hacs,release,release-notes,screenshots,cleanup-branches,stale}.yml
+  workflows/pages.yml                 # only with a user manual
+  dependabot.yml                      # github-actions + pre-commit, monthly, grouped
+custom_components/<domain>/          # integrations only
+  __init__.py config_flow.py const.py coordinator.py entity.py diagnostics.py …
+  manifest.json services.yaml icons.json translations/*.json
+  brand/{icon,icon@2x,logo,logo@2x}.png
+  frontend/                           # assembled card / panel JS (not committed when built from src/)
+src/<stem>/                           # ES modules of each card / panel, entry index.js
+src/<stem>/i18n/<lang>.js             # one file per language
+images/                               # own icon (icon.svg for cards), brand logos, wip.svg while in beta
+screenshots/                          # generated only, never hand-edited
+scripts/
+  build.mjs | build-frontend.mjs bundle.mjs i18n-split.mjs split-frontend.mjs
+  screenshots/*.mjs | screenshots.py  check_screenshots.py
+test/*.test.mjs                       # card tests (node --test) — cards and integrations with a card
+tests/                                # pytest (integrations)
+docs/                                 # user manual (Astro), only for complex integrations
+CHANGELOG.md CLAUDE.md README.md LICENSE SECURITY.md hacs.json package.json package-lock.json
+.pre-commit-config.yaml commitlint.config.js biome.json .jscpd.json ruff.toml pyproject.toml
+.vulture_whitelist.py requirements_test.txt .gitignore
+```
+
+- `LICENSE`: MIT, holder **`juju35`**.
+- `dist/` is **never committed**: the bundle is built in CI and attached to the release.
+- Frontend source is split into **ES modules by role** (constants, language, config, helpers, card, mini card, editor,
+  header/illustration, styles, register), reassembled by `scripts/bundle.mjs` (esbuild-style concatenation in the order of
+  `index.js`, import lines removed, `export` dropped) into **one classic script, not minified**. Modules share one scope
+  once assembled: top-level names unique, every new module listed in its `index.js`, no number in file names.
+
+## 4. Graphic charter
+
+All cards, panels, this site and the themes share one look. The site, `ha-neutral` and `ha-liquid-glass` are the
+visual references.
+
+### Look & feel
+
+- **Calm tiles** (variant « B », model `room-overview-card`): neutral tile background, **10 px radius**, round tinted icon
+  pastille, name in bold, a coloured state line, and a **status badge on every tile** (an alert is red without tinting
+  the background).
+- **State colours**: green OK / presence · amber active / heat · blue open / flow · cyan cold · violet media · red alert ·
+  grey idle.
+- **No filled button** anywhere — including buttons over a video or an illustration (frosted glass, icon in the accent
+  colour when active). At rest: transparent face + 1 px outline (`color-mix(in srgb, var(--primary-text-color) 18%,
+  transparent)`); on hover: an accent tint ≤ 8 %. A charter test checks it (§12).
+- **Header icon**: a **40 px round tinted pastille** for generic MDI icons; a brand logo goes in a 40 px container. The
+  MDI icon colour always reflects the status; the brand logo stays as a badge on the icon (never removed). The icon is
+  **always shown** — no `show_icon` / `show_logo` option (refused on every card; point to card-mod instead). The icon and
+  accent of a card are those of its `projects.yaml` entry on this site.
+- **Status pill** on the right of the header, aligned with the title line even when the subtitle wraps on two lines.
+- Use the right **MDI icons** (`mdi:zigbee` exists; Matter has a custom icon from its official logo). Check a name exists
+  in `@mdi/js` before using it.
+- **Light and dark** themes everywhere; night mode = the HA theme is dark (not the sun).
+- Always check rendering in **Safari / WebKit** (a `subgrid` at `:hover` bug has bitten before).
+
+### Measures and display conventions
+
+- CPU / RAM / network: whole percentages; sizes in base 1024 with KiB/MiB/GiB (2/1/0 decimals); rates in base 1000 as
+  `kB/s` / `MB/s` (1 decimal below 100); labels « RAM », « Download / Upload » (fr « Réception / Envoi »); download green,
+  upload blue; 24 h curves behind the rings on a 0–100 scale, 12 % / 50 % opacity.
+- Popups (confirm, add, edit…) open **at the top of the card**, never centred on screen — except full-screen QR codes,
+  which stay centred. A popup closes (doing nothing) when the card leaves the page.
+- Foldable sections fold like `ha-carburants-france`: chevron right when folded, down when unfolded, fold back on a
+  click elsewhere; they come back folded when the card is shown again.
+
+## 5. Cards
+
+- **Mini cards** (and compact overviews): a **detail button top right** toggles to the full card; a click elsewhere goes
+  back. The header icon keeps the same size folded and unfolded. Folded, the card ends on the header's ground bar — no
+  white strip under it.
+- **Visual editor** for every card. A mini card's editor also offers the full-card options its expanded view uses
+  (README: « both »). Lists and objects (`entities`, `favorites`, `types`…) stay out of the editor, marked
+  **« YAML only »** in the README.
+- **Card picker**: register with `preview: true` and define the elements through `pickerDefine()` (light previews:
+  drawn only when they scroll into view inside `hui-card-picker`). `getStubConfig()` must return something that renders.
+- **Performance**: defer history loads and animations until the card is visible; redraw only what changed (no scroll
+  jump or flicker on state updates).
+- **Auto-discovery** first (areas, device classes, the integration's entities), explicit `entities` as an override;
+  hidden entities and config/diagnostic entities skipped.
+- Custom images (`image:` option) are shown **in the card body only**, never in the illustrated header.
+
+## 6. Illustrated headers
+
+Every card has an illustrated header (style « flight / train board »):
+
+- **90 px high**, full card and mini alike; a **ground bar** at the bottom, same thickness on every card, colour and look
+  adapted to the card's theme; for wide scenes (train track) the scene spans the whole width.
+- The scene **reuses the card's existing device drawings** (no new device art) and keeps the device-model choice the
+  card already offers (vacuum, mower…). The background matches the card's subject.
+- The illustration **follows the status**: light on, humidity, door open, appliance running…
+- **Day / night** from the HA theme only (dark = night, even in daytime; light = day); `illustration_theme: day|night`
+  forces it.
+- Status pill everywhere (full and mini, flight/train included); the fold button of minis in the same top-right spot.
+- When no illustration exists yet: icon pastille + project accent instead.
+
+## 7. Integrations
+
+- Python ≥ 3.12 target (`ruff` `target-version = "py312"`, line length 120), `config_flow`, a coordinator, `diagnostics.py`
+  (redact secrets), `repairs` when something needs the user, `services.yaml` + `icons.json`.
+- `manifest.json`: `codeowners: ["@juju35"]`, `documentation` / `issue_tracker` on the repo, `integration_type`,
+  `iot_class`, **`categories`** (Marketplace category, mandatory), `version`.
+- `const.py`: `VERSION: Final = "X.Y.Z"` kept equal to the manifest.
+- **Minimum Home Assistant** in `hacs.json` (`homeassistant`), tested in CI (§13). Recent HA needs Python 3.14.
+- Brand icon `brand/icon.png` (+ `@2x`, `logo`): the common style — **rounded tile with a family gradient, white glyph,
+  round accent badge**; the sidebar MDI icon uses the same pictogram. The icon is also shown at the top of the README.
+- A card shipped by an integration lives in `src/`, is assembled into `custom_components/<domain>/frontend/` and served
+  with `StaticPathConfig` + `add_extra_js_url` (versioned `?v=<version>`), so no separate resource is needed.
+- Admin-only actions and websocket endpoints when they change configuration or expose personal data; throttle actions
+  that hit a cloud API.
+- When the project replaces other integrations, take over their settings silently — never offer to uninstall them, and
+  do not name them in commits or the CHANGELOG.
+- Features that cost resources (hooks, scans) are **optional modules / toggles**, on by default only when they cost
+  nothing measurable.
+
+## 8. Panels
+
+Sidebar panels of integrations (`async_register_built_in_panel`, `require_admin` when admin-only):
+
+- **Layout** of the `ha-ent-one` panel: a **full-width illustrated header** as the top bar (title, status pill, round
+  buttons), **text tabs under it**, active tab underlined, the tab in the URL, **Settings tab last**. Group tabs open
+  their first sub-tab; inputs, sorting and searches reset on tab change.
+- **Folding on scroll and on a compact screen** — see [Folding banners](#folding-banners-scroll-and-compact-screens).
+- The panel **draws its own content** (it does not embed the Lovelace cards), optimised for speed and layout.
+- **Contrast** « Scène vivante »: deeper soft shadow in light mode, raised cards with an edge in dark mode, tinted lines.
+- **Page background transparent** (`:host` / `.page`), not `--primary-background-color`, so a theme's
+  `ha-panel-background` (HA 2026.12+) shows behind; the sticky tab bar stays opaque.
+- Optional « hide the top bar » setting (everyone / non-admins only), tabs never hidden.
+- **Sidebar badge**: a count pill on the panel's sidebar item, modelled on HA's notifications counter (item found by
+  `sidebar-panel-<path>`, native badge with start/end slots for folded/unfolded sidebar, module loaded on every page via
+  `add_extra_js_url`, fallback for the old `<a>` sidebar), coloured by the worst state.
+- Filters as pills limited to active items when there are many entries.
+- The panel's JS carries its own version constant (`<NAME>_PANEL_VERSION`), bumped with the rest (§14).
+
+### Folding banners (scroll and compact screens)
+
+Every illustrated top bar — panels of integrations (System Hub, Smart Comfort, ENT ONE, GitHub, Caméras, Proxmox,
+alarm, calendar, to-do, House Rules…) and the dashboard banners of `ha-dashboard-header` — behaves the same way:
+
+- **Unfolded** at the top of the page: the 90 px illustrated scene (title, status pill, round buttons), the text tabs
+  under it (active underlined).
+- **On scroll**, as soon as the page moves, the scene **folds into a compact sticky bar**: the icon, the title and the
+  status pill on one line, the tabs turned into **round icon-only pills** (the active one tinted with the accent).
+  Scrolling back to the top unfolds it again. The same behaviour on large and small screens.
+- **Compact screens**: the top bar **icon stays visible on small screens (< 600 px)**. Dashboard banners also have a
+  compact variant (tabs as pills, no scene): `ha-dashboard-header` switches to it by itself below a width with
+  `mode: auto` + `compact_below: <px>`; a new banner or panel offers the same choice rather than squeezing the 90 px
+  scene onto a phone.
+- Where too many buttons would not fit on a small screen, show **one button for the active choice** that opens the
+  others (e.g. the alarm modes).
+- The compact bar keeps an **opaque background** (it covers the content) while the page background stays transparent;
+  folding must not make the content jump nor redraw the tab.
+- The tab stays in the URL; folding never changes the active tab, nor hides tabs (« hide the top bar » hides the scene
+  only).
+- Check both states (folded / unfolded), light and dark, in WebKit, at phone width.
+
+## 9. Themes and dashboard plugins
+
+- **Themes** (`kind: theme` on the site, Marketplace category *Theme*): light and dark, the charter's status palette,
+  readable cards and panels; keep `ha-panel-background` in mind for seasonal backgrounds.
+- **Dashboard plugins** (no card type, e.g. `ha-dashboard-header`): Marketplace category *Dashboard*; scene ids in
+  English (`bathroom`, `garden`…) with French names as aliases; no ☰ sidebar button in the banner; optional per-path
+  config for add-on (ingress) pages.
+
+## 10. Translations
+
+- **English is the source.** Every user-facing string exists in all **22 languages**, kept in sync in the same PR:
+  `en, fr, de, es, it, nl, pt` (European), `pl, sr` (Cyrillic), `sr-Latn, ro, da, sv, bg, ru, uk, hu, sk, cs, sl, lv, el`.
+  No Irish, no Maltese.
+- Cards: one file per language in `src/<stem>/i18n/<lang>.js` (`export default { … };`). **Only English is in the
+  bundle**; `scripts/i18n-split.mjs` writes each other language to its own file, loaded on demand. Those outputs are
+  generated — never hand-edited; CI fails when the split is stale.
+- Integrations: `custom_components/<domain>/translations/*.json`, all languages, with a test that every key exists in
+  every file.
+- The language follows Home Assistant's. Lists of languages on the site and in READMEs: **French first** on the site,
+  the README lists them in prose.
+
+## 11. Screenshots and animations
+
+- **Generated only**: a script (Playwright + ffmpeg, mock `hass`) renders every capture; the **Screenshots** workflow runs
+  on PRs touching the sources (+ manual run) in a **Debian 12** container and commits the refreshed files on the PR
+  branch as the `juju35-screenshots[bot]` App — never on `main`, never by hand. The job skips the bot's own commits.
+- **English** captures, **light + dark twins** (`X.png` / `X-dark.png`), **neutral mock data** — never real family
+  names.
+- **One GIF per distinct animation**, state or variant (each appliance, each lock type, door open…), each shown and
+  explained in the README.
+- **Reproducible**: the harness freezes CSS animations including `::before` / `::after` (via `getAnimations()` on the
+  document and every shadow root), Chromium runs with `--disable-partial-raster`; comparison is **exact** (no
+  tolerance, GIFs included).
+- **No useless capture**: `scripts/check_screenshots.py` (pre-commit hook `screenshots-used`, also in CI) fails unless
+  every file of `screenshots/` is shown in the README and the README shows only rendered captures. Tests on
+  `screenshots/` flag **orphans only** — never a capture just listed and not rendered yet (the bot commits it after the
+  first push).
+
+## 12. Tests
+
+- **Cards** — `node --test test/*.test.mjs` on the **built bundle** (`test/source.mjs` evaluates it), not on a source
+  file. Typical files: `card.test.mjs` (render, config, states), `charter.test.mjs` (no filled button, outline at rest,
+  hover tint ≤ 8 %, 13 px labels), editor, i18n (every key in every language, split up to date), screenshots (orphans),
+  picker (`pickerDefine`, stub config), updates (no full redraw / scroll jump on a state change).
+- **Integrations** — `pytest` with `pytest-homeassistant-custom-component` (`asyncio_mode = "auto"`): init/unload, config
+  flow, coordinator, entities, services, diagnostics, translations, the card layout, and the workflows themselves
+  (e.g. version places in `release.yml`). A second job runs them on the **minimum HA** of `hacs.json`.
+- Tests must not depend on the current date or time (freeze it).
+
+## 13. Lint and CI
+
+### Local (pre-commit)
+
+`.pre-commit-config.yaml` with `default_install_hook_types: [pre-commit, commit-msg]`:
+
+- `commitlint` (`alessandrojcm/commitlint-pre-commit-hook`, stage `commit-msg`, `@commitlint/config-conventional`,
+  `commitlint.config.js`) — run `pre-commit install` once;
+- `pre-commit-hooks`: trailing whitespace, end of file, YAML, JSON, merge conflicts, line endings;
+- `ruff-check --fix` + `ruff-format` (integrations);
+- `biome-check` for the JS (**no versioned `$schema`** in `biome.json`, formatter off);
+- local hooks: `node --check` on every `.js`, `screenshots-used`.
+
+Plus `npx jscpd .` (duplication, `.jscpd.json`: `minTokens 50`, `threshold 0`, i18n/tests/dist ignored) and, for
+integrations, `vulture custom_components .vulture_whitelist.py --min-confidence 60` (the whitelist freezes existing code,
+only new dead code fails).
+
+### Workflows (each repo keeps its own; actions pinned by SHA)
+
+| Workflow | Runs | Jobs |
+|---|---|---|
+| `validate.yml` | push/PR on main, weekly, `workflow_call` | **Version consistency**, Hassfest, Tests (latest HA), Tests (minimum HA), Card tests, Translation split |
+| `lint.yml` | push/PR, `workflow_call` | pre-commit, Ruff and Biome with **annotations in the PR**, Duplication (jscpd), Dead code (vulture) — all blocking |
+| `hacs.yml` | push/PR, weekly | HACS/Marketplace validation (`category: plugin` / `integration` / `theme`) |
+| `screenshots.yml` | PR on sources + manual | render and commit captures with the App token |
+| `release.yml` | push on main (feat/fix) + manual | reuses lint/validate/hacs, reads the version, builds, tags, publishes |
+| `release-notes.yml` | manual (tag) | rewrites a release's notes |
+| `pages.yml` | docs changes + called by release | user manual on GitHub Pages |
+| `cleanup-branches.yml` | PR closed + schedule | deletes merged branches |
+| `stale.yml` | schedule | stale after 60 days, closed after 7 (`confirmed`, `pinned` exempt) |
+
+Jobs needing apt run in a Debian 12 container. `dependabot.yml`: github-actions and pre-commit, monthly, grouped.
+
+## 14. Versions and releases
+
+- **SemVer**: `fix` → patch, `feat` → minor, breaking → major. A first stable release is `1.0.0` (a long-lived beta
+  may start at `0.1.0`).
+- **Bump only when what users install changes** (shipped code, translations, assets). CI, workflows, tests, screenshots,
+  README, lint, CLAUDE.md, docs: **no bump, no CHANGELOG entry, no version in the title**.
+- A bump updates every place in **one commit** — the `Version consistency` job fails otherwise:
+  - card repo: `CHANGELOG.md` + `package.json` + `package-lock.json` (`npm install`);
+  - integration: `CHANGELOG.md` + `manifest.json` + `const.py` (`VERSION`);
+  - integration with a panel: + the panel JS version constant (checked by the « Read version » step of `release.yml`:
+    a mismatch makes the release fail silently, no tag).
+- `CHANGELOG.md`: `## X.Y.Z - YYYY-MM-DD`, then `### Features` | `### Fixes` | `### Performance` | `### Maintenance`
+  (`### Breaking changes` when needed) — this site reads those headings for « What's new ».
+- **Commits / PR titles**: English, Conventional Commits, imperative, lower case, ≤ 72 chars; a bumping PR carries the
+  version in parentheses: `fix: keep the popup at the top of the card (1.13.1) (#55)`.
+- **Releases are automatic** on every `feat` / `fix` squash-merge whose version has no tag yet; other bumps (`perf`…)
+  wait for the next feat/fix or `gh workflow run release.yml -R juju35/<repo>`. Notes gather the CHANGELOG sections since
+  the previous tag (`release-notes.sh VERSION PREVIOUS`). **Never create a tag by hand.**
+- Card releases attach the bundle (`<repo>.js` + language files); integration releases a zip (`zip_release`).
+
+## 15. README
+
+English only, **always parseable by this site** (it renders its sections as the project documentation). Order:
+
+1. `# <repo>`
+2. Badge row inside `<!-- ha-marketplace:exclude-start -->` … `<!-- ha-marketplace:exclude-end -->`: Marketplace,
+   HACS Validation, Validate, Lint, Release, License, Buy Me a Coffee.
+3. The repo's **own logo**, centred under the badges: `<p align="center"><img src="…/images/icon.svg" width="120"></p>`
+   (card pastille with the site's icon and accent; integration `brand/icon.png`). While in beta, `images/wip.svg` under it.
+4. **Brand logos** row (`<p align="center">`, `images/*.png|svg`, each linking to the brand site), when relevant.
+5. A short pitch + the « Open in Marketplace » my.home-assistant.io button.
+6. A table of the card types (`custom:…`, what each shows) and a row of key captures.
+7. `## Features` — one `###` per card / tab, what the user gets.
+8. `## Supported integrations` (title verbatim) — for cards and integrations built **on top of** other integrations,
+   with links; **not** for standalone integrations.
+9. `## Prerequisites`
+10. `## Installation` — `### Via the Marketplace (recommended)` (badge/button, « Settings → Marketplace → Add from link »,
+    resource `/local/community/<repo>/<repo>.js` for cards) and `### Manual`. Say **Marketplace**, never HACS.
+11. `## Configuration` — YAML examples, an **options reference** table per card (mini options marked « both », lists
+    marked « YAML only »); integrations: entities, actions, events, repairs, diagnostics.
+12. `## Screenshots` (with `### Animations`), every capture with its dark twin, bounded `width`/`height`.
+13. `## How it works`, `## Development` (+ `### Releasing`), `## Translations`, `## License`, `## Support`
+    (Buy Me a Coffee button).
+
+The site skips Installation, Screenshots, Development and Translations; anything else is shown on the project page.
+`hacs.json`: `name`, `render_readme: true`, `filename`, `homeassistant` (minimum); `"country": ["FR"]` (or FR/BE/CH) for
+France-only projects. The public description never mentions the author's city.
+
+## 16. CLAUDE.md
+
+Every repo has a `CLAUDE.md` (agent guide) at its root, adapted to its type — copy the model's and adjust:
+commits (English, Conventional Commits, identity juju35, commitlint, co-authors), local checks before a PR, release and
+bump (card / standalone integration / integration with a panel), README layout, `Supported integrations`, source layout,
+translations, screenshots, cards UX & rendering, user manual (if any), conventions (YAML over UI, independence,
+Marketplace wording, issues answered in the reporter's language). Integrations also keep an `AGENT.md` in
+`custom_components/<domain>/`.
+
+## 17. User manual
+
+For an integration complex enough to need one (System Hub, Smart Comfort, Energy Hub, House Rules, Notify Hub,
+Maintenance): a manual in `docs/`, built with **Astro** like this site and identical in layout to the other guides
+(shared `docs/src/`; only `docs/guide.config.mjs` and `docs/content/*.md` change per repo), theme automatic / light /
+dark, published by `pages.yml` at `https://juju35.github.io/<repo>/` on docs changes and at each release, linked at the
+top of the README and in `manual:` of `projects.yaml`. Written for beginners, second person, short sentences, each page
+opens with `> [!SUMMARY]`, each feature has a `> [!EXAMPLE]`. **Every PR changing what users see updates the manual in
+the same PR.**
+
+## 18. Adding it to this site
+
+When the v1 is out (or as `wip: true` while in beta):
+
+1. Add the entry to `src/data/projects.yaml` (fields in this repo's `README.md`): category, kind / `withCard`, `icon` +
+   `accent` (from the brand icon or card pastille), tagline, summary, highlights (short English phrases, no trailing
+   period), `homeassistant` from `hacs.json`, keywords (French and brand terms too), `worksWith` both ways, `cardTypes`,
+   hero / screenshots / animations from its README (one `group` tab per card or variant), `manual` if any.
+2. Check every capture answers 200 (`node scripts/check-captures.mjs`).
+3. Remove its roadmap entry and run `node scripts/roadmap.mjs`.
+4. Refresh the code statistics (`node scripts/code-stats.mjs`) and the presentation video poster (counts) in the same PR.
+5. `npm test`, build, `feat: add <project> (#n)`.
+
+## 19. Issues and contributions
+
+- Answer issues in the **language of the reporter**; before implementing a feature request with a visual impact,
+  propose variants.
+- Add a contributor as **co-author** (GitHub noreply address) only when they supplied a patch, a PR or a translation —
+  never for an idea or an issue. Same rule for the site's `contributors`.
+- Refused requests (hide the icon, hide the subtitle…) get a short answer with a card-mod example.
+
+## 20. Checklist
+
+- [ ] Design variant chosen; name and card types checked (no clash with an existing repo or type)
+- [ ] Repo created: description and topics per §2, homepage on this site, squash only (title + description), rulesets, App secrets
+- [ ] Layout of §3; MIT licence holder `juju35`; no `dist/` committed
+- [ ] Charter: tiles 10 px, 40 px pastille, status pill, no filled button, 90 px illustrated header with ground bar,
+      day/night from the theme, light + dark, checked in WebKit
+- [ ] Mini card + detail button, visual editor (« both » / « YAML only »), `pickerDefine()` previews
+- [ ] Integration: manifest `categories`, `VERSION` in `const.py`, brand icon in the common style, min HA tested
+- [ ] Panel: illustrated top bar + tabs, Settings last, folds on scroll and on compact screens (icon pills), transparent background, sidebar badge
+- [ ] 22 languages, English-only bundle + split files
+- [ ] Screenshots generated by the bot, light/dark, mock data, one GIF per animation, `check_screenshots.py` green
+- [ ] Unit tests (node and/or pytest), charter test, min-HA job
+- [ ] pre-commit (commitlint, ruff, biome, node --check, screenshots-used), jscpd, vulture
+- [ ] Workflows of §13, Dependabot
+- [ ] CHANGELOG `## 1.0.0 - date`, versions consistent everywhere
+- [ ] README in the order of §15, own logo, brand logos, Marketplace install, Buy Me a Coffee
+- [ ] CLAUDE.md (and `AGENT.md` for integrations); user manual if needed
+- [ ] Entry on this site, roadmap entry removed, stats and video refreshed
