@@ -63,6 +63,11 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
   Discussions (« New card: X », tagline, hero, highlights, links to its page, repo and Marketplace). Already announced
   titles are skipped. Never post them by hand; for projects missed (workflow down, added before it existed) run
   `gh workflow run announce.yml -f slugs="ha-a ha-b"`. Preview a post with `node scripts/announce.mjs --slugs ha-x --dry-run`.
+- `src/data/discussions.yaml` + `scripts/seed-discussions.mjs` + `.github/workflows/seed-discussions.yml` — the example
+  posts of each Discussions category (welcome in General, how to ask and how to install in Q&A with a marked answer, how
+  to suggest in Ideas, how to share in Show and tell). Edit the YAML and run the workflow by hand
+  (`gh workflow run seed-discussions.yml`): titles already posted in their category are skipped. Polls can't be
+  created through the API.
 - `astro.config.mjs` — `renamed`: add `"old-name": "new-name"` when a repo is renamed (old page redirects).
 
 ## Editorial rules (decided by the owner — keep them)

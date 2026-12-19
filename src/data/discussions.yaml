@@ -1,0 +1,88 @@
+# Example posts of the GitHub Discussions, one or more per category, posted once by the « Seed the discussions »
+# workflow (scripts/seed-discussions.mjs). A post whose title already exists in its category is skipped.
+# `answer`: a first reply, marked as the answer (Q&A only). Polls cannot be created through the API.
+posts:
+  - category: General
+    title: "👋 Welcome to the Home Assistant projects community"
+    body: |
+      Welcome! This is the one place to talk about every **ha-*** card, integration and theme listed on
+      [the project site](https://juju35.github.io/homeassistant-projects/).
+
+      **Where to post**
+      - 🙏 **Q&A**: a question, help with the setup or the YAML → [Q&A](https://github.com/juju35/homeassistant-projects/discussions/categories/q-a)
+      - 💡 **Ideas**: a new card, a brand to support, an option → [Ideas](https://github.com/juju35/homeassistant-projects/discussions/categories/ideas)
+      - 🙌 **Show and tell**: your dashboards and setups → [Show and tell](https://github.com/juju35/homeassistant-projects/discussions/categories/show-and-tell)
+      - 📣 **Announcements**: every new project, posted automatically
+      - 🐛 **Bugs** stay in the **issues of the project's repository** (link on each project page), so they reach the right place.
+
+      **A few rules**
+      - Be kind; English or French, both are welcome.
+      - Never paste tokens, passwords, addresses or IPs: check your logs and captures before posting.
+      - Search before posting, and react with 👍 to an existing idea rather than opening a duplicate.
+
+      Every project is free and open source. Enjoy!
+
+  - category: Q&A
+    title: "How to ask a good question (read first)"
+    body: |
+      To get a quick and useful answer, please include:
+
+      1. **The project and its version** (Settings → Marketplace, or the release shown on its page)
+      2. **Your Home Assistant version** (Settings → About)
+      3. **What you want to do** and **what happens instead**
+      4. **Your card or integration configuration**, in a code block:
+         ```yaml
+         type: custom:weather-plus-card
+         entity: weather.home
+         ```
+      5. **Logs** if something fails (Settings → System → Logs), and a capture if it is visual
+
+      Remove any token, password, address or IP first. If it turns out to be a bug, it will be moved to the
+      project's issues.
+    answer: |
+      Tip: the Ask AI section of each [project page](https://juju35.github.io/homeassistant-projects/) can also walk
+      you through the setup step by step.
+
+  - category: Q&A
+    title: "How do I install a card or an integration from the Marketplace?"
+    body: |
+      I found a card on the project site: how do I add it to my Home Assistant (2026.11 or newer)?
+    answer: |
+      1. On the project page, click **Add to Marketplace**, or in Home Assistant go to **Settings → Marketplace →
+         Add from link** and paste the repository URL (`https://github.com/juju35/<project>`).
+      2. **Download** it from the Marketplace.
+      3. Then:
+         - **a card**: reload the browser and add it from the dashboard editor (search its name), or in YAML with
+           the `type: custom:…` shown on its page;
+         - **an integration**: restart Home Assistant, then **Settings → Devices & services → Add integration**;
+         - **a theme**: reload the browser and pick it in your profile under **Themes**.
+
+      Each project page has a Quick start with the exact card type and Marketplace category.
+
+  - category: Ideas
+    title: "How to suggest an idea (read first)"
+    body: |
+      Ideas are welcome: a new card, a brand or integration to support, an option, a panel.
+
+      **Please include**
+      - **What you would like** and **why** (what it would let you do)
+      - **The integration or devices** involved (with a link), and a few entity examples if you can
+      - **A sketch or capture** of what you have in mind, if it is visual
+
+      **What happens next**
+      - React with 👍 on the ideas you want most: they help choose what comes next.
+      - Ideas that are kept go to the [roadmap](https://juju35.github.io/homeassistant-projects/roadmap/).
+      - Coming up already: Garage Card, Greenhouse Card, Vegetable Garden Card, Chicken Coop Card… Comment on the roadmap to add yours.
+
+  - category: Show and tell
+    title: "Show your dashboard: how to share it"
+    body: |
+      Using one or more ha-* projects? Show us your dashboard, wall panel or theme!
+
+      **In your post**
+      - A few **captures** (light and/or dark), tablet or phone welcome
+      - **Which projects** you use (cards, integrations, theme)
+      - The **YAML** of a card you are proud of, in a code block
+      - What you would like to improve
+
+      Before posting, hide personal data: names, addresses, cameras, plates, locations.
