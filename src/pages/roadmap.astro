@@ -1,0 +1,113 @@
+---
+// The roadmap: ideas not built yet (src/data/roadmap.yaml), one card per category like the home page
+// (« Rayons illustrés »), new projects first, then the improvements of existing projects with a link to them.
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import ProjectLogo from "../components/ProjectLogo.astro";
+import Scene from "../components/Scene.astro";
+import { categories, projects, type Project } from "../lib/projects";
+import { parseRoadmap } from "../lib/roadmap.mjs";
+import raw from "../data/roadmap.yaml?raw";
+
+const base = import.meta.env.BASE_URL;
+const bySlug = new Map(projects.map((p) => [p.slug, p]));
+const items = parseRoadmap(raw);
+const news = items.filter((i) => i.type === "new").length;
+const improvements = items.length - news;
+const groups = categories
+  .map((c) => ({
+    ...c,
+    items: items
+      .filter((i) => i.category === c.id)
+      .sort((a, b) => (a.type === b.type ? a.title.localeCompare(b.title) : a.type === "new" ? -1 : 1)),
+  }))
+  .filter((g) => g.items.length);
+const STATUS: Record<string, string> = { planned: "Planned", "in-progress": "In progress" };
+const plural = (n: number, w: string) => `${n} ${w}${n > 1 ? "s" : ""}`;
+---
+
+<Base title="Roadmap" description={`What comes next: ${plural(news, "new project")} and ${plural(improvements, "improvement")} of the Home Assistant projects.`}>
+  <section class="wrap head">
+    <h1 class="section-title"><Icon name="mdiMapMarkerPath" />Roadmap</h1>
+    <p class="muted lead">What comes next: {plural(news, "new project")} and {plural(improvements, "improvement")} of existing ones, not built yet. Have an idea? Open an issue on the project concerned.</p>
+    <nav class="jump" aria-label="Categories">
+      {groups.map((g) => <a class="chip neutral" href={`#${g.id}`}><Icon name={g.icon} />{g.label}</a>)}
+    </nav>
+  </section>
+
+  <div class="wrap">
+    {groups.map((g) => (
+      <section class="ha-card group" id={g.id} style={`--c:${g.accent}`}>
+        <h2 class="group-h">
+          <Scene icons={g.scene}>
+            <span class="logo"><Icon name={g.icon} /></span>
+            <span class="titles">
+              <span class="group-name">{g.label}</span>
+              <span class="sub kind-line" style={`--k:${g.accent}`}>{plural(g.items.length, "idea")}</span>
+            </span>
+          </Scene>
+        </h2>
+        <ul class="grid">
+          {g.items.map((i) => {
+            const target = i.project ? (bySlug.get(i.project) as Project) : null;
+            return (
+              <li class:list={["tile", i.type]} style={target ? `--c:${target.accent}` : undefined}>
+                {target ? <ProjectLogo project={target} /> : <span class="logo"><Icon name="mdiCardPlusOutline" /></span>}
+                <span class="t-body">
+                  <span class="t-name">{i.title}</span>
+                  {target ? (
+                    <a class="t-in" href={`${base}projects/${target.slug}/`}>in {target.title}</a>
+                  ) : (
+                    <code class="t-in">{i.id}</code>
+                  )}
+                  <span class="t-sum muted">{i.summary}</span>
+                  <span class="t-chips">
+                    <span class:list={["chip", i.type === "new" ? "c-new" : "c-imp"]}>
+                      <Icon name={i.type === "new" ? "mdiCreation" : "mdiArrowUpBoldCircleOutline"} />
+                      {i.type === "new" ? "New project" : "Improvement"}
+                    </span>
+                    <span class="chip neutral"><span class="dot"></span>{STATUS[i.status]}</span>
+                  </span>
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .head { padding-top: 24px; }
+  h1.section-title { font-size: 22px; margin: 0; }
+  h1.section-title :global(svg) { width: 22px; height: 22px; }
+  .lead { margin: 6px 0 0; font-size: 15px; }
+  .jump { display: flex; gap: 8px; margin-top: 14px; overflow-x: auto; scrollbar-width: none; }
+  .jump::-webkit-scrollbar { display: none; }
+  .jump .chip { flex: none; padding: 4px 12px; font-size: 13px; }
+  .group { margin-top: 16px; scroll-margin-top: 90px; overflow: hidden; }
+  .group-h { margin: 0; font: inherit; }
+  .group-name { display: block; font-size: 18px; font-weight: 500; line-height: 1.25; }
+  .group-h .sub { font-size: 13px; }
+  .grid {
+    list-style: none; margin: 0; padding: 16px;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px;
+  }
+  .tile {
+    display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 10px;
+    background: var(--secondary-background-color);
+  }
+  .tile.new { --c: var(--primary-color); }
+  .t-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .t-name { font-size: 15px; font-weight: 500; line-height: 1.25; }
+  .t-in { font-size: 12px; color: var(--secondary-text-color); overflow-wrap: anywhere; }
+  a.t-in { color: color-mix(in srgb, var(--c), var(--ink) var(--ink-amt)); font-weight: 500; }
+  a.t-in:hover { text-decoration: underline; }
+  code.t-in { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .t-sum { font-size: 13px; line-height: 1.45; margin-top: 2px; }
+  .t-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .c-new { --c: #7c3aed; }
+  .c-imp { --c: #0d9488; }
+  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; padding: 12px; } }
+</style>
