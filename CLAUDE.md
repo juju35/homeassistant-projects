@@ -51,6 +51,18 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
   remove its entry in the same PR that adds it to `projects.yaml` (the test fails otherwise).
 - `docs/NEW-PROJECT.md` — the guide for creating a new `ha-*` repo (charter, layout, cards, headers, integrations,
   panels, translations, screenshots, tests, CI, releases, README). Update it when the owner decides a new convention.
+- `src/lib/community.ts` — the **Community** space: GitHub Discussions of this repo (top bar pill, footer, home
+  Contributions, roadmap) and the Giscus ids (`GISCUS.repoId` / `categoryId`, from https://giscus.app, category
+  « Comments » in Announcement format). `src/components/Community.astro` ends each project page and the roadmap: Ask a
+  question / Suggest an idea (Discussions, title pre-filled), Report a bug (the project's issues), then the page's
+  Giscus thread (`mapping: specific`, term `projects/<slug>` or `roadmap`, loaded near the end of the page, theme
+  following the switch). With empty ids the section shows the links alone. When a repo is renamed, rename its thread
+  title in the « Comments » category to `projects/<new-slug>` so the comments follow.
+- `scripts/announce.mjs` + `.github/workflows/announce.yml` — **announcements are automatic**: on every push to `main`
+  that adds a project to `projects.yaml`, each new project gets its own post in the « Announcements » category of the
+  Discussions (« New card: X », tagline, hero, highlights, links to its page, repo and Marketplace). Already announced
+  titles are skipped. Never post them by hand; for projects missed (workflow down, added before it existed) run
+  `gh workflow run announce.yml -f slugs="ha-a ha-b"`. Preview a post with `node scripts/announce.mjs --slugs ha-x --dry-run`.
 - `astro.config.mjs` — `renamed`: add `"old-name": "new-name"` when a repo is renamed (old page redirects).
 
 ## Editorial rules (decided by the owner — keep them)
@@ -112,7 +124,9 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
    its page's `og:image` carries a new `?v=`.
 6. **Code statistics**: whenever a project is added, removed (archived) or renamed, rerun `node scripts/code-stats.mjs`
    and commit the new `src/data/code-stats.json` in the same PR (see « Keeping the stats current »).
-7. `npm test`, background build, PR titled like `feat: add X and this week's new features (#n)`.
+7. **Announcements**: nothing to do — merging the PR posts one announcement per new project (`announce.yml`). After the
+   merge, check the « Announce new projects » run is green and the posts are in the Announcements category.
+8. `npm test`, background build, PR titled like `feat: add X and this week's new features (#n)`.
 
 ## Keeping the stats current
 The stats page must always count **exactly the projects of the site**, and recently.

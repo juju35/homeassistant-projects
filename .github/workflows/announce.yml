@@ -1,0 +1,43 @@
+name: Announce new projects
+
+# Each project added to src/data/projects.yaml gets its own post in the « Announcements » category of the Discussions
+# (title « New card: X », tagline, hero capture, highlights, links to its page, repo and Marketplace).
+# Run by hand with a list of slugs to announce projects added before this workflow existed.
+on:
+  push:
+    branches: [main]
+    paths: [src/data/projects.yaml]
+  workflow_dispatch:
+    inputs:
+      slugs:
+        description: "Slugs to announce, separated by spaces (already announced ones are skipped)"
+        required: true
+
+permissions:
+  contents: read
+  discussions: write
+
+concurrency:
+  group: announce
+  cancel-in-progress: false
+
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 50
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Post the announcements
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+          SLUGS: ${{ inputs.slugs }}
+        run: |
+          if [ -n "$SLUGS" ]; then node scripts/announce.mjs --slugs "$SLUGS"
+          else node scripts/announce.mjs --before "$BEFORE"; fi

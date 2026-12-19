@@ -10,6 +10,7 @@ import Networks from "../../components/Networks.astro";
 import MarketplaceBadge from "../../components/MarketplaceBadge.astro";
 import Scene from "../../components/Scene.astro";
 import AskAI from "../../components/AskAI.astro";
+import Community from "../../components/Community.astro";
 import { projectPrompt } from "../../lib/ai-prompt";
 import {
   projects,
@@ -164,6 +165,7 @@ const aiNoun = isCard ? "cards" : isTheme ? "theme" : "integration";
         {hasGallery && <a href="#gallery" class="sn-link" data-spy="gallery">Gallery <span class="n">{shotCount}</span></a>}
         <a href="#documentation" class="sn-link" data-spy="documentation">Documentation</a>
         {changelog && <a href="#changelog" class="sn-link" data-spy="changelog">Changelog</a>}
+        <a href="#community" class="sn-link" data-spy="community">Community</a>
       </div>
       <MarketplaceBadge project={project} height={36} class="sn-cta" />
     </nav>
@@ -333,6 +335,8 @@ const aiNoun = isCard ? "cards" : isTheme ? "theme" : "integration";
     <Gallery project={project} />
 
     <Docs project={project} />
+
+    <Community term={`projects/${project.slug}`} subject={project.title} bugUrl={`${repoUrl(project)}/issues/new/choose`} lead={`Questions, ideas or your own setup with ${project.title}: talk about it here or in the discussions.`} />
 
     <!-- Prev / next -->
     <nav class="pager" aria-label="Other projects">

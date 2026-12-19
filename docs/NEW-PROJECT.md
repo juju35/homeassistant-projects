@@ -104,6 +104,7 @@ assistant identity; never force-push.
 ```text
 .github/
   ISSUE_TEMPLATE/{bug_report,feature_request}.md
+  ISSUE_TEMPLATE/config.yml           # contact link: questions and ideas → the site's Discussions (§19)
   actions/build-frontend/action.yml   # integrations: npm ci + scripts/build-frontend.mjs
   scripts/{jscpd-annotate.mjs,release-notes.sh}
   workflows/{validate,lint,hacs,release,release-notes,screenshots,cleanup-branches,stale}.yml
@@ -430,6 +431,22 @@ When the v1 is out (or as `wip: true` while in beta):
 - Add a contributor as **co-author** (GitHub noreply address) only when they supplied a patch, a PR or a translation —
   never for an idea or an issue. Same rule for the site's `contributors`.
 - Refused requests (hide the icon, hide the subtitle…) get a short answer with a card-mod example.
+- **Discussions are centralised** on `juju35/homeassistant-projects` (Q&A, Ideas, Show and tell, Announcements, and
+  Comments for the site's Giscus threads): never enable Discussions on a ha-* repo. Each repo sends questions there with
+  `.github/ISSUE_TEMPLATE/config.yml`, issues staying for bugs (and feature requests tied to the repo):
+
+  ```yaml
+  blank_issues_enabled: true
+  contact_links:
+    - name: Question or help with the setup
+      url: https://github.com/juju35/homeassistant-projects/discussions/categories/q-a
+      about: Ask in the discussions of the Home Assistant projects (bugs stay here, as issues).
+    - name: Idea or new card / integration
+      url: https://github.com/juju35/homeassistant-projects/discussions/categories/ideas
+      about: Share it in the discussions; ideas kept go to the roadmap.
+  ```
+- A question opened as an issue on a ha-* repo: answer it, then point to the discussions (an issue can only become a
+  discussion inside its own repository).
 
 ## 20. Checklist
 
@@ -446,6 +463,7 @@ When the v1 is out (or as `wip: true` while in beta):
 - [ ] Unit tests (node and/or pytest), charter test, min-HA job
 - [ ] pre-commit (commitlint, ruff, biome, node --check, screenshots-used), jscpd, vulture
 - [ ] Workflows of §13, Dependabot
+- [ ] `ISSUE_TEMPLATE/config.yml` contact links to the site's Discussions (§19), Discussions left off on the repo
 - [ ] CHANGELOG `## 1.0.0 - date`, versions consistent everywhere
 - [ ] README in the order of §15, own logo, brand logos, Marketplace install, Buy Me a Coffee
 - [ ] CLAUDE.md (and `AGENT.md` for integrations); user manual if needed
