@@ -50,9 +50,9 @@ the project concerned.
 
 | Idea | What | Status |
 |---|---|---|
-| **Gas bottles** — [ha-tank-card](https://github.com/juju35/ha-tank-card) | Butane and propane bottles: estimated level, autonomy and the changeover valve | Planned |
+| **Gas bottles** — [ha-tank-card](https://github.com/juju35/ha-tank-card) | Butane and propane bottles: estimated level, autonomy and the changeover valve | In progress |
 | **Power margin and load shedding** — [ha-house-rules](https://github.com/juju35/ha-house-rules) | The margin left before the subscribed power is exceeded, and the loads that were shed | Planned |
-| **Abnormal and continuous water use** — [ha-utility-meter-card](https://github.com/juju35/ha-utility-meter-card) | Water flowing without a break during the day too, and use far above the usual | Planned |
+| **Abnormal and continuous water use** — [ha-utility-meter-card](https://github.com/juju35/ha-utility-meter-card) | Water flowing without a break during the day too, and use far above the usual | In progress |
 
 ### Home control
 
@@ -64,7 +64,7 @@ the project concerned.
 
 | Idea | What | Status |
 |---|---|---|
-| **Spa heating and bath cost** — [ha-pool-card](https://github.com/juju35/ha-pool-card) | Spa heating time to temperature, filtration and the cost of a bath | Planned |
+| **Spa heating and bath cost** — [ha-pool-card](https://github.com/juju35/ha-pool-card) | Spa heating time to temperature, filtration and the cost of a bath | In progress |
 
 ### Appliances & media
 
@@ -72,13 +72,13 @@ the project concerned.
 |---|---|---|
 | **Coffee machine consumption** — [ha-smart-appliance-card](https://github.com/juju35/ha-smart-appliance-card) | Beans and water used, cups made and the descaling countdown of coffee machines | Planned |
 | **Water filters and reverse osmosis** — [ha-water-softener-card](https://github.com/juju35/ha-water-softener-card) | Filter cartridges and reverse osmosis units beside the softener: litres filtered and life left | Planned |
-| **Spare cartridges stock** — [ha-printer-scanner-card](https://github.com/juju35/ha-printer-scanner-card) | The spare ink and toner cartridges at home, and how long they last at your pace | Planned |
+| **Spare cartridges stock** — [ha-printer-scanner-card](https://github.com/juju35/ha-printer-scanner-card) | The spare ink and toner cartridges at home, and how long they last at your pace | In progress |
 
 ### Network & smart home
 
 | Idea | What | Status |
 |---|---|---|
-| **Connection quality by use** — [ha-speedtest-card](https://github.com/juju35/ha-speedtest-card) | Whether the connection is good enough for streaming, remote work and gaming | Planned |
+| **Connection quality by use** — [ha-speedtest-card](https://github.com/juju35/ha-speedtest-card) | Whether the connection is good enough for streaming, remote work and gaming | In progress |
 | **Internet outages history** — [ha-internet-box-card](https://github.com/juju35/ha-internet-box-card) | The history of the connection's outages and the provider's availability, month by month | Planned |
 
 ### Servers & homelab
