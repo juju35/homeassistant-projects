@@ -46,6 +46,9 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
 - `src/data/code-stats.json` — line counts of the stats page (`/stats/`, linked from the top bar and the home page
   category bar), written by `scripts/code-stats.mjs` (git + cloc); `deploy.yml` recounts before each build and falls
   back to the committed snapshot. See « Keeping the stats current » below.
+- `src/data/roadmap.yaml` — ideas not built yet (`new` projects and `improvement`s of a listed project); `ROADMAP.md`
+  is generated from it (`node scripts/roadmap.mjs`, checked by `test/roadmap.test.mjs`). When a roadmap project ships,
+  remove its entry in the same PR that adds it to `projects.yaml` (the test fails otherwise).
 - `astro.config.mjs` — `renamed`: add `"old-name": "new-name"` when a repo is renamed (old page redirects).
 
 ## Editorial rules (decided by the owner — keep them)

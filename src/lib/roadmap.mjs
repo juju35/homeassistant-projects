@@ -1,0 +1,39 @@
+// The roadmap (src/data/roadmap.yaml): ideas not built yet, and the ROADMAP.md generated from it.
+import { readFileSync } from "node:fs";
+import { load } from "js-yaml";
+
+export const ROADMAP_TYPES = ["new", "improvement"];
+export const ROADMAP_STATUSES = ["planned", "in-progress"];
+
+export function loadRoadmap(url = new URL("../data/roadmap.yaml", import.meta.url)) {
+  return load(readFileSync(url, "utf8")).items ?? [];
+}
+
+const STATUS_LABEL = { planned: "Planned", "in-progress": "In progress" };
+const repo = (slug) => `[${slug}](https://github.com/juju35/${slug})`;
+
+/** ROADMAP.md: new projects, then improvements, each grouped by category in the order of projects.yaml. */
+export function roadmapMarkdown(items, categories) {
+  const lines = [
+    "# Roadmap",
+    "",
+    "<!-- Generated from src/data/roadmap.yaml by `node scripts/roadmap.mjs` — edit the YAML, not this file. -->",
+    "",
+    "Ideas for the `ha-*` Home Assistant projects that are not built yet. Suggestions are welcome in the issues of",
+    "the project concerned.",
+  ];
+  const section = (title, type, cell) => {
+    const list = items.filter((i) => i.type === type);
+    if (!list.length) return;
+    lines.push("", `## ${title}`);
+    for (const c of categories) {
+      const inCat = list.filter((i) => i.category === c.id);
+      if (!inCat.length) continue;
+      lines.push("", `### ${c.label ?? c.id}`, "", "| Idea | What | Status |", "|---|---|---|");
+      for (const i of inCat) lines.push(`| ${cell(i)} | ${i.summary} | ${STATUS_LABEL[i.status]} |`);
+    }
+  };
+  section("New projects", "new", (i) => `**${i.title}** \`${i.id}\``);
+  section("Improvements of existing projects", "improvement", (i) => `**${i.title}** — ${repo(i.project)}`);
+  return lines.join("\n") + "\n";
+}

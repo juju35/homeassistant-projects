@@ -39,6 +39,12 @@ The HTML of the READMEs and CHANGELOGs is sanitized at build time (`src/lib/read
 1. Add an entry to `src/data/projects.yaml`.
 2. Make sure the referenced images exist in the repository's `screenshots/` folder on `main`.
 3. Open a pull request.
+4. If it was on the roadmap, remove its entry from `src/data/roadmap.yaml` and run `node scripts/roadmap.mjs`.
+
+## Roadmap
+
+Ideas not built yet live in `src/data/roadmap.yaml` (new projects, and improvements of existing ones); the
+[ROADMAP.md](ROADMAP.md) is generated from it with `node scripts/roadmap.mjs`, and a unit test checks they agree.
 
 ## Develop locally
 
