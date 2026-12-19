@@ -91,7 +91,6 @@ the project concerned.
 
 | Idea | What | Status |
 |---|---|---|
-| **Devices powered by a switched plug** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Devices behind a smart plug that is switched off are expected to be down: no reload, no silent-device alert, no notification | Planned |
 | **Outage and automation diagnostics** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Why devices dropped together, why an automation did not run and why the Sentinel acted or not, on one timeline | Planned |
 | **Guided repairs and deeper checks** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Broken references fixed with a preview, a backup and a check afterwards; templates and configuration reviewed; findings snoozed or excluded | Planned |
 | **Network health in depth** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Zigbee, Z-Wave, Matter, Thread and ESPHome health, a check for one failing device and single points of failure backed by network evidence | Planned |

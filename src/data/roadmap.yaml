@@ -161,13 +161,6 @@ items:
 
 
   # System Hub (details in its ROADMAP.md)
-  - id: system-hub-plug-powered-devices
-    type: improvement
-    project: ha-system-hub
-    title: Devices powered by a switched plug
-    category: maintenance
-    status: planned
-    summary: "Devices behind a smart plug that is switched off are expected to be down: no reload, no silent-device alert, no notification"
   - id: system-hub-diagnostics
     type: improvement
     project: ha-system-hub
