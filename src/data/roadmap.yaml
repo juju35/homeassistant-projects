@@ -95,13 +95,6 @@ items:
     category: climate
     status: planned
     summary: "Fires lit, flue temperatures and the next chimney sweep for wood stoves and fireplaces"
-  - id: gas-bottles
-    type: improvement
-    project: ha-tank-card
-    title: Gas bottles
-    category: energy
-    status: in-progress
-    summary: "Butane and propane bottles: estimated level, autonomy and the changeover valve"
   - id: septic-tank
     type: improvement
     project: ha-tank-card
@@ -109,13 +102,6 @@ items:
     category: home
     status: planned
     summary: "A septic tank that fills up: its level estimated from the water meter, and when to empty it"
-  - id: spa-heating-cost
-    type: improvement
-    project: ha-pool-card
-    title: Spa heating and bath cost
-    category: outdoor
-    status: in-progress
-    summary: "Spa heating time to temperature, filtration and the cost of a bath"
   - id: load-shedding-margin
     type: improvement
     project: ha-house-rules
@@ -123,20 +109,6 @@ items:
     category: energy
     status: planned
     summary: "The margin left before the subscribed power is exceeded, and the loads that were shed"
-  - id: continuous-water-flow
-    type: improvement
-    project: ha-utility-meter-card
-    title: Abnormal and continuous water use
-    category: energy
-    status: in-progress
-    summary: "Water flowing without a break during the day too, and use far above the usual"
-  - id: internet-quality-by-use
-    type: improvement
-    project: ha-speedtest-card
-    title: Connection quality by use
-    category: network
-    status: in-progress
-    summary: "Whether the connection is good enough for streaming, remote work and gaming"
   - id: domain-availability
     type: improvement
     project: ha-certificate-card
@@ -144,13 +116,6 @@ items:
     category: servers
     status: planned
     summary: "Domains with their expiry, DNS records and whether they answer, in one list"
-  - id: spare-ink-stock
-    type: improvement
-    project: ha-printer-scanner-card
-    title: Spare cartridges stock
-    category: appliances
-    status: in-progress
-    summary: "The spare ink and toner cartridges at home, and how long they last at your pace"
   - id: internet-outages
     type: improvement
     project: ha-internet-box-card
@@ -158,34 +123,3 @@ items:
     category: network
     status: planned
     summary: "The history of the connection's outages and the provider's availability, month by month"
-
-
-  # System Hub (details in its ROADMAP.md)
-  - id: system-hub-network-health
-    type: improvement
-    project: ha-system-hub
-    title: Network health in depth
-    category: maintenance
-    status: in-progress
-    summary: "Zigbee, Z-Wave, Matter, Thread and ESPHome health, a Zigbee reconfiguration for one failing device and single points of failure backed by network evidence"
-  - id: system-hub-data-quality
-    type: improvement
-    project: ha-system-hub
-    title: Energy and statistics quality
-    category: maintenance
-    status: planned
-    summary: "Gaps, jumps and unit problems in Energy and long-term statistics, with corrections previewed and imported data kept"
-  - id: system-hub-access-voice-debug
-    type: improvement
-    project: ha-system-hub
-    title: Access and voice health
-    category: maintenance
-    status: planned
-    summary: "An admin audit of sessions and exposed access, and Assist pipeline health checked without running device actions"
-  - id: system-hub-maintenance-workflows
-    type: improvement
-    project: ha-system-hub
-    title: Maintenance workflows
-    category: maintenance
-    status: planned
-    summary: "Inventory and helper reviews, safer backups and updates, maintenance windows, health events for automations and a richer weekly report"

@@ -50,9 +50,7 @@ the project concerned.
 
 | Idea | What | Status |
 |---|---|---|
-| **Gas bottles** — [ha-tank-card](https://github.com/juju35/ha-tank-card) | Butane and propane bottles: estimated level, autonomy and the changeover valve | In progress |
 | **Power margin and load shedding** — [ha-house-rules](https://github.com/juju35/ha-house-rules) | The margin left before the subscribed power is exceeded, and the loads that were shed | Planned |
-| **Abnormal and continuous water use** — [ha-utility-meter-card](https://github.com/juju35/ha-utility-meter-card) | Water flowing without a break during the day too, and use far above the usual | In progress |
 
 ### Home control
 
@@ -60,25 +58,17 @@ the project concerned.
 |---|---|---|
 | **Septic tank** — [ha-tank-card](https://github.com/juju35/ha-tank-card) | A septic tank that fills up: its level estimated from the water meter, and when to empty it | Planned |
 
-### Garden, pool & pets
-
-| Idea | What | Status |
-|---|---|---|
-| **Spa heating and bath cost** — [ha-pool-card](https://github.com/juju35/ha-pool-card) | Spa heating time to temperature, filtration and the cost of a bath | In progress |
-
 ### Appliances & media
 
 | Idea | What | Status |
 |---|---|---|
 | **Coffee machine consumption** — [ha-smart-appliance-card](https://github.com/juju35/ha-smart-appliance-card) | Beans and water used, cups made and the descaling countdown of coffee machines | Planned |
 | **Water filters and reverse osmosis** — [ha-water-softener-card](https://github.com/juju35/ha-water-softener-card) | Filter cartridges and reverse osmosis units beside the softener: litres filtered and life left | Planned |
-| **Spare cartridges stock** — [ha-printer-scanner-card](https://github.com/juju35/ha-printer-scanner-card) | The spare ink and toner cartridges at home, and how long they last at your pace | In progress |
 
 ### Network & smart home
 
 | Idea | What | Status |
 |---|---|---|
-| **Connection quality by use** — [ha-speedtest-card](https://github.com/juju35/ha-speedtest-card) | Whether the connection is good enough for streaming, remote work and gaming | In progress |
 | **Internet outages history** — [ha-internet-box-card](https://github.com/juju35/ha-internet-box-card) | The history of the connection's outages and the provider's availability, month by month | Planned |
 
 ### Servers & homelab
@@ -86,12 +76,3 @@ the project concerned.
 | Idea | What | Status |
 |---|---|---|
 | **Domain availability** — [ha-certificate-card](https://github.com/juju35/ha-certificate-card) | Domains with their expiry, DNS records and whether they answer, in one list | Planned |
-
-### Maintenance
-
-| Idea | What | Status |
-|---|---|---|
-| **Network health in depth** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Zigbee, Z-Wave, Matter, Thread and ESPHome health, a Zigbee reconfiguration for one failing device and single points of failure backed by network evidence | In progress |
-| **Energy and statistics quality** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Gaps, jumps and unit problems in Energy and long-term statistics, with corrections previewed and imported data kept | Planned |
-| **Access and voice health** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | An admin audit of sessions and exposed access, and Assist pipeline health checked without running device actions | Planned |
-| **Maintenance workflows** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Inventory and helper reviews, safer backups and updates, maintenance windows, health events for automations and a richer weekly report | Planned |
