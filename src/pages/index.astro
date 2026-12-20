@@ -8,6 +8,7 @@ import Support from "../components/Support.astro";
 import AskAI from "../components/AskAI.astro";
 import Scene from "../components/Scene.astro";
 import MobileHeroBanner from "../components/MobileHeroBanner.astro";
+import StarterPromo from "../components/StarterPromo.astro";
 import { categories, contributors, contributorsByLogin, packs, projects, OWNER } from "../lib/projects";
 import { kindCounts } from "../lib/kinds";
 import ProjectLogo from "../components/ProjectLogo.astro";
@@ -138,6 +139,8 @@ const [bannerLight, bannerDark] = await Promise.all([
       </div>
     </div>
   </section>
+
+  <StarterPromo />
 
   <div class="sticky">
   <section class="wrap toolbar" aria-label="Filter projects">
