@@ -281,6 +281,10 @@ projects:
     why: "The tide at the seaside"
   - slug: ha-laundry-card
     why: "Outdoor laundry drying forecast and clothesline timer driven by hourly weather"
+  - slug: ha-frost-card
+    why: "Whether to cover the plants tonight"
+  - slug: ha-beehive-card
+    why: "The hives that fly in this weather"
   cardTypes:
   - weather-plus-card
   - weather-plus-mini-card
@@ -1067,6 +1071,8 @@ projects:
     why: "Measures each room's heat-loss rate while the heating is off"
   - slug: ha-hilo-card
     why: "Hilo's peak events, when it turns the thermostats down"
+  - slug: ha-heating-cost-card
+    why: "What 1 kWh of heat costs from each source"
   cardTypes:
   - heating-card
   - heating-mini-card
@@ -1494,6 +1500,8 @@ projects:
     why: "A whole panel for the installation, its batteries and its losses"
   - slug: ha-energy-ranking-card
     why: "The devices that use the most"
+  - slug: ha-energy-budget-card
+    why: "The month's spending against its budget"
   cardTypes:
   - energy-card
   - energy-mini-card
@@ -1832,6 +1840,8 @@ projects:
     why: "Doors, windows and their locks; its overview shows the garage doors and gates read only"
   - slug: ha-solar-shading-card
     why: "Window solar exposure and suggested shutter closure positions"
+  - slug: ha-garage-card
+    why: "The garage door in its illustrated garage"
   cardTypes:
   - cover-card
   - cover-mini-card
@@ -1985,6 +1995,8 @@ projects:
   worksWith:
   - slug: ha-water-softener-card
     why: "Treated water consumption and salt regenerations downstream of the water meter"
+  - slug: ha-energy-budget-card
+    why: "The month's spending against its budget"
   hero:
     src: card.png
     caption: "Utility Meter Card"
@@ -2070,6 +2082,8 @@ projects:
     why: "Solar production to get through red days"
   - slug: ha-energy-ranking-card
     why: "What each device costs at the day's price"
+  - slug: ha-energy-budget-card
+    why: "The month's spending against its budget"
   cardTypes:
   - tempo-card
   - tempo-mini-card
@@ -2185,6 +2199,8 @@ projects:
     why: "Watering zones for the garden around the pots"
   - slug: ha-weather-card
     why: "Frost and heat ahead for the outdoor plants"
+  - slug: ha-greenhouse-card
+    why: "The greenhouse and its crops' ideal ranges"
   cardTypes:
   - plant-card
   - plant-mini-card
@@ -2611,6 +2627,12 @@ projects:
     why: "The robot mower of the garden"
   - slug: ha-plant-card
     why: "The soil moisture and pot temperature of each plant"
+  - slug: ha-greenhouse-card
+    why: "The greenhouse's vent and watering"
+  - slug: ha-vegetable-garden-card
+    why: "The vegetable garden bed by bed"
+  - slug: ha-frost-card
+    why: "Frost tonight in the garden"
   cardTypes:
   - garden-card
   - garden-mini-card
@@ -5698,6 +5720,8 @@ projects:
     why: "Its data plan is shown in the card's Orange Internet On the move section"
   - slug: ha-vehicle-panel
     why: "Every car in one sidebar panel"
+  - slug: ha-garage-card
+    why: "The garage the car is parked in"
   cardTypes:
   - vehicle-card
   - vehicle-mini-card
@@ -6040,6 +6064,8 @@ projects:
     why: "Waste collections from the same calendars"
   - slug: ha-countdown-card
     why: "The days left to the next birthday or trip"
+  - slug: ha-subscriptions-card
+    why: "The subscriptions kept in a calendar"
   cardTypes:
   - calendar-agenda-card
   - calendar-agenda-mini-card
@@ -9241,6 +9267,8 @@ projects:
     why: "Freezer temperature tracking, door openings and 30-day warm excursion analytics"
   - slug: ha-laundry-card
     why: "Washer completion tracking and tumble-dryer energy cost comparison"
+  - slug: ha-standby-card
+    why: "The plugs left on standby and their cost a year"
   cardTypes:
   - power-device-card
   - power-device-mini-card
@@ -11081,6 +11109,8 @@ projects:
     why: "Gas, water and electricity meters next to the tank"
   - slug: ha-pellet-stock-card
     why: "Bagged pellet stock tracked alongside bulk tank level"
+  - slug: ha-heating-cost-card
+    why: "The price of its heat against the other sources"
   cardTypes:
   - tank-card
   - tank-mini-card
@@ -12031,6 +12061,10 @@ projects:
     why: "Today's Tempo colour and price"
   - slug: ha-hilo-card
     why: "Hilo's room meters and its peak events"
+  - slug: ha-standby-card
+    why: "What stays on standby while nothing runs"
+  - slug: ha-energy-budget-card
+    why: "The month's energy budget"
   cardTypes:
   - energy-ranking-card
   - energy-ranking-mini-card
@@ -12569,6 +12603,8 @@ projects:
     why: "Cordwood batch seasoning and moisture tracking alongside bagged pellets"
   - slug: ha-home-autonomy-card
     why: "Aggregates pellet autonomy with the rest of your household supplies"
+  - slug: ha-heating-cost-card
+    why: "The price of pellet heat against the other sources"
   cardTypes:
   - pellet-stock-card
   - pellet-stock-mini-card
@@ -12794,6 +12830,8 @@ projects:
     why: "Bagged pellet stock tracking alongside cordwood batches"
   - slug: ha-home-autonomy-card
     why: "Includes firewood season autonomy in the household restock overview"
+  - slug: ha-heating-cost-card
+    why: "The price of wood heat against the other sources"
   cardTypes:
   - firewood-card
   - firewood-mini-card
@@ -13035,3 +13073,663 @@ projects:
   animations:
   - src: condensation.gif
     caption: "High condensation risk"
+- slug: ha-garage-card
+  title: Garage Card
+  kind: card
+  category: home
+  icon: mdiGarageVariant
+  accent: "#4f63c9"
+  tagline: "The garage in one scene: the door and for how long it is open, the vehicles inside, the light, motion and CO."
+  summary: "An illustrated card for the garage: the door from a garage door cover (open, closed, opening, closing, and for how long), the vehicles parked inside with a bay each, the light, the motion, the carbon monoxide and the temperature, under a drawing of the garage that follows them."
+  highlights:
+  - "Door open, closed, opening or closing, and for how long it has been open"
+  - "Vehicles parked inside, one parking bay each from two vehicles"
+  - "Light, motion, carbon monoxide and temperature tiles, only for what the garage has"
+  - "Carbon monoxide alert from 35 ppm, the whole card turning red"
+  - "Open or close the door and switch the light from the card"
+  - "Illustrated header: the house, the sectional door raised to its position, the car seen from the front"
+  - "Found by itself from the garage's area"
+  - "Mini card with the door, the vehicles and the light as chips"
+  homeassistant: 2024.8.0
+  keywords: "garage porte de garage garage door cover voiture car véhicule vehicle parking monoxyde de carbone carbon monoxide co lumière light mouvement motion"
+  worksWith:
+  - slug: ha-cover-card
+    why: "Shutters, gates and every other opening of the house"
+  - slug: ha-vehicle-card
+    why: "The car parked inside: fuel, range and charge"
+  cardTypes:
+  - garage-card
+  - garage-mini-card
+  hero:
+    src: garage-open.png
+    caption: "Door open"
+    group: Card
+  screenshots:
+  - src: garage-closed.png
+    caption: "Closed"
+    group: Card
+  - src: garage-two.png
+    caption: "Two vehicles: the parking bays"
+    group: Card
+  - src: garage-co.png
+    caption: "CO alert"
+    group: Card
+  - src: garage-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: garage-mini-open.png
+    caption: "Door open"
+    group: Mini card
+  - src: garage-mini-closed.png
+    caption: "Closed"
+    group: Mini card
+  - src: garage-mini-zoom.png
+    caption: "Zoomed in"
+    group: Mini card
+  animations:
+  - src: garage-opening.gif
+    caption: "Door opening"
+- slug: ha-greenhouse-card
+  title: Greenhouse Card
+  kind: card
+  category: outdoor
+  icon: mdiGreenhouse
+  accent: "#2b8a52"
+  tagline: "A greenhouse drawn as it is: temperature, humidity, soil and light against your crops' ideal ranges, the vent and the watering."
+  summary: "An illustrated card for a greenhouse: temperature, humidity, soil moisture and light against the ideal range of the crops grown, the last 24 hours of temperature, the roof vent opened to its position and the watering, under a glass greenhouse whose plants droop when the soil is dry."
+  highlights:
+  - "Temperature, humidity, soil moisture and light against the crops' ideal ranges"
+  - "Crop profiles: vegetables, seedlings, tropical plants, cacti and succulents"
+  - "Last 24 hours of temperature with the day's low and high"
+  - "Roof vent drawn opened to its position"
+  - "Water now, the watering running and the next watering"
+  - "°C or °F, read in each sensor's unit"
+  - "Illustrated header: an aluminium and glass greenhouse, tomato plants that droop when the soil is dry"
+  - "Mini card with the readings as chips"
+  homeassistant: 2024.8.0
+  keywords: "serre greenhouse température humidité humidity sol soil moisture lumière light lux ouvrant vent aération arrosage watering semis seedlings tomates"
+  worksWith:
+  - slug: ha-plant-card
+    why: "The plants of the house and the garden, one by one"
+  - slug: ha-garden-card
+    why: "The garden's watering zones"
+  - slug: ha-vegetable-garden-card
+    why: "The vegetable garden the seedlings go to"
+  - slug: ha-frost-card
+    why: "Frost tonight in the garden"
+  cardTypes:
+  - greenhouse-card
+  - greenhouse-mini-card
+  hero:
+    src: greenhouse-good.png
+    caption: "Good"
+    group: Card
+  screenshots:
+  - src: greenhouse-too_hot.png
+    caption: "Too hot"
+    group: Card
+  - src: greenhouse-warm.png
+    caption: "Warm, vents wide open"
+    group: Card
+  - src: greenhouse-cold.png
+    caption: "Cold, vents closed"
+    group: Card
+  - src: greenhouse-dry.png
+    caption: "Dry soil"
+    group: Card
+  - src: greenhouse-watering.png
+    caption: "Watering"
+    group: Card
+  - src: greenhouse-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: greenhouse-mini-good.png
+    caption: "Good"
+    group: Mini card
+  - src: greenhouse-mini-dry.png
+    caption: "Dry soil"
+    group: Mini card
+  - src: greenhouse-mini-zoom.png
+    caption: "Zoomed in"
+    group: Mini card
+  animations:
+  - src: greenhouse-watering.gif
+    caption: "Watering"
+- slug: ha-vegetable-garden-card
+  title: Vegetable Garden Card
+  kind: card
+  category: outdoor
+  icon: mdiSprout
+  accent: "#5f8f1f"
+  tagline: "The vegetable garden bed by bed: the season calendar, the care to do from a to-do list and the harvest log."
+  summary: "An illustrated card for the vegetable garden, bed by bed: the twelve months of each crop (sow, grow, harvest), the care to do from a Home Assistant to-do list followed live, the harvest of the season and the beds to water, under raised beds drawn as their crops grow this month."
+  highlights:
+  - "Season calendar: a row per crop, twelve months to sow, grow and harvest"
+  - "Twenty common crops built in, or your own with their months"
+  - "The care to do from a to-do list, followed live, the soonest due first"
+  - "Harvest log: the season's total, the last harvest and the best bed"
+  - "Beds to water from a soil moisture sensor each"
+  - "Illustrated header: a picket fence, a sunflower and raised beds whose crops grow with the months"
+  - "Mini card with the beds, the harvest and the watering as chips"
+  homeassistant: 2024.8.0
+  keywords: "potager vegetable garden carrés bacs raised beds semis sowing récolte harvest calendrier calendar cultures crops tâches to-do arrosage watering tomate"
+  worksWith:
+  - slug: ha-garden-card
+    why: "The garden's watering zones and rain"
+  - slug: ha-greenhouse-card
+    why: "The greenhouse where the seedlings start"
+  - slug: ha-compost-card
+    why: "The compost that feeds the beds"
+  - slug: ha-frost-card
+    why: "Frost tonight on the young plants"
+  cardTypes:
+  - vegetable-garden-card
+  - vegetable-garden-mini-card
+  hero:
+    src: vegetable-garden-water.png
+    caption: "A bed to water"
+    group: Card
+  screenshots:
+  - src: vegetable-garden-harvest.png
+    caption: "Harvest time"
+    group: Card
+  - src: vegetable-garden-growing.png
+    caption: "Growing"
+    group: Card
+  - src: vegetable-garden-rest.png
+    caption: "Resting"
+    group: Card
+  - src: vegetable-garden-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: vegetable-garden-mini-water.png
+    caption: "A bed to water"
+    group: Mini card
+  - src: vegetable-garden-mini-harvest.png
+    caption: "Harvest time"
+    group: Mini card
+  - src: vegetable-garden-mini-zoom.png
+    caption: "Zoomed in"
+    group: Mini card
+  animations:
+  - src: vegetable-garden-watering.gif
+    caption: "Watering"
+- slug: ha-chicken-coop-card
+  title: Chicken Coop Card
+  kind: card
+  category: outdoor
+  icon: mdiBird
+  accent: "#d0662a"
+  tagline: "The chicken coop: the pop-hole door and when it closes, the eggs of the day and the week, feed, water and temperature."
+  summary: "An illustrated card for a chicken coop: the automatic pop-hole door and when it closes (sunset or your own time), an alert when it is still open after closing time, the eggs laid today and over the week, the feed and water levels and the temperature inside, under a drawing of the coop that follows them."
+  highlights:
+  - "Pop-hole door open or closed, and when it closes or opens again"
+  - "Alert when the door is still open after sunset or your closing time"
+  - "Eggs today and the eggs of the week, a bar a day"
+  - "Feed and water levels, amber when low"
+  - "Close or open the door from the card"
+  - "Illustrated header: the coop on its legs with its nest box and run, the hens pecking by day"
+  - "Mini card with the door, the eggs and the levels as chips"
+  homeassistant: 2024.8.0
+  keywords: "poulailler chicken coop poules hens trappe pop-hole door porte automatique œufs eggs ponte grain feed eau water coucher du soleil sunset"
+  worksWith:
+  - slug: ha-garden-card
+    why: "The garden around the run"
+  - slug: ha-cover-card
+    why: "The other doors and gates of the house"
+  cardTypes:
+  - chicken-coop-card
+  - chicken-coop-mini-card
+  hero:
+    src: chicken-coop-day.png
+    caption: "By day"
+    group: Card
+  screenshots:
+  - src: chicken-coop-eggs.png
+    caption: "Eggs of the week"
+    group: Card
+  - src: chicken-coop-night.png
+    caption: "By night, closed"
+    group: Card
+  - src: chicken-coop-night_open.png
+    caption: "Still open after sunset"
+    group: Card
+  - src: chicken-coop-low.png
+    caption: "Feed low"
+    group: Card
+  - src: chicken-coop-plain.png
+    caption: "Classic header"
+    group: Card
+  - src: chicken-coop-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: chicken-coop-mini-day.png
+    caption: "By day"
+    group: Mini card
+  - src: chicken-coop-mini-night.png
+    caption: "By night"
+    group: Mini card
+  - src: chicken-coop-mini-zoom.png
+    caption: "Zoomed in"
+    group: Mini card
+  animations:
+  - src: chicken-coop-hens.gif
+    caption: "Hens pecking"
+  - src: chicken-coop-door.gif
+    caption: "Door opening"
+- slug: ha-beehive-card
+  title: Beehive Card
+  kind: card
+  category: outdoor
+  icon: mdiBeehiveOutline
+  accent: "#c99000"
+  tagline: "Up to three hives: their weight over 30 days, the 24-hour change, the brood temperature and an alert on a possible swarm."
+  summary: "An illustrated card for beehives: each hive's weight over the last 30 days and its change in 24 hours, the brood temperature, the humidity and the bees' activity of the day, with an alert when a hive needs a look — a sudden weight loss (a possible swarm), a brood too cold, a sensor that stopped answering."
+  highlights:
+  - "Up to three hives, each with its scale, brood temperature and humidity"
+  - "Weight over the last 30 days and its change in 24 hours"
+  - "Possible swarm alert on a sudden weight loss"
+  - "Brood too cold alert, °C or °F"
+  - "Activity of the day from an entrance counter"
+  - "Illustrated header: one to three hives with their supers, the bees flying by day"
+  - "Mini card with the weight, the 24 h change and the alert as chips"
+  homeassistant: 2024.8.0
+  keywords: "ruche ruches beehive hive abeilles bees apiculture beekeeping balance scale poids weight essaimage swarm couvain brood miel honey"
+  worksWith:
+  - slug: ha-weather-card
+    why: "The weather the bees fly in"
+  - slug: ha-garden-card
+    why: "The garden they forage"
+  cardTypes:
+  - beehive-card
+  - beehive-mini-card
+  hero:
+    src: beehive-healthy.png
+    caption: "Healthy apiary"
+    group: Card
+  screenshots:
+  - src: beehive-swarm.png
+    caption: "Possible swarm"
+    group: Card
+  - src: beehive-cold.png
+    caption: "Brood too cold"
+    group: Card
+  - src: beehive-one.png
+    caption: "One hive"
+    group: Card
+  - src: beehive-three.png
+    caption: "Three hives"
+    group: Card
+  - src: beehive-offline.png
+    caption: "Sensors not answering"
+    group: Card
+  - src: beehive-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: beehive-mini-healthy.png
+    caption: "Healthy"
+    group: Mini card
+  - src: beehive-mini-swarm.png
+    caption: "Possible swarm"
+    group: Mini card
+  - src: beehive-mini-zoom.png
+    caption: "Zoomed in"
+    group: Mini card
+  animations:
+  - src: beehive-bees.gif
+    caption: "Bees"
+- slug: ha-compost-card
+  title: Compost Card
+  kind: card
+  category: outdoor
+  icon: mdiCompost
+  accent: "#8b6a3e"
+  tagline: "Compost bins: the core temperature and its phase, the moisture, when to turn the heap and how far it has matured."
+  summary: "An illustrated card for compost bins: the core temperature and the phase it tells (warm-up, hot, cooling, maturing), the moisture against its good range, when the heap was last turned and when to turn it next, how far it has matured and the day it should be ready."
+  highlights:
+  - "Core temperature and the phase it tells: warm-up, hot, cooling, maturing"
+  - "Moisture: good, too dry or too wet"
+  - "When the heap was turned and when to turn it next"
+  - "Maturity bar with the day it should be ready"
+  - "Turned today in one tap"
+  - "Illustrated header: the slatted wooden bin, steam rising in the hot phase"
+  - "Mini card with the maturity as a ring around the badge"
+  homeassistant: 2024.8.0
+  keywords: "compost composteur compost bin température temperature sonde probe humidité moisture retourner turn maturation maturity tas heap jardin"
+  worksWith:
+  - slug: ha-vegetable-garden-card
+    why: "The beds the compost goes to"
+  - slug: ha-garden-card
+    why: "The garden's watering zones"
+  cardTypes:
+  - compost-card
+  - compost-mini-card
+  hero:
+    src: compost-turn.png
+    caption: "Hot phase, turn it"
+    group: Card
+  screenshots:
+  - src: compost-ready.png
+    caption: "Ready"
+    group: Card
+  - src: compost-cooling.png
+    caption: "Cooling"
+    group: Card
+  - src: compost-dry.png
+    caption: "Too dry"
+    group: Card
+  - src: compost-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: compost-mini-turn.png
+    caption: "Turn it"
+    group: Mini card
+  - src: compost-mini-ready.png
+    caption: "Ready"
+    group: Mini card
+  - src: compost-mini-zoom.png
+    caption: "Zoomed in"
+    group: Mini card
+  animations:
+  - src: compost-steam.gif
+    caption: "Steam"
+- slug: ha-frost-card
+  title: Frost Card
+  kind: card
+  category: outdoor
+  icon: mdiSnowflakeThermometer
+  accent: "#11849a"
+  tagline: "Frost in the garden: whether to cover the plants tonight and until when, the night hour by hour and the next five nights."
+  summary: "An illustrated card for frost in the garden, from the weather forecast: whether to cover the plants tonight and by when, the night hour by hour (the air and the ground, estimated), how long the frost lasts, the wind, the clouds and the dew point, and the next five nights."
+  highlights:
+  - "Should I cover the plants? Hard frost, protect tonight, frost risk or no frost"
+  - "Tonight hour by hour: the air and the ground, the zone under the threshold"
+  - "How long the frost lasts, the wind, the clouds and the dew point"
+  - "The next five nights with their lowest and their level"
+  - "Plants covered and Remind me buttons"
+  - "Forecasts followed live, °C or °F"
+  - "Illustrated header: the orchard and the raised bed white with hoarfrost, a fleece tunnel once covered"
+  - "Mini card with tonight's lowest and when the ground freezes"
+  homeassistant: 2024.8.0
+  keywords: "gel frost gelée blanche hoarfrost givre nuit night prévisions forecast protéger protect voile d'hivernage fleece plantes plants jardin garden verger"
+  worksWith:
+  - slug: ha-weather-card
+    why: "The full forecast behind tonight's frost"
+  - slug: ha-garden-card
+    why: "The garden's watering zones"
+  - slug: ha-greenhouse-card
+    why: "The greenhouse on a cold night"
+  - slug: ha-vegetable-garden-card
+    why: "The beds to protect"
+  cardTypes:
+  - frost-card
+  - frost-mini-card
+  hero:
+    src: frost-protect.png
+    caption: "Protect tonight"
+    group: Card
+  screenshots:
+  - src: frost-covered.png
+    caption: "Plants covered"
+    group: Card
+  - src: frost-hard.png
+    caption: "Hard frost"
+    group: Card
+  - src: frost-risk.png
+    caption: "Frost risk"
+    group: Card
+  - src: frost-clear.png
+    caption: "No frost"
+    group: Card
+  - src: frost-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: frost-mini-protect.png
+    caption: "Protect tonight"
+    group: Mini card
+  - src: frost-mini-clear.png
+    caption: "No frost"
+    group: Mini card
+  - src: frost-mini-zoom.png
+    caption: "Zoomed in"
+    group: Mini card
+  animations:
+  - src: frost-sparkle.gif
+    caption: "Hoarfrost"
+- slug: ha-standby-card
+  title: Standby Card
+  kind: card
+  category: energy
+  icon: mdiPowerStandby
+  accent: "#c27400"
+  tagline: "What the home burns while nothing runs: the devices left on standby ranked by power, its cost a year and the baseload."
+  summary: "An illustrated card for standby power: the devices left on standby ranked by power with their cost a year, the standby now, its cost over a year and its share of the bill, the home's power over 24 hours with its baseload, and a button that turns the listed plugs off once confirmed."
+  highlights:
+  - "Standby now and what it costs over a year"
+  - "Devices left on standby ranked by power, each with its room and its cost"
+  - "Share of the bill and the night baseload from the home's power"
+  - "Power over 24 hours in a foldable section"
+  - "Turn the listed plugs off after a confirmation, never a device kept on"
+  - "Off at night switch, automation or script"
+  - "Illustrated header: the living room with its standby lights glowing"
+  - "Mini card with the standby now"
+  homeassistant: 2024.8.0
+  keywords: "veille standby consommation cachée phantom load baseload talon prises connectées smart plugs coût cost année year facture bill"
+  worksWith:
+  - slug: ha-energy-ranking-card
+    why: "The biggest consumers, running or not"
+  - slug: ha-power-device-card
+    why: "Each appliance on its smart plug"
+  - slug: ha-energy-budget-card
+    why: "The month's budget the standby eats into"
+  cardTypes:
+  - standby-card
+  - standby-mini-card
+  hero:
+    src: standby-high.png
+    caption: "High standby"
+    group: Card
+  screenshots:
+  - src: standby-low.png
+    caption: "Low standby"
+    group: Card
+  - src: standby-day.png
+    caption: "Power · 24 h unfolded"
+    group: Card
+  - src: standby-zero.png
+    caption: "All off"
+    group: Card
+  - src: standby-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: standby-mini-high.png
+    caption: "High standby"
+    group: Mini card
+  - src: standby-mini-zero.png
+    caption: "All off"
+    group: Mini card
+  - src: standby-mini-zoom.png
+    caption: "Zoomed in"
+    group: Mini card
+  animations:
+  - src: standby-lights.gif
+    caption: "Standby lights"
+- slug: ha-energy-budget-card
+  title: Energy Budget Card
+  kind: card
+  category: energy
+  icon: mdiPiggyBankOutline
+  accent: "#c27400"
+  tagline: "A monthly energy budget: spent so far, the month's projection, what is left per day and the last twelve months."
+  summary: "An illustrated card for a monthly energy budget, read from the Energy dashboard or your own meters: what is spent so far, the projection for the month, what is left per day to stay within the budget, the month's curve against the budget's pace, the same month last year and the last twelve months."
+  highlights:
+  - "Gauge: spent so far and the projection for the month"
+  - "What is left per day to stay within the budget"
+  - "The month's curve against the budget's pace"
+  - "Against the same month last year"
+  - "The last twelve months in a foldable section"
+  - "No set-up: the Energy dashboard's meter and price"
+  - "Illustrated header: the month's calendar, the meter and a piggy bank whose coins run out"
+  - "Mini card with the budget's status"
+  homeassistant: 2024.8.0
+  keywords: "budget énergie energy budget électricité electricity mois month projection dépense spending coût cost tableau énergie energy dashboard tirelire"
+  worksWith:
+  - slug: ha-energy-card
+    why: "Solar production and the home's consumption"
+  - slug: ha-energy-ranking-card
+    why: "Where the month's kWh go"
+  - slug: ha-utility-meter-card
+    why: "Electricity, gas and water meters"
+  - slug: ha-tempo-card
+    why: "EDF Tempo days and their price"
+  - slug: ha-standby-card
+    why: "The standby that eats into the budget"
+  cardTypes:
+  - energy-budget-card
+  - energy-budget-mini-card
+  hero:
+    src: energy-budget-over.png
+    caption: "Over its pace"
+    group: Card
+  screenshots:
+  - src: energy-budget-ok.png
+    caption: "On track"
+    group: Card
+  - src: energy-budget-exceeded.png
+    caption: "Budget exceeded"
+    group: Card
+  - src: energy-budget-months.png
+    caption: "The last twelve months"
+    group: Card
+  - src: energy-budget-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: energy-budget-mini-over.png
+    caption: "Over its pace"
+    group: Mini card
+  - src: energy-budget-mini-ok.png
+    caption: "On track"
+    group: Mini card
+  - src: energy-budget-mini-zoom.png
+    caption: "Zoomed in"
+    group: Mini card
+  animations:
+  - src: energy-budget-coin.gif
+    caption: "Coin"
+- slug: ha-heating-cost-card
+  title: Heating Cost Card
+  kind: card
+  category: climate
+  icon: mdiRadiator
+  accent: "#2b8a52"
+  tagline: "What 1 kWh of heat costs from each source, the cheapest right now and when it changes, and the winter month by month."
+  summary: "An illustrated card for the cost of heating: the price of 1 kWh of heat from each source (heat pump, wood logs, pellets, gas, heating oil, electric heaters) with yours marked, the cheapest right now and the outside temperature at which that changes on a heat pump's COP curve, and what the winter has cost month by month."
+  highlights:
+  - "Every source ranked by the price of 1 kWh of heat"
+  - "The cheapest right now among yours, and a cheaper one you do not have"
+  - "Heat pump COP fixed, from a sensor or on a curve of the outside temperature"
+  - "The outside temperature at which another source wins"
+  - "This winter month by month, the current month projected"
+  - "Prices as numbers or sensors, spot prices included"
+  - "Illustrated header: the boiler room, the heat pump's fan spinning and the stove's flame"
+  - "Mini card with the cheapest source"
+  homeassistant: 2024.8.0
+  keywords: "coût du chauffage heating cost pompe à chaleur heat pump cop bois wood bûches logs granulés pellets gaz gas fioul heating oil radiateurs électriques kWh chaleur"
+  worksWith:
+  - slug: ha-heating-card
+    why: "The thermostats, radiators and stoves"
+  - slug: ha-tank-card
+    why: "The heating oil or pellets left in the tank"
+  - slug: ha-pellet-stock-card
+    why: "The bagged pellets beside the stove"
+  - slug: ha-firewood-card
+    why: "The firewood ready to burn"
+  - slug: ha-energy-budget-card
+    why: "The month's energy budget"
+  cardTypes:
+  - heating-cost-card
+  - heating-cost-mini-card
+  hero:
+    src: heating-cost-home.png
+    caption: "Heat pump cheapest"
+    group: Card
+  screenshots:
+  - src: heating-cost-switch.png
+    caption: "A cheaper source"
+    group: Card
+  - src: heating-cost-cold.png
+    caption: "Colder: the pellets win"
+    group: Card
+  - src: heating-cost-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: heating-cost-mini-home.png
+    caption: "Heat pump cheapest"
+    group: Mini card
+  - src: heating-cost-mini-switch.png
+    caption: "A cheaper source"
+    group: Mini card
+  - src: heating-cost-mini-zoom.png
+    caption: "Zoomed in"
+    group: Mini card
+  animations:
+  - src: heating-cost-fan.gif
+    caption: "Fan"
+  - src: heating-cost-flame.gif
+    caption: "Flame"
+- slug: ha-subscriptions-card
+  title: Subscriptions Card
+  kind: card
+  category: everyday
+  icon: mdiCalendarSync
+  accent: "#2f6fc4"
+  tagline: "Subscriptions: what they cost a month and a year, the next renewals, the free trials that end and the month by kind."
+  summary: "An illustrated card for subscriptions, from its YAML or a calendar's recurring events: the total per month, per year and in the next seven days, the next renewals with the free trials that end, the month split by kind, and a form that adds a subscription to the calendar."
+  highlights:
+  - "Total per month, per year and in the next seven days"
+  - "Next renewals in date order, those of the week in blue"
+  - "Free trials that end soon, in amber"
+  - "The month split by kind"
+  - "From the card's YAML or a calendar's recurring events"
+  - "Add a subscription to the calendar from a short form"
+  - "Illustrated header: a desk with its laptop, phone and wall calendar"
+  - "Mini card with the renewals of the week"
+  homeassistant: 2024.8.0
+  keywords: "abonnements subscriptions renouvellement renewal essai gratuit free trial budget mensuel monthly annuel yearly streaming calendrier calendar"
+  worksWith:
+  - slug: ha-calendar-card
+    why: "The calendar the renewals live in"
+  - slug: ha-energy-budget-card
+    why: "The month's other budget"
+  cardTypes:
+  - subscriptions-card
+  - subscriptions-mini-card
+  hero:
+    src: subscriptions-due.png
+    caption: "Three renewals this week"
+    group: Card
+  screenshots:
+  - src: subscriptions-trial.png
+    caption: "A trial ends in two days"
+    group: Card
+  - src: subscriptions-calm.png
+    caption: "Nothing due soon"
+    group: Card
+  - src: subscriptions-add.png
+    caption: "Add a subscription"
+    group: Card
+  - src: subscriptions-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: subscriptions-mini-due.png
+    caption: "Renewals this week"
+    group: Mini card
+  - src: subscriptions-mini-trial.png
+    caption: "A trial ends"
+    group: Mini card
+  - src: subscriptions-mini-zoom.png
+    caption: "Zoomed in"
+    group: Mini card
+  animations:
+  - src: subscriptions-notice.gif
+    caption: "Notice"
