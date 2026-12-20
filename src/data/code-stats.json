@@ -1214,6 +1214,23 @@
    }
   },
   {
+   "slug": "ha-ent-ecoledirecte",
+   "files": 89,
+   "lines": 8177,
+   "comments": 592,
+   "frontend": 3733,
+   "python": 39,
+   "shared": 0,
+   "i18n": 2269,
+   "tests": 1171,
+   "docs": 421,
+   "config": 544,
+   "languages": {
+    "JavaScript": 3733,
+    "Python": 39
+   }
+  },
+  {
    "slug": "ha-stock-card",
    "files": 80,
    "lines": 5655,
