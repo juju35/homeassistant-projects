@@ -13785,3 +13785,73 @@ projects:
   animations:
   - src: subscriptions-notice.gif
     caption: "Notice"
+- slug: ha-starter
+  title: Starter
+  kind: integration
+  withCard: true
+  category: maintenance
+  icon: mdiRocketLaunchOutline
+  accent: '#0891b2'
+  tagline: 'Looks at your home and tells you which ha-* cards and integrations fit it, installs them and builds your dashboard.'
+  summary: 'Reads your rooms, devices and integrations, explains every recommendation with what it found, installs your selection through the Marketplace and builds a starter dashboard from the cards you picked, previewed with their screenshots. A sidebar panel with the analysis, the recommendations, what is new and the dashboard, and two cards.'
+  highlights:
+  - Every recommendation with its reasons, the devices and rooms that made it fit
+  - By category or by room, filters and a search across every project
+  - One-click installation through the Marketplace, one restart at the end for integrations
+  - "What's new tab: new projects and the features of recent releases, with a count on the sidebar"
+  - Starter dashboard by room or by theme, previewed with each project's screenshots before it is created
+  - Your existing dashboards are never touched
+  - Catalogue and news read from this site every 12 hours, no update needed for a new project
+  - A card and a mini card with the projects to install and an Install button
+  - "An illustrated header: a village under the projects' constellation, the rocket lifting off while installing"
+  homeassistant: 2024.12.0
+  keywords: "starter démarrage onboarding recommandations recommendations analyse analysis appareils devices pièces rooms installer install marketplace dashboard tableau de bord nouveautés what's new catalogue catalog débutant beginner"
+  cardTypes:
+  - starter-card
+  - starter-mini-card
+  hero:
+    src: panel-recommend.png
+    dark: panel-recommend-dark.png
+    caption: Recommendations
+    group: Panel
+  screenshots:
+  - src: panel-room.png
+    dark: panel-room-dark.png
+    caption: By room
+    group: Panel
+  - src: panel-search.png
+    dark: panel-search-dark.png
+    caption: Search across every project
+    group: Panel
+  - src: panel-news.png
+    dark: panel-news-dark.png
+    caption: What's new
+    group: Panel
+  - src: panel-dashboard.png
+    dark: panel-dashboard-dark.png
+    caption: Dashboard preview
+    group: Panel
+  - src: panel-analysis.png
+    dark: panel-analysis-dark.png
+    caption: Analysis
+    group: Panel
+  - src: panel-settings.png
+    dark: panel-settings-dark.png
+    caption: Settings
+    group: Panel
+  - src: panel-phone.png
+    dark: panel-phone-dark.png
+    caption: On a phone
+    group: Panel
+  - src: card.png
+    dark: card-dark.png
+    caption: Card
+    group: Card
+  - src: mini-card.png
+    dark: mini-card-dark.png
+    caption: Mini card
+    group: Mini card
+  animations:
+  - src: card-installing.gif
+    dark: card-installing-dark.gif
+    caption: Installing

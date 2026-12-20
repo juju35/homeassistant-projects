@@ -1,13 +1,14 @@
 ---
 // The Starter banner of the home page, right under the hero: the same pictures as the owner's GitHub profile
 // (juju35/juju35, starter-banner-light.png / -dark.png), with one line on what Starter does, its Marketplace button and
-// a link to its repository.
+// its project page and its repository.
 import Icon from "./Icon.astro";
 import MarketplaceBadge from "./MarketplaceBadge.astro";
 import { OWNER, type Project } from "../lib/projects";
 import { optimizedSet } from "../lib/optimize";
 
 const repo = `https://github.com/${OWNER}/ha-starter`;
+const page = `${import.meta.env.BASE_URL}projects/ha-starter/`;
 const starter = { slug: "ha-starter", kind: "integration", title: "Starter" } as Project;
 const widths = [800, 1200, 1600, 2172];
 const [light, dark] = await Promise.all([
@@ -20,7 +21,7 @@ const alt = "New: Starter — which ha-* projects fit your home? It scans your h
 <section class="wrap starter-promo" aria-labelledby="starter-promo-title">
   <div class="ha-card sp-card">
     <h2 class="sr-only" id="starter-promo-title">New: Starter</h2>
-    <a class="sp-banner has-dark" href={repo} target="_blank" rel="noopener">
+    <a class="sp-banner has-dark" href={page}>
       {[light, dark].map((set, i) => (
         <img
           class:list={[i ? "shot-dark" : "shot-light", "sp-img"]}
@@ -38,7 +39,8 @@ const alt = "New: Starter — which ha-* projects fit your home? It scans your h
     <div class="sp-row">
       <p class="sp-text"><b>Not sure where to start?</b> Starter looks at your devices, picks the projects that fit your home, installs them through the Marketplace and builds your dashboard.</p>
       <MarketplaceBadge project={starter} height={36} />
-      <a class="btn ghost sp-more" href={repo} target="_blank" rel="noopener">Learn more <Icon name="mdiArrowRight" /></a>
+      <a class="btn ghost sp-more" href={repo} target="_blank" rel="noopener"><Icon name="mdiGithub" /> GitHub</a>
+      <a class="btn ghost sp-more" href={page}>Learn more <Icon name="mdiArrowRight" /></a>
     </div>
   </div>
 </section>

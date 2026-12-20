@@ -88,4 +88,3 @@ the project concerned.
 | Idea | What | Status |
 |---|---|---|
 | **Warranty card** `ha-warranty-card` | Warranties and invoices of the home's equipment: when each warranty ends, the after-sales contact and the manual | Planned |
-| **Starter** `ha-starter` | Looks at your devices, recommends the ha-* cards that fit and builds a starter dashboard without touching the existing ones | Planned |
