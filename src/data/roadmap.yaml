@@ -6,5 +6,89 @@
 # ROADMAP.md is generated from this file: `node scripts/roadmap.mjs` (a unit test checks it is in sync).
 items:
   # New projects
+  - id: ha-vpn-card
+    type: new
+    title: VPN card
+    category: network
+    status: planned
+    summary: "Tailscale, WireGuard and NetBird peers: online or not, last handshake, exit node, traffic and an alert when a remote node drops"
+  - id: ha-ai-card
+    type: new
+    title: Local AI server card
+    category: servers
+    status: planned
+    summary: "A local LLM server: models loaded, VRAM and GPU, tokens per second, the request queue, and the monthly cost of cloud AI APIs"
+  - id: ha-sso-card
+    type: new
+    title: Single sign-on card
+    category: servers
+    status: planned
+    summary: "Authentik or Authelia: sign-ins, failed attempts, active sessions and accounts to review"
+  - id: ha-carbon-card
+    type: new
+    title: Grid carbon intensity card
+    category: energy
+    status: planned
+    summary: "The carbon intensity of the French grid hour by hour (RTE éCO2mix open data), the home's CO₂ footprint and the next low-carbon slot"
+  - id: ha-tariff-card
+    type: new
+    title: Electricity offer comparator
+    category: energy
+    status: planned
+    summary: "Base, peak / off-peak, Tempo and weekend offers priced on your real Linky load curve: the yearly saving and the subscribed power that fits your peaks"
+  - id: ha-warranty-card
+    type: new
+    title: Warranty card
+    category: maintenance
+    status: planned
+    summary: "Warranties and invoices of the home's equipment: when each warranty ends, the after-sales contact and the manual"
+  - id: ha-ebike-card
+    type: new
+    title: E-bike card
+    category: car
+    status: planned
+    summary: "Electric bikes from Bosch eBike, Cowboy, VanMoof and more: battery, range, distance, service and anti-theft"
+  - id: ha-van-card
+    type: new
+    title: Camper van and boat card
+    category: car
+    status: planned
+    summary: "A camper van, a van or a boat: the leisure battery, fresh and grey water tanks, gas, onboard solar and position"
+  - id: ha-sleep-card
+    type: new
+    title: Sleep card
+    category: family
+    status: planned
+    summary: "Sleep mats and smart scales (Withings and more): each family member's night, its length, its regularity and the trends"
+  - id: ha-hubeau
+    type: new
+    title: Hub'Eau water open data
+    category: climate
+    status: planned
+    summary: "French water open data, with cards: nearby river levels and flood warnings, the tap water quality of your town, groundwater and drought"
+  - id: ha-outdoor-panel
+    type: new
+    title: Outdoor panel
+    category: outdoor
+    status: planned
+    summary: "One sidebar panel for outside: garden, vegetable garden, greenhouse, chicken coop, beehives, compost, frost, pool, mower, pumps and plants"
+  - id: ha-security-panel
+    type: new
+    title: Security panel
+    category: security
+    status: planned
+    summary: "Alarm, cameras, locks, openings, detectors, doorbell and presence on one page, with an « is everything closed? » check before leaving or going to bed"
+  - id: ha-climate-panel
+    type: new
+    title: Climate panel
+    category: climate
+    status: planned
+    summary: "Room by room: heating, airing, condensation, thermal efficiency, solar gains and the water heater, in one sidebar panel"
 
+  - id: ha-home-energy-panel
+    type: new
+    title: Home energy panel
+    category: energy
+    status: planned
+    summary: "One sidebar panel for homes without solar panels: Linky, Tempo, EcoWatt, monthly budget, biggest consumers, standby and meters"
   # Improvements of existing projects
