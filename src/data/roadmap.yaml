@@ -91,4 +91,89 @@ items:
     category: energy
     status: planned
     summary: "One sidebar panel for homes without solar panels: Linky, Tempo, EcoWatt, monthly budget, biggest consumers, standby and meters"
+  - id: ha-cooking-card
+    type: new
+    title: Cooking probe card
+    category: appliances
+    status: planned
+    summary: "Meat probes and BBQ thermometers (Meater, Inkbird and more): core temperature against the target, time left, resting and a ready alert"
+  - id: ha-wine-cellar-card
+    type: new
+    title: Wine cellar card
+    category: home
+    status: planned
+    summary: "The wine cellar inventory: bottles by rack, their drinking window and the wines to open this year"
+  - id: ha-surf-card
+    type: new
+    title: Surf and swell card
+    category: climate
+    status: planned
+    summary: "Swell, period, wind and direction at your spots, with the best slot of the day"
+  - id: ha-sky-pass-card
+    type: new
+    title: Satellite passes card
+    category: climate
+    status: planned
+    summary: "The next visible passes of the ISS and other satellites: height, direction and viewing conditions"
+  - id: ha-generator-card
+    type: new
+    title: Generator card
+    category: energy
+    status: planned
+    summary: "A backup generator: fuel, running hours, service, automatic starts during outages and monthly tests"
+  - id: ha-mqtt-card
+    type: new
+    title: MQTT broker card
+    category: network
+    status: planned
+    summary: "The MQTT broker: connected clients, messages per second, the busiest topics and the clients gone quiet"
+  - id: ha-cloud-bill-card
+    type: new
+    title: Cloud bill card
+    category: servers
+    status: planned
+    summary: "Cloud and hosting bills (OVH, Hetzner, Scaleway, AWS and more): this month, the projection, the rises and the costliest services"
+  - id: ha-breach-card
+    type: new
+    title: Data breach card
+    category: security
+    status: planned
+    summary: "The family's accounts found in data breaches (Have I Been Pwned): new breaches and passwords to change"
+  - id: ha-medication-card
+    type: new
+    title: Medication card
+    category: family
+    status: planned
+    summary: "The family's pill organiser: today's doses, the missed ones, the stock left and when to renew"
+  - id: ha-pocket-money-card
+    type: new
+    title: Pocket money card
+    category: family
+    status: planned
+    summary: "The children's pocket money: balance, savings goals and automatic payments"
+  - id: ha-library-card
+    type: new
+    title: Library loans card
+    category: family
+    status: planned
+    summary: "Library loans: the books borrowed by each child, their return dates and the reservations ready"
+  - id: ha-second-home
+    type: new
+    title: Second home
+    category: home
+    status: planned
+    summary: "A second home from afar, with a panel: frost protection, alarm, humidity, outages, last visits, a « ready for arrival » check and preheating before you come"
+  - id: ha-starter
+    type: new
+    title: Starter
+    category: maintenance
+    status: planned
+    summary: "Looks at your devices, recommends the ha-* cards that fit and builds a starter dashboard without touching the existing ones"
+  - id: ha-care-panel
+    type: new
+    title: Care panel
+    category: family
+    status: planned
+    summary: "Looking after an elderly relative: the day's activity, fall detection, pill organiser, doors and an alert on unusual inactivity"
+
   # Improvements of existing projects
