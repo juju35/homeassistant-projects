@@ -1054,8 +1054,9 @@ projects:
   - "Timed presets of Versatile Thermostat, with the time left and Stop now"
   - "A pressed button pulses until the device takes it into account"
   - "Today's energy and cost on pilot wire radiators (card, mini card and overview) and air conditioner switches on Versatile Thermostat zones"
+  - "Wood stoves and fireplaces: the fire now, the flue curve, the fires of the week and the chimney sweep countdown"
   homeassistant: 2024.8.0
-  keywords: "chauffage thermostat radiator valve trv fil pilote pilot wire netatmo tado heatzy nodon legrand zigbee2mqtt zha schedule poêle granulés pellet wood stove palazzetti fumis edilkamin mcz maestro rika duepi plancher chauffant underfloor floor heating danfoss icon uponor heatmiser sèche-serviettes towel rail chaudière boiler gaz gas fioul oil versatile thermostat vtherm auto start stop scheduler nielsfaber manuel manual vanne valve batterie battery tado aqara w600 matter klover micronova agua iot canalisation preset temporisé timed preset énergie energy prix price coût cost"
+  keywords: "chauffage thermostat radiator valve trv fil pilote pilot wire netatmo tado heatzy nodon legrand zigbee2mqtt zha schedule poêle granulés pellet wood stove palazzetti fumis edilkamin mcz maestro rika duepi plancher chauffant underfloor floor heating danfoss icon uponor heatmiser sèche-serviettes towel rail chaudière boiler gaz gas fioul oil versatile thermostat vtherm auto start stop scheduler nielsfaber manuel manual vanne valve batterie battery tado aqara w600 matter klover micronova agua iot canalisation preset temporisé timed preset énergie energy prix price coût cost poêle à bois wood stove cheminée fireplace fumées flue ramonage chimney sweep feux fires"
   worksWith:
   - slug: ha-opening-card
     why: "The window that paused the heating, and how long it stayed open"
@@ -1146,6 +1147,12 @@ projects:
   - src: overview-card-energy.png
     caption: "Overview with energy today"
     group: Overview card
+  - src: card-fires.png
+    caption: "Wood stove fires"
+    group: Card
+  - src: card-fires-season.png
+    caption: "The season unfolded"
+    group: Card
   animations:
   - src: boost.gif
     caption: "Boost"
@@ -3549,8 +3556,9 @@ projects:
   - "Samsung LocalThings washers and dryers: temperature, spin and rinses as program options, a Settings window and the water used per cycle"
   - "WashData: washers, dryers and dishwashers watched through their smart plug, with the phase, the recognised program, the finish time, Pause and Stop"
   - "Miele@LAN local integration and built-in Electrolux integration (Electrolux, AEG, Zanussi, Frigidaire) with brand logos"
+  - "Coffee machines: cups of the day, beans, water and grounds left, and the descaling countdown"
   homeassistant: 2024.8.0
-  keywords: "home connect home connect local bosch siemens neff gaggenau constructa miele miele@lan electrolux aeg zanussi frigidaire smartthings samsung lg thinq whirlpool maytag kitchenaid matter dishwasher washer washing machine dryer oven microwave hob coffee hood fridge freezer wine styler appliance localthings hon haier candy hoover prise connectée commandes départ différé delayed start fin différée finish in start in eau water litres liters consommation essorage spin réglages settings lessive detergent washdata"
+  keywords: "home connect home connect local bosch siemens neff gaggenau constructa miele miele@lan electrolux aeg zanussi frigidaire smartthings samsung lg thinq whirlpool maytag kitchenaid matter dishwasher washer washing machine dryer oven microwave hob coffee hood fridge freezer wine styler appliance localthings hon haier candy hoover prise connectée commandes départ différé delayed start fin différée finish in start in eau water litres liters consommation essorage spin réglages settings lessive detergent washdata machine à café coffee machine expresso espresso détartrage descaling grains beans"
   worksWith:
   - slug: ha-freezer-card
     why: "Dedicated freezer monitoring with door openings and 30-day excursion analytics"
@@ -3702,6 +3710,9 @@ projects:
     dark: mini-whirlpool-dark.png
     caption: Wall oven mini card
     group: Whirlpool
+  - src: coffee-machine-consumption.png
+    caption: "Coffee machine"
+    group: Coffee machine
   animations:
   - src: dishwasher-running.gif
     dark: dishwasher-running-dark.gif
@@ -4669,8 +4680,9 @@ projects:
   - A button to run a new speed test from the card, with Speedtest.net, Fast.com or an entity of your choice
   - "Cable modems of any provider through Cable Modem Monitor (DOCSIS): status, uptime and reboot"
   - "SFR Box 8 through the SFR Box Plus integration"
+  - "Outages history: the month as a calendar, the last outages and their cause, twelve months of downtime"
   homeassistant: 2024.8.0
-  keywords: "freebox free livebox orange sfr bbox bouygues fritz fritzbox avm vodafone swisscom sagemcom kpn proximus telekom speedport bt eir bell huawei lte zte starlink router internet box wifi speedtest librespeed fast.com câble cable modem docsis cable modem monitor rogers shaw comcast vodafone kabel sfr box 8 sfr box plus"
+  keywords: "freebox free livebox orange sfr bbox bouygues fritz fritzbox avm vodafone swisscom sagemcom kpn proximus telekom speedport bt eir bell huawei lte zte starlink router internet box wifi speedtest librespeed fast.com câble cable modem docsis cable modem monitor rogers shaw comcast vodafone kabel sfr box 8 sfr box plus coupure internet outage panne disponibilité availability historique history"
   worksWith:
   - slug: ha-router-card
     why: "Firewalls, routers and Wi-Fi mesh behind the box"
@@ -4741,6 +4753,15 @@ projects:
     dark: mini-card-zoom-dark.png
     caption: Mini card, detail view
     group: Mini card
+  - src: card-outages.png
+    caption: "Outages history"
+    group: Card
+  - src: card-outages-months.png
+    caption: "Twelve months of downtime"
+    group: Card
+  - src: card-outage-now.png
+    caption: "During an outage"
+    group: Card
   animations:
   - src: fan.gif
     dark: fan-dark.gif
@@ -5519,8 +5540,9 @@ projects:
   - "Only certificates needing attention, if you prefer"
   - "Mini card with a detail button showing the full card"
   - "Illustrated header: a framed certificate and a padlock following the overall status, valid to expired"
+  - "Domains: expiry, DNS records and whether the site answers, in one list"
   homeassistant: 2024.8.0
-  keywords: "certificat ssl tls certificate expiry let's encrypt dns ip ping https whois domain domaine registrar"
+  keywords: "certificat ssl tls certificate expiry let's encrypt dns ip ping https whois domain domaine registrar domaine domain whois DNS expiration expiry disponibilité availability"
   worksWith:
   - slug: ha-reverse-proxy
     why: "The hosts it exposes, and their certificates"
@@ -5546,6 +5568,9 @@ projects:
   - src: mini-card.png
     caption: "Default view"
     group: Mini card
+  - src: card-domains.png
+    caption: "Domain names"
+    group: Card
   animations:
   - src: card-dns.gif
     caption: "DNS"
@@ -8953,9 +8978,10 @@ projects:
   - "Presence simulation learned from the habits of the last weeks, tonight's plan as a timeline"
   - "Rooms cleaned by the robot, leaving out closed doors and naps; Assist answers when the washing is done and why a rule did nothing"
   - "YAML tab checked before it is applied, each error with its line, Export and Import"
+  - "Power margin and load shedding: the margin before the subscribed power, the loads shed or paused, and their journal"
   homeassistant: 2024.12.0
   manual: https://juju35.github.io/ha-house-rules/
-  keywords: "house rules automations reflexes plugs prise rallumer extinction automatique timer lights flash alert vacuum aspirateur appliance resume électroménager chime carillon leak fuite presence lights présence lock serrure nap sieste quiet hours yaml panel volets shutters stores blinds rideaux curtains cover_schedule coucher du soleil sunset réveil wake-up bouton button télécommande remote interrupteur zha_event deconz_event appui press veille standby délestage load shedding sonnette doorbell congélateur freezer frigo fridge simulation de présence presence simulation vacances vacation départ departure dry run calendrier calendar énergie économisée energy saved tempo master switch interrupteur général pause cycles fin estimée surplus solaire solar surplus suggestions simulation de présence apprise assist yaml"
+  keywords: "house rules automations reflexes plugs prise rallumer extinction automatique timer lights flash alert vacuum aspirateur appliance resume électroménager chime carillon leak fuite presence lights présence lock serrure nap sieste quiet hours yaml panel volets shutters stores blinds rideaux curtains cover_schedule coucher du soleil sunset réveil wake-up bouton button télécommande remote interrupteur zha_event deconz_event appui press veille standby délestage load shedding sonnette doorbell congélateur freezer frigo fridge simulation de présence presence simulation vacances vacation départ departure dry run calendrier calendar énergie économisée energy saved tempo master switch interrupteur général pause cycles fin estimée surplus solaire solar surplus suggestions simulation de présence apprise assist yaml délestage load shedding puissance souscrite subscribed power marge margin kVA"
   worksWith:
   - slug: ha-smart-comfort
     why: "Lights on presence imported from it, the naps shared"
@@ -8970,6 +8996,7 @@ projects:
   - house-rules-mini-card
   - house-rules-timers-card
   - house-rules-activity-card
+  - house-rules-power-card
   hero:
     src: panel-activity.png
     dark: panel-activity-dark.png
@@ -9022,6 +9049,12 @@ projects:
     group: Mini card
   - src: panel-suggestions.png
     caption: "Suggestions tab"
+    group: Panel
+  - src: card-power.png
+    caption: "Power margin"
+    group: Card
+  - src: panel-power.png
+    caption: "Load shedding"
     group: Panel
   animations:
   - src: header-leak.gif
@@ -11100,8 +11133,9 @@ projects:
   - "Mini card with the level as a ring around the badge"
   - "Illustrated header: the tank in its boiler room, filled to its level, the liquid swaying"
   - "Gas bottles: butane and propane side by side, the changeover valve, the autonomy and the day to swap"
+  - "Septic tank: the days to emptying from the water meter, and the day to book the emptying"
   homeassistant: 2024.8.0
-  keywords: "tank cuve fioul heating oil propane gpl lpg pellets granulés silo rainwater récupérateur eau de pluie mopeka oilfox smart oil gauge level niveau bouteilles de gaz gas bottles butane inverseur changeover"
+  keywords: "tank cuve fioul heating oil propane gpl lpg pellets granulés silo rainwater récupérateur eau de pluie mopeka oilfox smart oil gauge level niveau bouteilles de gaz gas bottles butane inverseur changeover fosse septique septic tank vidange emptying"
   worksWith:
   - slug: ha-heating-card
     why: "The heating the tank feeds"
@@ -11158,9 +11192,23 @@ projects:
   - src: tank-mini-bottles.png
     caption: "Gas bottles"
     group: Mini card
+  - src: tank-septic.png
+    caption: "Septic tank"
+    group: Card
+  - src: tank-septic_full.png
+    caption: "Septic tank, nearly full"
+    group: Card
+  - src: tank-mini-septic.png
+    caption: "Septic tank"
+    group: Mini card
+  - src: tank-mini-septic_full.png
+    caption: "Septic tank, nearly full"
+    group: Mini card
   animations:
   - src: tank-liquid.gif
     caption: "Liquid animation"
+  - src: tank-septic.gif
+    caption: "Septic tank"
 - slug: ha-meal-card
   title: Meal Card
   kind: card
@@ -12653,8 +12701,9 @@ projects:
   - "Visual editor with device auto-detection for smart plugs and softener entities"
   - "Mini card with a circular salt ring, quick refill action and zoom to the full card"
   - "Treated water today, over 7 and 30 days with a 14-day chart, hardness in and out and salt used per m³"
+  - "Water filters and reverse osmosis: each cartridge by life left, the one to change flagged, TDS in and out"
   homeassistant: 2024.8.0
-  keywords: "water softener adoucisseur eau sel salt saumure brine régénération regeneration résine resin smart plug prise connectée autonomie autonomy"
+  keywords: "water softener adoucisseur eau sel salt saumure brine régénération regeneration résine resin smart plug prise connectée autonomie autonomy filtre à eau water filter cartouche cartridge osmose inverse reverse osmosis TDS"
   worksWith:
   - slug: ha-utility-meter-card
     why: "The water meter feeding the softener"
@@ -12690,6 +12739,9 @@ projects:
   - src: mini-card-zoom.png
     caption: "Detail view"
     group: Mini card
+  - src: card-filters.png
+    caption: "Filters and reverse osmosis"
+    group: Card
   animations:
   - src: regen.gif
     caption: "Active regeneration"
