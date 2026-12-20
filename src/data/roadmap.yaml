@@ -163,12 +163,6 @@ items:
     category: home
     status: planned
     summary: "A second home from afar, with a panel: frost protection, alarm, humidity, outages, last visits, a « ready for arrival » check and preheating before you come"
-  - id: ha-starter
-    type: new
-    title: Starter
-    category: maintenance
-    status: planned
-    summary: "Looks at your devices, recommends the ha-* cards that fit and builds a starter dashboard without touching the existing ones"
   - id: ha-care-panel
     type: new
     title: Care panel
