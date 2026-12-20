@@ -19,17 +19,17 @@ the project concerned.
 
 | Idea | What | Status |
 |---|---|---|
-| **Garage Card** `ha-garage-card` | An illustrated garage: its doors, the vehicles parked inside, occupancy, lights and alerts in one scene | Planned |
+| **Garage Card** `ha-garage-card` | An illustrated garage: its doors, the vehicles parked inside, occupancy, lights and alerts in one scene | In progress |
 
 ### Garden, pool & pets
 
 | Idea | What | Status |
 |---|---|---|
-| **Greenhouse Card** `ha-greenhouse-card` | An illustrated greenhouse: temperature, humidity, ventilation, watering and growing conditions | Planned |
-| **Vegetable Garden Card** `ha-vegetable-garden-card` | The vegetable garden plot by plot: what is sown or planted, the calendar of care and the harvest log | Planned |
-| **Chicken Coop Card** `ha-chicken-coop-card` | The chicken coop: automatic door, eggs laid, feed and water levels | Planned |
-| **Beehive Card** `ha-beehive-card` | Each beehive: its weight, temperature and humidity, and how its activity evolves | Planned |
-| **Compost Card** `ha-compost-card` | The compost bin: temperature, moisture, when to turn it and how far it has matured | Planned |
+| **Greenhouse Card** `ha-greenhouse-card` | An illustrated greenhouse: temperature, humidity, ventilation, watering and growing conditions | In progress |
+| **Vegetable Garden Card** `ha-vegetable-garden-card` | The vegetable garden plot by plot: what is sown or planted, the calendar of care and the harvest log | In progress |
+| **Chicken Coop Card** `ha-chicken-coop-card` | The chicken coop: automatic door, eggs laid, feed and water levels | In progress |
+| **Beehive Card** `ha-beehive-card` | Each beehive: its weight, temperature and humidity, and how its activity evolves | In progress |
+| **Compost Card** `ha-compost-card` | The compost bin: temperature, moisture, when to turn it and how far it has matured | In progress |
 | **Frost Card** `ha-frost-card` | Ground frost risk for the coming nights, and when to protect your plantings | Planned |
 
 ### Everyday
