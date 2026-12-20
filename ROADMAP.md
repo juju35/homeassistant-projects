@@ -5,39 +5,6 @@
 Ideas for the `ha-*` Home Assistant projects that are not built yet. Suggestions are welcome in the issues of
 the project concerned.
 
-## New projects
-
-### Energy
-
-| Idea | What | Status |
-|---|---|---|
-| **Standby Card** `ha-standby-card` | The home's standby power: its baseload, the devices left on standby and what they cost in a year | In progress |
-| **Energy Budget Card** `ha-energy-budget-card` | A monthly energy budget: the projected bill and the overruns, month after month | In progress |
-| **Heating Cost Card** `ha-heating-cost-card` | The cost of heat compared by energy: electricity, heat pump, gas, oil, pellets and wood | In progress |
-
-### Home control
-
-| Idea | What | Status |
-|---|---|---|
-| **Garage Card** `ha-garage-card` | An illustrated garage: its doors, the vehicles parked inside, occupancy, lights and alerts in one scene | In progress |
-
-### Garden, pool & pets
-
-| Idea | What | Status |
-|---|---|---|
-| **Greenhouse Card** `ha-greenhouse-card` | An illustrated greenhouse: temperature, humidity, ventilation, watering and growing conditions | In progress |
-| **Vegetable Garden Card** `ha-vegetable-garden-card` | The vegetable garden plot by plot: what is sown or planted, the calendar of care and the harvest log | In progress |
-| **Chicken Coop Card** `ha-chicken-coop-card` | The chicken coop: automatic door, eggs laid, feed and water levels | In progress |
-| **Beehive Card** `ha-beehive-card` | Each beehive: its weight, temperature and humidity, and how its activity evolves | In progress |
-| **Compost Card** `ha-compost-card` | The compost bin: temperature, moisture, when to turn it and how far it has matured | In progress |
-| **Frost Card** `ha-frost-card` | Ground frost risk for the coming nights, and when to protect your plantings | In progress |
-
-### Everyday
-
-| Idea | What | Status |
-|---|---|---|
-| **Subscriptions Card** `ha-subscriptions-card` | Your digital subscriptions: the next renewals, the monthly and yearly budget, trials that end | In progress |
-
 ## Improvements of existing projects
 
 ### Climate & weather
