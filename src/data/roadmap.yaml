@@ -46,31 +46,31 @@ items:
     type: new
     title: Frost Card
     category: outdoor
-    status: planned
+    status: in-progress
     summary: "Ground frost risk for the coming nights, and when to protect your plantings"
   - id: ha-standby-card
     type: new
     title: Standby Card
     category: energy
-    status: planned
+    status: in-progress
     summary: "The home's standby power: its baseload, the devices left on standby and what they cost in a year"
   - id: ha-energy-budget-card
     type: new
     title: Energy Budget Card
     category: energy
-    status: planned
+    status: in-progress
     summary: "A monthly energy budget: the projected bill and the overruns, month after month"
   - id: ha-heating-cost-card
     type: new
     title: Heating Cost Card
     category: energy
-    status: planned
+    status: in-progress
     summary: "The cost of heat compared by energy: electricity, heat pump, gas, oil, pellets and wood"
   - id: ha-subscriptions-card
     type: new
     title: Subscriptions Card
     category: everyday
-    status: planned
+    status: in-progress
     summary: "Your digital subscriptions: the next renewals, the monthly and yearly budget, trials that end"
 
   # Improvements of existing projects
