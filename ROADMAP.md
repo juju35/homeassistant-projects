@@ -11,9 +11,9 @@ the project concerned.
 
 | Idea | What | Status |
 |---|---|---|
-| **Standby Card** `ha-standby-card` | The home's standby power: its baseload, the devices left on standby and what they cost in a year | Planned |
-| **Energy Budget Card** `ha-energy-budget-card` | A monthly energy budget: the projected bill and the overruns, month after month | Planned |
-| **Heating Cost Card** `ha-heating-cost-card` | The cost of heat compared by energy: electricity, heat pump, gas, oil, pellets and wood | Planned |
+| **Standby Card** `ha-standby-card` | The home's standby power: its baseload, the devices left on standby and what they cost in a year | In progress |
+| **Energy Budget Card** `ha-energy-budget-card` | A monthly energy budget: the projected bill and the overruns, month after month | In progress |
+| **Heating Cost Card** `ha-heating-cost-card` | The cost of heat compared by energy: electricity, heat pump, gas, oil, pellets and wood | In progress |
 
 ### Home control
 
@@ -30,13 +30,13 @@ the project concerned.
 | **Chicken Coop Card** `ha-chicken-coop-card` | The chicken coop: automatic door, eggs laid, feed and water levels | In progress |
 | **Beehive Card** `ha-beehive-card` | Each beehive: its weight, temperature and humidity, and how its activity evolves | In progress |
 | **Compost Card** `ha-compost-card` | The compost bin: temperature, moisture, when to turn it and how far it has matured | In progress |
-| **Frost Card** `ha-frost-card` | Ground frost risk for the coming nights, and when to protect your plantings | Planned |
+| **Frost Card** `ha-frost-card` | Ground frost risk for the coming nights, and when to protect your plantings | In progress |
 
 ### Everyday
 
 | Idea | What | Status |
 |---|---|---|
-| **Subscriptions Card** `ha-subscriptions-card` | Your digital subscriptions: the next renewals, the monthly and yearly budget, trials that end | Planned |
+| **Subscriptions Card** `ha-subscriptions-card` | Your digital subscriptions: the next renewals, the monthly and yearly budget, trials that end | In progress |
 
 ## Improvements of existing projects
 
