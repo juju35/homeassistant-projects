@@ -105,6 +105,28 @@ const [bannerLight, bannerDark] = await Promise.all([
         Slovenčina, Čeština, Slovenščina, Latviešu and Ελληνικά.
       </p>
       <p class="stats-inline muted">{cards} cards · {integrations} integrations · {themes} {themes === 1 ? "theme" : "themes"} · {animations} animations · {LANGUAGES} languages</p>
+        <div class="stats">
+          <div class="tile stat" style="--c:#5b6cf0">
+            <span class="logo"><Icon name="mdiViewDashboardVariant" /></span>
+            <div><div class="v">{cards}</div><div class="sub">Cards</div></div>
+          </div>
+          <div class="tile stat" style="--c:#26a69a">
+            <span class="logo"><Icon name="mdiPuzzle" /></span>
+            <div><div class="v">{integrations}</div><div class="sub">Integrations</div></div>
+          </div>
+          <div class="tile stat" style="--c:#78909c">
+            <span class="logo"><Icon name="mdiThemeLightDark" /></span>
+            <div><div class="v">{themes}</div><div class="sub">{themes === 1 ? "Theme" : "Themes"}</div></div>
+          </div>
+          <div class="tile stat" style="--c:#f5a623">
+            <span class="logo"><Icon name="mdiAnimationPlay" /></span>
+            <div><div class="v">{animations}</div><div class="sub">Animations</div></div>
+          </div>
+          <div class="tile stat" style="--c:#41bdf5">
+            <span class="logo"><Icon name="mdiTranslate" /></span>
+            <div><div class="v">{LANGUAGES}</div><div class="sub">Languages</div></div>
+          </div>
+        </div>
       </div>
       <figure class="tour">
         <video controls playsinline preload="none" poster={`${base}video/tour.jpg`} width="1920" height="1080"
@@ -113,28 +135,6 @@ const [bannerLight, bannerDark] = await Promise.all([
         </video>
         <figcaption class="muted"><Icon name="mdiPlayCircleOutline" />Watch the {TOUR_MINUTES}-minute tour</figcaption>
       </figure>
-      </div>
-      <div class="stats">
-        <div class="tile stat" style="--c:#5b6cf0">
-          <span class="logo"><Icon name="mdiViewDashboardVariant" /></span>
-          <div><div class="v">{cards}</div><div class="sub">Cards</div></div>
-        </div>
-        <div class="tile stat" style="--c:#26a69a">
-          <span class="logo"><Icon name="mdiPuzzle" /></span>
-          <div><div class="v">{integrations}</div><div class="sub">Integrations</div></div>
-        </div>
-        <div class="tile stat" style="--c:#78909c">
-          <span class="logo"><Icon name="mdiThemeLightDark" /></span>
-          <div><div class="v">{themes}</div><div class="sub">{themes === 1 ? "Theme" : "Themes"}</div></div>
-        </div>
-        <div class="tile stat" style="--c:#f5a623">
-          <span class="logo"><Icon name="mdiAnimationPlay" /></span>
-          <div><div class="v">{animations}</div><div class="sub">Animations</div></div>
-        </div>
-        <div class="tile stat" style="--c:#41bdf5">
-          <span class="logo"><Icon name="mdiTranslate" /></span>
-          <div><div class="v">{LANGUAGES}</div><div class="sub">Languages</div></div>
-        </div>
       </div>
       </div>
     </div>
@@ -522,7 +522,8 @@ const [bannerLight, bannerDark] = await Promise.all([
   .tour figcaption { display: flex; align-items: center; gap: 6px; font-size: 13px; }
   .tour figcaption :global(svg) { width: 16px; height: 16px; }
   @media (max-width: 860px) { .hero-intro { grid-template-columns: minmax(0, 1fr); } .tour { max-width: 560px; } }
-  .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  /* Under the intro text, beside the video: three a row, so the text column is about as high as the video */
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   .stat { display: flex; align-items: center; gap: 12px; padding: 12px; }
   .stat .v { font-size: 22px; font-weight: 500; line-height: 1.1; }
   .stats-inline { display: none; margin: -4px 0 0; font-size: 13px; }
