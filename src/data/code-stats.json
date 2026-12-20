@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-19",
+ "generated": "2026-12-20",
  "projects": [
   {
    "slug": "ha-weather-card",
    "files": 106,
-   "lines": 14752,
-   "comments": 942,
-   "frontend": 3498,
+   "lines": 14797,
+   "comments": 949,
+   "frontend": 3507,
    "python": 39,
    "shared": 980,
    "i18n": 5744,
-   "tests": 3321,
-   "docs": 636,
+   "tests": 3354,
+   "docs": 639,
    "config": 534,
    "languages": {
-    "JavaScript": 4478,
+    "JavaScript": 4487,
     "Python": 39
    }
   },
@@ -54,19 +54,19 @@
   },
   {
    "slug": "ha-smart-comfort",
-   "files": 250,
-   "lines": 56708,
-   "comments": 2773,
-   "frontend": 7158,
-   "python": 9745,
+   "files": 261,
+   "lines": 70175,
+   "comments": 3290,
+   "frontend": 8472,
+   "python": 12115,
    "shared": 0,
-   "i18n": 29385,
-   "tests": 7414,
-   "docs": 2116,
-   "config": 890,
+   "i18n": 37680,
+   "tests": 8645,
+   "docs": 2360,
+   "config": 903,
    "languages": {
-    "Python": 9745,
-    "JavaScript": 6790,
+    "Python": 12115,
+    "JavaScript": 8104,
     "CSS": 283,
     "Astro": 85
    }
@@ -91,17 +91,17 @@
   {
    "slug": "ha-room-card",
    "files": 244,
-   "lines": 20562,
-   "comments": 1482,
-   "frontend": 5863,
+   "lines": 20881,
+   "comments": 1512,
+   "frontend": 6044,
    "python": 39,
-   "shared": 1535,
+   "shared": 1537,
    "i18n": 6962,
-   "tests": 4179,
-   "docs": 1456,
+   "tests": 4300,
+   "docs": 1471,
    "config": 528,
    "languages": {
-    "JavaScript": 7398,
+    "JavaScript": 7581,
     "Python": 39
    }
   },
@@ -280,17 +280,17 @@
   {
    "slug": "ha-pool-card",
    "files": 78,
-   "lines": 9532,
-   "comments": 635,
-   "frontend": 3415,
+   "lines": 9679,
+   "comments": 651,
+   "frontend": 3481,
    "python": 39,
    "shared": 0,
-   "i18n": 3676,
-   "tests": 1219,
-   "docs": 649,
+   "i18n": 3698,
+   "tests": 1275,
+   "docs": 652,
    "config": 534,
    "languages": {
-    "JavaScript": 3415,
+    "JavaScript": 3481,
     "Python": 39
    }
   },
@@ -638,18 +638,18 @@
   {
    "slug": "ha-workshop-panel",
    "files": 122,
-   "lines": 11529,
-   "comments": 401,
-   "frontend": 2232,
-   "python": 2303,
+   "lines": 12762,
+   "comments": 429,
+   "frontend": 2712,
+   "python": 2517,
    "shared": 0,
-   "i18n": 5128,
-   "tests": 828,
-   "docs": 360,
+   "i18n": 5326,
+   "tests": 1156,
+   "docs": 373,
    "config": 678,
    "languages": {
-    "Python": 2303,
-    "JavaScript": 2232
+    "Python": 2517,
+    "JavaScript": 2712
    }
   },
   {
@@ -1214,6 +1214,23 @@
    }
   },
   {
+   "slug": "ha-ent-ecoledirecte",
+   "files": 89,
+   "lines": 8177,
+   "comments": 592,
+   "frontend": 3733,
+   "python": 39,
+   "shared": 0,
+   "i18n": 2269,
+   "tests": 1171,
+   "docs": 421,
+   "config": 544,
+   "languages": {
+    "JavaScript": 3733,
+    "Python": 39
+   }
+  },
+  {
    "slug": "ha-stock-card",
    "files": 80,
    "lines": 5655,
@@ -1232,36 +1249,36 @@
   },
   {
    "slug": "ha-github",
-   "files": 177,
-   "lines": 15164,
-   "comments": 1506,
-   "frontend": 4738,
-   "python": 2546,
+   "files": 178,
+   "lines": 15834,
+   "comments": 1598,
+   "frontend": 4810,
+   "python": 2810,
    "shared": 0,
-   "i18n": 2666,
-   "tests": 3726,
-   "docs": 811,
+   "i18n": 2710,
+   "tests": 4010,
+   "docs": 817,
    "config": 677,
    "languages": {
-    "JavaScript": 4738,
-    "Python": 2546
+    "JavaScript": 4810,
+    "Python": 2810
    }
   },
   {
    "slug": "ha-system-hub",
-   "files": 583,
-   "lines": 191073,
-   "comments": 7771,
-   "frontend": 22569,
-   "python": 24488,
+   "files": 637,
+   "lines": 221698,
+   "comments": 9058,
+   "frontend": 26474,
+   "python": 30449,
    "shared": 0,
-   "i18n": 109970,
-   "tests": 27099,
-   "docs": 2657,
-   "config": 4290,
+   "i18n": 126967,
+   "tests": 30534,
+   "docs": 2829,
+   "config": 4445,
    "languages": {
-    "JavaScript": 22201,
-    "Python": 24488,
+    "JavaScript": 26106,
+    "Python": 30449,
     "CSS": 283,
     "Astro": 85
    }
@@ -1542,38 +1559,38 @@
   },
   {
    "slug": "ha-house-rules",
-   "files": 187,
-   "lines": 23441,
-   "comments": 1725,
-   "frontend": 3167,
-   "python": 6317,
+   "files": 195,
+   "lines": 29186,
+   "comments": 2024,
+   "frontend": 3689,
+   "python": 7775,
    "shared": 0,
-   "i18n": 8214,
-   "tests": 3231,
-   "docs": 1698,
-   "config": 814,
+   "i18n": 11126,
+   "tests": 3852,
+   "docs": 1911,
+   "config": 833,
    "languages": {
-    "JavaScript": 2799,
-    "Python": 6317,
+    "JavaScript": 3321,
+    "Python": 7775,
     "CSS": 283,
     "Astro": 85
    }
   },
   {
    "slug": "ha-notify-hub",
-   "files": 166,
-   "lines": 16015,
-   "comments": 1063,
-   "frontend": 3077,
-   "python": 3692,
+   "files": 170,
+   "lines": 17121,
+   "comments": 1168,
+   "frontend": 3201,
+   "python": 4235,
    "shared": 0,
-   "i18n": 5746,
-   "tests": 1573,
-   "docs": 1087,
+   "i18n": 5834,
+   "tests": 1845,
+   "docs": 1166,
    "config": 840,
    "languages": {
-    "JavaScript": 2709,
-    "Python": 3692,
+    "JavaScript": 2833,
+    "Python": 4235,
     "CSS": 283,
     "Astro": 85
    }
@@ -1802,17 +1819,17 @@
   {
    "slug": "ha-dashboard-header",
    "files": 38,
-   "lines": 4976,
-   "comments": 417,
-   "frontend": 3054,
+   "lines": 5111,
+   "comments": 423,
+   "frontend": 3115,
    "python": 39,
    "shared": 0,
    "i18n": 0,
-   "tests": 628,
-   "docs": 721,
+   "tests": 695,
+   "docs": 728,
    "config": 534,
    "languages": {
-    "JavaScript": 3054,
+    "JavaScript": 3115,
     "Python": 39
    }
   },

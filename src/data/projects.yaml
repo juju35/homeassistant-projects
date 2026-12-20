@@ -897,9 +897,18 @@ projects:
   - "Central heating: a valve, boiler relay or circulator switched on while a room calls for heat, with a heat demand sensor"
   - "Overview tab with the home's comfort score, To handle first alerts with points gained and a one-hour room device boost"
   - "Pause and boost device control from the cards or actions (smart_comfort.pause_control, boost, resume_control) and stale-sensor detection with Repairs"
+  - "Household mode: Auto, Home, Away, Vacation or Guests, and one Heat wave or Cold spell alert for the whole home"
+  - "Morning briefing: the day's type, its high and low and the gestures of the day"
+  - "Critical alerts reminded until acknowledged, and a flood guard summing up a burst of alerts in one room"
+  - "Airing advice per room, and You can close it now once the CO₂ is back down"
+  - "Electricity tariff and pre-cooling: lower setpoints in the expensive hours, air conditioners started sooner on hot days"
+  - "Devices shared by several rooms, a rest after a long run and commands sent again to a device that does not answer"
+  - "Covers in winter mode, closed before the sun reaches the facade, held by a weather warning, lowered in glare zones"
+  - "Simulation mode, learned suggestions and a reason in plain words for what each device does"
+  - "YAML tab: the whole smart_comfort.yaml checked before it is applied, with its plan, Export and Import"
   homeassistant: 2024.12.0
   manual: https://juju35.github.io/ha-smart-comfort/
-  keywords: "comfort notifications alerts co2 humidity temperature noise pm2.5 pm10 air quality purifier windows lights lighting adaptive presence motion nap night activity log mini card annex cellar garage cave badge yaml sync house rules déshumidificateur dehumidifier douche shower chauffage heating radiateur fil pilote hors-gel frost condensation point de rosée dew point vacances holidays volets covers stores blinds store banne awning protection solaire solar protection façade facade soleil sun vent wind tvoc cov formaldéhyde formaldehyde hcho ademe saison seasonal chambre bedroom salle de bain bathroom chauffage central central heating chaudière boiler vanne valve circulateur circulator score vue d'ensemble overview pause boost capteurs figés stale sensors"
+  keywords: "comfort notifications alerts co2 humidity temperature noise pm2.5 pm10 air quality purifier windows lights lighting adaptive presence motion nap night activity log mini card annex cellar garage cave badge yaml sync house rules déshumidificateur dehumidifier douche shower chauffage heating radiateur fil pilote hors-gel frost condensation point de rosée dew point vacances holidays volets covers stores blinds store banne awning protection solaire solar protection façade facade soleil sun vent wind tvoc cov formaldéhyde formaldehyde hcho ademe saison seasonal chambre bedroom salle de bain bathroom chauffage central central heating chaudière boiler vanne valve circulateur circulator score vue d'ensemble overview pause boost capteurs figés stale sensors household mode mode foyer vacances vacation invités guests canicule heat wave morning briefing briefing matinal rappels reminders flood guard aération airing tarif tempo heures pleines pre-cooling pré-refroidissement hiver winter glare éblouissement simulation suggestions yaml"
   worksWith:
   - slug: ha-climate-air-card
     why: "Shows the air conditioners, fans and purifiers it drives"
@@ -1199,6 +1208,7 @@ projects:
   - "Air pressure on the Environment cards and in the room's readings"
   - "A long press on a room's lights opens their settings: switch, brightness, white and colours"
   - "Rooms and floors of the overviews in the order set in Home Assistant (`sort: ha`)"
+  - "Protected plugs that the card never switches: the router, a fridge, a camera"
   homeassistant: 2024.8.0
   keywords: "room area leak door window motion presence lights plugs switch environment co2 humidity scenes philips hue pièce room card area zone thermostat climate volets covers media lecteur électroménager appliances lave-linge washer indicateurs indicators serrure lock nuki verrou photo picture image icône icon hide_status volet roulant roller shutter radiateur radiator climatiseur split pompe à chaleur heat pump sans fenêtre no window étage floor group_by puissance pièce room power pression atmosphérique air pressure baromètre barometer tuiles tiles ordre order tri sort réorganiser reorder"
   worksWith:
@@ -1966,8 +1976,9 @@ projects:
   - "Gas in kWh with the daily conversion factor read from a sensor (GRDF), or a fixed one"
   - "Illustrated header with the meter in its place: water in the cellar, electricity by the panel, gas on the house front"
   - "Latest complete day view and side-by-side comparison of two meters over matching hours with signed difference and coverage"
+  - "Water flowing without a break in the daytime too, and an Unusual use warning when today runs at twice the usual"
   homeassistant: 2024.8.0
-  keywords: "eau gaz compteur water gas meter gazpar grdf suez veolia leak fuite consumption utility_meter electricity électricité kwh linky enedis ferraris sub-meter conversion vanne valve coupure électrovanne"
+  keywords: "eau gaz compteur water gas meter gazpar grdf suez veolia leak fuite consumption utility_meter electricity électricité kwh linky enedis ferraris sub-meter conversion vanne valve coupure électrovanne débit continu continuous flow consommation inhabituelle"
   cardTypes:
   - utility-meter-card
   - utility-meter-mini-card
@@ -2015,6 +2026,9 @@ projects:
   - src: mini-card.png
     caption: "Default view"
     group: Mini card
+  - src: card-running.png
+    caption: "Continuous flow"
+    group: Card
   animations:
   - src: gas-flowing.gif
     caption: "Gas flowing"
@@ -2241,8 +2255,9 @@ projects:
   - "An external controller's setpoints on the pH and ORP gauges and its readings in a section of their own (Bayrol, dosing stations)"
   - "More equipment buttons: a second jet pump, a blower, interior and exterior lights"
   - "Your own picture of the pool, the spa or the hot tub next to the big value"
+  - "Spa heating: when it will be at temperature, the energy and the cost of the heat-up and of a bath"
   homeassistant: 2024.8.0
-  keywords: "piscine spa jacuzzi pool ph orp chlore chlorine salt filtration iopool blue riiot blue connect pentair screenlogic intellicenter hayward omnilogic heat pump power energy relay robot dolphin maytronics mydolphin iaqualink robot piscine sauna huum harvia tylö bayrol régulateur controller doseur dosing consigne setpoint jets blower"
+  keywords: "piscine spa jacuzzi pool ph orp chlore chlorine salt filtration iopool blue riiot blue connect pentair screenlogic intellicenter hayward omnilogic heat pump power energy relay robot dolphin maytronics mydolphin iaqualink robot piscine sauna huum harvia tylö bayrol régulateur controller doseur dosing consigne setpoint jets blower chauffage spa coût bain bath cost"
   cardTypes:
   - pool-card
   - pool-mini-card
@@ -2301,6 +2316,9 @@ projects:
   - src: mini-card-sauna.png
     caption: "Sauna"
     group: Mini card
+  - src: card-spa-heating.png
+    caption: "Spa heating and bath cost"
+    group: Card
   animations:
   - src: cover-closing.gif
     caption: "Cover closing"
@@ -2853,8 +2871,9 @@ projects:
   - "On scroll, the panel's top bar folds into a compact sticky bar with round icon tabs"
   - "A count on the sidebar: the sensors keeping the alarm from arming, red while it is triggered"
   - "Sensor groups in the Alarm panel: assign a sensor to several groups (Alarmo 1.10.20+) with minimum-sensor checks"
+  - "Locks section: each lock's state, lock and unlock, the door opened in two taps"
   homeassistant: 2024.12.0
-  keywords: "alarmo alarm control panel security verisure ajax manual buttons switch panel timeline sensors codes"
+  keywords: "alarmo alarm control panel security verisure ajax manual buttons switch panel timeline sensors codes serrure lock locks"
   worksWith:
   - slug: ha-smartlock-card
     why: "The connected locks of the home"
@@ -4116,8 +4135,9 @@ projects:
   - Empty forecast for each cartridge and part, at the pace of the last 90 days
   - Offline state that keeps the ink or toner levels still known, on the card and the mini card
   - Power button for the printer's smart plug, kept while it is off, turning off asking first and warning during a job
+  - "Spare cartridges kept at home, and how long each colour lasts with them"
   homeassistant: 2024.8.0
-  keywords: "printer hp hpprinter brother ipp ink toner canon epson ecotank pixma maxify megatank laserjet officejet scan scanner pdf prise connectée smart plug power alimentation"
+  keywords: "printer hp hpprinter brother ipp ink toner canon epson ecotank pixma maxify megatank laserjet officejet scan scanner pdf prise connectée smart plug power alimentation cartouches de rechange spare cartridges stock"
   worksWith:
   - slug: ha-hp
     why: "Its printers are found first, with their last values while off and the Scan section"
@@ -4184,6 +4204,9 @@ projects:
     dark: photo-dark.png
     group: Canon
     caption: Photo printer, eight inks
+  - src: spares.png
+    caption: "Spare cartridges"
+    group: HP
   animations:
   - src: scan-busy.gif
     dark: scan-busy-dark.gif
@@ -4255,8 +4278,10 @@ projects:
   - "Notifications at the end of a job with a camera picture, on errors and on low stock"
   - "A job goes on through a warning or a short loss of connection"
   - "Sensors for dashboards and automations, and the count of running machines and alerts on the sidebar"
+  - "Bambu Lab H2C with both nozzles and the Hotend Rack heads, nozzle checks following each head's own hours"
+  - "History over today, 24 hours, 7 or 30 days and this month; the live camera on request"
   homeassistant: 2024.12.0
-  keywords: "atelier workshop maker imprimante 3d 3d printer résine resin laser graveur engraver cnc fraiseuse séchoir filament dryer extracteur extractor fume extractor bambu lab octoprint klipper moonraker prusalink creality snapmaker elegoo anycubic dremel xtool spoolman filament manager ams cfs ace bobine spool stock coût cost énergie energy entretien upkeep maintenance historique history jobs travaux prise connectée smart plug"
+  keywords: "atelier workshop maker imprimante 3d 3d printer résine resin laser graveur engraver cnc fraiseuse séchoir filament dryer extracteur extractor fume extractor bambu lab octoprint klipper moonraker prusalink creality snapmaker elegoo anycubic dremel xtool spoolman filament manager ams cfs ace bobine spool stock coût cost énergie energy entretien upkeep maintenance historique history jobs travaux prise connectée smart plug h2c hotend rack buse nozzle"
   worksWith:
   - slug: ha-3d-printer-card
     why: "A printer on a dashboard, with the same drawings"
@@ -4443,8 +4468,9 @@ projects:
   - "Illustrated header: a quiet shelf of spools at rest; while printing, a big spool in the main material's colour turns and feeds its strand along the progress strip"
   - "Sensors of the add-on found automatically"
   - "Mini card with a detail button showing the full card"
+  - "Bambu Lab filament inventory: stock by material, AMS trays and drying, low-stock and colour watches"
   homeassistant: 2024.8.0
-  keywords: "filament manager filament bobine spool stock inventaire inventory ams bambu lab impression 3d 3d printing imprimante printer pla petg tpu abs consommation usage coût cost énergie energy journal print log cgradl"
+  keywords: "filament manager filament bobine spool stock inventaire inventory ams bambu lab impression 3d 3d printing imprimante printer pla petg tpu abs consommation usage coût cost énergie energy journal print log cgradl bambu lab inventory inventaire ams séchage drying rfid"
   worksWith:
   - slug: ha-3d-printer-card
     why: "The printer itself: camera, temperatures, AMS and controls"
@@ -4479,6 +4505,15 @@ projects:
   - src: mini-card-narrow.png
     caption: "Narrow"
     group: Mini card
+  - src: inventory-stock.png
+    caption: "Bambu Lab inventory, stock"
+    group: Card
+  - src: inventory-ams.png
+    caption: "Bambu Lab inventory, AMS"
+    group: Card
+  - src: inventory-alerts.png
+    caption: "Bambu Lab inventory, alerts"
+    group: Card
   animations:
   - src: printing.gif
     caption: "Printing"
@@ -4704,8 +4739,9 @@ projects:
   - "Speedtest.net, Fast.com, iperf3, Ookla Speedtest, Speedtest Tracker and Netgear routers"
   - "Mini card with the gauge, the speed and a round run button"
   - "Illustrated header: the gauge and a fibre line to the house, light pulses running as fast as the line"
+  - "Good for: whether the line is enough for streaming, remote work and gaming"
   homeassistant: 2024.8.0
-  keywords: "débit internet vitesse connexion fibre speed test speedtest bandwidth download upload ping jitter ookla fast.com iperf3 speedtest tracker netgear openwrt ubus dhcp baux leases réservations reservations ip statique static alias insights statistiques"
+  keywords: "débit internet vitesse connexion fibre speed test speedtest bandwidth download upload ping jitter ookla fast.com iperf3 speedtest tracker netgear openwrt ubus dhcp baux leases réservations reservations ip statique static alias insights statistiques streaming télétravail remote work gaming jeu"
   worksWith:
   - slug: ha-internet-box-card
     why: "The box of the line and the speed it really gets"
@@ -4739,6 +4775,9 @@ projects:
   - src: mini-card-narrow.png
     caption: "Narrow"
     group: Mini card
+  - src: card-uses-weak.png
+    caption: "Good for, on a weak line"
+    group: Card
   animations:
   - src: testing.gif
     caption: "Test running"
@@ -6721,6 +6760,8 @@ projects:
     why: "The other secondary-school ENT, for the schools on Skolengo"
   - slug: ha-family-panel
     why: "Each child's school day in the Family panel"
+  - slug: ha-ent-ecoledirecte
+    why: "The ENT of most French private schools, EcoleDirecte"
   cardTypes:
   - pronote-card
   - pronote-mini-card
@@ -6799,6 +6840,8 @@ projects:
     why: "Is there school tomorrow, holidays included"
   - slug: ha-family-panel
     why: "The children of Skolengo in the Family panel"
+  - slug: ha-ent-ecoledirecte
+    why: "The ENT of most French private schools, EcoleDirecte"
   cardTypes:
   - skolengo-card
   - skolengo-mini-card
@@ -6824,6 +6867,82 @@ projects:
     group: Card
   - src: card-news-popup.png
     caption: "School news"
+    group: Card
+  - src: mini-card.png
+    caption: "Default view"
+    group: Mini card
+  - src: mini-card-students.png
+    caption: "Students"
+    group: Mini card
+  - src: mini-card-zoom.png
+    caption: "Expanded"
+    group: Mini card
+  - src: panel.png
+    caption: "Today"
+    group: Panel
+  - src: panel-grades.png
+    caption: "Grades"
+    group: Panel
+  animations:
+  - src: anim-class.gif
+    caption: "Class"
+  - src: anim-canceled.gif
+    caption: "Canceled"
+  - src: anim-homework.gif
+    caption: "Homework"
+  - src: anim-done.gif
+    caption: "Done"
+- slug: ha-ent-ecoledirecte
+  title: EcoleDirecte
+  kind: card
+  category: family
+  icon: mdiSchool
+  accent: '#0066a8'
+  tagline: "Timetable, homework, grades and school life of your children from EcoleDirecte, in cards and an optional sidebar panel."
+  summary: "Cards for the HACF EcoleDirecte integration, the school workspace of most French private schools: today's and the next school day's timetable, homework ticked off from the card, grades and averages per subject and per term, skill-based evaluations, absences, punishments, encouragements, messages and canteen wallets. One tab per student, found on their own."
+  highlights:
+  - "Several students, one tab each, found on their own from the integration"
+  - "Timetable of today and the next school day: the lesson going on, canceled lessons struck through, changed ones badged, the lunch break"
+  - "Homework by due day, tests flagged, its full text and documents in a popup, ticked off on EcoleDirecte from the card"
+  - "Grades: overall average with the class average, latest grades with their coefficient, averages per subject and per term"
+  - "Skill-based evaluations, one chip per skill in the colour of its level"
+  - "School life: absences and late arrivals justified or not, punishments, encouragements, unread messages and canteen wallets"
+  - "Illustrated desk header following the student's day: homework to do, a new grade, unread messages"
+  - "Animated school picture and a mini card with the next lesson and the homework"
+  - "Optional sidebar panel, the homework left counted on its sidebar entry"
+  homeassistant: 2024.8.0
+  keywords: "ecoledirecte école directe ent école privée collège lycée devoirs notes moyennes compétences emploi du temps absences retards sanctions encouragements messagerie porte-monnaie cantine school homework grades timetable panel badge hacf"
+  worksWith:
+  - slug: ha-pronote-card
+    why: "The other school software, for the schools on Pronote"
+  - slug: ha-ent-skolengo
+    why: "The other secondary-school ENT, for the schools on Skolengo"
+  - slug: ha-family-day-card
+    why: "Is there school tomorrow, holidays included"
+  - slug: ha-family-panel
+    why: "The children of EcoleDirecte in the Family panel"
+  cardTypes:
+  - ecoledirecte-card
+  - ecoledirecte-mini-card
+  hero:
+    src: card.png
+    caption: "EcoleDirecte Card"
+    group: Card
+  screenshots:
+  - src: card-next-day.png
+    caption: "Next day"
+    group: Card
+  - src: card-homework.png
+    caption: "Homework"
+    group: Card
+  - src: card-homework-popup.png
+    caption: "Homework popup"
+    group: Card
+  - src: card-grades.png
+    caption: "Grades"
+    group: Card
+  - src: card-school-life.png
+    caption: "School life"
     group: Card
   - src: mini-card.png
     caption: "Default view"
@@ -6935,6 +7054,7 @@ projects:
   - "My repositories tab: every repository you own, followed or not, with its open issues and pull requests, a badge with their count, a background fetch and notifications"
   - "Repositories tab for other accounts: starred ones suggested, any other added by its name or address"
   - "My issues tab: every open issue of all your repositories, newest first, with Copy the links"
+  - "Comments on your closed issues, latest first, marked as read on every device"
   homeassistant: 2026.11.0
   keywords: "github repositories repos stars issues pull requests releases commits git panel notifications downloads badge branches branche delete supprimer new repository nouveau dépôt create gh cli rulesets protections my issues mes issues"
   worksWith:
@@ -7063,12 +7183,23 @@ projects:
   - "Cleanup: automations, scripts, scenes, dashboards, helpers, templates and YAML groups pointing at a missing entity, action, area or trigger ID, with rename suggestions"
   - "Disk forecast: the day each disk would be full and the folders growing the most; certificates with their days left"
   - "Firmware of every Zigbee, Matter, Z-Wave, Thread and ESPHome device and where it stands, updates installed one at a time"
-  - "Maintenance mode pausing notifications, reloads and the night's purge, and a weekly health report"
+  - "Maintenance mode pausing notifications, reloads, the night's purge and the automations of a label or an area, and a weekly health report"
   - "Alert channels: each kind of alert as a persistent notification, to notify actions, both or neither, and a system_hub_alert event for automations"
   - "Z-Wave network map read from Z-Wave JS UI over MQTT too, each node with its security, route and round trip"
+  - "YAML tab: every option as one document, system_hub.yaml kept in sync with the settings, checked before it is applied"
+  - "Database → Energy and Statistics: jumps, gaps and resets of the Energy dashboard's sources, the heaviest statistics and unit changes fixed step by step"
+  - "Access review of accounts, sessions and tokens, and the health of each voice assistant pipeline"
+  - "Troubleshoot one device: ping, reach and reconfigure, and the single points of failure of the Zigbee mesh"
+  - "Outages: the devices that went offline together over the last 7 days, and the plugs you switch off on purpose left out"
+  - "Debug sessions for a set time: an integration's debug logs, an ESPHome device's logs or an MQTT topic, with a redacted report"
+  - "Cleanup: broken references fixed or hidden, a 30-day recycle bin, helpers, scripts and dashboard resources nothing uses, empty areas and labels"
+  - "Backups retention with the last good copy, what to read before updating, and the health of the Marketplace extensions"
+  - "House inventory of every device, with notes, photos and files per device"
+  - "Quiet hours for the phone: the alerts of the night arrive as one message at their end"
+  - "Health events for automations: stale, flapping, recovered, failed integrations, repairs and updates"
   homeassistant: 2024.12.0
   manual: https://juju35.github.io/ha-system-hub/
-  keywords: "system monitor containers add-ons supervisor database recorder security logs updates backups sentinel watchdog reload silent devices zigbee batteries git versioning automations cleanup orphans panel admin modules status mesh map zwave z-wave js bluetooth ble proxy proxies qui entend qui who hears whom recorder exclude entity_globs configuration conseillée advised configuration réseau maillage sécurité security connexions sortantes outbound raccourcis shortcuts purge nettoyage fichiers files mcp_backups disk wear usure disque SSD eMMC durée de vie démarrage startup lenteur slow breaking changes changements incompatibles références cassées broken references renommée renamed prévision disque disk forecast certificats certificates automations inactives inactive firmware micrologiciel ota mode maintenance rapport hebdomadaire weekly report z-wave js ui zwave-js-ui zwavejs2mqtt mqtt host health supervisor resolution center configuration invalid sign-in expired sessions sign out orphaned statistics statistiques orphelines leftovers résidus www blueprints house plan connections dependencies compare paths entity id change impact preview why didn't it run dry run code audit administration actions proxmox backup unifi omada thread"
+  keywords: "system monitor containers add-ons supervisor database recorder security logs updates backups sentinel watchdog reload silent devices zigbee batteries git versioning automations cleanup orphans panel admin modules status mesh map zwave z-wave js bluetooth ble proxy proxies qui entend qui who hears whom recorder exclude entity_globs configuration conseillée advised configuration réseau maillage sécurité security connexions sortantes outbound raccourcis shortcuts purge nettoyage fichiers files mcp_backups disk wear usure disque SSD eMMC durée de vie démarrage startup lenteur slow breaking changes changements incompatibles références cassées broken references renommée renamed prévision disque disk forecast certificats certificates automations inactives inactive firmware micrologiciel ota mode maintenance rapport hebdomadaire weekly report z-wave js ui zwave-js-ui zwavejs2mqtt mqtt host health supervisor resolution center configuration invalid sign-in expired sessions sign out orphaned statistics statistiques orphelines leftovers résidus www blueprints house plan connections dependencies compare paths entity id change impact preview why didn't it run dry run code audit administration actions proxmox backup unifi omada thread yaml system_hub.yaml energy énergie statistics statistiques access review revue des accès tokens voice assist pipeline troubleshoot dépannage ping reconfigure single point of failure debug esphome mqtt outages pannes recycle bin corbeille retention rétention quiet hours heures calmes inventory inventaire health events"
   worksWith:
   - slug: ha-docker-card
     why: "The other Docker containers of the homelab"
@@ -7444,6 +7575,21 @@ projects:
   - src: config-report.png
     caption: "Weekly report"
     group: Settings
+  - src: panel-yaml.png
+    caption: "YAML tab"
+    group: Panel
+  - src: panel-outages.png
+    caption: "Outages, devices that went offline together"
+    group: Panel
+  - src: panel-house-inventory.png
+    caption: "House, inventory of the devices"
+    group: Panel
+  - src: panel-orphans-fix.png
+    caption: "Cleanup, fixing a broken reference"
+    group: Panel
+  - src: panel-orphans-hidden.png
+    caption: "Cleanup, hidden findings and exclusion rules"
+    group: Panel
   animations:
   - src: card-batteries-due.gif
     dark: card-batteries-due-dark.gif
@@ -8773,9 +8919,17 @@ projects:
   - "Fridge and freezer guard, presence simulation from the recorder's history while on vacation, and a departure check with a Fix it button"
   - "Dry run on any rule, Acknowledge, Snooze and Fix it buttons on the phone, rules paused during calendar events"
   - "Energy saved by each rule, in a sensor for the Energy dashboard; notifications through Notify Hub when it is installed"
+  - "All rules master switch, and Pause on a rule from the panel for 30 min to 24 h"
+  - "Rules stepping back when a device is switched by hand, and a Journal that says why an action was not done"
+  - "Appliance cycles learned: the estimated end, a notification before it, the progress, the energy and cost of each cycle"
+  - "Solar surplus in load shedding: loads turned on in order while the house sends power to the grid"
+  - "Suggestions tab: rules proposed from the last 30 days of the recorder, created in one click"
+  - "Presence simulation learned from the habits of the last weeks, tonight's plan as a timeline"
+  - "Rooms cleaned by the robot, leaving out closed doors and naps; Assist answers when the washing is done and why a rule did nothing"
+  - "YAML tab checked before it is applied, each error with its line, Export and Import"
   homeassistant: 2024.12.0
   manual: https://juju35.github.io/ha-house-rules/
-  keywords: "house rules automations reflexes plugs prise rallumer extinction automatique timer lights flash alert vacuum aspirateur appliance resume électroménager chime carillon leak fuite presence lights présence lock serrure nap sieste quiet hours yaml panel volets shutters stores blinds rideaux curtains cover_schedule coucher du soleil sunset réveil wake-up bouton button télécommande remote interrupteur zha_event deconz_event appui press veille standby délestage load shedding sonnette doorbell congélateur freezer frigo fridge simulation de présence presence simulation vacances vacation départ departure dry run calendrier calendar énergie économisée energy saved tempo"
+  keywords: "house rules automations reflexes plugs prise rallumer extinction automatique timer lights flash alert vacuum aspirateur appliance resume électroménager chime carillon leak fuite presence lights présence lock serrure nap sieste quiet hours yaml panel volets shutters stores blinds rideaux curtains cover_schedule coucher du soleil sunset réveil wake-up bouton button télécommande remote interrupteur zha_event deconz_event appui press veille standby délestage load shedding sonnette doorbell congélateur freezer frigo fridge simulation de présence presence simulation vacances vacation départ departure dry run calendrier calendar énergie économisée energy saved tempo master switch interrupteur général pause cycles fin estimée surplus solaire solar surplus suggestions simulation de présence apprise assist yaml"
   worksWith:
   - slug: ha-smart-comfort
     why: "Lights on presence imported from it, the naps shared"
@@ -8840,6 +8994,9 @@ projects:
     dark: card-mini-full-dark.png
     caption: "Mini card unfolded"
     group: Mini card
+  - src: panel-suggestions.png
+    caption: "Suggestions tab"
+    group: Panel
   animations:
   - src: header-leak.gif
     dark: header-leak-dark.gif
@@ -8884,9 +9041,13 @@ projects:
   - "Quiet hours, do not disturb and language per person, escalation in steps with an on-call calendar"
   - "Statistics tab: notifications per day, priority and source, acknowledgement rate and time"
   - "Inbox of each person's notifications, unread ones counted, and events and device triggers for automations"
+  - "Conditions on a source's rule, written as in an automation, deciding when its routing applies"
+  - "A link and an Android notification channel per source, the speakers' volume set for an announcement and restored after"
+  - "Migration assistant: the automations that notify a phone directly rewritten to go through the hub"
+  - "View as: an administrator opens and changes another person's choices and inbox"
   homeassistant: 2024.12.0
   manual: https://juju35.github.io/ha-notify-hub/
-  keywords: "notifications notify mobile app companion phone téléphone priority priorité critical acknowledge acquitter escalation sms quiet hours heures calmes digest résumé duplicates doublons away absence sources journal persistent notification repairs telegram notify entity espresence présence délai delay grace redémarrage restart règles rules abonnement subscription mes notifications my notifications préférences preferences utilisateur user snooze rappel plus tard remind later bouton action button image caméra camera snapshot tag resolve tts annonce vocale voice announcement enceinte speaker astreinte on-call statistiques statistics boîte de réception inbox non lu unread"
+  keywords: "notifications notify mobile app companion phone téléphone priority priorité critical acknowledge acquitter escalation sms quiet hours heures calmes digest résumé duplicates doublons away absence sources journal persistent notification repairs telegram notify entity espresence présence délai delay grace redémarrage restart règles rules abonnement subscription mes notifications my notifications préférences preferences utilisateur user snooze rappel plus tard remind later bouton action button image caméra camera snapshot tag resolve tts annonce vocale voice announcement enceinte speaker astreinte on-call statistiques statistics boîte de réception inbox non lu unread conditions channel canal android volume tts migration assistant"
   worksWith:
   - slug: ha-maintenance
     why: "Its daily reminders sent through the hub"
@@ -8964,6 +9125,7 @@ projects:
   - "Tag and entity filters in the visual editor"
   - "Touching slots follow when a slot's start or end moves, so no gap opens"
   - "Disabled schedules folded under a toggleable heading"
+  - "Default value of a schedule, changed at once in every slot that holds it"
   homeassistant: 2024.8.0
   keywords: "scheduler schedule timer timeslot weekly planning thermostat programme nielsfaber scheduler-component switch.schedule planning horaire programmation sunrise sunset lever coucher soleil conditions workday jours ouvrés"
   worksWith:
@@ -9065,6 +9227,7 @@ projects:
   - "Wine coolers as a seventh fridge model, with their own serving temperature"
   - "Mini card laid out like the others: the readings on two lines with the plug's on and off button"
   - "Built-in and freestanding ovens (preheating, baking, keep warm) and induction cooktops (1–9 levels, zones and Boost) with a phase ribbon under the 24-hour curve"
+  - "A running colour of your choice, to match your other cards"
   homeassistant: 2024.8.0
   keywords: "power plug smart plug socket outlet energy consumption cycle washing machine dryer dishwasher air fryer kettle coffee pc homelab shelly tasmota tapo meross prise connectée consommation fridge réfrigérateur frigo freezer congélateur compressor duty cycle radiator radiateur sèche-serviettes fil pilote filter coffee cafetière dépendance outbuilding abri de jardin garden shed atelier workshop studio pool house gel frost coupure de courant power cut minuterie timer extinction auto-off sapin de noël christmas tree guirlande micro-ondes microwave cave à vin wine cellar chauffe-eau water heater cumulus ballon eau chaude heures creuses off-peak cuiseur à riz rice cooker multicuiseur multicooker cookeo instant pot machine à pain bread maker télé tv téléviseur box console barre de son soundbar vidéoprojecteur ventilateur fan clim mobile portable air conditioner déshumidificateur dehumidifier vélo électrique e-bike vae trottinette e-scooter oven four cuisinière cooktop plaque induction"
   worksWith:
@@ -10318,6 +10481,7 @@ projects:
   - "Scenes for more dashboards: heating, lighting, weather, to do, updates waiting to install and people at home or in their zones"
   - "A scene following several entities at once: two robot vacuums, every light of a floor"
   - "Hide the sidebar menu button per dashboard or view (`menu_button: false`) and set the weather `wind_threshold`"
+  - "The status pill opens a view, a page or an entity when tapped (tap_action)"
   homeassistant: 2025.6.0
   keywords: "dashboard header bandeau en-tête banner tabs onglets illustrated scene toolbar compact theme ha-neutral cars voitures station driveway panneau énergie energy panel add-on app ingress room pièce bathroom salle de bain toilet toilettes wc bedroom chambre nursery chambre bébé kids enfant teen ado garage hallway couloir office bureau laundry buanderie entrance entrée entryway garden jardin piscine pool salle de jeux game room salon living room cuisine kitchen salle à manger cave cellar grenier attic chambre d'amis cinéma home cinema salle de sport gym atelier workshop véranda veranda sous-vue subview chauffage heating éclairage lighting météo weather tâches todo to-do mises à jour updates personnes people zones"
   worksWith:
@@ -10896,7 +11060,7 @@ projects:
   category: energy
   icon: mdiStorageTank
   accent: '#e8590c'
-  tagline: "Heating oil, propane, pellets or rainwater: the days left, when to order and the last 30 days of use."
+  tagline: "Heating oil, propane, gas bottles, pellets or rainwater: the days left, when to order and the last 30 days of use."
   summary: "Cards for a tank level sensor (Mopeka, OilFox, Smart Oil Gauge, ESPHome, Zigbee): the days left at the current use, a runway to empty with the day to order by before the delivery time, the level and the use with its trend, and the last 30 days with the refills marked."
   highlights:
   - "Days left at the current use, with the quantity of the capacity"
@@ -10907,8 +11071,9 @@ projects:
   - "Last 30 days of use with the refills marked"
   - "Mini card with the level as a ring around the badge"
   - "Illustrated header: the tank in its boiler room, filled to its level, the liquid swaying"
+  - "Gas bottles: butane and propane side by side, the changeover valve, the autonomy and the day to swap"
   homeassistant: 2024.8.0
-  keywords: "tank cuve fioul heating oil propane gpl lpg pellets granulés silo rainwater récupérateur eau de pluie mopeka oilfox smart oil gauge level niveau"
+  keywords: "tank cuve fioul heating oil propane gpl lpg pellets granulés silo rainwater récupérateur eau de pluie mopeka oilfox smart oil gauge level niveau bouteilles de gaz gas bottles butane inverseur changeover"
   worksWith:
   - slug: ha-heating-card
     why: "The heating the tank feeds"
@@ -10953,6 +11118,15 @@ projects:
     group: Mini card
   - src: tank-mini-zoom.png
     caption: "Zoomed in"
+    group: Mini card
+  - src: tank-bottles.png
+    caption: "Gas bottles"
+    group: Card
+  - src: tank-bottles_swap.png
+    caption: "Gas bottles, valve on the spare"
+    group: Card
+  - src: tank-mini-bottles.png
+    caption: "Gas bottles"
     group: Mini card
   animations:
   - src: tank-liquid.gif
@@ -11917,11 +12091,11 @@ projects:
   - "Meals: the week as plates, a day planned or changed in Mealie, the shopping list by aisle"
   - "Chores: the week's chores, done, due or overdue, ticked off from the panel"
   - "Screens: each child's screen time, top apps and their rules, devices with place and battery, school mode, bonus time, Lock, Ring and Locate"
-  - "Children merged by first name across Pronote, ONE, Educartable, Skolengo and Family Link"
+  - "Children merged by first name across Pronote, ONE, Educartable, Skolengo, EcoleDirecte and Family Link"
   - "School lessons and homework in their subject's colour, cancelled, changed and ongoing lessons badged as on the Pronote card"
   - "Clean empty states when a source is missing, administrators only if you like, 22 languages"
   homeassistant: 2026.11.0
-  keywords: "family famille panel panneau enfants children school école pronote ent one educartable skolengo family link temps d'écran screen time mealie bring donetick courses shopping repas meals tâches ménagères chores agenda calendrier calendar poubelles bins saint du jour notes grades moyenne de classe cantine menu présence presence anniversaires birthdays compte à rebours countdown localiser locate"
+  keywords: "family famille panel panneau enfants children school école pronote ent one educartable skolengo family link temps d'écran screen time mealie bring donetick courses shopping repas meals tâches ménagères chores agenda calendrier calendar poubelles bins saint du jour notes grades moyenne de classe cantine menu présence presence anniversaires birthdays compte à rebours countdown localiser locate ecoledirecte école directe"
   worksWith:
   - slug: ha-pronote-card
     why: "Each child's lessons, homework and averages"
@@ -11941,6 +12115,8 @@ projects:
     why: "Is there school tomorrow, on a dashboard"
   - slug: ha-baby-monitor-card
     why: "The nursery: the live video, crying and the night"
+  - slug: ha-ent-ecoledirecte
+    why: "Timetable, homework and grades from EcoleDirecte"
   hero:
     src: panel-today.png
     caption: "Today tab"
@@ -12440,6 +12616,7 @@ projects:
   - "One-tap I refilled drawer (+1 bag, +2 bags, -/+ 5 kg) with 5-second undo"
   - "Visual editor with device auto-detection for smart plugs and softener entities"
   - "Mini card with a circular salt ring, quick refill action and zoom to the full card"
+  - "Treated water today, over 7 and 30 days with a 14-day chart, hardness in and out and salt used per m³"
   homeassistant: 2024.8.0
   keywords: "water softener adoucisseur eau sel salt saumure brine régénération regeneration résine resin smart plug prise connectée autonomie autonomy"
   worksWith:
@@ -12657,8 +12834,9 @@ projects:
   - "Optional smart-plug power sensor alongside temperature and door contact sensors"
   - "Visual editor with device entity auto-detection"
   - "Mini card with a circular thermal safety ring, excursion count and zoom to the full card"
+  - "Refrigerators too, with their own drawing, positive temperature thresholds and their door open animation"
   homeassistant: 2024.8.0
-  keywords: "freezer congélateur chest coffre upright armoire temperature température door porte excursion froid cold food safety chaîne du froid smart plug"
+  keywords: "freezer congélateur chest coffre upright armoire temperature température door porte excursion froid cold food safety chaîne du froid smart plug fridge réfrigérateur frigo"
   worksWith:
   - slug: ha-power-device-card
     why: "Compressor duty cycle and smart-plug energy beside temperature analytics"
@@ -12689,9 +12867,14 @@ projects:
   - src: mini-card-zoom.png
     caption: "Detail view"
     group: Mini card
+  - src: card-fridge.png
+    caption: "Refrigerator"
+    group: Card
   animations:
   - src: door-open.gif
     caption: "Door open"
+  - src: fridge-open.gif
+    caption: "Refrigerator door open"
 - slug: ha-home-maintenance-card
   title: Home Maintenance Card
   kind: card
