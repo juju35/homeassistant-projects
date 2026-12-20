@@ -85,11 +85,10 @@ items:
     status: planned
     summary: "Room by room: heating, airing, condensation, thermal efficiency, solar gains and the water heater, in one sidebar panel"
 
-  # Improvements of existing projects
-  - id: home-energy-mode
-    type: improvement
-    project: ha-energy-hub
-    title: Home energy without solar
+  - id: ha-home-energy-panel
+    type: new
+    title: Home energy panel
     category: energy
     status: planned
-    summary: "A mode for homes without solar panels: Linky, Tempo, EcoWatt, budget, ranking, standby and meters in the panel"
+    summary: "One sidebar panel for homes without solar panels: Linky, Tempo, EcoWatt, monthly budget, biggest consumers, standby and meters"
+  # Improvements of existing projects

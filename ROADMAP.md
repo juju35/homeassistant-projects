@@ -20,6 +20,7 @@ the project concerned.
 |---|---|---|
 | **Grid carbon intensity card** `ha-carbon-card` | The carbon intensity of the French grid hour by hour (RTE éCO2mix open data), the home's CO₂ footprint and the next low-carbon slot | Planned |
 | **Electricity offer comparator** `ha-tariff-card` | Base, peak / off-peak, Tempo and weekend offers priced on your real Linky load curve: the yearly saving and the subscribed power that fits your peaks | Planned |
+| **Home energy panel** `ha-home-energy-panel` | One sidebar panel for homes without solar panels: Linky, Tempo, EcoWatt, monthly budget, biggest consumers, standby and meters | Planned |
 
 ### Garden, pool & pets
 
@@ -64,11 +65,3 @@ the project concerned.
 | Idea | What | Status |
 |---|---|---|
 | **Warranty card** `ha-warranty-card` | Warranties and invoices of the home's equipment: when each warranty ends, the after-sales contact and the manual | Planned |
-
-## Improvements of existing projects
-
-### Energy
-
-| Idea | What | Status |
-|---|---|---|
-| **Home energy without solar** — [ha-energy-hub](https://github.com/juju35/ha-energy-hub) | A mode for homes without solar panels: Linky, Tempo, EcoWatt, budget, ranking, standby and meters in the panel | Planned |
