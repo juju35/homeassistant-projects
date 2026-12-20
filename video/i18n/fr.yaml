@@ -70,7 +70,7 @@ focus:
       - un blueprint choisit le thème du jour à minuit
     - - mdiPartyPopper
       - Chaque jour de fête
-      - Saint-Valentin, Saint-Patrick, Pâques, Halloween, Noël, Nouvel An, anniversaires
+      - 33 thèmes au fil de l’année, du Carnaval à Noël, plus les anniversaires et les mariages
     - - mdiFeather
       - Léger pour l’appareil
       - seule la couche animée est redessinée, et des versions Lite fixes pour les écrans muraux
@@ -134,6 +134,18 @@ focus:
     - - mdiPlayBoxOutline
       - Un mode démo
       - pour tout essayer avant même d’avoir des panneaux
+  ha-notify-hub:
+    tag: 'Toutes les notifications de la maison au même endroit : les bonnes personnes, au bon moment.'
+    simple:
+    - - mdiAccountGroup
+      - Des personnes, pas des téléphones
+      - une seule action pour toutes les automatisations, les téléphones trouvés pour chacun
+    - - mdiWeatherNight
+      - Des nuits calmes
+      - les alertes retenues pendant les heures calmes, les petites choses groupées en résumé
+    - - mdiCheckAll
+      - Acquittée une fois
+      - depuis le téléphone, la carte ou le panneau, et effacée de tous les téléphones
   ha-maintenance:
     tag: 'L’entretien de la maison suivi tout seul : filtres, brosses, encre et tâches récurrentes.'
     simple:
@@ -150,8 +162,14 @@ captions:
   ha-smart-appliance-card/washer-running.gif: Lave-linge en marche
   ha-vacuum-card/mop-washing.gif: Lavage de la serpillière
 ui:
-- - '[[20,''Spring''],[35,''Easter''],[122,''Summer''],[214,''Autumn''],[244,''Halloween''],[298,''Christmas''],[305,''New Year''],[320,''Winter''],[350,''Valentine''],[381,''St Patrick'']]'
-  - '[[20,''Printemps''],[35,''Pâques''],[122,''Été''],[214,''Automne''],[244,''Halloween''],[298,''Noël''],[305,''Nouvel An''],[320,''Hiver''],[350,''Saint-Valentin''],[381,''Saint-Patrick'']]'
+- - '[''Water leak in the basement'',''Garage door still open'',''Washing machine finished'',''Washing machine finished'',''Battery low · hallway sensor'',''Everyone, now · critical sound'',''People at home · Alex'',''Quiet hours · held until 07:00'',''Duplicate · sent once'',''In the 19:00 digest'',''Acknowledge'',''Later'',''Acknowledged by Alex · cleared on every phone'']'
+  - '[''Fuite d’eau à la cave'',''Porte de garage encore ouverte'',''Lave-linge terminé'',''Lave-linge terminé'',''Pile faible · capteur du couloir'',''Tout le monde, tout de suite · son critique'',''Les personnes présentes · Alex'',''Heures calmes · retenue jusqu’à 7:00'',''Doublon · envoyée une fois'',''Dans le résumé de 19:00'',''Acquitter'',''Plus tard'',''Acquittée par Alex · effacée de tous les téléphones'']'
+- - 'Notify Hub · critical'''
+  - 'Notify Hub · critique'''
+- - 'Automations send <b style="color:#1d2330">one action to people, not phones</b>; the hub picks who, how and when: quiet hours, digests, duplicates and escalation.'
+  - 'Les automatisations envoient <b style="color:#1d2330">une seule action, à des personnes et non à des téléphones</b> ; le hub choisit qui, comment et quand : heures calmes, résumés, doublons et escalade.'
+- - '[[2,''Carnival''],[9,''Ramadan''],[16,''St Patrick''],[19,''Spring''],[24,''Holi''],[36,''Easter''],[57,''King’s Day''],[61,''May Day''],[91,''Mother’s Day''],[100,''Pride''],[106,''Father’s Day''],[111,''Music Day''],[113,''Summer''],[135,''Bastille Day''],[184,''Back to school''],[203,''Oktoberfest''],[205,''Autumn''],[240,''Diwali''],[244,''Halloween''],[246,''Day of the Dead''],[270,''Thanksgiving''],[280,''St Nicholas''],[284,''Hanukkah''],[287,''St Lucy''],[295,''Winter''],[298,''Christmas''],[306,''New Year''],[311,''Epiphany''],[338,''Candlemas''],[345,''Lunar New Year''],[350,''Valentine''],[-1,''Birthday''],[-1,''Wedding'']]'
+  - '[[2,''Carnaval''],[9,''Ramadan''],[16,''Saint-Patrick''],[19,''Printemps''],[24,''Holi''],[36,''Pâques''],[57,''Fête du Roi''],[61,''1er Mai''],[91,''Fête des mères''],[100,''Fiertés''],[106,''Fête des pères''],[111,''Fête de la musique''],[113,''Été''],[135,''14 Juillet''],[184,''Rentrée''],[203,''Oktoberfest''],[205,''Automne''],[240,''Diwali''],[244,''Halloween''],[246,''Jour des morts''],[270,''Thanksgiving''],[280,''Saint-Nicolas''],[284,''Hanukkah''],[287,''Sainte-Lucie''],[295,''Hiver''],[298,''Noël''],[306,''Nouvel An''],[311,''Épiphanie''],[338,''Chandeleur''],[345,''Nouvel An lunaire''],[350,''Saint-Valentin''],[-1,''Anniversaire''],[-1,''Mariage'']]'
 - - 'THEME OF THE DAY'
   - 'THÈME DU JOUR'
 - - 'A blueprint puts on <b style="color:#1d2330">the theme of the day at midnight</b>: seasons by date, Easter computed every year, birthdays first.'
