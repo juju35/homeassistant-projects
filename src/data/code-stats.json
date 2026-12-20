@@ -1267,18 +1267,18 @@
   {
    "slug": "ha-system-hub",
    "files": 637,
-   "lines": 221698,
-   "comments": 9058,
+   "lines": 221794,
+   "comments": 9070,
    "frontend": 26474,
-   "python": 30449,
+   "python": 30495,
    "shared": 0,
    "i18n": 126967,
-   "tests": 30534,
-   "docs": 2829,
+   "tests": 30578,
+   "docs": 2835,
    "config": 4445,
    "languages": {
     "JavaScript": 26106,
-    "Python": 30449,
+    "Python": 30495,
     "CSS": 283,
     "Astro": 85
    }
@@ -2461,6 +2461,193 @@
    "config": 505,
    "languages": {
     "JavaScript": 1342,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-garage-card",
+   "files": 78,
+   "lines": 5446,
+   "comments": 501,
+   "frontend": 1204,
+   "python": 39,
+   "shared": 799,
+   "i18n": 1676,
+   "tests": 863,
+   "docs": 323,
+   "config": 542,
+   "languages": {
+    "JavaScript": 2003,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-greenhouse-card",
+   "files": 78,
+   "lines": 5491,
+   "comments": 513,
+   "frontend": 1206,
+   "python": 39,
+   "shared": 819,
+   "i18n": 1654,
+   "tests": 891,
+   "docs": 340,
+   "config": 542,
+   "languages": {
+    "JavaScript": 2025,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-vegetable-garden-card",
+   "files": 78,
+   "lines": 6197,
+   "comments": 528,
+   "frontend": 1427,
+   "python": 39,
+   "shared": 788,
+   "i18n": 2182,
+   "tests": 883,
+   "docs": 336,
+   "config": 542,
+   "languages": {
+    "JavaScript": 2215,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-chicken-coop-card",
+   "files": 78,
+   "lines": 5997,
+   "comments": 533,
+   "frontend": 1395,
+   "python": 39,
+   "shared": 819,
+   "i18n": 1942,
+   "tests": 928,
+   "docs": 332,
+   "config": 542,
+   "languages": {
+    "JavaScript": 2214,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-beehive-card",
+   "files": 77,
+   "lines": 5667,
+   "comments": 518,
+   "frontend": 1411,
+   "python": 39,
+   "shared": 732,
+   "i18n": 1742,
+   "tests": 867,
+   "docs": 334,
+   "config": 542,
+   "languages": {
+    "JavaScript": 2143,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-compost-card",
+   "files": 78,
+   "lines": 6043,
+   "comments": 534,
+   "frontend": 1348,
+   "python": 39,
+   "shared": 810,
+   "i18n": 2094,
+   "tests": 871,
+   "docs": 339,
+   "config": 542,
+   "languages": {
+    "JavaScript": 2158,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-frost-card",
+   "files": 78,
+   "lines": 5781,
+   "comments": 542,
+   "frontend": 1400,
+   "python": 39,
+   "shared": 836,
+   "i18n": 1676,
+   "tests": 948,
+   "docs": 340,
+   "config": 542,
+   "languages": {
+    "JavaScript": 2236,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-standby-card",
+   "files": 78,
+   "lines": 5350,
+   "comments": 523,
+   "frontend": 1292,
+   "python": 39,
+   "shared": 756,
+   "i18n": 1544,
+   "tests": 852,
+   "docs": 325,
+   "config": 542,
+   "languages": {
+    "JavaScript": 2048,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-energy-budget-card",
+   "files": 78,
+   "lines": 5516,
+   "comments": 538,
+   "frontend": 1397,
+   "python": 39,
+   "shared": 804,
+   "i18n": 1554,
+   "tests": 840,
+   "docs": 340,
+   "config": 542,
+   "languages": {
+    "JavaScript": 2201,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-heating-cost-card",
+   "files": 78,
+   "lines": 5412,
+   "comments": 543,
+   "frontend": 1306,
+   "python": 39,
+   "shared": 840,
+   "i18n": 1412,
+   "tests": 913,
+   "docs": 360,
+   "config": 542,
+   "languages": {
+    "JavaScript": 2146,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-subscriptions-card",
+   "files": 78,
+   "lines": 5979,
+   "comments": 530,
+   "frontend": 1335,
+   "python": 39,
+   "shared": 870,
+   "i18n": 2006,
+   "tests": 838,
+   "docs": 349,
+   "config": 542,
+   "languages": {
+    "JavaScript": 2205,
     "Python": 39
    }
   }
