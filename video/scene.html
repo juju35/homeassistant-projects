@@ -418,28 +418,48 @@ function demoMH(f,X,Y,W,H){
 }
 function demoSE(f,X,Y,W,H){
   // The year from March to March: the blueprint puts on the theme of the day at each stop
-  const ST=[[20,'Spring'],[35,'Easter'],[122,'Summer'],[214,'Autumn'],[244,'Halloween'],[298,'Christmas'],[305,'New Year'],[320,'Winter'],[350,'Valentine'],[381,'St Patrick']];
+  const ST=[[2,'Carnival'],[9,'Ramadan'],[16,'St Patrick'],[19,'Spring'],[24,'Holi'],[36,'Easter'],[57,'King’s Day'],[61,'May Day'],[91,'Mother’s Day'],[100,'Pride'],[106,'Father’s Day'],[111,'Music Day'],[113,'Summer'],[135,'Bastille Day'],[184,'Back to school'],[203,'Oktoberfest'],[205,'Autumn'],[240,'Diwali'],[244,'Halloween'],[246,'Day of the Dead'],[270,'Thanksgiving'],[280,'St Nicholas'],[284,'Hanukkah'],[287,'St Lucy'],[295,'Winter'],[298,'Christmas'],[306,'New Year'],[311,'Epiphany'],[338,'Candlemas'],[345,'Lunar New Year'],[350,'Valentine'],[-1,'Birthday'],[-1,'Wedding']];
   const BANDS=[[0,19,'#7cb342'],[19,112,'#7cb342'],[112,205,'#f2b705'],[205,295,'#ef8a2f'],[295,384,'#5b8def']];
   const LX=X+36,LW=W-72,YR=384,px=d=>LX+LW*d/YR;
   let h=`<div class="abs" style="left:${LX}px;top:${Y+14}px;width:${LW}px;height:14px;border-radius:7px;overflow:hidden;background:#eef1f6">${BANDS.map(b=>`<div style="position:absolute;left:${LW*b[0]/YR}px;width:${LW*(b[1]-b[0])/YR}px;top:0;bottom:0;background:${hex(b[2],.55)}"></div>`).join('')}</div>`;
   h+=`<div class="abs" style="left:${LX}px;top:${Y+34}px;width:${LW}px;height:20px;font-size:14px;font-weight:700;color:#8a92a3">${'MAMJJASONDJF'.split('').map((m,i)=>`<span style="position:absolute;left:${LW*(i*32+16)/YR-5}px">${m}</span>`).join('')}</div>`;
-  ST.forEach((e,i)=>{h+=`<i class="abs" style="left:${px(e[0])-4}px;top:${Y+17}px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px ${hex(f.accent,.7)}"></i>`});
+  ST.forEach((e,i)=>{if(e[0]>=0)h+=`<i class="abs" style="left:${px(e[0])-4}px;top:${Y+17}px;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px ${hex(f.accent,.7)}"></i>`});
   h+=`<div class="abs" id="sek" style="left:${px(ST[0][0])-2}px;top:${Y+4}px;width:4px;height:34px;border-radius:2px;background:#1d2330"></div>`;
   const FW=LW,FH=Math.round(FW*800/1280),FY=Y+66;
   h+=`<div class="abs" style="left:${LX}px;top:${FY}px;width:${FW}px;height:${FH}px;border-radius:16px;overflow:hidden;border:1px solid #e3e7ef;box-shadow:0 16px 40px rgba(30,40,80,.14);background:#fff">${f.demo.map((p,i)=>`<div id="sei${i}" style="position:absolute;left:0;top:0;width:${FW}px;height:${FH}px;opacity:${i?0:1}">${gifCanvas('seg'+i,p.gif,p.w,p.h,'width:100%;height:100%;display:block;object-fit:cover')}</div>`).join('')}</div>`;
   h+=`<div class="abs" id="sec" style="left:${LX+18}px;top:${FY+FH-74}px;height:56px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 8px 24px rgba(30,40,80,.22);display:flex;align-items:center;gap:12px;padding:0 22px 0 12px">
     <div class="pill" style="width:38px;height:38px;background:${hex(f.accent,.14)}">${svg('mdiCalendarSync',22,f.accent)}</div><div><div style="font-size:13px;font-weight:700;letter-spacing:1px;color:#8a92a3">THEME OF THE DAY</div><div id="sen" style="font-size:21px;font-weight:800;line-height:1.1">${ST[0][1]}</div></div></div>`;
   h+=`<div class="abs" id="sk" style="left:${LX}px;top:${FY+FH+22}px;width:${LW}px;font-size:19px;color:#566073;line-height:1.4">A blueprint puts on <b style="color:#1d2330">the theme of the day at midnight</b>: seasons by date, Easter computed every year, birthdays first.</div>`;
-  const T0=1.2,STEP=1.2;
+  // Every theme of the year in turn; the dated ones move the cursor, birthdays and weddings come on their own day
+  const T0=1.2,STEP=.5,at=n=>ST[Math.max(0,Math.min(n,ST.length-1))][0];
   return [h,t=>{const k=clamp((t-T0)/STEP,0,ST.length-1),i=Math.floor(k),q=easeIO((k-i)/.3);
-    const j=Math.min(i+1,ST.length-1),d=i===j?ST[i][0]:ST[i][0]+(ST[j][0]-ST[i][0])*(k-i<.3?q:1);
-    $('sek').style.left=(px(d)-2)+'px';
+    const j=Math.min(i+1,ST.length-1),a=at(i)<0?at(ST.findLastIndex(e=>e[0]>=0)):at(i),b=at(j)<0?a:at(j),d=i===j?a:a+(b-a)*(k-i<.3?q:1);
+    $('sek').style.left=(px(d)-2)+'px';$('sek').style.opacity=at(k-i>=.15?j:i)<0?.25:1;
     ST.forEach((e,n)=>{const o=n===i?1:n===j&&j!==i?(k-i<.3?q:1):0;$('sei'+n).style.opacity=o;if(o>0)play('seg'+n,t*1000)});
     $('sen').textContent=ST[k-i>=.15?j:i][1];
     $('sk').style.opacity=ease((t-9.4)/.6)}];
 }
+function demoNH(f,X,Y,W,H){
+  // Five notifications sent the same way by automations; the hub sends each one where and when it should go
+  const TX=['Water leak in the basement','Garage door still open','Washing machine finished','Washing machine finished','Battery low · hallway sensor','Everyone, now · critical sound','People at home · Alex','Quiet hours · held until 07:00','Duplicate · sent once','In the 19:00 digest','Acknowledge','Later','Acknowledged by Alex · cleared on every phone'];
+  const IT=[[1.3,'mdiAlertOctagon','critical','#e5484d',0,5],[2.3,'mdiAlert','alert','#d97706',1,6],[3.3,'mdiInformationOutline','info','#2563eb',2,7],[4.1,'mdiContentDuplicate','info','#8a92a3',3,8],[4.9,'mdiTrayFull','digest','#7c3aed',4,9]];
+  let h='';const LX=X+36,LW=W-72;
+  IT.forEach((e,i)=>{const y=Y+20+i*84;
+    h+=`<div class="abs" id="ni${i}" style="left:${LX}px;top:${y}px;width:${LW}px;height:72px;border-radius:16px;background:#fff;border:1px solid #e3e7ef;display:flex;align-items:center;gap:14px;padding:0 16px;opacity:0">
+      <div class="pill" style="width:44px;height:44px;flex:none;background:${hex(e[3],.13)}">${svg(e[1],24,e[3])}</div>
+      <div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:10px"><span style="font-size:18px;font-weight:700;${i===3?'color:#8a92a3;text-decoration:line-through':''}">${TX[e[4]]}</span><span style="font-size:13px;font-weight:700;color:${e[3]};background:${hex(e[3],.12)};padding:3px 9px;border-radius:999px">${e[2]}</span></div></div>
+      <div id="nr${i}" style="flex:none;display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;color:${e[3]};opacity:0">${svg('mdiSend',18,e[3])}${TX[e[5]]}</div></div>`});
+  h+=`<div class="abs" id="nn" style="left:${LX}px;top:${Y+454}px;width:${LW}px;height:78px;border-radius:18px;background:#1d2330;color:#fff;display:flex;align-items:center;gap:14px;padding:0 18px;opacity:0;box-shadow:0 12px 30px rgba(30,40,80,.25)">${svg('mdiBellRing',28,'#fca5a5')}
+    <div style="flex:1"><div id="nt" style="font-size:17px;font-weight:700">${TX[0]}</div><div id="ns" style="font-size:15px;opacity:.75">Notify Hub · critical</div></div>
+    <div id="na" style="font-size:15px;font-weight:700;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.14)">${TX[10]}</div><div style="font-size:15px;font-weight:700;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.08);opacity:.8">${TX[11]}</div></div>`;
+  h+=`<div class="abs" id="sk" style="left:${LX}px;top:${Y+566}px;width:${LW}px;font-size:19px;color:#566073;line-height:1.4">Automations send <b style="color:#1d2330">one action to people, not phones</b>; the hub picks who, how and when: quiet hours, digests, duplicates and escalation.</div>`;
+  return [h,t=>{IT.forEach((e,i)=>{const k=ease((t-e[0])/.45);const el=$('ni'+i);el.style.opacity=k;el.style.transform=`translateX(${(1-k)*30}px)`;$('nr'+i).style.opacity=ease((t-e[0]-.5)/.4)});
+    const n=ease((t-6.0)/.5);$('nn').style.opacity=n;$('nn').style.transform=`translateY(${(1-n)*16}px)`;
+    const a=$('na'),ok=t>7.6;a.style.transform=`scale(${t>7.4&&t<7.65?.94:1})`;a.style.background=ok?'rgba(94,234,212,.22)':'rgba(255,255,255,.14)';
+    $('ns').textContent=ok?TX[12]:'Notify Hub · critical';$('sk').style.opacity=ease((t-9.2)/.6)}];
+}
 function buildFocus(f){
-  DUR=15;
+  DUR=f.slug==='ha-seasons'?19:15;
   let h=`<div class="glow" style="background:radial-gradient(1000px 700px at 30% 60%, ${hex(f.accent,.10)}, transparent 70%)"></div>`;
   h+=`<div class="abs" id="fn" style="left:80px;top:52px;display:flex;align-items:center;gap:22px"><img src="${f.icon}" style="width:88px;height:88px;border-radius:22px;box-shadow:0 10px 30px ${hex(f.accent,.35)}"><div>
      <div style="display:flex;align-items:center;gap:16px"><div style="font-size:54px;font-weight:800;letter-spacing:-1.2px;line-height:1">${f.name}</div><div style="display:inline-flex;align-items:center;gap:7px;font-size:15px;font-weight:700;letter-spacing:1.5px;color:${f.accent};padding:6px 12px;border-radius:999px;background:${hex(f.accent,.12)}">${svg('mdiStarFourPoints',16,f.accent)}SPOTLIGHT</div></div>
@@ -447,7 +467,7 @@ function buildFocus(f){
   const DX=80,DY=200,DW=960,DH=820;
   h+=`<div class="abs" id="dc" style="left:${DX}px;top:${DY}px;width:${DW}px;height:${DH}px;border-radius:26px;background:rgba(255,255,255,.75);border:1px solid #e3e7ef;box-shadow:0 14px 50px rgba(30,40,80,.08)"></div>`;
   h+=`<div class="abs" id="dl" style="left:${DX+30}px;top:${DY+24}px;display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;letter-spacing:1.5px;color:${f.accent}">${svg('mdiBrain',24,f.accent)}SMART<span style="font-size:15px;font-weight:600;letter-spacing:0;color:#8a92a3;margin-left:8px">example</span></div>`;
-  const demo={'ha-seasons':demoSE,'ha-media-hub':demoMH,'ha-maintenance':demoMT,'ha-smart-comfort':demoSC,'ha-system-hub':demoSH,'ha-house-rules':demoHR,'ha-energy-hub':demoEH}[f.slug](f,DX,DY+70,DW,DH-70);
+  const demo={'ha-seasons':demoSE,'ha-media-hub':demoMH,'ha-maintenance':demoMT,'ha-smart-comfort':demoSC,'ha-system-hub':demoSH,'ha-house-rules':demoHR,'ha-energy-hub':demoEH,'ha-notify-hub':demoNH}[f.slug](f,DX,DY+70,DW,DH-70);
   h+=`<div class="abs" id="dm" style="left:0;top:0;width:1920px;height:1080px">${demo[0]}</div>`;
   const FX=1080,FY=200,FW=760,FH=470,BAR=40;
   h+=`<div class="abs" id="ff" style="left:${FX}px;top:${FY}px;width:${FW}px;height:${FH}px;border-radius:18px;overflow:hidden;background:#fff;border:1px solid #e3e7ef;box-shadow:0 24px 70px rgba(30,40,80,.16)">

@@ -70,7 +70,7 @@ focus:
       - a blueprint picks the theme of the day at midnight
     - - mdiPartyPopper
       - Every special day
-      - Valentine's, St Patrick's, Easter, Halloween, Christmas, New Year, birthdays
+      - 33 themes through the year, from Carnival to Christmas, and birthdays and weddings
     - - mdiFeather
       - Light on the device
       - only the moving layer is redrawn, and still Lite versions for wall panels
@@ -134,6 +134,18 @@ focus:
     - - mdiPlayBoxOutline
       - A demo mode
       - to try everything before you even have panels
+  ha-notify-hub:
+    tag: 'Every notification of the house in one place: the right people, at the right time.'
+    simple:
+    - - mdiAccountGroup
+      - People, not phones
+      - one action for every automation, the phones found from each person
+    - - mdiWeatherNight
+      - Quiet nights
+      - alerts held during quiet hours, the small things grouped in a digest
+    - - mdiCheckAll
+      - Acknowledged once
+      - from the phone, the card or the panel, and cleared on every phone
   ha-maintenance:
     tag: 'Household upkeep that tracks itself: filters, brushes, ink and recurring chores.'
     simple:

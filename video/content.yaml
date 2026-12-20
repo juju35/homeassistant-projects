@@ -104,16 +104,39 @@ focus:
   - winter-light.png
   - spring-light.png
   demo:
+  - carnival-light.gif
+  - ramadan-light.gif
+  - st-patrick-light.gif
   - spring-light.gif
+  - holi-light.gif
   - easter-light.gif
+  - kings-day-light.gif
+  - may-day-light.gif
+  - mothers-day-light.gif
+  - pride-light.gif
+  - fathers-day-light.gif
+  - music-day-light.gif
   - summer-light.gif
+  - bastille-day-light.gif
+  - back-to-school-light.gif
+  - oktoberfest-light.gif
   - autumn-light.gif
+  - diwali-light.gif
   - halloween-light.gif
+  - day-of-the-dead-light.gif
+  - thanksgiving-light.gif
+  - saint-nicholas-light.gif
+  - hanukkah-light.gif
+  - saint-lucy-light.gif
+  - winter-light.gif
   - christmas-light.gif
   - new-year-light.gif
-  - winter-light.gif
+  - epiphany-light.gif
+  - candlemas-light.gif
+  - lunar-new-year-light.gif
   - valentine-light.gif
-  - st-patrick-light.gif
+  - birthday-light.gif
+  - wedding-light.gif
 - slug: ha-media-hub
   name: Media Hub
   accent: '#ea5f9f'
@@ -143,6 +166,12 @@ focus:
   shots:
   - light-overview.png
   - light-losses.png
+- slug: ha-notify-hub
+  name: Notify Hub
+  accent: '#e5484d'
+  shots:
+  - panel-journal.png
+  - panel-routing.png
 - slug: ha-maintenance
   name: Maintenance
   accent: '#0d9488'
