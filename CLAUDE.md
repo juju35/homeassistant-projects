@@ -49,6 +49,12 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
 - `src/data/roadmap.yaml` — ideas not built yet (`new` projects and `improvement`s of a listed project); `ROADMAP.md`
   is generated from it (`node scripts/roadmap.mjs`, checked by `test/roadmap.test.mjs`). When a roadmap project ships,
   remove its entry in the same PR that adds it to `projects.yaml` (the test fails otherwise).
+- `src/data/starter-rules.yaml` + `src/lib/starter.mjs` — what **Starter** (`ha-starter`) reads from this site, built at
+  every deployment: `starter/catalog.json` (every project and its detection rule: when it fits a home, which card goes
+  on Starter's dashboard) and `starter/news.json` (new projects and feature releases of the last 90 days, the home page's
+  What's new rule). Starter reads them every 12 hours, so a new project or rule reaches users without a Starter release:
+  when a project is added, add its rule in the same PR when it has something to detect (`test/starter.test.mjs`
+  checks every rule against `projects.yaml`, card types included).
 - `docs/NEW-PROJECT.md` — the guide for creating a new `ha-*` repo (charter, layout, cards, headers, integrations,
   panels, translations, screenshots, tests, CI, releases, README). Update it when the owner decides a new convention.
 - `src/lib/community.ts` — the **Community** space: GitHub Discussions of this repo (top bar pill, footer, home

@@ -1,0 +1,486 @@
+# Detection rules of Starter (juju35/ha-starter): when a project fits a home, and how its card goes on Starter's
+# dashboard. Published with the projects in starter/catalog.json (src/pages/starter/catalog.json.ts), which Starter
+# reads every 12 hours: a new or changed rule reaches every installation without a release of Starter.
+# One entry per project of projects.yaml (its slug); a project without one is still in Starter's search and What's
+# new, it is just never recommended. test/starter.test.mjs checks every entry. Fields:
+#   entities:      entity domains, optionally with a device class ("binary_sensor:smoke"), counted on visible entities
+#   integrations:  integration domains (a loaded config entry, or the platform of an entity)
+#   entity_ids:    regular expressions on entity ids
+#   manufacturers: regular expressions on device manufacturers (case ignored)
+#   min:           hits needed (1 by default)
+#   country:       ISO code: recommended only when Home Assistant's country is that one
+#   domain:        the project's own integration domain (installed when it is loaded or on disk)
+#   card:          the card the dashboard gets — type (one of the project's cardTypes), scope (home: one card |
+#                  area: one per area with hits | entity: one per entity found | device: one per device found) and
+#                  key (the card option that takes the area, entity or device)
+#   replaces:      integration domains this project replaces: it is then shown as optional, not recommended
+ha-weather-card:
+  entities: [weather]
+  card: {type: weather-plus-card, scope: home}
+ha-uv-card:
+  entity_ids: ['^sensor\..*uv(_index)?$']
+  integrations: [openuv]
+  card: {type: ha-uv-card, scope: entity, key: entity}
+ha-rain-card:
+  integrations: [meteo_france]
+  entity_ids: ['^sensor\..*next_rain$']
+  country: FR
+  card: {type: rain-card, scope: home}
+ha-sky-card:
+  entities: [sun]
+  card: {type: sky-mini-card, scope: home}
+ha-tide-card:
+  integrations: [maree_info, mareesfrance, noaa_tides, worldtidesinfo]
+  entity_ids: ['^sensor\..*(tide|maree).*$']
+  card: {type: tide-card, scope: entity, key: entity}
+ha-climate-air-card:
+  entities: [fan, humidifier, 'climate:heat_pump']
+  entity_ids: ['^(fan|humidifier)\.']
+  card: {type: climate-air-overview-card, scope: home}
+ha-heating-card:
+  entities: [climate]
+  card: {type: heating-card, scope: home}
+ha-water-heater-card:
+  entities: [water_heater]
+  card: {type: water-heater-card, scope: entity, key: entity}
+ha-smart-comfort:
+  entities: ['sensor:carbon_dioxide', 'sensor:humidity']
+  min: 2
+  domain: smart_comfort
+ha-airing-card:
+  entities: ['sensor:carbon_dioxide']
+  card: {type: airing-card, scope: home}
+ha-condensation-card:
+  entities: ['sensor:humidity']
+  min: 2
+ha-home-efficiency-card:
+  entities: [climate]
+  min: 2
+ha-solar-shading-card:
+  entities: [cover]
+  min: 2
+ha-room-card:
+  entities: [light, switch, 'binary_sensor:door', 'binary_sensor:window', 'binary_sensor:motion', 'binary_sensor:occupancy', 'sensor:temperature']
+  min: 3
+  card: {type: room-card, scope: area, key: area}
+ha-light-card:
+  entities: [light]
+  card: {type: light-card, scope: entity, key: entity}
+ha-scene-card:
+  entities: [scene, script]
+  min: 2
+  card: {type: scene-card, scope: home}
+ha-cover-card:
+  entities: [cover]
+  card: {type: cover-card, scope: area, key: area}
+ha-remote-card:
+  entities: [remote]
+  card: {type: remote-card, scope: entity, key: entity}
+ha-assist-card:
+  entities: [conversation]
+  card: {type: assist-card, scope: home}
+ha-scheduler-card:
+  integrations: [scheduler]
+  card: {type: scheduler-card, scope: home}
+ha-house-rules:
+  entities: ['switch:outlet', vacuum, 'binary_sensor:moisture']
+  min: 2
+  domain: house_rules
+ha-notify-hub:
+  integrations: [mobile_app]
+  domain: notify_hub
+ha-wall-panel:
+  entities: [light, switch, cover, climate]
+  min: 6
+ha-dashboard-header:
+  entities: [light, switch, cover, climate]
+  min: 6
+ha-energy-card:
+  integrations: [enphase_envoy, solaredge, fronius, huawei_solar, sma, growatt_server, apsystems_ecu_r, solax, goodwe, foxess, solarman, victron, tesla_fleet, powerwall, opendtu, hoymiles]
+  card: {type: energy-card, scope: home}
+ha-energy-hub:
+  integrations: [enphase_envoy, solaredge, fronius, huawei_solar, sma, growatt_server, apsystems_ecu_r, solax, goodwe, foxess, solarman, victron, opendtu, hoymiles]
+  domain: energy_hub
+ha-solar-forecast-card:
+  integrations: [forecast_solar, solcast_solar, open_meteo_solar_forecast]
+ha-solar-roof-card:
+  integrations: [opendtu, hoymiles, enphase_envoy, apsystems_ecu_r]
+  card: {type: solar-roof-card, scope: home}
+ha-solar-router-card:
+  integrations: [solar_optimizer, msunpv, routeur_solaire]
+ha-zlinky-card:
+  manufacturers: ['LiXee']
+  entity_ids: ['^sensor\..*(linky|zlinky).*$']
+  country: FR
+  card: {type: zlinky-card, scope: home}
+ha-tempo-card:
+  integrations: [rte_tempo, edf_tempo]
+  entity_ids: ['^sensor\..*tempo.*(couleur|color|colour).*$', '^sensor\..*rte_tempo.*$']
+  country: FR
+  card: {type: tempo-card, scope: home}
+ha-ecowatt-card:
+  integrations: [ecowatt, myelectricaldata]
+  entity_ids: ['^sensor\..*ecowatt.*$']
+  country: FR
+  card: {type: ecowatt-card, scope: home}
+ha-hilo-card:
+  integrations: [hilo]
+  card: {type: hilo-card, scope: home}
+ha-utility-meter-card:
+  entities: ['sensor:water', 'sensor:gas']
+  integrations: [utility_meter, gazpar, suez_water]
+  card: {type: utility-meter-card, scope: entity, key: entity}
+ha-energy-ranking-card:
+  entities: ['sensor:power', 'sensor:energy']
+  min: 4
+  card: {type: energy-ranking-card, scope: home}
+ha-standby-card:
+  entities: ['sensor:power']
+  min: 4
+  card: {type: standby-card, scope: home}
+ha-energy-budget-card:
+  entities: ['sensor:energy']
+ha-power-device-card:
+  entities: ['sensor:power']
+  min: 2
+  card: {type: power-device-card, scope: entity, key: entity}
+ha-tank-card:
+  integrations: [oilfox, mopeka, smart_oil_gauge]
+  entity_ids: ['^sensor\..*(tank|cuve|fioul|silo).*(level|niveau|fill).*$']
+  card: {type: tank-card, scope: entity, key: entity}
+ha-plant-card:
+  entities: [plant]
+  integrations: [plant, miflora, xiaomi_ble]
+  card: {type: plant-card, scope: home}
+ha-garden-card:
+  entities: [valve, 'sensor:moisture']
+  integrations: [gardena_bluetooth, rainbird, opensprinkler, hydrawise, linktap, rachio, bhyve]
+  card: {type: garden-card, scope: home}
+ha-pool-card:
+  integrations: [iopool, blueconnect, screenlogic, intellicenter, omnilogic, pool_pump_manager]
+  entity_ids: ['^sensor\..*(pool|piscine|spa).*$']
+  card: {type: pool-card, scope: home}
+ha-vivarium-card:
+  entity_ids: ['^sensor\..*(aquarium|terrarium|vivarium|reef).*$']
+ha-mower-card:
+  entities: [lawn_mower]
+  card: {type: mower-card, scope: home}
+ha-water-pump-card:
+  entity_ids: ['^(switch|sensor)\..*(pump|pompe).*$']
+  card: {type: water-pump-card, scope: entity, key: entity}
+ha-frost-card:
+  entities: [weather]
+  card: {type: frost-card, scope: home}
+ha-greenhouse-card:
+  entity_ids: ['^sensor\..*(greenhouse|serre).*$']
+ha-chicken-coop-card:
+  entity_ids: ['^(cover|sensor|switch)\..*(coop|poulailler).*$']
+ha-beehive-card:
+  entity_ids: ['^sensor\..*(hive|ruche).*$']
+ha-compost-card:
+  entity_ids: ['^sensor\..*compost.*$']
+ha-pet-card:
+  integrations: [petkit, litterrobot, petlibro, tuya_petkit]
+  card: {type: pet-card, scope: home}
+ha-presence-card:
+  entities: [person]
+  min: 2
+  card: {type: presence-card, scope: home}
+ha-tracker-card:
+  entities: [device_tracker]
+  integrations: [tile, tractive, bermuda, traccar, icloud3]
+  card: {type: tracker-card, scope: home}
+ha-findmy:
+  integrations: [icloud, icloud3]
+  manufacturers: ['^Apple']
+  domain: findmy
+ha-alarm-card:
+  entities: [alarm_control_panel]
+  domain: alarm_card
+  card: {type: alarm-card, scope: home}
+ha-smartlock-card:
+  entities: [lock]
+  card: {type: smartlock-card, scope: home}
+ha-opening-card:
+  entities: ['binary_sensor:door', 'binary_sensor:window', 'binary_sensor:opening', 'binary_sensor:garage_door']
+  min: 2
+  card: {type: opening-overview-card, scope: home}
+ha-safety-card:
+  entities: ['binary_sensor:smoke', 'binary_sensor:carbon_monoxide', 'binary_sensor:gas', 'binary_sensor:moisture', 'sensor:carbon_monoxide']
+  card: {type: safety-card, scope: home}
+ha-camera:
+  entities: [camera]
+  domain: home_camera
+  card: {type: home-camera-card, scope: home}
+ha-tapo:
+  integrations: [tapo_control, tapo]
+  manufacturers: ['^TP-?Link']
+  replaces: [tapo_control]
+  domain: tapo_cameras
+ha-doorbell-card:
+  entity_ids: ['^(binary_sensor|event)\..*(doorbell|sonnette|ring).*$']
+  card: {type: doorbell-card, scope: home}
+ha-baby-monitor-card:
+  entity_ids: ['^(camera|binary_sensor|sensor)\..*(baby|nursery|bebe).*$']
+ha-mailbox-card:
+  entity_ids: ['^binary_sensor\..*(mailbox|letterbox|boite_aux_lettres|courrier).*$']
+  card: {type: mailbox-card, scope: entity, key: entity}
+ha-garage-card:
+  entities: ['cover:garage']
+  card: {type: garage-card, scope: area, key: area}
+ha-smart-appliance-card:
+  integrations: [home_connect, home_connect_local, miele, electrolux_status, smartthings, lg_thinq, whirlpool, washdata]
+  card: {type: smart-appliance-card, scope: device, key: device_id}
+ha-vacuum-card:
+  entities: [vacuum]
+  card: {type: vacuum-card, scope: home}
+ha-vacuum-map:
+  integrations: [roborock, dreame_vacuum, roomba]
+  domain: vacuum_map
+ha-printer-scanner-card:
+  integrations: [hp_printer, brother, ipp, hp]
+  card: {type: printer-card, scope: device, key: device_id}
+ha-hp:
+  manufacturers: ['^HP$', 'Hewlett']
+  integrations: [ipp, hp_printer]
+  domain: hp
+ha-3d-printer-card:
+  integrations: [bambu_lab, octoprint, moonraker, prusalink, creality, snapmaker, elegoo_printer, anycubic_cloud]
+  card: {type: printer-3d-card, scope: home}
+ha-filament-card:
+  integrations: [filament_manager, spoolman]
+ha-workshop-panel:
+  integrations: [bambu_lab, octoprint, moonraker, prusalink, creality, snapmaker]
+  min: 2
+  domain: workshop_panel
+ha-media-card:
+  entities: [media_player]
+  card: {type: media-card, scope: entity, key: entity}
+ha-console-card:
+  integrations: [playstation_network, ps4, xbox, nintendo_parental, nintendo_parental_controls, ps5_mqtt]
+  card: {type: console-card, scope: entity, key: entity}
+ha-tv-guide-card:
+  integrations: [programme_tv, xmltv]
+ha-sports-card:
+  integrations: [teamtracker]
+  card: {type: sports-card, scope: entity, key: entity}
+ha-media-server-card:
+  integrations: [jellyfin, plex, emby, tautulli, sonarr, radarr, overseerr]
+  card: {type: media-server-card, scope: home}
+ha-media-hub:
+  integrations: [jellyfin, plex, emby, overseerr, sonarr, radarr]
+  min: 2
+  domain: media_hub
+ha-immich-card:
+  integrations: [immich]
+  card: {type: immich-card, scope: home}
+ha-internet-box-card:
+  integrations: [freebox, livebox, sfr_box, bbox, fritz, vodafone_station, starlink, huawei_lte, netgear_lte, sagemcom_fast]
+  card: {type: internet-box-card, scope: home}
+ha-speedtest-card:
+  integrations: [speedtestdotnet, fastdotcom, speedtest_tracker, iperf3]
+  card: {type: speedtest-card, scope: home}
+ha-router-card:
+  integrations: [firewalla, opnsense, pfsense, unifi, tplink_omada, tplink_deco, mikrotik, asuswrt, netgear, keenetic_ndms2, openwrt, glinet, eero, linksys_velop]
+  card: {type: router-card, scope: home}
+ha-switch-card:
+  integrations: [snmp]
+ha-dns-filter-card:
+  integrations: [adguard, pi_hole, technitium]
+  card: {type: dns-filter-card, scope: home}
+ha-zigbee-card:
+  integrations: [zha, mqtt]
+  manufacturers: ['zigbee2mqtt']
+  card: {type: zigbee-card, scope: home}
+ha-matter-card:
+  integrations: [matter, thread]
+  card: {type: matter-card, scope: home}
+ha-zwave-card:
+  integrations: [zwave_js]
+  card: {type: zwave-card, scope: home}
+ha-bluetooth-card:
+  integrations: [bluetooth]
+  card: {type: bluetooth-card, scope: home}
+ha-cloud-card:
+  integrations: [cloud]
+  card: {type: cloud-card, scope: home}
+ha-network-panel:
+  integrations: [freebox, livebox, sfr_box, bbox, fritz, unifi, tplink_omada, tplink_deco, opnsense, pfsense, adguard, pi_hole, speedtestdotnet]
+  min: 2
+  domain: network_panel
+ha-nas-card:
+  integrations: [synology_dsm, qnap, qnap_qsw, ugreen_nas, asustor, unraid]
+  card: {type: nas-card, scope: home}
+ha-docker-card:
+  integrations: [portainer, monitor_docker, dockhand, docker]
+  card: {type: docker-card, scope: home}
+ha-proxmox:
+  integrations: [proxmoxve, proxmoxve_custom]
+  domain: proxmox_panel
+  card: {type: proxmox-card, scope: home}
+ha-hypervisor-card:
+  integrations: [vmware_esxi_stats, esxi_stats, nutanix]
+  card: {type: hypervisor-card, scope: home}
+ha-reverse-proxy:
+  integrations: [traefik, nginx_proxy_manager, zoraxy]
+  domain: reverse_proxy
+ha-ups-card:
+  integrations: [nut, apcupsd]
+  card: {type: ups-card, scope: home}
+ha-uptime-card:
+  integrations: [uptime_kuma, healthchecks, ping, uptime]
+  card: {type: uptime-card, scope: home}
+ha-certificate-card:
+  integrations: [cert_expiry, whois]
+  card: {type: certificate-card, scope: home}
+ha-seedbox-card:
+  integrations: [transmission, qbittorrent, deluge]
+  card: {type: seedbox-card, scope: home}
+ha-pc-card:
+  integrations: [system_bridge, hass_agent, lnxlink, iotlink]
+  card: {type: pc-card, scope: entity, key: entity}
+ha-homelab-panel:
+  integrations: [proxmoxve, portainer, monitor_docker, synology_dsm, qnap, nut, uptime_kuma, traefik, nginx_proxy_manager]
+  min: 2
+  domain: homelab_panel
+ha-backup-card:
+  integrations: [backup, hassio]
+  card: {type: backup-card, scope: home}
+ha-system-hub:
+  integrations: [systemmonitor, hassio]
+  domain: system_hub
+ha-device-card:
+  integrations: [mobile_app]
+  card: {type: device-card, scope: home}
+ha-github:
+  integrations: [github]
+  domain: github_card
+  card: {type: github-card, scope: home}
+ha-maintenance:
+  entities: [vacuum, 'sensor:filter', 'binary_sensor:problem']
+  domain: maintenance
+ha-home-maintenance-card:
+  entity_ids: ['^input_datetime\..*(clean|service|filter|entretien|nettoy).*$']
+ha-water-softener-card:
+  entity_ids: ['^(sensor|input_number)\..*(softener|adoucisseur|salt|sel).*$']
+ha-freezer-card:
+  entity_ids: ['^sensor\..*(freezer|congel).*temp.*$']
+  card: {type: freezer-card, scope: entity, key: temperature}
+ha-pellet-stock-card:
+  entity_ids: ['^input_number\..*(pellet|granul).*$']
+ha-firewood-card:
+  entity_ids: ['^input_number\..*(firewood|bois|stere).*$']
+ha-home-autonomy-card:
+  entity_ids: ['^sensor\..*(autonomy|autonomie|stock).*$']
+  min: 2
+ha-laundry-card:
+  entities: [weather]
+  entity_ids: ['^(sensor|binary_sensor|switch)\..*(washing|washer|lave_linge|dryer|seche_linge).*$']
+  min: 2
+ha-ev-charger-card:
+  integrations: [easee, zaptec, ohme, myenergi, goecharger, go_e, alfen_wallbox, peblar, ocpp, wallbox, tesla_wall_connector, v2c]
+  card: {type: ev-charger-card, scope: device, key: device}
+ha-vehicle-card:
+  integrations: [renault, tesla_fleet, teslemetry, volvo, skodaconnect, myskoda, subaru, nissan_leaf, stellantis_vehicles, kia_uvo, hyundai_kia_connect, bmw_connected_drive, mercedesme, volkswagen_we_connect_id, audiconnect, toyota, mazda, polestar_api]
+  card: {type: vehicle-card, scope: device, key: device_id}
+ha-vehicle-consumption:
+  integrations: [renault, tesla_fleet, teslemetry, kia_uvo, hyundai_kia_connect, bmw_connected_drive, myskoda, volvo]
+  domain: vehicle_consumption
+ha-vehicle-panel:
+  integrations: [renault, tesla_fleet, teslemetry, volvo, myskoda, kia_uvo, hyundai_kia_connect, bmw_connected_drive, stellantis_vehicles]
+  domain: vehicle_panel
+ha-renault-picture:
+  integrations: [renault]
+  domain: renault_picture
+ha-orange-internet-on-the-move:
+  integrations: [renault]
+  country: FR
+  domain: orange_internet_on_the_move
+ha-carburants-france:
+  integrations: [prix_carburant, carburants]
+  entities: [device_tracker]
+  country: FR
+  domain: carburants_france
+  card: {type: carburants-france-card, scope: home}
+ha-public-transport:
+  integrations: [gtfs2, star_rennes, idfm, tcl]
+  country: FR
+  domain: public_transport
+ha-flight-board-card:
+  integrations: [flightradar24]
+  card: {type: flight-board-card, scope: home}
+ha-train-board-card:
+  integrations: [sncf, deutsche_bahn, nationalrail, nederlandse_spoorwegen, swiss_public_transport, trafikverket_train, gtfs2]
+  card: {type: train-board-card, scope: entity, key: entity}
+ha-calendar-card:
+  entities: [calendar]
+  card: {type: calendar-agenda-card, scope: home}
+ha-todo-card:
+  entities: [todo]
+  card: {type: todo-card, scope: home}
+ha-timer-card:
+  entities: [timer]
+  card: {type: timer-card, scope: home}
+ha-parcel:
+  integrations: [parcel, seventeentrack, aftership]
+  domain: parcel
+  card: {type: parcel-card, scope: home}
+ha-waste-card:
+  integrations: [waste_collection_schedule, recollect_waste, garbage_collection]
+  card: {type: waste-card, scope: home}
+ha-timeline-card:
+  entities: [person, 'binary_sensor:door', lock]
+  min: 3
+  card: {type: timeline-card, scope: home}
+ha-stock-card:
+  integrations: [alpha_vantage, yahoofinance, coinbase, cryptoinfo]
+  card: {type: stock-card, scope: home}
+ha-meal-card:
+  integrations: [mealie, grocy, kitchenowl, cookidoo, bring, ourgroceries]
+  card: {type: meal-card, scope: home}
+ha-chores-card:
+  integrations: [donetick, grocy, kidschores, chore_helper]
+  card: {type: chores-card, scope: home}
+ha-countdown-card:
+  entities: [calendar]
+ha-saint-of-the-day:
+  entities: [calendar]
+  country: FR
+  domain: saint_of_the_day
+ha-family-day-card:
+  entities: [calendar, person]
+  country: FR
+  card: {type: family-day-card, scope: home}
+ha-school-canteen:
+  entities: [person]
+  country: FR
+  domain: school_canteen
+ha-pronote-card:
+  integrations: [pronote]
+  country: FR
+  card: {type: pronote-card, scope: home}
+ha-ent-skolengo:
+  integrations: [skolengo]
+  country: FR
+  card: {type: skolengo-card, scope: home}
+ha-ent-ecoledirecte:
+  integrations: [ecole_directe, ecoledirecte]
+  country: FR
+  card: {type: ecoledirecte-card, scope: home}
+ha-ent-one:
+  integrations: [ent_one]
+  country: FR
+  domain: ent_one
+ha-ent-educartable:
+  integrations: [educartable]
+  country: FR
+  domain: educartable
+ha-family-link:
+  integrations: [familylink, family_link]
+  domain: family_link
+ha-family-panel:
+  integrations: [pronote, skolengo, ecole_directe, ent_one, educartable, familylink, family_link, mealie, donetick]
+  domain: family_panel
+ha-social-stats:
+  integrations: [youtube]
+  domain: social_stats
