@@ -8,7 +8,7 @@ import Icon from "../components/Icon.astro";
 import ProjectLogo from "../components/ProjectLogo.astro";
 import Scene from "../components/Scene.astro";
 import { categories, projects, type Project } from "../lib/projects";
-import { parseRoadmap } from "../lib/roadmap.mjs";
+import { parseRoadmap, STATUS_LABEL as STATUS } from "../lib/roadmap.mjs";
 import raw from "../data/roadmap.yaml?raw";
 
 const base = import.meta.env.BASE_URL;
@@ -24,7 +24,6 @@ const groups = categories
       .sort((a, b) => (a.type === b.type ? a.title.localeCompare(b.title) : a.type === "new" ? -1 : 1)),
   }))
   .filter((g) => g.items.length);
-const STATUS: Record<string, string> = { planned: "Planned", "in-progress": "In progress" };
 const plural = (n: number, w: string) => `${n} ${w}${n > 1 ? "s" : ""}`;
 ---
 

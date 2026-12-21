@@ -3,7 +3,8 @@ import { readFileSync } from "node:fs";
 import { load } from "js-yaml";
 
 export const ROADMAP_TYPES = ["new", "improvement"];
-export const ROADMAP_STATUSES = ["planned", "in-progress"];
+export const STATUS_LABEL = { priority: "Priority", planned: "Planned", validation: "To validate", "in-progress": "In progress" };
+export const ROADMAP_STATUSES = Object.keys(STATUS_LABEL);
 
 /** The entries of a roadmap.yaml text (the site imports it with `?raw`, the scripts and tests read the file). */
 export const parseRoadmap = (text) => load(text)?.items ?? [];
@@ -12,7 +13,6 @@ export function loadRoadmap(url = new URL("../data/roadmap.yaml", import.meta.ur
   return parseRoadmap(readFileSync(url, "utf8"));
 }
 
-const STATUS_LABEL = { planned: "Planned", "in-progress": "In progress" };
 const repo = (slug) => `[${slug}](https://github.com/juju35/${slug})`;
 
 /** ROADMAP.md: new projects, then improvements, each grouped by category in the order of projects.yaml. */
