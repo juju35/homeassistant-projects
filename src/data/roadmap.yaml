@@ -2,7 +2,7 @@
 # - type: new          → a project of its own, `id` is its future repo name (must not be in projects.yaml yet)
 # - type: improvement  → added to an existing project, `project` is its slug (must be in projects.yaml)
 # - category: one of the categories of projects.yaml
-# - status: planned | in-progress (remove the entry once it ships: the project page or its changelog takes over)
+# - status: priority | planned | validation | in-progress (remove the entry once it ships: the project page or its changelog takes over)
 # ROADMAP.md is generated from this file: `node scripts/roadmap.mjs` (a unit test checks it is in sync).
 items:
   # New projects
@@ -16,38 +16,20 @@ items:
     type: new
     title: Local AI server card
     category: servers
-    status: planned
-    summary: "A local LLM server: models loaded, VRAM and GPU, tokens per second, the request queue, and the monthly cost of cloud AI APIs"
-  - id: ha-sso-card
-    type: new
-    title: Single sign-on card
-    category: servers
-    status: planned
-    summary: "Authentik or Authelia: sign-ins, failed attempts, active sessions and accounts to review"
+    status: validation
+    summary: "Check which servers expose loaded models, VRAM, token throughput and queue depth. Track cloud API costs separately where available."
   - id: ha-carbon-card
     type: new
     title: Grid carbon intensity card
     category: energy
-    status: planned
-    summary: "The carbon intensity of the French grid hour by hour (RTE éCO2mix open data), the home's CO₂ footprint and the next low-carbon slot"
+    status: validation
+    summary: "Match hourly RTE carbon intensity to household consumption to estimate emissions and find low-carbon hours. If only the grid signal is available, extend ha-ecowatt-card."
   - id: ha-tariff-card
     type: new
-    title: Electricity offer comparator
+    title: Electricity offer comparator integration and card
     category: energy
-    status: planned
-    summary: "Base, peak / off-peak, Tempo and weekend offers priced on your real Linky load curve: the yearly saving and the subscribed power that fits your peaks"
-  - id: ha-warranty-card
-    type: new
-    title: Warranty card
-    category: maintenance
-    status: planned
-    summary: "Warranties and invoices of the home's equipment: when each warranty ends, the after-sales contact and the manual"
-  - id: ha-ebike-card
-    type: new
-    title: E-bike card
-    category: car
-    status: planned
-    summary: "Electric bikes from Bosch eBike, Cowboy, VanMoof and more: battery, range, distance, service and anti-theft"
+    status: priority
+    summary: "Replay the actual Linky load curve against Base, peak/off-peak, Tempo and weekend rates. Show annual savings and suitable subscribed power on the card."
   - id: ha-van-card
     type: new
     title: Camper van and boat card
@@ -58,13 +40,13 @@ items:
     type: new
     title: Sleep card
     category: family
-    status: planned
-    summary: "Sleep mats and smart scales (Withings and more): each family member's night, its length, its regularity and the trends"
+    status: validation
+    summary: "Compare sleep duration, regularity and trends per person once sleep sensors from different providers report comparable data."
   - id: ha-hubeau
     type: new
     title: Hub'Eau water open data
     category: climate
-    status: planned
+    status: priority
     summary: "French water open data, with cards: nearby river levels and flood warnings, the tap water quality of your town, groundwater and drought"
   - id: ha-outdoor-panel
     type: new
@@ -76,21 +58,8 @@ items:
     type: new
     title: Security panel
     category: security
-    status: planned
+    status: priority
     summary: "Alarm, cameras, locks, openings, detectors, doorbell and presence on one page, with an « is everything closed? » check before leaving or going to bed"
-  - id: ha-climate-panel
-    type: new
-    title: Climate panel
-    category: climate
-    status: planned
-    summary: "Room by room: heating, airing, condensation, thermal efficiency, solar gains and the water heater, in one sidebar panel"
-
-  - id: ha-home-energy-panel
-    type: new
-    title: Home energy panel
-    category: energy
-    status: planned
-    summary: "One sidebar panel for homes without solar panels: Linky, Tempo, EcoWatt, monthly budget, biggest consumers, standby and meters"
   - id: ha-cooking-card
     type: new
     title: Cooking probe card
@@ -101,20 +70,14 @@ items:
     type: new
     title: Wine cellar card
     category: home
-    status: planned
-    summary: "The wine cellar inventory: bottles by rack, their drinking window and the wines to open this year"
+    status: validation
+    summary: "Check whether an existing inventory can supply bottle locations and drinking windows to suggest wines to open this year."
   - id: ha-surf-card
     type: new
     title: Surf and swell card
     category: climate
     status: planned
     summary: "Swell, period, wind and direction at your spots, with the best slot of the day"
-  - id: ha-sky-pass-card
-    type: new
-    title: Satellite passes card
-    category: climate
-    status: planned
-    summary: "The next visible passes of the ISS and other satellites: height, direction and viewing conditions"
   - id: ha-generator-card
     type: new
     title: Generator card
@@ -125,38 +88,26 @@ items:
     type: new
     title: MQTT broker card
     category: network
-    status: planned
+    status: priority
     summary: "The MQTT broker: connected clients, messages per second, the busiest topics and the clients gone quiet"
   - id: ha-cloud-bill-card
     type: new
     title: Cloud bill card
     category: servers
-    status: planned
-    summary: "Cloud and hosting bills (OVH, Hetzner, Scaleway, AWS and more): this month, the projection, the rises and the costliest services"
+    status: validation
+    summary: "Check provider billing APIs for usage-based costs, monthly projections and increases by service. Keep fixed fees in ha-subscriptions-card."
   - id: ha-breach-card
     type: new
     title: Data breach card
     category: security
-    status: planned
-    summary: "The family's accounts found in data breaches (Have I Been Pwned): new breaches and passwords to change"
+    status: validation
+    summary: "Check how to query Have I Been Pwned privately and flag new breaches without exposing family email addresses on the dashboard."
   - id: ha-medication-card
     type: new
-    title: Medication card
+    title: Medication tracking integration and card
     category: family
-    status: planned
-    summary: "The family's pill organiser: today's doses, the missed ones, the stock left and when to renew"
-  - id: ha-pocket-money-card
-    type: new
-    title: Pocket money card
-    category: family
-    status: planned
-    summary: "The children's pocket money: balance, savings goals and automatic payments"
-  - id: ha-library-card
-    type: new
-    title: Library loans card
-    category: family
-    status: planned
-    summary: "Library loans: the books borrowed by each child, their return dates and the reservations ready"
+    status: validation
+    summary: "Validate persistent dose records and stock tracking across restarts before showing daily doses, missed entries and refill reminders in a companion card."
   - id: ha-second-home
     type: new
     title: Second home
@@ -167,7 +118,63 @@ items:
     type: new
     title: Care panel
     category: family
-    status: planned
-    summary: "Looking after an elderly relative: the day's activity, fall detection, pill organiser, doors and an alert on unusual inactivity"
+    status: validation
+    summary: "Validate activity, door and fall sensors and test inactivity alerts for false alarms before combining them with medication reminders."
 
   # Improvements of existing projects
+  - id: ha-sso-card
+    type: improvement
+    project: ha-homelab-panel
+    title: Single sign-on activity
+    category: servers
+    status: validation
+    summary: "Check whether Authentik and Authelia expose sign-ins, failed attempts and active sessions with read-only access."
+  - id: ha-warranty-card
+    type: improvement
+    project: ha-maintenance
+    title: Equipment warranties
+    category: maintenance
+    status: planned
+    summary: "Warranties and invoices of the home's equipment: when each warranty ends, the after-sales contact and the manual"
+  - id: ha-ebike-card
+    type: improvement
+    project: ha-vehicle-card
+    title: E-bike profile
+    category: car
+    status: planned
+    summary: "Electric bikes from Bosch eBike, Cowboy, VanMoof and more: battery, range, distance, service and anti-theft"
+  - id: ha-climate-panel
+    type: improvement
+    project: ha-smart-comfort
+    title: Room climate overview
+    category: climate
+    status: planned
+    summary: "Room by room: heating, airing, condensation, thermal efficiency, solar gains and the water heater, in one sidebar panel"
+  - id: ha-home-energy-panel
+    type: improvement
+    project: ha-energy-hub
+    title: Homes without solar panels
+    category: energy
+    status: planned
+    summary: "Add a non-solar view with Linky, Tempo, EcoWatt, monthly budget, top consumers, standby use and meters."
+  - id: ha-sky-pass-card
+    type: improvement
+    project: ha-sky-card
+    title: Satellite passes
+    category: climate
+    status: planned
+    summary: "The next visible passes of the ISS and other satellites: height, direction and viewing conditions"
+  - id: ha-pocket-money-card
+    type: improvement
+    project: ha-chores-card
+    title: Pocket money and rewards
+    category: family
+    status: planned
+    summary: "Link chore rewards to a balance and savings goals for each child, with recurring allowance entries."
+  - id: ha-library-card
+    type: improvement
+    project: ha-family-panel
+    title: Library loans
+    category: family
+    status: planned
+    summary: "Library loans: the books borrowed by each child, their return dates and the reservations ready"
