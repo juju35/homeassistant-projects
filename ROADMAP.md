@@ -46,7 +46,7 @@ the project concerned.
 
 | Idea | What | Status |
 |---|---|---|
-| **Cooking probe card** `ha-cooking-card` | Meat probes and BBQ thermometers (Meater, Inkbird and more): core temperature against the target, time left, resting and a ready alert | Planned |
+| **Cooking probe and connected grill card** `ha-cooking-card` | Meat probes, BBQ thermometers and connected grills (Meater, Inkbird and more, plus the Napoleon Home and Weber Connect Unofficial integrations): grill temperature with animated flames, each probe against its target and doneness, time left from the trend, gas tank or hub battery, and a ready alert | Planned |
 
 ### Network & smart home
 

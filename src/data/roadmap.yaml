@@ -62,10 +62,10 @@ items:
     summary: "Alarm, cameras, locks, openings, detectors, doorbell and presence on one page, with an « is everything closed? » check before leaving or going to bed"
   - id: ha-cooking-card
     type: new
-    title: Cooking probe card
+    title: Cooking probe and connected grill card
     category: appliances
     status: planned
-    summary: "Meat probes and BBQ thermometers (Meater, Inkbird and more): core temperature against the target, time left, resting and a ready alert"
+    summary: "Meat probes, BBQ thermometers and connected grills (Meater, Inkbird and more, plus the Napoleon Home and Weber Connect Unofficial integrations): grill temperature with animated flames, each probe against its target and doneness, time left from the trend, gas tank or hub battery, and a ready alert"
   - id: ha-wine-cellar-card
     type: new
     title: Wine cellar card
