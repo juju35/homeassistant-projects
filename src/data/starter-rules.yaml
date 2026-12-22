@@ -516,3 +516,14 @@ ha-sleep-card:
   integrations: [sleepiq, oura]
   entity_ids: ['^sensor\..*(sleep_duration|time_asleep|total_sleep)']
   card: {type: sleep-card, scope: home}
+ha-outdoor-panel:
+  entities: [lawn_mower, valve]
+  entity_ids: ['^[a-z_]+\..*(garden|jardin|pool|piscine|greenhouse|serre|compost|poulailler|chicken_coop|beehive|ruche).*$']
+  min: 2
+  domain: outdoor_panel
+ha-cooking-card:
+  integrations: [meater, togrill, probe_plus, napoleon_home, weber_connect, traeger, pitboss]
+  card: {type: cooking-card, scope: home}
+ha-vpn-card:
+  integrations: [tailscale, tailscale_helper, netbird, wg_easy, wgdashboard, wgdashboard_monitor, headscale_monitor]
+  card: {type: vpn-card, scope: home}
