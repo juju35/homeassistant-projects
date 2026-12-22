@@ -7,6 +7,7 @@ import MadeIn from "../components/MadeIn.astro";
 import Support from "../components/Support.astro";
 import AskAI from "../components/AskAI.astro";
 import Scene from "../components/Scene.astro";
+import Banner from "../components/Banner.astro";
 import MobileHeroBanner from "../components/MobileHeroBanner.astro";
 import StarterPromo from "../components/StarterPromo.astro";
 import { categories, contributors, contributorsByLogin, packs, projects, OWNER } from "../lib/projects";
@@ -17,7 +18,6 @@ import { headline } from "../lib/news.mjs";
 import { formatDate } from "../lib/releases";
 import { newSlugs } from "../lib/repo";
 import { brands } from "../lib/brands";
-import { optimizedSet } from "../lib/optimize";
 import { DISCUSSIONS, categoryUrl } from "../lib/community";
 
 const counts = kindCounts(projects);
@@ -44,11 +44,6 @@ const topBrands = [...allBrands].sort((a, b) => b.projects.length - a.projects.l
 const groups = categories
   .map((c) => ({ ...c, items: projects.filter((p) => p.category === c.id).sort(byTitle) }))
   .filter((g) => g.items.length);
-const bannerWidths = [800, 1200, 1600, 2172];
-const [bannerLight, bannerDark] = await Promise.all([
-  optimizedSet(`https://raw.githubusercontent.com/${OWNER}/${OWNER}/main/banner-light.png`, { widths: bannerWidths }),
-  optimizedSet(`https://raw.githubusercontent.com/${OWNER}/${OWNER}/main/banner-dark.png`, { widths: bannerWidths }),
-]);
 ---
 
 <Base
@@ -65,60 +60,7 @@ const [bannerLight, bannerDark] = await Promise.all([
   <section class="wrap hero">
     <div class="ha-card hero-card" style="--c:var(--primary-color)">
       <h1 class="sr-only">Home Assistant projects</h1>
-      <div class="hero-banner has-dark">
-        <img
-          class="shot-light banner-img"
-          src={bannerLight.src}
-          srcset={bannerLight.srcset}
-          sizes="(max-width: 1200px) calc(100vw - 32px), 1168px"
-          alt="juju35 — Home Assistant projects"
-          width={bannerLight.width ?? 2172}
-          height={bannerLight.height ?? 510}
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
-        />
-        <img
-          class="shot-dark banner-img"
-          src={bannerDark.src}
-          srcset={bannerDark.srcset}
-          sizes="(max-width: 1200px) calc(100vw - 32px), 1168px"
-          alt="juju35 — Home Assistant projects"
-          width={bannerDark.width ?? 2172}
-          height={bannerDark.height ?? 510}
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-      <script is:inline>
-        for (const i of document.currentScript.previousElementSibling.querySelectorAll("img"))
-          if (getComputedStyle(i).display !== "none") { i.fetchPriority = "high"; i.loading = "eager"; }
-      </script>
-      {/* Wide screens: the site's menu, in place of the banner's gauges; back in the top bar once scrolled away */}
-      <div class="nav-dock" id="nav-dock"></div>
-      <script is:inline>
-        (() => {
-          const root = document.documentElement;
-          const dock = document.getElementById("nav-dock");
-          const nav = document.getElementById("site-nav");
-          const bar = nav.parentElement;
-          const wide = matchMedia("(min-width: 900px)");
-          const place = () => {
-            const stuck = wide.matches && dock.getBoundingClientRect().top < 0;
-            const to = wide.matches && !stuck ? dock : bar;
-            root.classList.toggle("nav-stuck", stuck);
-            if (nav.parentElement === to) return;
-            // Moving the menu drops the keyboard focus: give it back
-            const focused = nav.contains(document.activeElement) ? document.activeElement : null;
-            to.append(nav);
-            focused?.focus({ preventScroll: true });
-          };
-          addEventListener("scroll", place, { passive: true });
-          addEventListener("resize", place);
-          wide.addEventListener("change", place);
-          place();
-        })();
-      </script>
+      <Banner />
       <div class="hero-mobile-head" aria-hidden="true">
         <MobileHeroBanner />
       </div>
@@ -576,23 +518,13 @@ const [bannerLight, bannerDark] = await Promise.all([
 <style>
   .hero { padding-top: 24px; }
   .hero-card { overflow: hidden; }
-  .hero-banner { border-bottom: 1px solid var(--divider-color); }
-  .banner-img { width: 100%; height: auto; }
-  .nav-dock { display: none; }
   @media (min-width: 900px) {
     :global(:root.nav-banner) .hero { padding-top: 16px; }
-    /* The picture down to its ground line (374 of its 510 px): the menu replaces the gauges under it */
-    :global(:root.nav-banner) .hero-banner { aspect-ratio: 2172 / 374; overflow: hidden; border-bottom: 0; }
-    :global(:root.nav-banner) .nav-dock {
-      display: flex; align-items: center; height: 60px; padding: 0 16px;
-      background: light-dark(#f8f4f1, #06112b); border-bottom: 1px solid var(--divider-color);
-    }
   }
   .hero-mobile-head { display: none; border-bottom: 1px solid var(--divider-color); }
   .hero-title { display: flex; align-items: center; gap: 10px; }
   .hero-body { padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 16px; }
   @media (max-width: 600px) {
-    .hero-banner { display: none; }
     .hero-mobile-head { display: block; }
   }
   .hero-sub { font-size: 13px; margin-top: 2px; }

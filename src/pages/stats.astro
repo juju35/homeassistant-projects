@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
+import PageHead from "../components/PageHead.astro";
 import ProjectLogo from "../components/ProjectLogo.astro";
 import { projects, kindLabel, type Project } from "../lib/projects";
 import { CATEGORIES, ownCode, totals } from "../lib/code-stats.mjs";
@@ -42,10 +43,11 @@ const median = sorted[Math.floor(sorted.length / 2)].own;
 const langs = Object.entries(t.languages).sort((a, b) => b[1] - a[1]);
 ---
 
-<Base title="Code statistics" description={`${short(own)} lines of code, ${short(t.tests)} of tests: the size of the ${rows.length} Home Assistant projects.`}>
+<Base navInBanner title="Code statistics" description={`${short(own)} lines of code, ${short(t.tests)} of tests: the size of the ${rows.length} Home Assistant projects.`}>
   <section class="wrap head">
-    <h1 class="section-title"><Icon name="mdiChartBar" />Code statistics</h1>
-    <p class="muted lead">The size of the {rows.length} projects, counted on {date}. Blank lines and comments are left out, and so are third-party and generated files.</p>
+    <PageHead icon="mdiChartBar" title="Code statistics">
+      <p class="muted lead">The size of the {rows.length} projects, counted on {date}. Blank lines and comments are left out, and so are third-party and generated files.</p>
+    </PageHead>
   </section>
 
   <div class="wrap">
@@ -184,9 +186,7 @@ const langs = Object.entries(t.languages).sort((a, b) => b[1] - a[1]);
 
 <style>
   .head { padding-top: 24px; }
-  h1.section-title { font-size: 22px; margin: 0; }
-  h1.section-title :global(svg) { width: 22px; height: 22px; }
-  .lead { margin: 6px 0 0; font-size: 15px; }
+  @media (min-width: 900px) { .head { padding-top: 16px; } }
   .kpis { list-style: none; margin: 20px 0 12px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
   .kpi { padding: 16px; display: grid; grid-template-columns: 40px 1fr; column-gap: 12px; align-items: center; }
   .kpi-i {
