@@ -28,7 +28,7 @@ items:
     type: new
     title: Electricity offer comparator integration and card
     category: energy
-    status: priority
+    status: in-progress
     summary: "Replay the actual Linky load curve against Base, peak/off-peak, Tempo and weekend rates. Show annual savings and suitable subscribed power on the card."
   - id: ha-van-card
     type: new
@@ -46,7 +46,7 @@ items:
     type: new
     title: Hub'Eau water open data
     category: climate
-    status: priority
+    status: in-progress
     summary: "French water open data, with cards: nearby river levels and flood warnings, the tap water quality of your town, groundwater and drought"
   - id: ha-outdoor-panel
     type: new
@@ -58,7 +58,7 @@ items:
     type: new
     title: Security panel
     category: security
-    status: priority
+    status: in-progress
     summary: "Alarm, cameras, locks, openings, detectors, doorbell and presence on one page, with an « is everything closed? » check before leaving or going to bed"
   - id: ha-cooking-card
     type: new
@@ -88,7 +88,7 @@ items:
     type: new
     title: MQTT broker card
     category: network
-    status: priority
+    status: in-progress
     summary: "The MQTT broker: connected clients, messages per second, the busiest topics and the clients gone quiet"
   - id: ha-cloud-bill-card
     type: new
