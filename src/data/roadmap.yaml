@@ -6,12 +6,6 @@
 # ROADMAP.md is generated from this file: `node scripts/roadmap.mjs` (a unit test checks it is in sync).
 items:
   # New projects
-  - id: ha-vpn-card
-    type: new
-    title: VPN card
-    category: network
-    status: in-progress
-    summary: "Tailscale, WireGuard and NetBird peers: online or not, last handshake, exit node, traffic and an alert when a remote node drops"
   - id: ha-ai-card
     type: new
     title: Local AI server card
@@ -48,24 +42,12 @@ items:
     category: climate
     status: in-progress
     summary: "French water open data, with cards: nearby river levels and flood warnings, the tap water quality of your town, groundwater and drought"
-  - id: ha-outdoor-panel
-    type: new
-    title: Outdoor panel
-    category: outdoor
-    status: in-progress
-    summary: "One sidebar panel for outside: garden, vegetable garden, greenhouse, chicken coop, beehives, compost, frost, pool, mower, pumps and plants"
   - id: ha-security-panel
     type: new
     title: Security panel
     category: security
     status: in-progress
     summary: "Alarm, cameras, locks, openings, detectors, doorbell and presence on one page, with an « is everything closed? » check before leaving or going to bed"
-  - id: ha-cooking-card
-    type: new
-    title: Cooking probe and connected grill card
-    category: appliances
-    status: in-progress
-    summary: "Meat probes, BBQ thermometers and connected grills (Meater, Inkbird and more, plus the Napoleon Home and Weber Connect Unofficial integrations): grill temperature with animated flames, each probe against its target and doneness, time left from the trend, gas tank or hub battery, and a ready alert"
   - id: ha-wine-cellar-card
     type: new
     title: Wine cellar card
@@ -108,12 +90,6 @@ items:
     category: family
     status: validation
     summary: "Validate persistent dose records and stock tracking across restarts before showing daily doses, missed entries and refill reminders in a companion card."
-  - id: ha-second-home
-    type: new
-    title: Second home
-    category: home
-    status: in-progress
-    summary: "A second home from afar, with a panel: frost protection, alarm, humidity, outages, last visits, a « ready for arrival » check and preheating before you come"
   - id: ha-care-panel
     type: new
     title: Care panel
