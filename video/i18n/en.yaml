@@ -75,7 +75,22 @@ focus:
       - Light on the device
       - only the moving layer is redrawn, and still Lite versions for wall panels
   ha-media-hub:
-    tag: Your media server in a sidebar panel, open to the whole household.
+    tag: Films and series to browse, request and follow, in one panel for the whole household.
+    tour:
+    - - Home
+      - now playing, recently added, trending
+    - - Browse
+      - by genre, platform, decade and rating
+    - - A title's page
+      - trailer, cast, saga and seasons to pick
+    - - Requests
+      - who asked, the quota left, one tap to approve
+    - - Calendar
+      - the episodes, films and albums to come
+    - - Downloads
+      - progress, speed and recent history
+    - - Server
+      - streams, libraries, storage and connections
     simple:
     - - mdiMovieSearchOutline
       - Browse and request
@@ -140,6 +155,15 @@ focus:
       - the sidebar shows when something needs a look
   ha-house-rules:
     tag: Your home's reflexes, reliable and thoughtful, without writing a single automation.
+    tour:
+    - - Activity
+      - alerts, timers and cycles under way
+    - - Load shedding
+      - the margin left, what is paused, trips avoided
+    - - Rooms
+      - each room's lights, openings and naps
+    - - Journal
+      - what was done, what was not, and why
     simple:
     - - mdiImport
       - Takes over your automations
@@ -147,9 +171,9 @@ focus:
     - - mdiPlayCircleOutline
       - A “Test” button
       - on every rule, to see the result right away
-    - - mdiHomeOutline
-      - Room by room
-      - each room shows its rules and what is going on
+    - - mdiLightbulbOnOutline
+      - Rules suggested to you
+      - from the habits of the house over the last 30 days
   ha-energy-hub:
     tag: 'All the energy of the home: electricity, water, gas and solar panels, explained.'
     tour:

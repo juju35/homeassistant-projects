@@ -75,7 +75,22 @@ focus:
       - Léger pour l’appareil
       - seule la couche animée est redessinée, et des versions Lite fixes pour les écrans muraux
   ha-media-hub:
-    tag: Votre serveur multimédia dans un panneau latéral, ouvert à toute la maison.
+    tag: Films et séries à parcourir, demander et suivre, dans un seul panneau pour tout le foyer.
+    tour:
+    - - Accueil
+      - lecture en cours, ajouts récents, tendances
+    - - Parcourir
+      - par genre, plateforme, décennie et note
+    - - La page d’un titre
+      - bande-annonce, distribution, saga et saisons à choisir
+    - - Demandes
+      - qui a demandé, le quota restant, un clic pour approuver
+    - - Calendrier
+      - les épisodes, films et albums à venir
+    - - Téléchargements
+      - avancement, débit et historique récent
+    - - Serveur
+      - lectures, bibliothèques, stockage et connexions
     simple:
     - - mdiMovieSearchOutline
       - Parcourir et demander
@@ -140,6 +155,15 @@ focus:
       - la barre latérale dit quand il y a quelque chose à regarder
   ha-house-rules:
     tag: Les réflexes de la maison, fiables et réfléchis, sans écrire une automatisation.
+    tour:
+    - - Activité
+      - alertes, minuteurs et cycles en cours
+    - - Délestage
+      - la marge restante, ce qui est en pause, les coupures évitées
+    - - Pièces
+      - les lumières, les ouvertures et les siestes de chaque pièce
+    - - Journal
+      - ce qui a été fait, ce qui ne l’a pas été, et pourquoi
     simple:
     - - mdiImport
       - Reprend vos automatisations
@@ -147,9 +171,9 @@ focus:
     - - mdiPlayCircleOutline
       - Un bouton « Tester »
       - sur chaque règle, pour voir le résultat tout de suite
-    - - mdiHomeOutline
-      - Pièce par pièce
-      - chaque pièce montre ses règles et ce qui s’y passe
+    - - mdiLightbulbOnOutline
+      - Des règles suggérées
+      - d’après les habitudes de la maison sur 30 jours
   ha-energy-hub:
     tag: 'Toute l’énergie de la maison : électricité, eau, gaz et panneaux solaires, expliqués.'
     tour:
@@ -334,8 +358,12 @@ ui:
   - '''Fuite sous l’évier'',[[''mdiAlarmLight'',''Les lumières clignotent''],[''mdiBellRing'',''Puis le carillon''],[''mdiCellphoneMessage'',''Puis une alerte critique'']]'
 - - '''Washer cut off before the end'',[[''mdiRestart'',''Resumed automatically'']]'
   - '''Lave-linge coupé avant la fin'',[[''mdiRestart'',''Relancé automatiquement'']]'
-- - '''Space heater plug turned on'',[[''mdiTimerSandComplete'',''Turned off after an hour'']]'
-  - '''Prise du radiateur d’appoint allumée'',[[''mdiTimerSandComplete'',''Coupée au bout d’une heure'']]'
+- - Too much power drawn at once
+  - Trop de puissance demandée d’un coup
+- - Water heater paused
+  - Chauffe-eau mis en pause
+- - Back on its own, one load at a time
+  - Rétabli tout seul, un appareil à la fois
 - - '[''mdiWeatherNight'',''Quiet hours: no light, no sound''],[''mdiHomeExportOutline'',''Nobody home''],[''mdiShieldLock'',''Alarm armed'']'
   - '[''mdiWeatherNight'',''Heures calmes : pas de lumière ni de son''],[''mdiHomeExportOutline'',''Personne à la maison''],[''mdiShieldLock'',''Alarme armée'']'
 - - AND IT TAKES THE CONTEXT INTO ACCOUNT

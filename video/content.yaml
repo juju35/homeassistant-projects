@@ -145,7 +145,15 @@ focus:
   accent: '#ea5f9f'
   shots:
   - panel-home.png
-  - panel-details.png
+  - panel-requests.png
+  tour:
+  - {shot: panel-home.png, icon: mdiHomeOutline, hold: 3}
+  - {shot: panel-browse.png, icon: mdiFilterVariant}
+  - {shot: panel-details.png, icon: mdiMovieOpenOutline, hold: 2.8}
+  - {shot: panel-requests.png, icon: mdiTicketOutline}
+  - {shot: panel-calendar.png, icon: mdiCalendarMonth}
+  - {shot: panel-downloads.png, icon: mdiDownload}
+  - {shot: panel-server.png, icon: mdiServerNetwork}
 - slug: ha-smart-comfort
   name: Smart Comfort
   accent: '#26a69a'
@@ -178,7 +186,12 @@ focus:
   accent: '#4f46e5'
   shots:
   - panel-activity.png
-  - panel-rooms.png
+  - panel-power.png
+  tour:
+  - {shot: panel-activity.png, icon: mdiPulse, hold: 3.2}
+  - {shot: panel-power.png, icon: mdiTransmissionTower, hold: 2.8}
+  - {shot: panel-rooms.png, icon: mdiHomeOutline}
+  - {shot: panel-journal.png, icon: mdiBookOpenVariant}
 - slug: ha-energy-hub
   name: Energy Hub
   accent: '#ef9f27'

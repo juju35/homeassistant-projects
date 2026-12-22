@@ -328,7 +328,7 @@ function demoHR(f,X,Y,W,H){
   const rows=[[1.6,'mdiRobotVacuum','The robot enters the kitchen',[['mdiLightbulbOn','Light turned on'],['mdiLightbulbOn','Off when it leaves, unless someone had turned it on']]],
              [3.6,'mdiWaterAlert','Leak under the sink',[['mdiAlarmLight','Lights flash'],['mdiBellRing','Then the chime'],['mdiCellphoneMessage','Then a critical alert']]],
              [5.8,'mdiWashingMachine','Washer cut off before the end',[['mdiRestart','Resumed automatically']]],
-             [7.4,'mdiPowerSocketEu','Space heater plug turned on',[['mdiTimerSandComplete','Turned off after an hour']]]];
+             [7.2,'mdiTransmissionTower','Too much power drawn at once',[['mdiWaterBoiler','Water heater paused'],['mdiRestart','Back on its own, one load at a time']]]];
   let h='';
   rows.forEach((r,i)=>{const y=Y+30+i*128;
     h+=`<div class="abs" id="hr${i}" style="left:${X+36}px;top:${y}px;width:${W-72}px;opacity:0">
