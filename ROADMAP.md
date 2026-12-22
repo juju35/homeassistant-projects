@@ -7,12 +7,6 @@ the project concerned.
 
 ## Improvements of existing projects
 
-### Climate & weather
-
-| Idea | What | Status |
-|---|---|---|
-| **Room climate overview** — [ha-smart-comfort](https://github.com/juju35/ha-smart-comfort) | Room by room: heating, airing, condensation, thermal efficiency, solar gains and the water heater, in one sidebar panel | In progress |
-
 ### Energy
 
 | Idea | What | Status |
