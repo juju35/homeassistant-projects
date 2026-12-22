@@ -13,14 +13,14 @@ items:
     project: ha-homelab-panel
     title: Single sign-on activity
     category: servers
-    status: validation
+    status: in-progress
     summary: "Check whether Authentik and Authelia expose sign-ins, failed attempts and active sessions with read-only access."
   - id: ha-warranty-card
     type: improvement
     project: ha-maintenance
     title: Equipment warranties
     category: maintenance
-    status: planned
+    status: in-progress
     summary: "Warranties and invoices of the home's equipment: when each warranty ends, the after-sales contact and the manual"
   - id: ha-climate-panel
     type: improvement
@@ -48,12 +48,12 @@ items:
     project: ha-chores-card
     title: Pocket money and rewards
     category: family
-    status: planned
+    status: in-progress
     summary: "Link chore rewards to a balance and savings goals for each child, with recurring allowance entries."
   - id: ha-library-card
     type: improvement
     project: ha-family-panel
     title: Library loans
     category: family
-    status: planned
+    status: in-progress
     summary: "Library loans: the books borrowed by each child, their return dates and the reservations ready"
