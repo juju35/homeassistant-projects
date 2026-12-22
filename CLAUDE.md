@@ -127,7 +127,15 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
    captures the README now shows.
 4. List the README captures not yet on the site (compare `screenshots/…` refs with the YAML) and add the
    ones tied to the news.
-5. **Video thumbnail**: the home page's video poster (`public/video/tour.jpg`) is a frame of the video's intro,
+5. **Every site update also refreshes these four**, in the same PR, without being asked:
+   - the **presentation video** (`public/video/tour.mp4`), with the new sidebar panels added to `video/content.yaml` `panels`;
+   - its **thumbnail** (`public/video/tour.jpg`), see below;
+   - the **share picture** shown when the site is sent in a message or posted (`og.png`): drawn by the build, so check the
+     deployed one shows the new counts and that the home page's `og:image` has a new `?v=`;
+   - the **brands page**: new README logos come by themselves, but add the ids of services, protocols and add-ons to
+     `src/lib/brand-kinds.mjs`, or they are listed as brands.
+
+   **Video thumbnail**: the home page's video poster (`public/video/tour.jpg`) is a frame of the video's intro,
    with the counts of projects, cards, integrations, brands, animations and panels baked in — it does **not**
    follow `projects.yaml` by itself. Whenever a project is added or removed (or the counts moved), regenerate
    the English video and its poster in the same PR (see the next routine: `build.py --lang en`,

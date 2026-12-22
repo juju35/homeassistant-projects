@@ -124,14 +124,14 @@ function buildCat(c){
     <div class="abs" style="left:112px;top:46px;font-size:20px;font-weight:600;padding:7px 14px;border-radius:999px;background:rgba(0,0,0,.25)">${c.projects.length} projects</div>
   </div>`;
   h+=`<div class="abs" id="sub" style="left:82px;top:284px;width:780px;font-size:23px;color:#566073;font-weight:500">${c.sub}</div>`;
-  // tiles fill the space above the brand strip: 94 px a row up to 6 rows, tighter rows beyond
-  const rows=Math.ceil(c.projects.length/2),GY=334,GB=c.brands.length?900:1040,step=Math.min(94,Math.floor((GB-GY)/rows));
+  // tiles fill the space above the brand strip: 94 px a row up to 6 rows, tighter rows beyond, on a single line from 9 rows
+  const rows=Math.ceil(c.projects.length/2),GY=334,GB=c.brands.length?900:1040,step=Math.min(94,Math.floor((GB-GY)/rows)),tight=step<66;
   c.projects.forEach((p,i)=>{
     const col=i%2,row=Math.floor(i/2);
     const kc=p.k==='integration'?'#2563eb':p.k==='theme'?'#c2387f':'#6b7385';
     h+=`<div class="tile" id="t${i}" style="left:${80+col*394}px;top:${GY+row*step}px;height:${step-12}px">
-      <div class="pill" style="background:${hex(p.a,.2)}">${svg(p.i,30,p.a)}</div>
-      <div style="min-width:0"><div class="t">${p.t}</div><div class="k" style="color:${kc}">${kindFr[p.k]}</div></div></div>`;
+      <div class="pill" style="background:${hex(p.a,.2)}${tight?`;width:${step-20}px;height:${step-20}px`:''}">${svg(p.i,tight?Math.round((step-20)*.62):30,p.a)}</div>
+      <div style="min-width:0${tight?';flex:1;display:flex;align-items:center;justify-content:space-between;gap:10px':''}"><div class="t">${p.t}</div><div class="k" style="color:${kc}${tight?';margin:0':''}">${kindFr[p.k]}</div></div></div>`;
   });
   // brand strip
   const NB=11, br=c.brands.slice(0,NB), more=c.brands.length-br.length;
@@ -171,12 +171,12 @@ function buildCat(c){
 }
 
 function buildPanels(half){
-  const list=D.panels, PER=Math.ceil(list.length/2), show=list.slice(half*PER,half*PER+PER), SLOT=1.55, STEP=Math.min(58,Math.floor(820/list.length)), LH=STEP-8, LF=STEP<58?19:21;
+  const list=D.panels, PER=Math.ceil(list.length/2), show=list.slice(half*PER,half*PER+PER), SLOT=1.55, COLS=list.length>20?2:1, ROWS=Math.ceil(list.length/COLS), STEP=Math.min(58,Math.floor(820/ROWS)), LH=STEP-8, LF=STEP<58||COLS>1?19:21;
   DUR=0.35+show.length*SLOT+0.3;
   let h=`<div class="glow" style="background:radial-gradient(1100px 700px at 70% 50%, rgba(139,92,246,.18), transparent 70%)"></div>`;
   h+=`<div class="abs" id="ph" style="left:80px;top:62px;display:flex;align-items:center;gap:18px"><div class="pill" style="width:64px;height:64px;background:rgba(196,181,253,.18)">${svg('mdiDockLeft',36,'#7c3aed')}</div><div><div style="font-size:44px;font-weight:800;letter-spacing:-.8px">Sidebar panels</div><div style="font-size:21px;color:#566073;margin-top:4px">${list.length} integrations with their own panel</div></div></div>`;
   list.forEach((p,i)=>{
-    h+=`<div class="abs pli" id="l${i}" style="left:80px;top:${210+i*STEP}px;width:540px;height:${LH}px;display:flex;align-items:center;gap:14px;padding:0 14px;border-radius:14px">
+    h+=`<div class="abs pli" id="l${i}" style="left:${COLS>1?50+Math.floor(i/ROWS)*305:80}px;top:${210+(i%ROWS)*STEP}px;width:${COLS>1?300:540}px;height:${LH}px;display:flex;align-items:center;gap:14px;padding:0 14px;border-radius:14px">
       <div class="pill" style="width:36px;height:36px;flex:none;background:${hex(p.accent,.2)}">${svg(p.icon,21,p.accent)}</div><div style="font-size:${LF}px;font-weight:600;white-space:nowrap">${p.title}</div></div>`;
   });
   const FX=680,FY=70,FW=1160,FH=920,BAR=46;
