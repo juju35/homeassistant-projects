@@ -22,10 +22,3 @@ items:
     category: energy
     status: in-progress
     summary: "Add a non-solar view with Linky, Tempo, EcoWatt, monthly budget, top consumers, standby use and meters."
-  - id: ha-sky-pass-card
-    type: improvement
-    project: ha-sky-card
-    title: Satellite passes
-    category: climate
-    status: in-progress
-    summary: "The next visible passes of the ISS and other satellites: height, direction and viewing conditions"
