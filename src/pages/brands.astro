@@ -133,8 +133,8 @@ const fold = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCa
 </script>
 
 <style>
-  .head { padding-top: 24px; }
-  @media (min-width: 900px) { .head { padding-top: 16px; } }
+  .head { padding-top: 16px; }
+  @media (max-width: 600px) { .head { padding-top: 12px; } }
   .tools {
     position: sticky; top: 61px; z-index: 5; display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
     margin-top: 16px; padding: 10px 0;
