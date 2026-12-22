@@ -1,5 +1,5 @@
 // The illustrated headers: one place per category, drawn by scripts/scenes.py into public/scenes/<place>-light.svg and
-// <place>-dark.svg (1168×90, transparent). Used by Scene.astro and by the share pictures (og.ts).
+// <place>-dark.svg (1168×90, transparent). Used by Scene.astro and by the presentation video (video/build.py).
 
 export interface Place {
   /** Under the open sky (blue by day, navy at night), or a room whose wall takes the category's colour. */

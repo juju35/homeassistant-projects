@@ -1,66 +1,92 @@
 #!/usr/bin/env python3
-"""Recompose the juju35/juju35 banner (2172×510) into the backdrop of the home page's share picture (1200×630).
+"""Recompose the juju35/juju35 banner (2172×510) into the backdrops of the site's thumbnails.
 
-Same drawing, squarer: the house and the living room side by side on the shelf, the logo and the name enlarged in the
-sky, and the cream strip left empty for the counts that src/lib/og.ts writes on it at every build.
-Run it again when the banner changes: python3 scripts/share_banner.py [banner-light.png]  → src/assets/share-banner.png
+Same drawing, squarer: the house and the living room side by side on the shelf, more sky above and the banner's cream
+strip below, where src/lib/og.ts (share pictures) and video/scene.html (intro and poster) write their live figures.
+Run it again when the banner changes: python3 scripts/share_banner.py [banner-light.png]
+- src/assets/share-banner.png: the home page
+- src/assets/share-room.png, share-sky.png: the projects, without the sun (the title takes its place); the capture stands
+  in front of the bare sky, the living room is kept for a project without a capture
+- src/assets/banner-name.svg, banner-line.svg: « juju35 » and « Home Assistant projects », traced to stay sharp when
+  enlarged (banner-logo.svg, beside them, is the official Home Assistant logo, not made here)
+- video/assets/intro.jpg: the video's intro
 """
 import io, sys, urllib.request
 from pathlib import Path
 import numpy as np
-from PIL import Image
+import potrace  # pip install potracer
+from PIL import Image, ImageFilter
 
 URL = "https://raw.githubusercontent.com/juju35/juju35/main/banner-light.png"
-OUT = Path(__file__).resolve().parent.parent / "src/assets/share-banner.png"
-W, H, SHELF = 1200, 630, 500      # SHELF: where the shelf's lower edge (row 374 of the banner) lands
-ROW = 374
-LEFT, RIGHT, FADE = 36, 1352, 36  # first column kept on each side, and the width of their cross-fade
-JOIN = 722                        # column of the picture where the living room takes over
+ROOT = Path(__file__).resolve().parent.parent
+ROW = 374    # the shelf's lower edge in the banner
+ROOM = 1352  # first column of the living room
+FADE = 36    # width of the cross-fade between the house and the living room
 
 data = Path(sys.argv[1]).read_bytes() if len(sys.argv) > 1 else urllib.request.urlopen(URL).read()
 src = np.asarray(Image.open(io.BytesIO(data)).convert("RGB")).astype(float)
 
 
-def key(box, opaque_rows=False):
-    """Cut a flat drawing out of the sky with its soft edges: its red is far below the sky's."""
+def trace(box, out):
+    """Trace a flat drawing of the banner into an SVG, sharp at any size: its red is far below the sky's."""
     x0, y0, x1, y1 = box
     part = src[y0:y1, x0:x1]
     red = part[..., 0]
     sky, ink = np.percentile(red, 90), np.percentile(red, 2)
-    a = np.clip((sky - 45 - red) / (sky - 45 - ink - 8), 0, 1)
-    if opaque_rows:  # the logo: its white branches belong to it
-        for r in a:
-            on = np.flatnonzero(r > 0.95)
-            if len(on):
-                r[on[0]:on[-1] + 1] = 1
-    colour = part.copy()
-    if not opaque_rows:  # one flat colour, so no sky is left in the edges
-        colour[:] = np.median(part[a > 0.98], axis=0)
-    return Image.fromarray(np.dstack([colour, a * 255]).round().astype("uint8"), "RGBA")
+    k = 8
+    big = Image.fromarray(np.clip((sky - red) / (sky - ink) * 255, 0, 255).astype("uint8"))
+    big = np.asarray(big.resize((big.width * k, big.height * k), Image.BICUBIC).filter(ImageFilter.GaussianBlur(k * 0.45)))
+    f = lambda p: f"{p.x / k:.2f} {p.y / k:.2f}"
+    d = ""
+    for curve in potrace.Bitmap(big < 128).trace(turdsize=k * k * 4, alphamax=1.1, opttolerance=0.8):
+        d += f"M{f(curve.start_point)}"
+        for s in curve.segments:
+            d += f"L{f(s.c)}L{f(s.end_point)}" if s.is_corner else f"C{f(s.c1)} {f(s.c2)} {f(s.end_point)}"
+        d += "z"
+    colour = "#%02x%02x%02x" % tuple(np.median(part[red < ink + 12], axis=0).round().astype(int))
+    out.write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="{(x1 - x0) * 2}" height="{(y1 - y0) * 2}" '
+                   f'viewBox="0 0 {x1 - x0} {y1 - y0}"><path fill="{colour}" fill-rule="evenodd" d="{d}"/></svg>\n')
 
 
-def paste(im, art, cx, top, scale):
-    art = art.resize((round(art.width * scale), round(art.height * scale)), Image.LANCZOS)
-    im.alpha_composite(art, (round(cx - art.width / 2), top))
+def wipe(im, x0, y0, x1, y1, across=False):
+    """Erase a drawing from the sky: blend from one side of its box to the other."""
+    if across:
+        v = np.linspace(0, 1, x1 - x0)[None, :, None]
+        im[y0:y1, x0:x1] = im[y0:y1, x0 - 1:x0] * (1 - v) + im[y0:y1, x1:x1 + 1] * v
+    else:
+        v = np.linspace(0, 1, y1 - y0)[:, None, None]
+        im[y0:y1, x0:x1] = im[y0 - 1:y0, x0:x1] * (1 - v) + im[y1:y1 + 1, x0:x1] * v
 
 
-# The two halves on one shelf, joined in the sky between the bush and the sofa
+def backdrop(art, left, join, size, shelf, scale=1.0):
+    """The house from column `left`, the living room from `join`, on a shelf at row `shelf` of the picture."""
+    w, rows = round(size[0] / scale), round(shelf / scale)
+    t = np.clip((np.arange(w) - join + FADE / 2) / FADE, 0, 1)[None, :, None]
+    a = art[:ROW, left:left + w]
+    b = art[:ROW, np.clip(np.arange(w) - join + ROOM, 0, art.shape[1] - 1)]
+    scene = a * (1 - t) + b * t
+    edge = np.pad(scene[:4].mean(axis=0), ((60, 60), (0, 0)), mode="edge")
+    edge = np.stack([np.convolve(edge[:, c], np.ones(121) / 121, "valid") for c in range(3)], axis=1)
+    picture = Image.fromarray(np.vstack([np.repeat(edge[None], rows - ROW, axis=0), scene]).round().astype("uint8"))
+    im = Image.new("RGBA", size, tuple(np.median(src[380:388], axis=(0, 1)).round().astype(int)) + (255,))
+    im.paste(picture.resize((size[0], shelf), Image.LANCZOS), (0, 0))
+    return im
+
+
 sky = src.copy()
-v = np.linspace(0, 1, 52)[:, None, None]  # the end of the subtitle, wiped where the cross-fade would show it
-sky[272:324, 1310:1350] = sky[271:272, 1310:1350] * (1 - v) + sky[324:325, 1310:1350] * v
-t = np.clip((np.arange(W) - JOIN + FADE / 2) / FADE, 0, 1)[None, :, None]
-a = sky[:ROW, LEFT:LEFT + W]
-b = sky[:ROW, np.clip(np.arange(W) - JOIN + RIGHT, 0, src.shape[1] - 1)]
-canvas = a * (1 - t) + b * t
-# More sky on top, then the banner's cream strip under the shelf
-edge = np.pad(canvas[:4].mean(axis=0), ((60, 60), (0, 0)), mode="edge")
-edge = np.stack([np.convolve(edge[:, c], np.ones(121) / 121, "valid") for c in range(3)], axis=1)
-top = np.repeat(edge[None], SHELF - ROW, axis=0)
-cream = np.broadcast_to(np.median(src[380:388], axis=(0, 1)), (H - SHELF, W, 3))
-im = Image.fromarray(np.vstack([top, canvas, cream]).round().astype("uint8")).convert("RGBA")
+wipe(sky, 1310, 272, 1350, 324)  # the end of the subtitle, where the cross-fade would show it
+wipe(sky, 655, 90, 875, 142)     # the cloud that the cross-fade would cut
+home = backdrop(sky, 36, 722, (1200, 630), 500)
 
-paste(im, key((996, 10, 1174, 158), True), 474, 26, 1.12)
-paste(im, key((890, 160, 1290, 272)), 808, 52, 1.12)
-paste(im, key((800, 274, 1352, 320)), 716, 186, 1.06)
-OUT.parent.mkdir(exist_ok=True)
-im.convert("RGB").save(OUT)
+no_sun = sky.copy()
+wipe(no_sun, 262, 20, 402, 142, across=True)
+bare = no_sun.copy()
+wipe(bare, 780, 0, ROOM, ROW - 14, across=True)
+
+(ROOT / "video/assets").mkdir(exist_ok=True)
+home.convert("RGB").save(ROOT / "src/assets/share-banner.png")
+backdrop(no_sun, 36, 722, (1200, 630), 520).convert("RGB").save(ROOT / "src/assets/share-room.png")
+backdrop(bare, 36, 1300, (1200, 630), 520).convert("RGB").save(ROOT / "src/assets/share-sky.png")
+backdrop(sky, 44, 692, (1920, 1080), 830, 1.3).convert("RGB").save(ROOT / "video/assets/intro.jpg", quality=92)
+trace((890, 160, 1290, 272), ROOT / "src/assets/banner-name.svg")
+trace((800, 274, 1352, 320), ROOT / "src/assets/banner-line.svg")

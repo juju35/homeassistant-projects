@@ -7,7 +7,6 @@ import satori from "satori";
 import { Resvg } from "@resvg/resvg-js";
 import { icon, kindLabel, categories, projects, shotUrl, type Project } from "./projects";
 import { kindCounts } from "./kinds";
-import { PLACES } from "./scenes";
 
 const require = createRequire(import.meta.url);
 const font = (w: number) => readFileSync(require.resolve(`@fontsource/roboto/files/roboto-latin-${w}-normal.woff`));
@@ -16,13 +15,8 @@ const FONTS = [400, 500, 700].map((weight) => ({ name: "Roboto", data: font(weig
 export const OG = { width: 1200, height: 630 };
 const HA = "#41bdf5";
 // The ha-neutral palette of the ha-* cards' charter (light theme), as in global.css
-const BG = "#e9ecef";
 const CARD_BG = "#ffffff";
-const TEXT = "#1c1e21";
-const MUTED = "#5f646c";
 const PRIMARY = "#2563eb";
-const SUCCESS = "#2f8a4c";
-const KIND = { card: "#2563eb", integration: "#2f8a4c", withcard: "#7048e8", theme: "#c2387f" };
 
 // color-mix(in srgb, a p%, b) for #rrggbb colours (satori and resvg know no color-mix)
 const rgb = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
@@ -30,8 +24,6 @@ const mix = (a: string, p: number, b: string) => {
   const [x, y] = [rgb(a), rgb(b)];
   return `#${x.map((v, i) => Math.round(v * p / 100 + y[i] * (1 - p / 100)).toString(16).padStart(2, "0")).join("")}`;
 };
-// Text in an accent colour, darkened for contrast like the site's .kind-line
-const ink = (c: string) => mix(c, 55, "#000000");
 
 // Tiny hyperscript for satori's element objects
 type Node = { type: string; props: Record<string, unknown> };
@@ -51,12 +43,6 @@ const pastille = (name: string, color: string, size: number, on = "transparent")
   h("div", { width: size, height: size, borderRadius: size / 2, alignItems: "center", justifyContent: "center", flex: "none",
     background: on === "transparent" ? `${color}29` : mix(color, 16, on) },
     mdi(name, Math.round(size * 0.57), color));
-// The status dot after a name, with its soft ring
-const dot = (color: string, size = 16) => {
-  const ring = Math.round(size * 0.3);
-  return h("div", { width: size + 2 * ring, height: size + 2 * ring, borderRadius: size / 2 + ring, background: `${color}40`, alignItems: "center", justifyContent: "center", flex: "none" },
-    h("div", { width: size, height: size, borderRadius: size / 2, background: color }));
-};
 
 const png = async (node: Node, width: number, height: number) => {
   const svg = await satori(node as never, { width, height, fonts: FONTS });
@@ -81,97 +67,73 @@ async function hero(p: Project) {
   }
 }
 
-// The illustrated header of the cards (Scene.astro) by day: the place's picture at the header's height, its main subject
-// at the right, fading towards the title.
-const GROUND = { grass: "#5fab3f", road: "#7b8591", wood: "#d9a566", tile: "#b9c4cf", dark: "#6d7a89" };
-function scene(place: string, c: string, width: number, height: number) {
-  const p = PLACES[place];
-  const w = (width * 90) / height;
-  const x = Math.min(p.focus - w + 92, 1168 - w);
-  const art = readFileSync(`public/scenes/${place}-light.svg`, "utf8").replace(/^<svg[^>]*>|<\/svg>\s*$/g, "");
-  const far = p.outdoor ? "#a0d2f5" : mix(c, 24, CARD_BG);
-  const stops = (a: string, b: string) => `<stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/>`;
-  const line = (id: string, from: number, to: number, s: string) =>
-    `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x + w * from}" x2="${x + w * to}" y1="0" y2="0">${s}</linearGradient>`;
-  const box = `x="${x}" y="0" width="${w}"`;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="${x} 0 ${w} 90"><defs>`
-    + line("sky", 0.12, 0.8, stops(mix(c, 9, CARD_BG), far)) + line("fade", 0.68, 0.8, stops("#000", "#fff"))
-    + `<mask id="m" maskUnits="userSpaceOnUse" ${box} height="90"><rect ${box} height="90" fill="url(#fade)"/></mask></defs>`
-    + `<rect ${box} height="90" fill="url(#sky)"/><g mask="url(#m)">${art}</g>`
-    + `<rect x="${x}" y="82" width="${w}" height="8" fill="${GROUND[p.ground]}"/></svg>`;
-  return { type: "img", props: { src: `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`, width, height, style: { position: "absolute", top: 0, left: 0 } } };
-}
-
-const footer = (size = 22) =>
-  h("div", { alignItems: "center", gap: 10, fontSize: size, color: MUTED, whiteSpace: "nowrap" },
-    mdi("mdiHomeAssistant", Math.round(size * 1.25), HA), "juju35.github.io/homeassistant-projects");
-// The page background with the flat card on it; the card opens on its illustrated header (150 px: the cards' 90 px
-// at this picture's scale), its row (pastille, title, status, coloured line) on the sky
-const CARD = { w: OG.width - 80, h: OG.height - 80 };
-const HEADER = 150;
-const card = (c: string, place: string, row: unknown[], body: Node) =>
-  h("div", { width: OG.width, height: OG.height, background: BG, alignItems: "center", justifyContent: "center", fontFamily: "Roboto" },
-    h("div", { width: CARD.w, height: CARD.h, flexDirection: "column", background: CARD_BG, borderRadius: 28, boxShadow: "0 1px 2px rgba(0,0,0,.04), 0 12px 32px -16px rgba(0,0,0,.18)", overflow: "hidden" },
-      h("div", { position: "relative", width: CARD.w, height: HEADER, flex: "none" },
-        scene(place, c, CARD.w, HEADER),
-        h("div", { position: "relative", height: HEADER - 8, padding: "0 40px", alignItems: "center", gap: 24 }, ...row)),
-      body));
-const titles = (title: string, size: number, line: string, lineColor: string, status = SUCCESS) =>
-  h("div", { flexDirection: "column", gap: 6, minWidth: 0 },
-    h("div", { alignItems: "center", gap: 18 },
-      h("div", { fontSize: size, fontWeight: 700, color: TEXT, letterSpacing: -0.5, lineHeight: 1.1, whiteSpace: "nowrap" }, title),
-      dot(status)),
-    h("div", { fontSize: 24, fontWeight: 500, color: ink(lineColor), whiteSpace: "nowrap" }, line));
-
-// The home page's picture: the juju35 banner recomposed at this format (scripts/share_banner.py), its gauges replaced
-// by the counts of the projects
-const SHELF = 500;
-async function drawHome() {
-  const counts = kindCounts(projects);
-  const art = `data:image/png;base64,${readFileSync("src/assets/share-banner.png").toString("base64")}`;
-  const gauge = (v: string, l: string, c: string, i: string) =>
-    h("div", { flex: 1, height: 90, alignItems: "center", justifyContent: "center", gap: 16, borderRadius: 18, background: "#f0f0f0", border: "2px solid #d9dadd" },
-      mdi(i, 50, c),
-      h("div", { alignItems: "baseline", gap: 10 },
-        h("div", { fontSize: 42, fontWeight: 700, color: "#02236b" }, v),
-        h("div", { fontSize: 29, fontWeight: 500, color: "#415a85" }, l)));
-  return png(
+// The pictures are the juju35 banner recomposed at this format (scripts/share_banner.py): its sky, its shelf, and its
+// cream strip whose gauges carry the figures of the site or the facts of the project
+const NAVY = "#02236b";
+const SLATE = "#415a85";
+const backdrop = (name: string): Node => ({ type: "img", props: {
+  src: `data:image/png;base64,${readFileSync(`src/assets/share-${name}.png`).toString("base64")}`,
+  width: OG.width, height: OG.height, style: { position: "absolute", top: 0, left: 0 } } });
+const picture = (art: string, shelf: number, gauges: Node[], ...sky: Node[]) =>
+  png(
     h("div", { position: "relative", width: OG.width, height: OG.height, fontFamily: "Roboto" },
-      { type: "img", props: { src: art, width: OG.width, height: OG.height, style: { position: "absolute", top: 0, left: 0 } } },
-      h("div", { position: "absolute", left: 32, top: SHELF, width: OG.width - 64, height: OG.height - SHELF, alignItems: "center", gap: 20 },
-        gauge(`${counts.card}`, "cards", "#ffc107", "mdiViewDashboardVariant"),
-        gauge(`${counts.integration}`, "integrations", "#0fd6a0", "mdiPuzzle"),
-        gauge(`${counts.theme}`, counts.theme === 1 ? "theme" : "themes", "#ff5252", "mdiThemeLightDark"))),
+      backdrop(art), ...sky,
+      h("div", { position: "absolute", left: 32, top: shelf, width: OG.width - 64, height: OG.height - shelf, alignItems: "center", gap: 20 }, ...gauges)),
     OG.width, OG.height,
   );
+const gauge = (height: number, i: string, c: string, ...text: Node[]) =>
+  h("div", { flexGrow: 1, flexShrink: 0, flexBasis: height > 80 ? 0 : "auto", height, padding: "0 14px", alignItems: "center", justifyContent: "center", gap: 14, borderRadius: 18, background: "#f0f0f0", border: "2px solid #d9dadd" },
+    mdi(i, Math.round(height * 0.55), c),
+    h("div", { alignItems: "baseline", gap: 10, whiteSpace: "nowrap" }, ...text));
+
+// The banner's signature: the Home Assistant logo and the name
+const mark = (name: string, width: number, height: number, style: Record<string, unknown> = {}): Node => ({ type: "img", props: {
+  src: `data:image/svg+xml;base64,${readFileSync(`src/assets/banner-${name}.svg`).toString("base64")}`, width, height, style } });
+const signature = () => h("div", { alignItems: "center", gap: 8, flex: "none" }, mark("logo", 72, 70), mark("name", 186, 52));
+
+async function drawHome() {
+  const counts = kindCounts(projects);
+  const count = (v: number, l: string, c: string, i: string) =>
+    gauge(90, i, c, h("div", { fontSize: 42, fontWeight: 700, color: NAVY }, `${v}`), h("div", { fontSize: 29, fontWeight: 500, color: SLATE }, l));
+  return picture("banner", 500, [
+    count(counts.card, "cards", "#ffc107", "mdiViewDashboardVariant"),
+    count(counts.integration, "integrations", "#0fd6a0", "mdiPuzzle"),
+    count(counts.theme, counts.theme === 1 ? "theme" : "themes", "#ff5252", "mdiThemeLightDark"),
+  ],
+    mark("logo", 160, 156, { position: "absolute", left: 396, top: 22 }),
+    mark("name", 448, 125, { position: "absolute", left: 576, top: 46 }),
+    mark("line", 585, 49, { position: "absolute", left: 420, top: 184 }));
 }
 
 async function drawProject(p: Project) {
   const shot = await hero(p);
   const category = categories.find((c) => c.id === p.category);
-  const kind = p.kind === "integration" && p.withCard ? KIND.withcard : KIND[p.kind as "card"] ?? PRIMARY;
-  // The screenshot on the right of the body, its top shown, cut by a fade when it is taller than the room
-  const box = { w: 400, h: CARD.h - HEADER - 56 };
-  const scale = shot ? Math.min(box.w / shot.w, 1.6) : 0;
-  const sh = shot ? Math.round(shot.h * scale) : 0;
-  const shown = Math.min(sh, box.h);
-  return png(
-    card(p.accent, p.category,
-      [pastille(p.icon, p.accent, 88, CARD_BG), titles(p.title, p.title.length > 22 ? 44 : 52, `${kindLabel(p)} · ${category?.label ?? ""}`, kind, SUCCESS)],
-      h("div", { flex: 1, gap: 36, padding: "28px 40px" },
-        h("div", { flex: 1, flexDirection: "column", justifyContent: "space-between", minWidth: 0 },
-          h("div", { fontSize: 32, color: TEXT, lineHeight: 1.35 }, p.tagline),
-          h("div", { alignItems: "center", gap: 16 },
-            h("div", { alignItems: "center", gap: 8, padding: "8px 16px", borderRadius: 22, background: `${p.accent}29`, color: ink(p.accent), fontSize: 20, fontWeight: 500 }, mdi("mdiStorefrontOutline", 24, ink(p.accent)), "Marketplace"),
-            footer())),
-        ...(shot
-          ? [h("div", { width: box.w, height: box.h, alignItems: "flex-start", justifyContent: "center", flex: "none" },
-              h("div", { position: "relative", width: Math.round(shot.w * scale), height: shown, borderRadius: 16, overflow: "hidden", border: `1px solid #e1e4e8` },
-                { type: "img", props: { src: shot.src, width: Math.round(shot.w * scale), height: sh, style: { position: "absolute", top: 0, left: 0 } } },
-                ...(sh > box.h ? [h("div", { position: "absolute", left: 0, right: 0, bottom: 0, height: 80, backgroundImage: "linear-gradient(to bottom, rgba(255,255,255,0), #fff)" })] : [])))]
-          : []))),
-    OG.width, OG.height,
-  );
+  const fact = (l: string, c: string, i: string) => gauge(72, i, c, h("div", { fontSize: 23, fontWeight: 500, color: NAVY }, l));
+  // The capture stands on the shelf in the place of the living room; a tall one shows its top and goes down behind it
+  const SHELF = 507;
+  const room = { w: 400, h: SHELF - 34 };
+  const scale = shot ? Math.min(room.w / shot.w, 1.6) : 0;
+  const [w, tall] = shot ? [Math.round(shot.w * scale), Math.round(shot.h * scale)] : [0, 0];
+  const shown = Math.min(tall, room.h);
+  const r = tall > room.h ? "18px 18px 0 0" : "18px";
+  const text = shot ? 690 : 1120;
+  return picture(shot ? "sky" : "room", 520, [
+    signature(),
+    fact(kindLabel(p), p.kind === "theme" ? "#ff5252" : p.kind === "integration" ? "#0fd6a0" : "#ffc107", p.kind === "theme" ? "mdiThemeLightDark" : p.kind === "integration" ? "mdiPuzzle" : "mdiViewDashboardVariant"),
+    ...(p.kind === "theme" ? [] : [fact(category?.label ?? "", category?.accent ?? PRIMARY, category?.icon ?? "mdiShape")]),
+    fact("Marketplace", "#0a9dff", "mdiStorefrontOutline"),
+  ],
+    h("div", { position: "absolute", left: 36, top: 32, width: text, flexDirection: "column", gap: 16 },
+      h("div", { alignItems: "center", gap: 22 },
+        pastille(p.icon, p.accent, 84, CARD_BG),
+        h("div", { flexDirection: "column" },
+          h("div", { fontSize: p.title.length > 20 ? 44 : 56, fontWeight: 700, color: NAVY, letterSpacing: -0.5, lineHeight: 1.1, whiteSpace: "nowrap" }, p.title),
+          h("div", { fontSize: 23, fontWeight: 500, color: SLATE, whiteSpace: "nowrap" }, "for Home Assistant"))),
+      h("div", { fontSize: p.tagline.length > 105 ? 23 : 27, fontWeight: 500, color: "#23447c", lineHeight: 1.32 }, p.tagline)),
+    ...(shot
+      ? [h("div", { position: "absolute", left: 764 + Math.round((room.w - w) / 2), top: SHELF - shown, width: w, height: shown, borderRadius: r, overflow: "hidden", boxShadow: "0 0 0 5px #fff, 0 10px 34px 4px rgba(2,35,107,.35)" },
+          { type: "img", props: { src: shot.src, width: w, height: tall, style: { position: "absolute", top: 0, left: 0 } } })]
+      : []));
 }
 
 // Home screen icon: the Home Assistant house in white on a blue gradient, full bleed (iOS and Android round it)
