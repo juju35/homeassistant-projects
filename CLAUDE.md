@@ -145,6 +145,8 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
    follow `projects.yaml` by itself. Whenever a project is added or removed (or the counts moved), regenerate
    the English video and its poster in the same PR (see the next routine: `build.py --lang en`,
    `render.py --lang en`, then `render.py --lang en --site`) and check `tour.jpg` shows the new counts.
+   The home `og.png` is the juju35 banner recomposed at 1200×630 (`scripts/share_banner.py` → `src/assets/share-banner.png`,
+   run it again when the banner changes) with the live counts in place of its gauges.
    **Share pictures** (the thumbnails of the home `og.png` and of every project page `og/<slug>.png`) are drawn at
    build time from `projects.yaml` and the hero capture, so they are always current on the site — but messaging apps
    and social sites cache them **by URL**. The pages therefore link them as `og/<slug>.png?v=<hash of the PNG>`

@@ -17,7 +17,6 @@ export const OG = { width: 1200, height: 630 };
 const HA = "#41bdf5";
 // The ha-neutral palette of the ha-* cards' charter (light theme), as in global.css
 const BG = "#e9ecef";
-const TILE = "#f4f5f7";
 const CARD_BG = "#ffffff";
 const TEXT = "#1c1e21";
 const MUTED = "#5f646c";
@@ -83,7 +82,7 @@ async function hero(p: Project) {
 }
 
 // The illustrated header of the cards (Scene.astro) by day: the place's picture at the header's height, its main subject
-// at the right, fading towards the title. Without a category (the home page), the house of Home control.
+// at the right, fading towards the title.
 const GROUND = { grass: "#5fab3f", road: "#7b8591", wood: "#d9a566", tile: "#b9c4cf", dark: "#6d7a89" };
 function scene(place: string, c: string, width: number, height: number) {
   const p = PLACES[place];
@@ -124,29 +123,25 @@ const titles = (title: string, size: number, line: string, lineColor: string, st
       dot(status)),
     h("div", { fontSize: 24, fontWeight: 500, color: ink(lineColor), whiteSpace: "nowrap" }, line));
 
+// The home page's picture: the juju35 banner recomposed at this format (scripts/share_banner.py), its gauges replaced
+// by the counts of the projects
+const SHELF = 500;
 async function drawHome() {
   const counts = kindCounts(projects);
-  // A calm tile: neutral background, tinted pastille, bold figure and its coloured line
-  const stat = (v: string, l: string, c: string, i: string) =>
-    h("div", { flex: 1, alignItems: "center", gap: 16, padding: "16px 18px", borderRadius: 20, background: TILE },
-      pastille(i, c, 56),
-      h("div", { flexDirection: "column" },
-        h("div", { fontSize: 36, fontWeight: 700, color: TEXT, lineHeight: 1.1 }, v),
-        h("div", { fontSize: 20, fontWeight: 500, color: ink(c) }, l)));
+  const art = `data:image/png;base64,${readFileSync("src/assets/share-banner.png").toString("base64")}`;
+  const gauge = (v: string, l: string, c: string, i: string) =>
+    h("div", { flex: 1, height: 90, alignItems: "center", justifyContent: "center", gap: 16, borderRadius: 18, background: "#f0f0f0", border: "2px solid #d9dadd" },
+      mdi(i, 50, c),
+      h("div", { alignItems: "baseline", gap: 10 },
+        h("div", { fontSize: 42, fontWeight: 700, color: "#02236b" }, v),
+        h("div", { fontSize: 29, fontWeight: 500, color: "#415a85" }, l)));
   return png(
-    card(PRIMARY, "home",
-      [pastille("mdiHomeAssistant", PRIMARY, 88, CARD_BG), titles("Home Assistant projects", 52, "All on the Marketplace · by juju35", SUCCESS)],
-      h("div", { flex: 1, flexDirection: "column", justifyContent: "space-between", padding: "26px 40px 30px" },
-        h("div", { fontSize: 27, color: MUTED, lineHeight: 1.35 }, "Custom cards, integrations and themes that look at home in Home Assistant"),
-        h("div", { gap: 14 },
-          stat(`${counts.card}`, "Cards", "#5b6cf0", "mdiViewDashboardVariant"),
-          stat(`${counts.integration}`, "Integrations", "#26a69a", "mdiPuzzle"),
-          stat(`${counts.theme}`, counts.theme === 1 ? "Theme" : "Themes", "#78909c", "mdiThemeLightDark"),
-          stat("22", "Languages", "#41bdf5", "mdiTranslate")),
-        // The home page's aisles: one pastille per category, in its accent
-        h("div", { alignItems: "center", justifyContent: "space-between" },
-          h("div", { gap: 8 }, ...categories.map((c) => pastille(c.icon ?? c.scene[0], c.accent, 40))),
-          footer(20)))),
+    h("div", { position: "relative", width: OG.width, height: OG.height, fontFamily: "Roboto" },
+      { type: "img", props: { src: art, width: OG.width, height: OG.height, style: { position: "absolute", top: 0, left: 0 } } },
+      h("div", { position: "absolute", left: 32, top: SHELF, width: OG.width - 64, height: OG.height - SHELF, alignItems: "center", gap: 20 },
+        gauge(`${counts.card}`, "cards", "#ffc107", "mdiViewDashboardVariant"),
+        gauge(`${counts.integration}`, "integrations", "#0fd6a0", "mdiPuzzle"),
+        gauge(`${counts.theme}`, counts.theme === 1 ? "theme" : "themes", "#ff5252", "mdiThemeLightDark"))),
     OG.width, OG.height,
   );
 }
