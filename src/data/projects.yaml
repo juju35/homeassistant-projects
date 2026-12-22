@@ -287,6 +287,8 @@ projects:
     why: "The hives that fly in this weather"
   - slug: ha-surf-card
     why: "The swell and the wind at your surf spots"
+  - slug: ha-hubeau
+    why: "The river, the tap water, the groundwater and the drought"
   cardTypes:
   - weather-plus-card
   - weather-plus-mini-card
@@ -1239,6 +1241,8 @@ projects:
     why: "Its room scenes on a whole dashboard for wall panels"
   - slug: ha-airing-card
     why: "Whether to air the room now"
+  - slug: ha-wine-cellar-card
+    why: "The cellar's climate and its bottles"
   cardTypes:
   - room-card
   - room-mini-card
@@ -1731,6 +1735,8 @@ projects:
     why: "Solar production and home batteries"
   - slug: ha-energy-ranking-card
     why: "Which devices make up the total"
+  - slug: ha-tariff-card
+    why: "The electricity offers priced on the meter's year"
   cardTypes:
   - zlinky-card
   - zlinky-mini-card
@@ -2014,6 +2020,8 @@ projects:
     why: "The month's spending against its budget"
   - slug: ha-generator-card
     why: "The energy a generator supplies in an outage"
+  - slug: ha-hubeau
+    why: "The quality of the tap water"
   hero:
     src: card.png
     caption: "Utility Meter Card"
@@ -2101,6 +2109,8 @@ projects:
     why: "What each device costs at the day's price"
   - slug: ha-energy-budget-card
     why: "The month's spending against its budget"
+  - slug: ha-tariff-card
+    why: "Whether Tempo is the cheapest offer for your home"
   cardTypes:
   - tempo-card
   - tempo-mini-card
@@ -2160,6 +2170,8 @@ projects:
   worksWith:
   - slug: ha-tempo-card
     why: "Two signals of the French grid: the Tempo colour of the day and the EcoWatt level of the hour"
+  - slug: ha-carbon-card
+    why: "How clean the grid is, hour by hour"
   cardTypes:
   - ecowatt-card
   - ecowatt-mini-card
@@ -2775,6 +2787,10 @@ projects:
     why: "The home room by room"
   - slug: ha-timeline-card
     why: "Who came and went today"
+  - slug: ha-care-panel
+    why: "A watch without a camera over someone who lives alone"
+  - slug: ha-security-panel
+    why: "What is still open when everyone leaves"
   cardTypes:
   - presence-card
   - presence-mini-card
@@ -2925,6 +2941,8 @@ projects:
     why: "A guest mode with the door code and the alarm"
   - slug: ha-second-home
     why: "A holiday home watched and warmed from afar"
+  - slug: ha-security-panel
+    why: "The alarm with everything still open, on one page"
   cardTypes:
   - alarm-card
   - alarm-mini-card
@@ -3027,6 +3045,8 @@ projects:
     why: "A guest mode with the door code and the lock"
   - slug: ha-second-home
     why: "A holiday home watched and warmed from afar"
+  - slug: ha-security-panel
+    why: "The locks with the openings and the alarm, on one page"
   cardTypes:
   - smartlock-card
   - smartlock-mini-card
@@ -3125,6 +3145,8 @@ projects:
     why: "When each door and window opened today"
   - slug: ha-home-efficiency-card
     why: "Window contact sensors exclude aired intervals from cooling measurements"
+  - slug: ha-security-panel
+    why: "Is everything closed? One answer for the whole home"
   cardTypes:
   - opening-card
   - opening-mini-card
@@ -3247,6 +3269,8 @@ projects:
     why: "The whole nursery for a baby camera: sound, climate, the night"
   - slug: ha-second-home
     why: "A holiday home watched and warmed from afar"
+  - slug: ha-security-panel
+    why: "The cameras with the alarm and the openings, on one page"
   cardTypes:
   - home-camera-card
   - home-camera-mini-card
@@ -4598,6 +4622,9 @@ projects:
   - "PETLIBRO feeders (Granary, Space, Air, One RFID, Granary Vision), Dockstream fountains and the Luma litter box"
   homeassistant: 2024.8.0
   keywords: "animaux chat chien distributeur fontaine litière pet cat dog feeder fountain litter box petkit eversweet pura max purobot litter-robot whisker tuya poids weight portions croquettes kibble petlibro granary dockstream luma"
+  worksWith:
+  - slug: ha-medication
+    why: "The pets' medicines"
   cardTypes:
   - pet-card
   - pet-mini-card
@@ -5752,8 +5779,8 @@ projects:
   category: car
   icon: mdiCar
   accent: '#e1b000'
-  tagline: Vehicle and map cards for connected cars of any brand.
-  summary: Range, fuel, battery, mileage, charging, lock, location and actions for Renault, Tesla, Volvo, Stellantis, the VW group, Kia and Hyundai, Toyota, Mercedes-Benz and more, with the brand's logo, the car's picture and an optional section for the Orange Internet On the move data plan.
+  tagline: Vehicle and map cards for connected cars and e-bikes of any brand.
+  summary: Range, fuel, battery, mileage, charging, lock, location and actions for Renault, Tesla, Volvo, Stellantis, the VW group, Kia and Hyundai, Toyota, Mercedes-Benz and more, with the brand's logo, the car's picture and an optional section for the Orange Internet On the move data plan. E-bikes have their own profile, with the theft alert, the next service, the range by assist mode and the rides of the week.
   highlights:
   - 18 car integrations found by themselves, entities matched by their translation keys
   - The maker's spelling of the model, and no model repeated when it is the device's name
@@ -5771,8 +5798,10 @@ projects:
   - "Outside temperature from the sensor of your choice, an outdoor sensor of the home for a car that has none"
   - "Licence plates of other countries: Belgium, Luxembourg, the Netherlands, Germany, Italy, Spain, the UK, Switzerland and more"
   - "Driving or Parked in the status pill, from a motion or speed sensor or the mileage; a tap on it opens the car's map"
+  - "E-bikes from Specialized, Cowboy, Stromer, or with a Bosch or Mahle motor: a big drawing, the lock and theft alert, the next service"
+  - "E-bike range by assist mode, with your destinations within reach, and the rides of the last seven days"
   homeassistant: 2024.8.0
-  keywords: "car vehicle ev plaque immatriculation licence plate extra tiles renault dacia tesla volvo skoda subaru nissan peugeot citroen opel fiat jeep stellantis kia hyundai toyota lexus volkswagen audi seat cupra mercedes polestar ford tank fuel charge tyre tire pressure plaque étrangère country belgique luxembourg pays-bas allemagne italie espagne portugal royaume-uni suisse"
+  keywords: "car vehicle ev plaque immatriculation licence plate extra tiles renault dacia tesla volvo skoda subaru nissan peugeot citroen opel fiat jeep stellantis kia hyundai toyota lexus volkswagen audi seat cupra mercedes polestar ford tank fuel charge tyre tire pressure plaque étrangère country belgique luxembourg pays-bas allemagne italie espagne portugal royaume-uni suisse vélo électrique vae e-bike ebike electric bike bosch cowboy stromer specialized mahle antivol vol theft alert"
   worksWith:
   - slug: ha-renault-picture
     why: "Shows the official MyRenault photo of your Renault on the card"
@@ -5851,6 +5880,21 @@ projects:
     dark: lease-dark.png
     caption: Lease tracking
     group: Vehicle card
+  - src: bike.png
+    caption: E-bike, locked, with the rides
+    group: E-bike
+  - src: bike-riding.png
+    caption: E-bike riding, range by mode
+    group: E-bike
+  - src: mini-bike.png
+    caption: Mini card
+    group: E-bike
+  - src: mini-bike-low.png
+    caption: Mini card, low range
+    group: E-bike
+  - src: mini-bike-theft.png
+    caption: Mini card, theft alert
+    group: E-bike
   - src: mini.png
     dark: mini-dark.png
     caption: Renault Captur
@@ -5903,6 +5947,11 @@ projects:
   - src: lease.gif
     dark: lease-dark.gif
     caption: Lease section unfolding and folding back
+  - src: bike-wind.gif
+    caption: "E-bike: wind while riding"
+  - src: bike-alert.gif
+    caption: "E-bike: theft alert"
+
 - slug: ha-renault-picture
   title: Renault Picture
   kind: integration
@@ -8287,6 +8336,8 @@ projects:
     why: "The sun and the moon"
   - slug: ha-laundry-card
     why: "Rain alerts before bringing the laundry in from the clothesline"
+  - slug: ha-hubeau
+    why: "What the rain does to the river and the groundwater"
   cardTypes:
   - rain-card
   - rain-mini-card
@@ -8359,8 +8410,12 @@ projects:
     why: "The intrusion alarm, beside the smoke and gas detectors"
   - slug: ha-room-card
     why: "The sensors of each room, next to its detectors"
+  - slug: ha-care-panel
+    why: "Who is told when a detector goes off in the home of a relative"
   - slug: ha-second-home
     why: "A holiday home watched and warmed from afar"
+  - slug: ha-security-panel
+    why: "The detectors with the alarm and the openings, on one page"
   cardTypes:
   - safety-card
   - safety-mini-card
@@ -9159,6 +9214,10 @@ projects:
     why: "Solar loss and battery alerts in the user's language"
   - slug: ha-timeline-card
     why: "Everything that happened at home today"
+  - slug: ha-breach-card
+    why: "A message when a new breach shows up"
+  - slug: ha-medication
+    why: "The doses due and missed, as events"
   cardTypes:
   - notify-hub-card
   hero:
@@ -9844,6 +9903,8 @@ projects:
     why: "The Z-Wave devices"
   - slug: ha-bluetooth-card
     why: "The Bluetooth devices and proxies"
+  - slug: ha-mqtt-card
+    why: "What Zigbee2MQTT says on the broker"
   cardTypes:
   - zigbee-card
   - zigbee-mini-card
@@ -11285,6 +11346,8 @@ projects:
     why: "Other to-do lists of the home"
   - slug: ha-family-panel
     why: "The meal plan and shopping list in the Family panel"
+  - slug: ha-wine-cellar-card
+    why: "A bottle ready for the meal"
   - slug: ha-cooking-card
     why: "The meat probes and the grill"
   cardTypes:
@@ -11776,6 +11839,8 @@ projects:
     why: "The household chores of the whole family"
   - slug: ha-family-day-card
     why: "Is there school tomorrow"
+  - slug: ha-sleep-card
+    why: "How long everyone slept"
   cardTypes:
   - routine-card
   - routine-mini-card
@@ -12085,6 +12150,8 @@ projects:
     why: "Weather-normalized room cooling rates alongside airing guidance"
   - slug: ha-condensation-card
     why: "Window dew-point margin and 24-hour humidity exposure when deciding to air"
+  - slug: ha-sleep-card
+    why: "How everyone slept"
   cardTypes:
   - airing-card
   - airing-mini-card
@@ -12164,6 +12231,8 @@ projects:
     why: "What stays on standby while nothing runs"
   - slug: ha-energy-budget-card
     why: "The month's energy budget"
+  - slug: ha-carbon-card
+    why: "The carbon behind each kWh"
   cardTypes:
   - energy-ranking-card
   - energy-ranking-mini-card
@@ -12250,6 +12319,8 @@ projects:
     why: "The nursery: the live video, crying and the night"
   - slug: ha-ent-ecoledirecte
     why: "Timetable, homework and grades from EcoleDirecte"
+  - slug: ha-breach-card
+    why: "The data breaches of the family's addresses"
   hero:
     src: panel-today.png
     caption: "Today tab"
@@ -12373,6 +12444,8 @@ projects:
     why: "The network side of the homelab"
   - slug: ha-ai-card
     why: "The server that runs the AI models"
+  - slug: ha-cloud-bill-card
+    why: "What the servers in the cloud cost"
   hero:
     src: panel-overview.png
     caption: "Overview tab"
@@ -12448,6 +12521,8 @@ projects:
     why: "The servers side of the homelab"
   - slug: ha-vpn-card
     why: "The VPN peers and the remote sites"
+  - slug: ha-mqtt-card
+    why: "The MQTT broker and who talks on it"
   hero:
     src: panel-overview.png
     caption: "Overview tab"
@@ -13703,6 +13778,8 @@ projects:
     why: "EDF Tempo days and their price"
   - slug: ha-standby-card
     why: "The standby that eats into the budget"
+  - slug: ha-carbon-card
+    why: "What the same kWh emit"
   cardTypes:
   - energy-budget-card
   - energy-budget-mini-card
@@ -13822,6 +13899,8 @@ projects:
     why: "The calendar the renewals live in"
   - slug: ha-energy-budget-card
     why: "The month's other budget"
+  - slug: ha-cloud-bill-card
+    why: "The cloud bills, which change every month"
   cardTypes:
   - subscriptions-card
   - subscriptions-mini-card
@@ -14460,3 +14539,690 @@ projects:
   animations:
   - src: ai-answering.gif
     caption: "Answering"
+- slug: ha-breach-card
+  title: Breach Card
+  kind: card
+  category: security
+  icon: mdiShieldAlert
+  accent: "#c0392b"
+  tagline: "Data breaches from Have I Been Pwned: who is concerned in the family, what leaked and what to do, without showing an email address."
+  summary: "An illustrated card for data breaches, on the Have I Been Pwned integration: a new breach comes first, with what leaked and the steps to take, then one line per address of the family and the history. Addresses are never shown: each has the name you give it, or a mask."
+  highlights:
+  - "New breach first: when it happened, how many accounts, and what leaked"
+  - "What to do, step by step, from what leaked: password, reused passwords, two-step sign-in, bank statements"
+  - "Steps ticked, breaches handled and reminders kept by Home Assistant, the same on every device"
+  - "Addresses never shown: a name of your choice, or a mask"
+  - "One line per address of the family, a tap lists its breaches"
+  - "History by year, folded by default"
+  - "Illustrated header: a safe, closed when all is handled, open with its letters escaping when a breach is new"
+  - "Mini card with the new breaches, the steps left and the total"
+  homeassistant: 2024.8.0
+  keywords: "fuite de données data breach have i been pwned hibp haveibeenpwned mot de passe password email adresse piratage hack leak compromis sécurité security vie privée privacy double authentification 2fa coffre-fort"
+  worksWith:
+  - slug: ha-family-panel
+    why: "The family's day on one page"
+  - slug: ha-notify-hub
+    why: "A message when a new breach shows up"
+  cardTypes:
+  - breach-card
+  - breach-mini-card
+  hero:
+    src: breach-new.png
+    caption: "A new breach"
+    group: Card
+  screenshots:
+  - src: breach-ok.png
+    caption: "All clear"
+    group: Card
+  - src: breach-history.png
+    caption: "History"
+    group: Card
+  - src: breach-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: breach-mini-new.png
+    caption: "A new breach"
+    group: Mini card
+  - src: breach-mini-ok.png
+    caption: "All clear"
+    group: Mini card
+  - src: breach-mini-zoom.png
+    caption: "Zoomed in"
+    group: Mini card
+  animations:
+  - src: breach-letters.gif
+    caption: "Letters leaving the safe"
+- slug: ha-cloud-bill-card
+  title: Cloud Bill Card
+  kind: card
+  category: servers
+  icon: mdiCloudOutline
+  accent: "#1971c2"
+  tagline: "Your cloud bill: spent this month, expected at its end, the budget, each provider and the service that suddenly costs more."
+  summary: "An illustrated card for what you pay to AWS, Azure, Google Cloud, OVHcloud, Scaleway, Hetzner and others, from their cost sensors: the month so far against the budget, an estimate for its end, the curve beside last month's, each provider and service, and what rises."
+  highlights:
+  - "Spent this month and expected at its end, all providers together"
+  - "Budget bar, at risk when the estimate goes past it"
+  - "Curve of the month beside last month's"
+  - "Each provider compared with the same time last month"
+  - "The service that suddenly costs more comes first"
+  - "Services folded by default: where the money goes"
+  - "Any provider with a cost sensor, from an integration, REST or a template"
+  - "Illustrated header: a cloud prints the bill, longer as the budget goes"
+  - "Mini card with spent, expected and the budget"
+  homeassistant: 2024.8.0
+  keywords: "facture cloud bill coût cost aws azure google cloud gcp ovh ovhcloud scaleway hetzner digitalocean cloudflare backblaze oracle budget hébergement hosting serveur server finops dépenses spending prévision forecast"
+  worksWith:
+  - slug: ha-subscriptions-card
+    why: "The fixed subscriptions and their renewals"
+  - slug: ha-homelab-panel
+    why: "The servers you run at home"
+  cardTypes:
+  - cloud-bill-card
+  - cloud-bill-mini-card
+  hero:
+    src: cloud-bill-budget.png
+    caption: "On budget"
+    group: Card
+  screenshots:
+  - src: cloud-bill-over.png
+    caption: "Over budget"
+    group: Card
+  - src: cloud-bill-services.png
+    caption: "Services"
+    group: Card
+  - src: cloud-bill-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: cloud-bill-mini-budget.png
+    caption: "On budget"
+    group: Mini card
+  - src: cloud-bill-mini-over.png
+    caption: "Over budget"
+    group: Mini card
+  - src: cloud-bill-mini-zoom.png
+    caption: "Zoomed in"
+    group: Mini card
+  animations:
+  - src: cloud-bill-receipt.gif
+    caption: "The bill printing"
+  - src: cloud-bill-over-budget.gif
+    caption: "Over budget"
+- slug: ha-care-panel
+  title: Care Panel
+  kind: integration
+  withCard: false
+  category: family
+  icon: mdiHomeHeart
+  accent: "#7a5590"
+  tagline: "Watch over someone who lives alone, without a camera: the last movement, the day, and who is asked when it stays quiet for too long."
+  summary: "A Care panel in the sidebar for a relative who lives alone, from the motion and door sensors of the home: the last movement on a plan of the rooms, the day as it goes, the outings, the medication and what changes over the weeks. When it stays quiet for too long, the speaker asks, then the neighbours and the family are told. It is a help between people who know each other, not a medical alarm."
+  highlights:
+  - "Last movement on a plan of the rooms, never a camera"
+  - "Quiet for too long: the speaker asks aloud, then the neighbours, then the family"
+  - "A movement stops the alert, and those who were told are told that too"
+  - "I am going and All is well buttons on the notification"
+  - "Fall sensors, call buttons and smoke detectors tell everyone at once"
+  - "The day: up, outings and their length, medication"
+  - "Trends: movements by hour, the usual hour of getting up, the days unlike the others"
+  - "Medication times, ticked by a sensor or in the panel"
+  - "Tells the family when no sensor answers any more"
+  - "Count of what needs someone in the sidebar, administrators only by default"
+  homeassistant: 2026.11.0
+  keywords: "aide à domicile maintien à domicile personne âgée senior elderly care parent grand-mère grandma living alone vivre seul inactivité inactivity mouvement motion chute fall sos bouton d'appel téléassistance médicaments medication pilulier pill box voisins neighbours famille family sans caméra no camera"
+  worksWith:
+  - slug: ha-medication
+    why: "Doses due, taken or missed, and the stock left"
+  - slug: ha-presence-card
+    why: "Who is home, on a dashboard"
+  - slug: ha-safety-card
+    why: "The smoke, gas and leak detectors on a dashboard"
+  hero:
+    src: panel-today.png
+    caption: "Today tab"
+    group: Panel
+  screenshots:
+  - src: panel-alert.png
+    caption: "No movement for too long"
+    group: Panel
+  - src: panel-home.png
+    caption: "Home tab"
+    group: Panel
+  - src: panel-trends.png
+    caption: "Trends tab"
+    group: Panel
+  - src: panel-medication.png
+    caption: "Medication tab"
+    group: Panel
+  - src: panel-contacts.png
+    caption: "Contacts tab"
+    group: Panel
+  - src: panel-settings.png
+    caption: "Settings tab"
+    group: Panel
+  - src: panel-phone.png
+    caption: "On a phone"
+    group: Phone
+  - src: panel-phone-alert.png
+    caption: "An alert on a phone"
+    group: Phone
+  animations:
+  - src: banner-calm.gif
+    caption: "Top bar, all is well"
+  - src: banner-alert.gif
+    caption: "Top bar during an alert"
+  - src: plan-here.gif
+    caption: "The last movement on the plan"
+- slug: ha-carbon-card
+  title: Carbon Card
+  kind: card
+  category: energy
+  icon: mdiLeaf
+  accent: "#2f9e44"
+  tagline: "How clean the electricity grid is right now, the week hour by hour, the usual clean hours and what the home emits."
+  summary: "An illustrated card for the carbon intensity of the electricity grid: how clean the power is now against the usual one at this hour, the last seven days hour by hour, the hours that are usually clean, what the home emitted today and what an appliance started now would emit."
+  highlights:
+  - "The grid now on a low, medium or high scale, against the usual one at this hour"
+  - "The last seven days, a square an hour"
+  - "The two slots of the day that are usually the cleanest"
+  - "What the home emitted today and over seven days"
+  - "What a dishwasher, a washing machine or a car charge started now would emit"
+  - "Low-carbon and fossil shares, or each source with your own sensors"
+  - "No set-up: the intensity sensor and the Energy dashboard's meter are found by themselves"
+  - "Illustrated header: wind turbines slowing under a sky that greys as the grid gets dirtier"
+  - "Mini card with the grid now, the home today and the next clean hours"
+  homeassistant: 2024.8.0
+  keywords: "carbone carbon co2 intensité intensity réseau grid électricité electricity émissions emissions empreinte footprint bas-carbone low-carbon fossile electricity maps heures propres énergie energy climat"
+  worksWith:
+  - slug: ha-ecowatt-card
+    why: "The tension on the French grid"
+  - slug: ha-energy-ranking-card
+    why: "The appliances behind the home's emissions"
+  - slug: ha-energy-budget-card
+    why: "What the same kWh cost"
+  cardTypes:
+  - carbon-card
+  - carbon-mini-card
+  hero:
+    src: carbon-low.png
+    caption: "Low"
+    group: Card
+  screenshots:
+  - src: carbon-medium.png
+    caption: "Medium"
+    group: Card
+  - src: carbon-high.png
+    caption: "High"
+    group: Card
+  - src: carbon-home.png
+    caption: "Home today"
+    group: Card
+  - src: carbon-appliances.png
+    caption: "If you start it now"
+    group: Card
+  - src: carbon-power.png
+    caption: "What makes the power"
+    group: Card
+  - src: carbon-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: carbon-mini-low.png
+    caption: "Low"
+    group: Mini card
+  - src: carbon-mini-high.png
+    caption: "High"
+    group: Mini card
+  - src: carbon-mini-zoom.png
+    caption: "Zoomed in"
+    group: Mini card
+  animations:
+  - src: carbon-turbines-low.gif
+    caption: "Turbines, clean grid"
+  - src: carbon-turbines-high.gif
+    caption: "Turbines, dirty grid"
+- slug: ha-wine-cellar-card
+  title: Wine Cellar Card
+  kind: card
+  category: home
+  icon: mdiBottleWine
+  accent: "#8c2238"
+  tagline: "The bottles to open first, where they lie on the plan of their rack, and the climate of the cellar."
+  summary: "An illustrated card for a wine cellar: the bottles past their best or in their last year, the ones ready to drink, where each lies on the plan of its rack, and the cellar's temperature, humidity and door. It reads any inventory: an entity, an action or a list in YAML."
+  highlights:
+  - "The bottles to open first, then the ones ready now and the ones to keep"
+  - "The plan of each rack, opened from the place of a bottle"
+  - "Any inventory: an entity's attribute, an action that answers with the bottles, or a list in YAML"
+  - "Opened: a confirmed button that calls an action of yours"
+  - "Temperature, humidity and door, with limits to set"
+  - "Illustrated header: a vaulted cellar that reddens when it is too warm"
+  - "Mini card with the bottles ready, their last year and the temperature"
+  homeassistant: 2024.8.0
+  keywords: "cave à vin wine cellar vin wine bouteille bottle casier rack garde drinking window millésime vintage apogée température humidité cellartracker inventaire inventory"
+  worksWith:
+  - slug: ha-meal-card
+    why: "The meal the bottle goes with"
+  - slug: ha-room-card
+    why: "The climate of the other rooms"
+  cardTypes:
+  - wine-cellar-card
+  - wine-cellar-mini-card
+  hero:
+    src: wine-cellar-ready.png
+    caption: "Bottles to open first"
+    group: Card
+  screenshots:
+  - src: wine-cellar-rack.png
+    caption: "Rack plan"
+    group: Card
+  - src: wine-cellar-slot.png
+    caption: "A slot chosen"
+    group: Card
+  - src: wine-cellar-warm.png
+    caption: "Too warm"
+    group: Card
+  - src: wine-cellar-plain.png
+    caption: "Without drinking dates"
+    group: Card
+  - src: wine-cellar-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: wine-cellar-mini-ready.png
+    caption: "Ready"
+    group: Mini card
+  - src: wine-cellar-mini-warm.png
+    caption: "Too warm"
+    group: Mini card
+  - src: wine-cellar-mini-zoom.png
+    caption: "Zoomed in"
+    group: Mini card
+- slug: ha-sleep-card
+  title: Sleep Card
+  kind: card
+  category: family
+  icon: mdiSleep
+  accent: "#6d5cc0"
+  tagline: "How everyone slept against their own goal, the week from bedtime to wake-up and the trend, whatever the tracker."
+  summary: "An illustrated card for the family's sleep: each person's last night against their own goal, their week from bedtime to wake-up, how regular it is, the sleep stages and the trend over eight weeks, whatever the brand of the tracker."
+  highlights:
+  - "A ring per person: the last night against their own goal"
+  - "The last seven nights side by side, and the most regular bedtime"
+  - "A person's week from bedtime to wake-up, opened with a tap"
+  - "Sleep stages of the last night, when the tracker gives them"
+  - "Trend over eight weeks"
+  - "Different brands of trackers on the same card"
+  - "No set-up: a person per device with a sleep duration"
+  - "Illustrated header: a bedroom, sunny by day, someone asleep under the moon by night"
+  - "Mini card with a figure per person"
+  homeassistant: 2024.8.0
+  keywords: "sommeil sleep nuit night coucher bedtime réveil wake-up phases stages profond deep paradoxal rem régularité tendance trend montre watch bague ring matelas mattress withings fitbit google health oura sleepiq"
+  worksWith:
+  - slug: ha-routine-card
+    why: "The routine of the morning after"
+  - slug: ha-airing-card
+    why: "When to air the bedroom"
+  cardTypes:
+  - sleep-card
+  - sleep-mini-card
+  hero:
+    src: sleep-family.png
+    caption: "Everyone"
+    group: Card
+  screenshots:
+  - src: sleep-one.png
+    caption: "One person"
+    group: Card
+  - src: sleep-asleep.png
+    caption: "Asleep"
+    group: Card
+  - src: sleep-beds.png
+    caption: "Bedtimes"
+    group: Card
+  - src: sleep-stages.png
+    caption: "Sleep stages and trend"
+    group: Card
+  - src: sleep-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: sleep-mini-family.png
+    caption: "Everyone"
+    group: Mini card
+  - src: sleep-mini-one.png
+    caption: "One person"
+    group: Mini card
+  - src: sleep-mini-zoom.png
+    caption: "Zoomed in"
+    group: Mini card
+  animations:
+  - src: sleep-zzz.gif
+    caption: "Asleep"
+- slug: ha-medication
+  title: Medication
+  kind: integration
+  withCard: true
+  category: family
+  icon: mdiPill
+  accent: "#0b8199"
+  tagline: "The medicines of the family and the pets: doses due, taken or missed, the week as a pillbox and the days left in each stock."
+  summary: "Follows the medicines of each person or pet: doses due, taken, skipped or missed, kept across restarts, and a stock counted down with the days left. Ships cards with the next dose and its Taken button, the week as a pillbox and what is left to check. It reminds and records; it checks no dose."
+  highlights:
+  - "One entry per person or pet: times, days, note, treatment dates and a pause for each medicine"
+  - "Doses due, taken, skipped or missed, kept across restarts"
+  - "Stock with the days left and a warning before it runs out"
+  - "Card included: the next dose with its Taken button and the week as a pillbox"
+  - "Any dose undone or corrected afterwards"
+  - "A ring per person when several are followed"
+  - "Events for your reminders, and actions to take, skip, undo and refill"
+  - "Names of the medicines hidden on a shared screen"
+  - "Local only, with no name in the diagnostics"
+  - "Mini card with the dose to take or the day in figures"
+  homeassistant: 2025.4.0
+  keywords: "médicament medication medicine traitement treatment pilulier pillbox dose prise rappel reminder comprimé pill stock ordonnance prescription animal pet santé health pharmacie"
+  worksWith:
+  - slug: ha-care-panel
+    why: "The day of a relative who lives alone, medication included"
+  - slug: ha-pet-card
+    why: "The pets' food, water and litter"
+  - slug: ha-notify-hub
+    why: "Reminders sent where they are seen"
+  cardTypes:
+  - medication-card
+  - medication-mini-card
+  hero:
+    src: medication-due.png
+    caption: "Next dose"
+    group: Card
+  screenshots:
+  - src: medication-missed.png
+    caption: "Missed"
+    group: Card
+  - src: medication-done.png
+    caption: "All taken"
+    group: Card
+  - src: medication-cell.png
+    caption: "A compartment"
+    group: Card
+  - src: medication-stock.png
+    caption: "Stock"
+    group: Card
+  - src: medication-history.png
+    caption: "Last 30 days"
+    group: Card
+  - src: medication-masked.png
+    caption: "Names hidden"
+    group: Card
+  - src: medication-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: medication-mini-due.png
+    caption: "Next dose"
+    group: Mini card
+  - src: medication-mini-missed.png
+    caption: "Missed"
+    group: Mini card
+  - src: medication-mini-done.png
+    caption: "All taken"
+    group: Mini card
+  - src: medication-mini-zoom.png
+    caption: "Zoomed in"
+    group: Mini card
+  animations:
+  - src: medication-ring.gif
+    caption: "A dose is due"
+- slug: ha-mqtt-card
+  title: MQTT Card
+  kind: card
+  category: network
+  icon: mdiMessageProcessing
+  accent: "#660066"
+  tagline: "Who talks on your MQTT broker and on which topics, the devices gone quiet, the clients and the messages over 24 h."
+  summary: "An illustrated card for your MQTT broker: the sources that talk the most, counted live, the busiest topics of each, the devices offline or gone quiet, the connected clients, the messages over 24 hours and the traffic."
+  highlights:
+  - "The five busiest sources, each line as thick as its share of the messages"
+  - "The busiest topics of a source, to find the plug that reports ten times a second"
+  - "Devices gone quiet: offline, or without news for a day"
+  - "Clients, retained and dropped messages, version and uptime of the broker"
+  - "Messages over 24 hours and the traffic in and out"
+  - "Zigbee2MQTT, ESPHome, Tasmota, Shelly, Frigate and more recognised by name"
+  - "The live view for administrators, the broker's sensors and the 24 h curve for everyone"
+  - "Illustrated header: envelopes running along the cables to the broker, grey when it is offline"
+  - "Mini card with the messages, the clients and what went quiet"
+  homeassistant: 2024.8.0
+  keywords: "mqtt broker courtier mosquitto topic sujet message messages zigbee2mqtt esphome tasmota shelly frigate octoprint valetudo teslamate owntracks ebusd zwave js ui rtl_433 theengs clients trafic traffic silencieux offline hors ligne"
+  worksWith:
+  - slug: ha-zigbee-card
+    why: "The Zigbee network behind Zigbee2MQTT"
+  - slug: ha-network-panel
+    why: "The rest of the network on one page"
+  cardTypes:
+  - mqtt-card
+  - mqtt-mini-card
+  hero:
+    src: mqtt-ok.png
+    caption: "Who talks"
+    group: Card
+  screenshots:
+  - src: mqtt-topics.png
+    caption: "A source's topics"
+    group: Card
+  - src: mqtt-quiet.png
+    caption: "Gone quiet"
+    group: Card
+  - src: mqtt-user.png
+    caption: "Without the administrator's rights"
+    group: Card
+  - src: mqtt-offline.png
+    caption: "Offline"
+    group: Card
+  - src: mqtt-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: mqtt-mini-ok.png
+    caption: "Connected"
+    group: Mini card
+  - src: mqtt-mini-quiet.png
+    caption: "Gone quiet"
+    group: Mini card
+  - src: mqtt-mini-zoom.png
+    caption: "Zoomed in"
+    group: Mini card
+  animations:
+  - src: mqtt-messages.gif
+    caption: "Messages"
+- slug: ha-tariff-card
+  title: Tariff Card
+  kind: card
+  category: energy
+  icon: mdiScaleBalance
+  accent: "#1f7a44"
+  tagline: "The French electricity offers priced on your own last twelve months, to know which one costs the least."
+  summary: "An illustrated card that compares the French electricity offers on your own meter: Base, peak / off-peak, Tempo and the offers you add, priced hour by hour over your last twelve months, with what the best one saves, month by month, and whether your subscribed power fits."
+  highlights:
+  - "Your last twelve months replayed hour by hour with each offer"
+  - "One answer: the best offer and what it saves over a year"
+  - "Month by month against your contract, the dearer months in red"
+  - "Base, peak / off-peak and Tempo built in, at every subscribed power"
+  - "Your own offers: weekend, a chosen day, any price by day and hour"
+  - "Tempo with the real colours of the past days, and what the red days cost"
+  - "Subscribed power checked against your highest draw"
+  - "The Energy dashboard's meter used without any option"
+  - "Illustrated header: a Linky meter and the offers swaying on a line, the cheapest one ticked"
+  - "Mini card with the best offer, what it saves and the year's cost"
+  homeassistant: 2024.8.0
+  keywords: "tarif tariff offre offer électricité electricity comparateur comparison edf base heures creuses heures pleines off-peak peak tempo linky zlinky week-end weekend abonnement subscription puissance souscrite kva facture bill économies savings fournisseur supplier"
+  worksWith:
+  - slug: ha-tempo-card
+    why: "The Tempo colour of today and tomorrow"
+  - slug: ha-zlinky-card
+    why: "The Linky meter whose indexes are compared"
+  cardTypes:
+  - tariff-card
+  - tariff-mini-card
+  hero:
+    src: tariff-save.png
+    caption: "The best offer"
+    group: Card
+  screenshots:
+  - src: tariff-offers.png
+    caption: "Every offer"
+    group: Card
+  - src: tariff-month.png
+    caption: "A month's figures"
+    group: Card
+  - src: tariff-best.png
+    caption: "The best offer already"
+    group: Card
+  - src: tariff-short.png
+    caption: "Less than a year of history"
+    group: Card
+  - src: tariff-tight.png
+    caption: "Subscribed power too tight"
+    group: Card
+  - src: tariff-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: tariff-mini-save.png
+    caption: "A better offer"
+    group: Mini card
+  - src: tariff-mini-best.png
+    caption: "The best offer already"
+    group: Mini card
+  - src: tariff-mini-zoom.png
+    caption: "Zoomed in"
+    group: Mini card
+  animations:
+  - src: tariff-offers.gif
+    caption: "Offers"
+- slug: ha-hubeau
+  title: "Hub'Eau"
+  kind: integration
+  withCard: true
+  category: climate
+  icon: mdiWaves
+  accent: "#0b6f95"
+  tagline: "The water around your home in France: the river and its flood vigilance, the tap water, the groundwater and the drought."
+  summary: "Follows the water around your home in France from public open data, without any account: the level and flow of the nearest river with its flood vigilance, the analysis of the tap water, the depth of the groundwater and the drought restrictions. Ships a card that shows them all in one cross-section of the ground."
+  highlights:
+  - "Level, flow and trend of the nearest river, with your own alert level and the past floods"
+  - "Flood vigilance of your section of the river: green, yellow, orange or red"
+  - "Tap water: compliant or not, with nitrates, chlorine, hardness, pH and pesticides"
+  - "Groundwater depth, low or high for the season"
+  - "Drought restrictions of your address and the usages concerned"
+  - "Card included: a cross-section with the river, the well, the house and its trees at their real level"
+  - "Nearby stations found by themselves, no account and no key"
+  - "Mini card with the water on two lines"
+  homeassistant: 2025.8.0
+  keywords: "eau water hubeau hub'eau vigicrues vigieau rivière river crue flood inondation vigilance débit flow niveau level eau potable tap water nitrates dureté hardness chlore nappe phréatique groundwater piézomètre sécheresse drought restrictions arrosage france"
+  worksWith:
+  - slug: ha-weather-card
+    why: "The weather, with the water restrictions"
+  - slug: ha-rain-card
+    why: "The rain that is coming"
+  - slug: ha-utility-meter-card
+    why: "The water the home uses"
+  cardTypes:
+  - hubeau-card
+  - hubeau-mini-card
+  hero:
+    src: card.png
+    caption: "The river rising"
+    group: Card
+  screenshots:
+  - src: flood.png
+    caption: "Orange flood vigilance"
+    group: Card
+  - src: tap-water.png
+    caption: "Tap water analysis"
+    group: Card
+  - src: groundwater.png
+    caption: "Groundwater over 12 months"
+    group: Card
+  - src: drought.png
+    caption: "Drought restrictions"
+    group: Card
+  - src: narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: mini.png
+    caption: "The water on two lines"
+    group: Mini card
+  - src: mini-flood.png
+    caption: "Flood vigilance"
+    group: Mini card
+  - src: mini-zoom.png
+    caption: "Opened"
+    group: Mini card
+  animations:
+  - src: river.gif
+    caption: "River"
+- slug: ha-security-panel
+  title: Security Panel
+  kind: integration
+  withCard: false
+  category: security
+  icon: mdiShieldHome
+  accent: "#2f5fb0"
+  tagline: "Is everything closed? Openings, locks, alarm, cameras, detectors and people on one page, with the buttons that close and arm."
+  summary: "A Security panel in the sidebar that answers one question: is everything closed? The doors, windows, garage doors, gates and locks still open with the button that closes them, the alarm and its modes, the cameras live, the smoke, gas, carbon monoxide and leak detectors, who is home and what happened lately, all found by themselves whatever their brand."
+  highlights:
+  - "Is everything closed? The answer first, then each thing still open, for how long, with its Close or Lock button"
+  - "Leaving and Going to bed: locks, closes, then arms the alarm once everything it closes is closed"
+  - "Never a false all closed: a sensor that does not answer is said"
+  - "The alarm's modes in the top bar, on every tab"
+  - "Cameras live, with sound, fullscreen, pan & tilt, HD / SD and privacy"
+  - "Smoke, carbon monoxide, gas, leaks, tampering and motion, with the low batteries"
+  - "Openings, locks, alarm, doorbell and people over 24 hours or 7 days"
+  - "Sidebar badge: how many things are still open, red during an alert"
+  - "Illustrated top bar that follows the home, tall on phones if you like"
+  - "Nothing to list by hand, 22 languages"
+  homeassistant: 2025.8.0
+  keywords: "sécurité security panel panneau alarme alarm alarmo serrure lock porte door fenêtre window garage portail gate caméra camera fumée smoke monoxyde gaz gas fuite leak détecteur detector sonnette doorbell présence presence tout fermé everything closed partir leaving coucher bedtime ring verisure nuki reolink unifi protect frigate"
+  worksWith:
+  - slug: ha-alarm-card
+    why: "The alarm on a dashboard"
+  - slug: ha-smartlock-card
+    why: "The locks on a dashboard"
+  - slug: ha-opening-card
+    why: "The doors and windows on a dashboard"
+  - slug: ha-camera
+    why: "The cameras in a panel and cards of their own"
+  - slug: ha-safety-card
+    why: "The smoke, gas and leak detectors on a dashboard"
+  - slug: ha-presence-card
+    why: "Who is home, on a dashboard"
+  hero:
+    src: panel-overview.png
+    caption: "Overview tab"
+    group: Panel
+  screenshots:
+  - src: panel-leaving.png
+    caption: "Leaving: what will be closed"
+    group: Panel
+  - src: panel-alert.png
+    caption: "A water leak"
+    group: Panel
+  - src: panel-openings.png
+    caption: "Openings tab"
+    group: Panel
+  - src: panel-cameras.png
+    caption: "Cameras tab"
+    group: Panel
+  - src: panel-detectors.png
+    caption: "Detectors tab"
+    group: Panel
+  - src: panel-activity.png
+    caption: "Activity tab"
+    group: Panel
+  - src: panel-settings.png
+    caption: "Settings tab"
+    group: Panel
+  - src: panel-phone.png
+    caption: "On a phone"
+    group: Panel
+  - src: panel-phone-tall.png
+    caption: "On a phone, tall header"
+    group: Panel
+  animations:
+  - src: banner-open.gif
+    caption: "Two things open"
+  - src: banner-alarm.gif
+    caption: "Alarm triggered"

@@ -381,7 +381,7 @@ ha-ev-charger-card:
   integrations: [easee, zaptec, ohme, myenergi, goecharger, go_e, alfen_wallbox, peblar, ocpp, wallbox, tesla_wall_connector, v2c]
   card: {type: ev-charger-card, scope: device, key: device}
 ha-vehicle-card:
-  integrations: [renault, tesla_fleet, teslemetry, volvo, skodaconnect, myskoda, subaru, nissan_leaf, stellantis_vehicles, kia_uvo, hyundai_kia_connect, bmw_connected_drive, mercedesme, volkswagen_we_connect_id, audiconnect, toyota, mazda, polestar_api]
+  integrations: [renault, tesla_fleet, teslemetry, volvo, skodaconnect, myskoda, subaru, nissan_leaf, stellantis_vehicles, kia_uvo, hyundai_kia_connect, bmw_connected_drive, mercedesme, volkswagen_we_connect_id, audiconnect, toyota, mazda, polestar_api, specialized_turbo, cowboy, stromer, ha_bosch_ebike, mysmartbike]
   card: {type: vehicle-card, scope: device, key: device_id}
 ha-vehicle-consumption:
   integrations: [renault, tesla_fleet, teslemetry, kia_uvo, hyundai_kia_connect, bmw_connected_drive, myskoda, volvo]
@@ -498,6 +498,24 @@ ha-ai-card:
   integrations: [localai_monitor]
   entity_ids: ['^sensor\.ollama_.*$']
   card: {type: ai-card, scope: home}
+ha-breach-card:
+  integrations: [haveibeenpwned]
+  entity_ids: ['^sensor\.breaches_.*$']
+  card: {type: breach-card, scope: home}
+ha-cloud-bill-card:
+  integrations: [aws_cost]
+  entity_ids: ['^sensor\..*(aws|azure|google_cloud|ovh|ovhcloud|scaleway|hetzner|digitalocean)_.*cost.*$']
+  card: {type: cloud-bill-card, scope: home}
+ha-carbon-card:
+  integrations: [co2signal]
+  entity_ids: ['^sensor\..*(co2|carbon)_intensity$']
+  card: {type: carbon-card, scope: home}
+ha-wine-cellar-card:
+  integrations: [wine_cellar]
+ha-sleep-card:
+  integrations: [sleepiq, oura]
+  entity_ids: ['^sensor\..*(sleep_duration|time_asleep|total_sleep)']
+  card: {type: sleep-card, scope: home}
 ha-outdoor-panel:
   entities: [lawn_mower, valve]
   entity_ids: ['^[a-z_]+\..*(garden|jardin|pool|piscine|greenhouse|serre|compost|poulailler|chicken_coop|beehive|ruche).*$']
@@ -509,3 +527,19 @@ ha-cooking-card:
 ha-vpn-card:
   integrations: [tailscale, tailscale_helper, netbird, wg_easy, wgdashboard, wgdashboard_monitor, headscale_monitor]
   card: {type: vpn-card, scope: home}
+ha-mqtt-card:
+  integrations: [mqtt]
+  card: {type: mqtt-card, scope: home}
+ha-tariff-card:
+  integrations: [linkytic]
+  entity_ids: ['^sensor\..*(linky|zlinky|teleinfo).*$']
+  country: FR
+  card: {type: tariff-card, scope: home}
+ha-hubeau:
+  entities: [weather]
+  country: FR
+  domain: hubeau
+ha-security-panel:
+  entities: [alarm_control_panel, lock, "binary_sensor:door", "binary_sensor:window", "binary_sensor:garage_door"]
+  min: 2
+  domain: security_panel
