@@ -52,13 +52,13 @@ items:
     type: new
     title: Cloud bill card
     category: servers
-    status: validation
+    status: in-progress
     summary: "Check provider billing APIs for usage-based costs, monthly projections and increases by service. Keep fixed fees in ha-subscriptions-card."
   - id: ha-breach-card
     type: new
     title: Data breach card
     category: security
-    status: validation
+    status: in-progress
     summary: "Check how to query Have I Been Pwned privately and flag new breaches without exposing family email addresses on the dashboard."
   - id: ha-medication
     type: new
@@ -70,7 +70,7 @@ items:
     type: new
     title: Care panel
     category: family
-    status: validation
+    status: in-progress
     summary: "Validate activity, door and fall sensors and test inactivity alerts for false alarms before combining them with medication reminders."
 
   # Improvements of existing projects
@@ -93,7 +93,7 @@ items:
     project: ha-vehicle-card
     title: E-bike profile
     category: car
-    status: planned
+    status: in-progress
     summary: "Electric bikes from Bosch eBike, Cowboy, VanMoof and more: battery, range, distance, service and anti-theft"
   - id: ha-climate-panel
     type: improvement

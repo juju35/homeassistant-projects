@@ -30,14 +30,14 @@ the project concerned.
 
 | Idea | What | Status |
 |---|---|---|
-| **Data breach card** `ha-breach-card` | Check how to query Have I Been Pwned privately and flag new breaches without exposing family email addresses on the dashboard. | To validate |
+| **Data breach card** `ha-breach-card` | Check how to query Have I Been Pwned privately and flag new breaches without exposing family email addresses on the dashboard. | In progress |
 
 ### Servers & homelab
 
 | Idea | What | Status |
 |---|---|---|
 | **Local AI server card** `ha-ai-card` | Check which servers expose loaded models, VRAM, token throughput and queue depth. Track cloud API costs separately where available. | In progress |
-| **Cloud bill card** `ha-cloud-bill-card` | Check provider billing APIs for usage-based costs, monthly projections and increases by service. Keep fixed fees in ha-subscriptions-card. | To validate |
+| **Cloud bill card** `ha-cloud-bill-card` | Check provider billing APIs for usage-based costs, monthly projections and increases by service. Keep fixed fees in ha-subscriptions-card. | In progress |
 
 ### Car & travel
 
@@ -51,7 +51,7 @@ the project concerned.
 |---|---|---|
 | **Sleep card** `ha-sleep-card` | Compare sleep duration, regularity and trends per person once sleep sensors from different providers report comparable data. | To validate |
 | **Medication tracking integration and card** `ha-medication` | Validate persistent dose records and stock tracking across restarts before showing daily doses, missed entries and refill reminders in a companion card. | To validate |
-| **Care panel** `ha-care-panel` | Validate activity, door and fall sensors and test inactivity alerts for false alarms before combining them with medication reminders. | To validate |
+| **Care panel** `ha-care-panel` | Validate activity, door and fall sensors and test inactivity alerts for false alarms before combining them with medication reminders. | In progress |
 
 ## Improvements of existing projects
 
@@ -78,7 +78,7 @@ the project concerned.
 
 | Idea | What | Status |
 |---|---|---|
-| **E-bike profile** — [ha-vehicle-card](https://github.com/juju35/ha-vehicle-card) | Electric bikes from Bosch eBike, Cowboy, VanMoof and more: battery, range, distance, service and anti-theft | Planned |
+| **E-bike profile** — [ha-vehicle-card](https://github.com/juju35/ha-vehicle-card) | Electric bikes from Bosch eBike, Cowboy, VanMoof and more: battery, range, distance, service and anti-theft | In progress |
 
 ### Family & school
 
