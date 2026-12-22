@@ -1076,6 +1076,8 @@ projects:
     why: "Hilo's peak events, when it turns the thermostats down"
   - slug: ha-heating-cost-card
     why: "What 1 kWh of heat costs from each source"
+  - slug: ha-second-home
+    why: "A holiday home watched and warmed from afar"
   cardTypes:
   - heating-card
   - heating-mini-card
@@ -2289,6 +2291,9 @@ projects:
   - "Spa heating: when it will be at temperature, the energy and the cost of the heat-up and of a bath"
   homeassistant: 2024.8.0
   keywords: "piscine spa jacuzzi pool ph orp chlore chlorine salt filtration iopool blue riiot blue connect pentair screenlogic intellicenter hayward omnilogic heat pump power energy relay robot dolphin maytronics mydolphin iaqualink robot piscine sauna huum harvia tylö bayrol régulateur controller doseur dosing consigne setpoint jets blower chauffage spa coût bain bath cost"
+  worksWith:
+  - slug: ha-outdoor-panel
+    why: "The whole outside in one sidebar panel"
   cardTypes:
   - pool-card
   - pool-mini-card
@@ -2648,6 +2653,8 @@ projects:
     why: "The vegetable garden bed by bed"
   - slug: ha-frost-card
     why: "Frost tonight in the garden"
+  - slug: ha-outdoor-panel
+    why: "The whole outside in one sidebar panel"
   cardTypes:
   - garden-card
   - garden-mini-card
@@ -2916,6 +2923,8 @@ projects:
     why: "The connected locks of the home"
   - slug: ha-guest-card
     why: "A guest mode with the door code and the alarm"
+  - slug: ha-second-home
+    why: "A holiday home watched and warmed from afar"
   cardTypes:
   - alarm-card
   - alarm-mini-card
@@ -3016,6 +3025,8 @@ projects:
     why: "The alarm of the home"
   - slug: ha-guest-card
     why: "A guest mode with the door code and the lock"
+  - slug: ha-second-home
+    why: "A holiday home watched and warmed from afar"
   cardTypes:
   - smartlock-card
   - smartlock-mini-card
@@ -3234,6 +3245,8 @@ projects:
     why: "Video doorbells: ring, talk and open the door"
   - slug: ha-baby-monitor-card
     why: "The whole nursery for a baby camera: sound, climate, the night"
+  - slug: ha-second-home
+    why: "A holiday home watched and warmed from afar"
   cardTypes:
   - home-camera-card
   - home-camera-mini-card
@@ -3572,6 +3585,8 @@ projects:
     why: "Dedicated freezer monitoring with door openings and 30-day excursion analytics"
   - slug: ha-laundry-card
     why: "Outdoor drying windows and electricity savings beside connected washers and dryers"
+  - slug: ha-cooking-card
+    why: "The meat probes and the grill"
   cardTypes:
   - smart-appliance-card
   - smart-appliance-mini-card
@@ -4058,6 +4073,8 @@ projects:
   worksWith:
   - slug: ha-garden-card
     why: "Watering and plants of the garden"
+  - slug: ha-outdoor-panel
+    why: "The whole outside in one sidebar panel"
   cardTypes:
   - mower-card
   - mower-mini-card
@@ -4696,6 +4713,8 @@ projects:
     why: "Firewalls, routers and Wi-Fi mesh behind the box"
   - slug: ha-network-panel
     why: "The box with the whole network in one panel"
+  - slug: ha-vpn-card
+    why: "The VPN peers and the remote sites"
   cardTypes:
   - internet-box-card
   - internet-box-mini-card
@@ -4863,6 +4882,8 @@ projects:
     why: "AdGuard Home or Pi-hole filtering the network"
   - slug: ha-network-panel
     why: "Routers and access points in the Network panel"
+  - slug: ha-vpn-card
+    why: "The VPN peers and the remote sites"
   cardTypes:
   - router-card
   - router-mini-card
@@ -5227,6 +5248,8 @@ projects:
     why: "The proxy hosts in the Homelab panel"
   - slug: ha-network-panel
     why: "The proxy hosts in the Network panel"
+  - slug: ha-vpn-card
+    why: "The VPN peers and the remote sites"
   cardTypes:
   - reverse-proxy-card
   - reverse-proxy-mini-card
@@ -5491,6 +5514,8 @@ projects:
     why: "The certificates in detail, with DNS checks"
   - slug: ha-homelab-panel
     why: "The monitors in the Homelab panel"
+  - slug: ha-vpn-card
+    why: "The VPN peers and the remote sites"
   cardTypes:
   - uptime-card
   - uptime-mini-card
@@ -6292,6 +6317,8 @@ projects:
   worksWith:
   - slug: ha-assist-card
     why: "Timers set by voice, counted down on the dashboard"
+  - slug: ha-cooking-card
+    why: "The meat probes and the grill"
   cardTypes:
   - timer-card
   - timer-mini-card
@@ -8332,6 +8359,8 @@ projects:
     why: "The intrusion alarm, beside the smoke and gas detectors"
   - slug: ha-room-card
     why: "The sensors of each room, next to its detectors"
+  - slug: ha-second-home
+    why: "A holiday home watched and warmed from afar"
   cardTypes:
   - safety-card
   - safety-mini-card
@@ -9643,6 +9672,8 @@ projects:
     why: "The watering the pump feeds"
   - slug: ha-safety-card
     why: "Water leak sensors"
+  - slug: ha-outdoor-panel
+    why: "The whole outside in one sidebar panel"
   cardTypes:
   - water-pump-card
   - water-pump-mini-card
@@ -11159,6 +11190,8 @@ projects:
     why: "Bagged pellet stock tracked alongside bulk tank level"
   - slug: ha-heating-cost-card
     why: "The price of its heat against the other sources"
+  - slug: ha-cooking-card
+    why: "The meat probes and the grill"
   cardTypes:
   - tank-card
   - tank-mini-card
@@ -11252,6 +11285,8 @@ projects:
     why: "Other to-do lists of the home"
   - slug: ha-family-panel
     why: "The meal plan and shopping list in the Family panel"
+  - slug: ha-cooking-card
+    why: "The meat probes and the grill"
   cardTypes:
   - meal-card
   - meal-mini-card
@@ -12411,6 +12446,8 @@ projects:
     why: "The hosts of the Proxy tab"
   - slug: ha-homelab-panel
     why: "The servers side of the homelab"
+  - slug: ha-vpn-card
+    why: "The VPN peers and the remote sites"
   hero:
     src: panel-overview.png
     caption: "Overview tab"
@@ -13227,6 +13264,8 @@ projects:
     why: "The vegetable garden the seedlings go to"
   - slug: ha-frost-card
     why: "Frost tonight in the garden"
+  - slug: ha-outdoor-panel
+    why: "The whole outside in one sidebar panel"
   cardTypes:
   - greenhouse-card
   - greenhouse-mini-card
@@ -13292,6 +13331,8 @@ projects:
     why: "The compost that feeds the beds"
   - slug: ha-frost-card
     why: "Frost tonight on the young plants"
+  - slug: ha-outdoor-panel
+    why: "The whole outside in one sidebar panel"
   cardTypes:
   - vegetable-garden-card
   - vegetable-garden-mini-card
@@ -13347,6 +13388,8 @@ projects:
     why: "The garden around the run"
   - slug: ha-cover-card
     why: "The other doors and gates of the house"
+  - slug: ha-outdoor-panel
+    why: "The whole outside in one sidebar panel"
   cardTypes:
   - chicken-coop-card
   - chicken-coop-mini-card
@@ -13410,6 +13453,8 @@ projects:
     why: "The weather the bees fly in"
   - slug: ha-garden-card
     why: "The garden they forage"
+  - slug: ha-outdoor-panel
+    why: "The whole outside in one sidebar panel"
   cardTypes:
   - beehive-card
   - beehive-mini-card
@@ -13471,6 +13516,8 @@ projects:
     why: "The beds the compost goes to"
   - slug: ha-garden-card
     why: "The garden's watering zones"
+  - slug: ha-outdoor-panel
+    why: "The whole outside in one sidebar panel"
   cardTypes:
   - compost-card
   - compost-mini-card
@@ -13531,6 +13578,8 @@ projects:
     why: "The greenhouse on a cold night"
   - slug: ha-vegetable-garden-card
     why: "The beds to protect"
+  - slug: ha-outdoor-panel
+    why: "The whole outside in one sidebar panel"
   cardTypes:
   - frost-card
   - frost-mini-card
@@ -13716,6 +13765,8 @@ projects:
     why: "The firewood ready to burn"
   - slug: ha-energy-budget-card
     why: "The month's energy budget"
+  - slug: ha-second-home
+    why: "A holiday home watched and warmed from afar"
   cardTypes:
   - heating-cost-card
   - heating-cost-mini-card
@@ -13803,6 +13854,291 @@ projects:
   animations:
   - src: subscriptions-notice.gif
     caption: "Notice"
+- slug: ha-outdoor-panel
+  title: Outdoor Panel
+  kind: integration
+  withCard: false
+  category: outdoor
+  icon: mdiTree
+  accent: "#43a047"
+  tagline: "Everything outside in one sidebar panel: garden, greenhouse, compost, chicken coop, beehives, pool, mower, pumps and frost, with what there is to do today."
+  summary: "An integration with an Outdoor panel: an illustrated plan of the garden drawn with the zones found at your home, each with its state, what ran since this morning, and what there is to do today with its button. It reads the entities you already have, finds them from their areas and names, and sends the alerts to your phones."
+  highlights:
+  - "Illustrated plan of the garden with your own zones, drawn after the state of their devices: the coop's door, the greenhouse's vent, the mower at work"
+  - "Today outside: what there is to do, the alerts first, each with its action"
+  - "The day hour by hour: mower, pool pump, vent, coop door, watering and pumps, and what comes next"
+  - "Garden: soil moisture, watering, harvest, to-do list, outdoor plants and a season calendar of 18 crops"
+  - "Greenhouse and compost: temperature, humidity, vent and watering, the core of the heap and when to turn it"
+  - "Animals: the coop's door, eggs, feed and water, the weight of each hive over 30 days"
+  - "Pool: the water against its ideal ranges, the filtration against its target, heat pump, robot, light and cover"
+  - "Alerts on your phones: frost tonight, coop still open, possible swarm, mower stuck, high water, pump running without a stop, dry soil"
+  - "Found by itself from the areas, devices and names, or picked by hand"
+  - "A count of the things to do on the sidebar, red with an alert"
+  homeassistant: 2026.11.0
+  keywords: "extérieur outdoor jardin garden potager vegetable garden serre greenhouse compost poulailler chicken coop poules ruche beehive abeilles bees piscine pool tondeuse mower pompe pump arrosage watering irrigation gel frost panneau panel terrasse météo weather husqvarna landroid ecovacs mammotion gardena hydrawise linktap b-hyve iopool screenlogic omnilogic iaqualink ecowitt"
+  worksWith:
+  - slug: ha-garden-card
+    why: "The watering zones on a dashboard"
+  - slug: ha-vegetable-garden-card
+    why: "The beds and the harvest on a dashboard"
+  - slug: ha-greenhouse-card
+    why: "The greenhouse on a dashboard"
+  - slug: ha-compost-card
+    why: "The compost heap on a dashboard"
+  - slug: ha-chicken-coop-card
+    why: "The coop's door and the eggs on a dashboard"
+  - slug: ha-beehive-card
+    why: "The hives on a dashboard"
+  - slug: ha-pool-card
+    why: "The pool on a dashboard"
+  - slug: ha-mower-card
+    why: "The mower, its map and its settings"
+  - slug: ha-water-pump-card
+    why: "A pump with its level and its cycles"
+  - slug: ha-frost-card
+    why: "Tonight's frost hour by hour"
+  hero:
+    src: panel-overview.png
+    caption: "Overview tab"
+    group: Panel
+  screenshots:
+  - src: panel-garden.png
+    caption: "Garden tab"
+    group: Panel
+  - src: panel-animals.png
+    caption: "Animals tab"
+    group: Panel
+  - src: panel-pool.png
+    caption: "Pool tab"
+    group: Panel
+  - src: panel-equipment.png
+    caption: "Equipment tab"
+    group: Panel
+  - src: panel-alerts.png
+    caption: "With alerts"
+    group: Panel
+  - src: panel-settings.png
+    caption: "Settings tab"
+    group: Panel
+  - src: panel-phone.png
+    caption: "On a phone"
+    group: Panel
+  animations:
+  - src: panel-plan.gif
+    caption: "The plan of the garden"
+  - src: panel-greenhouse-watering.gif
+    caption: "The greenhouse is watered"
+  - src: panel-coop-opening.gif
+    caption: "The coop's door opens"
+  - src: panel-hives-bees.gif
+    caption: "The bees around the hives"
+  - src: panel-pump-running.gif
+    caption: "The pump runs"
+- slug: ha-second-home
+  title: Second Home
+  kind: integration
+  withCard: false
+  category: home
+  icon: mdiHomeGroup
+  accent: "#3f78c4"
+  tagline: "Your second home from afar: every room, the frost, the alarm, the outages and the visits, and a house warm for the hour you arrive."
+  summary: "An integration with a panel for a holiday home: the house cut open, room by room, with its temperatures, its alarm, its water main, the outages and the visits while nobody is there, and what gets ready before a stay. It reads the entities you already have, and does nothing by itself until you switch it on."
+  highlights:
+  - "The house cut open, its levels and rooms drawn from your floors and areas"
+  - "Six houses: chalet, seaside, country, modern, apartment and cabin, by day or night with the theme"
+  - "Preheating started at the right hour, from how fast your house warmed the last times"
+  - "Before you come: hot water, water main and lights; when you leave: heating lowered, water closed, alarm armed"
+  - "Each automatic step off by default, and undone when a stay is cancelled or put off"
+  - "Water main closed at once on a leak while the house is empty"
+  - "Ready for arrival: internet, leaks, pipes, fridge, water, hot water and warmth"
+  - "Stays and visits on a month's calendar, filled in the panel or read from a calendar"
+  - "Visits written down with their length and who opened, when the lock or the alarm says it"
+  - "Alerts on your phones: frost, leak, smoke or gas, power cut, failed step"
+  - "The lowest temperatures since your last stay, with the visits and the outages on the curve"
+  homeassistant: 2026.11.0
+  keywords: "résidence secondaire maison secondaire maison de vacances second home holiday home vacation home chalet cabin seaside mobil-home gel frost hors-gel préchauffage preheating chauffage heating alarme alarm vanne d'eau water main fuite leak coupure de courant power cut internet séjour stay visite visit ménage cleaner alarmo nuki tado netatmo vicare ferienhaus tweede huis"
+  worksWith:
+  - slug: ha-heating-card
+    why: "The thermostats room by room"
+  - slug: ha-heating-cost-card
+    why: "What keeping the house warm costs"
+  - slug: ha-alarm-card
+    why: "The alarm and its keypad"
+  - slug: ha-camera
+    why: "The cameras, with their controls"
+  - slug: ha-safety-card
+    why: "The smoke, gas and leak detectors"
+  - slug: ha-smartlock-card
+    why: "The front door lock and who opened it"
+  hero:
+    src: panel-overview.png
+    caption: "Overview tab"
+    group: Panel
+  screenshots:
+  - src: panel-arrival.png
+    caption: "Arrival tab"
+    group: Panel
+  - src: panel-rooms.png
+    caption: "Rooms tab"
+    group: Panel
+  - src: panel-events.png
+    caption: "Events tab"
+    group: Panel
+  - src: panel-visits.png
+    caption: "Visits tab"
+    group: Panel
+  - src: panel-stay.png
+    caption: "During a stay"
+    group: Panel
+  - src: panel-alerts.png
+    caption: "With alerts"
+    group: Panel
+  - src: panel-settings.png
+    caption: "Settings tab"
+    group: Panel
+  - src: panel-phone.png
+    caption: "On a phone"
+    group: Panel
+- slug: ha-cooking-card
+  title: Cooking Card
+  kind: card
+  category: appliances
+  icon: mdiGrill
+  accent: "#c2410c"
+  tagline: "Cooking probes, BBQ thermometers and connected grills: each core temperature against its target, the time left, the rest and the gas."
+  summary: "An illustrated card for meat probes and connected grills: each core temperature against its target and its doneness, the time left worked out from the trend, the rest once off the fire, the grill's temperature with its setting, the gas, and a curve with the forecast."
+  highlights:
+  - "Each probe against its target, with the doneness steps of its meat"
+  - "Time left from the integration or worked out from the trend, with the stall of a big piece"
+  - "Ready alert, then the rest with its ring, the time to serve and the peak"
+  - "The grill's temperature, set between − and + when the integration allows it"
+  - "To watch: the grill cooling down or too hot, the gas almost empty, a probe out of range"
+  - "Gas or pellets: the level and how long it lasts"
+  - "Curve since the start with a dotted forecast to each target"
+  - "Illustrated header: a gas grill with its flames and smoke, or the oven with the roast"
+  - "Meater, Inkbird, ToGrill, Probe Plus, Napoleon Home, Weber Connect, Traeger and Pit Boss found by themselves"
+  - "Mini card with the grill and up to three probes, °C or °F"
+  homeassistant: 2024.8.0
+  keywords: "cuisson cooking sonde probe thermomètre thermometer viande meat barbecue bbq grill four oven fumoir smoker plancha repos rest à point saignant meater inkbird togrill probe plus napoleon weber connect traeger pit boss gaz gas pellets grillthermometer"
+  worksWith:
+  - slug: ha-smart-appliance-card
+    why: "The oven and its programme"
+  - slug: ha-meal-card
+    why: "What is planned for dinner"
+  - slug: ha-timer-card
+    why: "A timer next to the probes"
+  - slug: ha-tank-card
+    why: "The gas bottle and its level"
+  cardTypes:
+  - cooking-card
+  - cooking-mini-card
+  hero:
+    src: cooking-grill.png
+    caption: "On the grill"
+    group: Card
+  screenshots:
+  - src: cooking-ready.png
+    caption: "Ready"
+    group: Card
+  - src: cooking-resting.png
+    caption: "Resting"
+    group: Card
+  - src: cooking-oven.png
+    caption: "In the oven"
+    group: Card
+  - src: cooking-watch.png
+    caption: "To watch"
+    group: Card
+  - src: cooking-off.png
+    caption: "Nothing on the fire"
+    group: Card
+  - src: cooking-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: cooking-mini-grill.png
+    caption: "On the grill"
+    group: Mini card
+  - src: cooking-mini-ready.png
+    caption: "Ready"
+    group: Mini card
+  - src: cooking-mini-zoom.png
+    caption: "Zoomed in"
+    group: Mini card
+  animations:
+  - src: cooking-flames.gif
+    caption: "Flames"
+  - src: cooking-ready-alert.gif
+    caption: "Ready"
+  - src: cooking-oven-glow.gif
+    caption: "Oven"
+- slug: ha-vpn-card
+  title: VPN Card
+  kind: card
+  category: network
+  icon: mdiVpn
+  accent: "#1f62c4"
+  tagline: "Your Tailscale, WireGuard, NetBird and Headscale peers on one plan: who is online, the traffic, the remote sites that drop and the keys to renew."
+  summary: "An illustrated card for your VPNs: the tunnels from home to every peer, their traffic, the remote sites that are lost and since when, the keys about to expire, the last 24 hours of each peer, and every network with its last handshakes."
+  highlights:
+  - "Plan of the tunnels from home, as wide as their traffic, the lost ones cut in red"
+  - "Lost or only asleep: servers, routers and remote sites raise an alert, phones and laptops do not"
+  - "Keys to renew before they expire, logins expired, peers waiting for approval, clients to update"
+  - "Traffic received and sent, all peers together and one by one"
+  - "Last 24 hours of each peer, with its availability and its drops"
+  - "Every peer by network, with its last handshake and the exit nodes"
+  - "Illustrated header: home, a remote office and a cabin joined by a tunnel"
+  - "Tailscale, NetBird, WG Easy, WGDashboard, Headscale and ESPHome found by themselves, any other entity as a peer"
+  - "Mini card with the peers online in each network"
+  homeassistant: 2024.8.0
+  keywords: "vpn tunnel tailscale wireguard netbird headscale wg easy wgdashboard peer pair nœud node exit node handshake clé key expiration trafic traffic site distant remote site télétravail maillage mesh"
+  worksWith:
+  - slug: ha-router-card
+    why: "The router at the end of the tunnels"
+  - slug: ha-internet-box-card
+    why: "The internet connection behind the tunnels"
+  - slug: ha-network-panel
+    why: "The whole network on one page"
+  - slug: ha-uptime-card
+    why: "The services reached through the VPN"
+  - slug: ha-reverse-proxy
+    why: "What is published without the VPN"
+  cardTypes:
+  - vpn-card
+  - vpn-mini-card
+  hero:
+    src: vpn-lost.png
+    caption: "A site lost"
+    group: Card
+  screenshots:
+  - src: vpn-all.png
+    caption: "All online"
+    group: Card
+  - src: vpn-day.png
+    caption: "Last 24 hours"
+    group: Card
+  - src: vpn-networks.png
+    caption: "Networks"
+    group: Card
+  - src: vpn-small.png
+    caption: "One network"
+    group: Card
+  - src: vpn-narrow.png
+    caption: "Narrow, a key to renew"
+    group: Card
+  - src: vpn-mini-lost.png
+    caption: "A site lost"
+    group: Mini card
+  - src: vpn-mini-all.png
+    caption: "All online"
+    group: Mini card
+  - src: vpn-mini-zoom.png
+    caption: "Zoomed in"
+    group: Mini card
+  animations:
+  - src: vpn-tunnels.gif
+    caption: "Tunnels"
+  - src: vpn-lost-tunnel.gif
+    caption: "Lost"
 - slug: ha-starter
   title: Starter
   kind: integration
