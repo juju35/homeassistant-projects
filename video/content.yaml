@@ -217,6 +217,24 @@ panels:
   shot: panel-overview.png
 - slug: ha-media-hub
   shot: panel-home.png
+- slug: ha-outdoor-panel
+  shot: panel-overview.png
+- slug: ha-security-panel
+  shot: panel-overview.png
+- slug: ha-care-panel
+  shot: panel-today.png
+- slug: ha-second-home
+  shot: panel-overview.png
+- slug: ha-workshop-panel
+  shot: workshop.png
+- slug: ha-starter
+  shot: panel-recommend.png
+- slug: ha-ent-educartable
+  shot: panel.png
+- slug: ha-ent-skolengo
+  shot: panel.png
+- slug: ha-ent-ecoledirecte
+  shot: panel.png
 montage:
 - slug: ha-light-card
   anim: lc-garland.gif
