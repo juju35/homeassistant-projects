@@ -919,9 +919,13 @@ projects:
   - "Several air conditioners and several temperature sensors in one room"
   - "Air conditioner programs by time slot and presence, for cooling or heating"
   - "A room heated less while its own people are away, and a guests entity for the household mode"
+  - "Climate tab: the home cut open, each room with its heating, airing, condensation margin, insulation and solar gain"
+  - "Insulation of each room, learned on cold nights with the heating off"
+  - "The water heater's temperature in the Climate tab, and six styles of house to choose from"
+  - "A top bar of its own for each tab, following the state of the home"
   homeassistant: 2024.12.0
   manual: https://juju35.github.io/ha-smart-comfort/
-  keywords: "comfort notifications alerts co2 humidity temperature noise pm2.5 pm10 air quality purifier windows lights lighting adaptive presence motion nap night activity log mini card annex cellar garage cave badge yaml sync house rules déshumidificateur dehumidifier douche shower chauffage heating radiateur fil pilote hors-gel frost condensation point de rosée dew point vacances holidays volets covers stores blinds store banne awning protection solaire solar protection façade facade soleil sun vent wind tvoc cov formaldéhyde formaldehyde hcho ademe saison seasonal chambre bedroom salle de bain bathroom chauffage central central heating chaudière boiler vanne valve circulateur circulator score vue d'ensemble overview pause boost capteurs figés stale sensors household mode mode foyer vacances vacation invités guests canicule heat wave morning briefing briefing matinal rappels reminders flood guard aération airing tarif tempo heures pleines pre-cooling pré-refroidissement hiver winter glare éblouissement simulation suggestions yaml"
+  keywords: "comfort notifications alerts co2 humidity temperature noise pm2.5 pm10 air quality purifier windows lights lighting adaptive presence motion nap night activity log mini card annex cellar garage cave badge yaml sync house rules déshumidificateur dehumidifier douche shower chauffage heating radiateur fil pilote hors-gel frost condensation point de rosée dew point vacances holidays volets covers stores blinds store banne awning protection solaire solar protection façade facade soleil sun vent wind tvoc cov formaldéhyde formaldehyde hcho ademe saison seasonal chambre bedroom salle de bain bathroom chauffage central central heating chaudière boiler vanne valve circulateur circulator score vue d'ensemble overview pause boost capteurs figés stale sensors household mode mode foyer vacances vacation invités guests canicule heat wave morning briefing briefing matinal rappels reminders flood guard aération airing tarif tempo heures pleines pre-cooling pré-refroidissement hiver winter glare éblouissement simulation suggestions yaml climat climate isolation insulation déperdition heat loss apport solaire solar gain chauffe-eau water heater étages floors maison en coupe"
   worksWith:
   - slug: ha-climate-air-card
     why: "Shows the air conditioners, fans and purifiers it drives"
@@ -947,6 +951,10 @@ projects:
     caption: Overview
     group: Panel
   screenshots:
+  - src: panel-climate.png
+    dark: panel-climate-dark.png
+    caption: "Climate: the home room by room"
+    group: Panel
   - src: panel-start.png
     dark: panel-start-dark.png
     caption: Getting started
@@ -1017,6 +1025,9 @@ projects:
     group: Panel
   - src: phone-tall.png
     caption: "On a phone, tall header"
+    group: Panel
+  - src: phone-climate.png
+    caption: "Climate on a phone"
     group: Panel
   animations:
   - src: header-hot.gif
