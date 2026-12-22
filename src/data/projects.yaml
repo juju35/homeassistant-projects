@@ -1,74 +1,61 @@
 # Source of the site: one entry per Home Assistant project.
 # Screenshot paths are relative to the screenshots/ folder of each repository (main branch).
 # group: the tab a screenshot is shown under on the project page (one card or variant per tab).
-# Categories: the home page shows each as a card with its own illustrated header (sky and pastille in `accent`,
-# `scene` = the main silhouette and two smaller ones, Material Design Icons names).
+# Categories: the home page shows each as a card with its own illustrated header (pastille in `accent`; the
+# place is drawn by scripts/scenes.py, see src/lib/scenes.ts).
 categories:
 - id: climate
   label: Climate & weather
   icon: mdiWeatherPartlyCloudy
   accent: '#0891b2'
-  scene: [mdiWeatherPartlyCloudy, mdiWeatherRainy, mdiThermometer]
 - id: energy
   label: Energy
   icon: mdiLightningBolt
   accent: '#d97706'
-  scene: [mdiSolarPanel, mdiTransmissionTower, mdiBatteryCharging]
 - id: home
   label: Home control
   icon: mdiHomeLightbulbOutline
   accent: '#2563eb'
-  scene: [mdiHomeOutline, mdiLightbulbOutline, mdiBlinds]
 - id: outdoor
   label: Garden, pool & pets
   icon: mdiFlower
   accent: '#16a34a'
-  scene: [mdiPool, mdiFlower, mdiPaw]
 - id: security
   label: Security & presence
   icon: mdiShieldHome
   accent: '#ea580c'
-  scene: [mdiShieldHome, mdiCctv, mdiLock]
 - id: appliances
   label: Appliances & media
   icon: mdiWashingMachine
   accent: '#7048e8'
-  scene: [mdiWashingMachine, mdiTelevision, mdiDishwasher]
 - id: network
   label: Network & smart home
   icon: mdiLan
   accent: '#4f46e5'
-  scene: [mdiRouterWireless, mdiLan, mdiZigbee]
 - id: servers
   label: Servers & homelab
   icon: mdiServerNetwork
   accent: '#475569'
-  scene: [mdiServer, mdiDocker, mdiNas]
 - id: car
   label: Car & travel
   icon: mdiCar
   accent: '#3b5bdb'
-  scene: [mdiCar, mdiGasStation, mdiAirplane]
 - id: family
   label: Family & school
   icon: mdiHumanMaleFemaleChild
   accent: '#db2777'
-  scene: [mdiSchool, mdiBookOpenVariant, mdiHumanMaleFemaleChild]
 - id: everyday
   label: Everyday
   icon: mdiCalendarMonth
   accent: '#0f766e'
-  scene: [mdiCalendarMonth, mdiTrashCan, mdiCoffee]
 - id: maintenance
   label: Maintenance
   icon: mdiWrenchClock
   accent: '#a16207'
-  scene: [mdiWrenchClock, mdiBackupRestore, mdiPrinter]
 - id: themes
   label: Themes
   icon: mdiThemeLightDark
   accent: '#c2387f'
-  scene: [mdiPalette, mdiBrush, mdiThemeLightDark]
 # Packs of the home page: a few projects that go together for one need, for visitors who start from what they
 # want to do rather than from a brand. `projects` are slugs of this file, in the order shown.
 packs:
@@ -270,6 +257,7 @@ projects:
   - "A weather station's outdoor illuminance and solar radiation as chips next to the UV index"
   - "Local station sensors for current temperature, feels-like, humidity, dew point and wind, with forecasts kept"
   - "Full screen view can show every available section, even those left out of the card"
+  - "Wildfires around the home (PyroVeille) and the flood risk of the local river (CrueVeille), shown only when there is something to tell"
   homeassistant: 2024.8.0
   keywords: "meteo forecast rain pollen uv air quality lightning storm vigieau meteo-france openweathermap met.no meteoalarm dwd nws warnings moon lunar phase geosphere austria wind rose rose des vents weather station netatmo ecowitt luminosité illuminance lux rayonnement solaire solar radiation irradiance station locale local sensor point de rosée dew point vent wind"
   worksWith:
@@ -1050,6 +1038,20 @@ projects:
     caption: "Panel top bar, cooling"
   - src: panel-header-warn.gif
     caption: "Panel top bar, other alert"
+  - src: panel-tab-climate.gif
+    caption: "Panel top bar, Climate"
+  - src: panel-tab-rooms.gif
+    caption: "Panel top bar, Rooms"
+  - src: panel-tab-outdoors.gif
+    caption: "Panel top bar, Outdoors"
+  - src: panel-tab-alerts.gif
+    caption: "Panel top bar, Alerts"
+  - src: panel-tab-schedule.gif
+    caption: "Panel top bar, Schedule"
+  - src: panel-tab-activity.gif
+    caption: "Panel top bar, Activity"
+  - src: panel-tab-settings.gif
+    caption: "Panel top bar, Settings"
 - slug: ha-heating-card
   title: Heating Card
   kind: card
@@ -1071,7 +1073,7 @@ projects:
   - "Illustrated header with the zone's own thermostat, radiator or valve drawn big, the heat rising while it heats"
   - "Boilers: gas with its burner's blue flame, oil with its tank gauge, and pellet, with the flow and return temperatures and the burner's modulation"
   - "Underfloor heating glowing in the floor, and towel rails with the time left on boost"
-  - Weeks of the Scheduler component (scheduler-card) drawn like schedule helpers
+  - "Weeks of the Scheduler component, Schedule Creator and ha-chauffage drawn like schedule helpers"
   - Manual mode shown like a preset when a thermostat is set by hand
   - "A room temperature sensor of your own shown instead of the thermostat's reading"
   - Low battery and offline valves and wall thermostats of a zone flagged (tado° and others)
@@ -1254,6 +1256,7 @@ projects:
   - "Protected plugs that the card never switches: the router, a fridge, a camera"
   - "A tap on a light that opens a dashboard of your choice instead of switching it"
   - "The room's power draw from every power sensor, the same figure on the room and the overview"
+  - "Lights header with the room's own decor and lamps, thirteen rooms from the living room to the loggia, lit in the colours of its lights"
   homeassistant: 2024.8.0
   keywords: "room area leak door window motion presence lights plugs switch environment co2 humidity scenes philips hue pièce room card area zone thermostat climate volets covers media lecteur électroménager appliances lave-linge washer indicateurs indicators serrure lock nuki verrou photo picture image icône icon hide_status volet roulant roller shutter radiateur radiator climatiseur split pompe à chaleur heat pump sans fenêtre no window étage floor group_by puissance pièce room power pression atmosphérique air pressure baromètre barometer tuiles tiles ordre order tri sort réorganiser reorder"
   worksWith:
@@ -1436,6 +1439,18 @@ projects:
     dark: environment-overview-details-dark.png
     caption: Room details
     group: Environment
+  - src: lights-bedroom.png
+    caption: "Lights, bedroom"
+    group: Lights
+  - src: lights-kitchen.png
+    caption: "Lights, kitchen"
+    group: Lights
+  - src: lights-bathroom.png
+    caption: "Lights, bathroom"
+    group: Lights
+  - src: lights-garage.png
+    caption: "Lights, garage"
+    group: Lights
   animations:
   - src: sensors-blink.gif
     dark: sensors-blink-dark.gif
@@ -1463,6 +1478,7 @@ projects:
   - "Home Assistant, Philips Hue, deCONZ, LIFX, SmartThings, Tuya, Overkiz, KNX, Lutron Caséta, Velux, PowerView"
   - "Mini card with the active scene, the running scripts and round scene buttons"
   - "Illustrated living room header, its lamp breathing while a scene is active"
+  - "The header's room takes the mood of the active scene: a film night, a morning or the lit living room"
   homeassistant: 2024.8.0
   keywords: "scène script ambiance scene scenes scripts hue smart scene deconz lifx smartthings tuya overkiz knx lutron velux powerview lights"
   worksWith:
@@ -1914,6 +1930,7 @@ projects:
   - "External venetian blinds (BSO) whose lamellae turn with the tilt, the sun passing between them"
   - Slats drawn at their real angle when the cover describes its tilt (Home Assistant 2026.12)
   - "Four-panel sliding glass door with two moving centre panels and a horizontal slider"
+  - "The header shows the place around the covers: a room, a flowered facade, a drive, a walled garden, a terrace or a pool"
   homeassistant: 2024.8.0
   keywords: "volet roulant store rideau portail porte de garage shutter blind curtain awning garage gate somfy tahoma overkiz shelly velux knx zigbee z-wave rts no feedback invert portail battant swing gate pedestrian piéton barrière barrier levante volets battants hinged shutters pergola bioclimatique louvre lames horaires schedule travel time temps de course position estimée store de fenêtre window awning store projection à l'italienne drop arm bso brise-soleil orientable external venetian blind porte basculante up-and-over porte enroulable roller garage door volet de piscine pool cover couverture piscine volet de toit roof shutter velux baie vitrée sliding glass door"
   worksWith:
@@ -3262,6 +3279,7 @@ projects:
   - "Overview of every door and window, with filters, a Journal tab and up to six columns (default tab and filter configurable in the editor)"
   - Compact mini card and a journal card of its own
   - "Vibration sensors: a closed door or window trembles amber, the day's vibrations on the timeline and the Journal"
+  - "Each opening drawn where it stands: the hall, the living room, the garden or the front of the house, the garden showing through what is open"
   homeassistant: 2024.8.0
   keywords: "door window opening contact sensor lock handle tilt doorbell pet flap trapdoor electrical panel breaker porte fenêtre ouverture serrure poignée oscillo-battant chatière tableau électrique aqara sonoff zigbee zwave matter shelly vibration choc shock"
   worksWith:
@@ -3381,7 +3399,7 @@ projects:
   - Mini card with a snapshot per camera, opening the full card
   - Cameras without a live stream (HomeKit, a Tapo in privacy mode…) shown as stills refreshed every second, Safari included
   - Streams paused while the card is off-screen
-  - "Illustrated header with a camera in the cards' state: live, motion detected, privacy or offline"
+  - "Illustrated header showing where the cameras are: the gate, the living room, a bedroom, the baby's room, the garden, the garage, the loggia or a monitoring desk, picked from their names and areas"
   - "The panel's top bar is the card's illustrated camera, following the cameras' state; it can be hidden for non-admins or everyone"
   - "On scroll, the panel's top bar folds into a compact sticky bar with round icon tabs"
   - Picture in picture from every tile and in full screen, a badge naming the stream (WebRTC, HLS, MJPEG or still), the screen kept awake in full screen
@@ -3471,6 +3489,24 @@ projects:
   - src: loading.gif
     dark: loading-dark.gif
     caption: Loading
+  - src: scene-outdoor.gif
+    caption: "The gate, a delivery"
+  - src: scene-indoor.gif
+    caption: "Indoors, the dog"
+  - src: scene-living_room.gif
+    caption: "Living room, someone passing by"
+  - src: scene-bedroom.gif
+    caption: "Bedroom, the cat"
+  - src: scene-nursery.gif
+    caption: "Baby's room, a baby crying"
+  - src: scene-garden.gif
+    caption: "Garden, a fox"
+  - src: scene-loggia.gif
+    caption: "Loggia, a pigeon"
+  - src: scene-garage.gif
+    caption: "Garage, a car"
+  - src: scene-mixed.gif
+    caption: "Monitoring desk, the image in alert outlined"
 - slug: ha-baby-monitor-card
   title: Baby Monitor Card
   kind: card
@@ -4503,6 +4539,7 @@ projects:
   - "History over today, 24 hours, 7 or 30 days and this month; the live camera on request"
   - "A taller header on phones if you like, the scene under the title and the buttons"
   - "Filament drying started and stopped on Bambu Lab AMS units, with its progress"
+  - "An illustrated header per tab: the bench, the machine hall, the filament store, the costs, the service bay and the switchboard, with the real state of the machines and spools"
   homeassistant: 2024.12.0
   keywords: "atelier workshop maker imprimante 3d 3d printer résine resin laser graveur engraver cnc fraiseuse séchoir filament dryer extracteur extractor fume extractor bambu lab octoprint klipper moonraker prusalink creality snapmaker elegoo anycubic dremel xtool spoolman filament manager ams cfs ace bobine spool stock coût cost énergie energy entretien upkeep maintenance historique history jobs travaux prise connectée smart plug h2c hotend rack buse nozzle séchage drying"
   worksWith:
@@ -4539,6 +4576,16 @@ projects:
   animations:
   - src: header-animated.gif
     caption: "The bench at work"
+  - src: header-machines.gif
+    caption: "Machines"
+  - src: header-materials.gif
+    caption: "Materials"
+  - src: header-history.gif
+    caption: "History and costs"
+  - src: header-upkeep.gif
+    caption: "Upkeep"
+  - src: header-settings.gif
+    caption: "Settings"
 - slug: ha-3d-printer-card
   title: 3D Printer Card
   kind: card
@@ -7070,6 +7117,7 @@ projects:
   - "On scroll, the panel's top bar folds into a compact sticky bar with round icon tabs"
   - "A taller header on phones if you like, the scene under the title and the buttons"
   - "School breaks, public holidays and bridge days drawn in the header: a suitcase and a picture of the season"
+  - "An illustrated header per tab of the panel: the day's lessons on bunting, the homework on a cork board, one pencil per subject as tall as its average"
   homeassistant: 2024.8.0
   keywords: "pronote école collège lycée devoirs notes emploi du temps school homework grades timetable panel badge vacances scolaires school holidays jours fériés pont"
   worksWith:
@@ -7146,6 +7194,15 @@ projects:
   - src: mini-card-public-holiday.png
     caption: "Public holiday"
     group: School breaks
+  - src: panel-timetable.png
+    caption: "Timetable"
+    group: Panel
+  - src: panel-homework.png
+    caption: "Homework"
+    group: Panel
+  - src: panel-school-life.png
+    caption: "School life"
+    group: Panel
   animations:
   - src: anim-canceled.gif
     caption: "Canceled"
@@ -7176,6 +7233,7 @@ projects:
   - "Optional sidebar panel with a tab per section, a button per student and the homework left counted on its sidebar entry"
   - "A taller header on phones if you like, the scene under the title and the buttons"
   - "School breaks, public holidays and bridge days drawn in the header: a suitcase and a picture of the season"
+  - "An illustrated header per tab of the panel: a departure board for the lessons, a scoreboard with the average against the class, the school life office"
   homeassistant: 2024.8.0
   keywords: "skolengo kosmos ent collège lycée école devoirs notes moyennes compétences emploi du temps absences retards dispenses observations punitions actualités school homework grades timetable panel badge vacances scolaires school holidays jours fériés pont"
   worksWith:
@@ -7252,6 +7310,15 @@ projects:
   - src: mini-card-public-holiday.png
     caption: "Public holiday"
     group: School breaks
+  - src: panel-timetable.png
+    caption: "Timetable"
+    group: Panel
+  - src: panel-homework.png
+    caption: "Homework"
+    group: Panel
+  - src: panel-school-life.png
+    caption: "School life"
+    group: Panel
   animations:
   - src: anim-class.gif
     caption: "Class"
@@ -7281,6 +7348,7 @@ projects:
   - "Optional sidebar panel, the homework left counted on its sidebar entry"
   - "A taller header on phones if you like, the scene under the title and the buttons"
   - "School breaks, public holidays and bridge days drawn in the header: a suitcase and a picture of the season"
+  - "An illustrated header per tab of the panel: one book per lesson of the day, the study desk, a trophy case with a cup per subject"
   homeassistant: 2024.8.0
   keywords: "ecoledirecte école directe ent école privée collège lycée devoirs notes moyennes compétences emploi du temps absences retards sanctions encouragements messagerie porte-monnaie cantine school homework grades timetable panel badge hacf vacances scolaires school holidays jours fériés pont"
   worksWith:
@@ -7354,6 +7422,15 @@ projects:
   - src: mini-card-public-holiday.png
     caption: "Public holiday"
     group: School breaks
+  - src: panel-timetable.png
+    caption: "Timetable"
+    group: Panel
+  - src: panel-homework.png
+    caption: "Homework"
+    group: Panel
+  - src: panel-school-life.png
+    caption: "School life"
+    group: Panel
   animations:
   - src: anim-class.gif
     caption: "Class"
@@ -7452,6 +7529,7 @@ projects:
   - "Comments on your closed issues, latest first, marked as read on every device"
   - "A taller header on phones if you like, the scene under the title and the buttons"
   - "Failing CI put forward: a flag on the repository, a red count on the sidebar and a notification"
+  - "An illustrated header per tab, following your repositories: a red light when a CI fails, one bug in a jar per open issue, a train joining main for your pull requests"
   homeassistant: 2026.11.0
   keywords: "github repositories repos stars issues pull requests releases commits git panel notifications downloads badge branches branche delete supprimer new repository nouveau dépôt create gh cli rulesets protections my issues mes issues ci checks actions workflow"
   worksWith:
@@ -7539,6 +7617,24 @@ projects:
     caption: "Header at night"
   - src: anim-panel.gif
     caption: "Panel top bar"
+  - src: anim-panel-owned.gif
+    caption: "My repositories"
+  - src: anim-panel-myissues.gif
+    caption: "My issues"
+  - src: anim-panel-mine.gif
+    caption: "My pull requests"
+  - src: anim-panel-repos.gif
+    caption: "Repositories"
+  - src: anim-panel-issues.gif
+    caption: "Issues"
+  - src: anim-panel-pulls.gif
+    caption: "Pull requests"
+  - src: anim-panel-branches.gif
+    caption: "Branches"
+  - src: anim-panel-create.gif
+    caption: "New repository"
+  - src: anim-panel-settings.gif
+    caption: "Settings"
 - slug: ha-system-hub
   title: System Hub
   kind: integration
@@ -7601,6 +7697,8 @@ projects:
   - "Quiet hours for the phone: the alerts of the night arrive as one message at their end"
   - "Health events for automations: stale, flapping, recovered, failed integrations, repairs and updates"
   - "A taller header on phones if you like, the scene under the title and the buttons"
+  - "House plan drawn as a house cut open, in six styles: each room with its furniture, its first problem in words and its devices, lit when a light is on"
+  - "A header of its own for every tab, following its status: dials at the real values, the lowest batteries, the boxes of the updates waiting"
   homeassistant: 2024.12.0
   manual: https://juju35.github.io/ha-system-hub/
   keywords: "system monitor containers add-ons supervisor database recorder security logs updates backups sentinel watchdog reload silent devices zigbee batteries git versioning automations cleanup orphans panel admin modules status mesh map zwave z-wave js bluetooth ble proxy proxies qui entend qui who hears whom recorder exclude entity_globs configuration conseillée advised configuration réseau maillage sécurité security connexions sortantes outbound raccourcis shortcuts purge nettoyage fichiers files mcp_backups disk wear usure disque SSD eMMC durée de vie démarrage startup lenteur slow breaking changes changements incompatibles références cassées broken references renommée renamed prévision disque disk forecast certificats certificates automations inactives inactive firmware micrologiciel ota mode maintenance rapport hebdomadaire weekly report z-wave js ui zwave-js-ui zwavejs2mqtt mqtt host health supervisor resolution center configuration invalid sign-in expired sessions sign out orphaned statistics statistiques orphelines leftovers résidus www blueprints house plan connections dependencies compare paths entity id change impact preview why didn't it run dry run code audit administration actions proxmox backup unifi omada thread yaml system_hub.yaml energy énergie statistics statistiques access review revue des accès tokens voice assist pipeline troubleshoot dépannage ping reconfigure single point of failure debug esphome mqtt outages pannes recycle bin corbeille retention rétention quiet hours heures calmes inventory inventaire health events"
@@ -7997,6 +8095,9 @@ projects:
   - src: phone-tall.png
     caption: "Tall header"
     group: Phone
+  - src: panel-house-room.png
+    caption: "House, a room and its devices"
+    group: Panel
   animations:
   - src: card-batteries-due.gif
     dark: card-batteries-due-dark.gif
@@ -8011,6 +8112,22 @@ projects:
     caption: "Updates banner, installing"
   - src: header-git-sync.gif
     caption: "Versioning banner"
+  - src: header-status-fine.gif
+    caption: "Status banner, all good"
+  - src: header-system.gif
+    caption: "Resources banner"
+  - src: header-house.gif
+    caption: "House banner"
+  - src: header-database.gif
+    caption: "Database banner"
+  - src: header-backups.gif
+    caption: "Backups banner"
+  - src: header-batteries.gif
+    caption: "Batteries banner"
+  - src: header-silent.gif
+    caption: "Silent devices banner"
+  - src: header-logs.gif
+    caption: "Logs banner"
 - slug: ha-backup-card
   title: Backup Card
   kind: card
@@ -8500,6 +8617,7 @@ projects:
   - "Dedicated device per task (Due, Next due, Remaining, Done button), maintenance_due event, Home Connect dishwasher/i-Dos alerts and SmartTub reminders"
   - "A taller header on phones if you like, the scene under the title and the buttons"
   - "SmartTub reminders reset or snoozed in the spa from Maintenance, once it confirms"
+  - "An illustrated header per tab, following your tasks: the workshop, the laundry room and its warranties, the house through the seasons, the archives"
   homeassistant: 2024.12.0
   manual: https://juju35.github.io/ha-maintenance/
   keywords: "maintenance entretien consumables consommables filter filtre brush brosse mop serpillière ink encre toner drum tambour cartridge cartouche descaling détartrage smoke detector test chaudière boiler service chores tâches reminder rappel calendar roborock xiaomi ecovacs brother ipp homekit dock tank réservoir compteur counter smarttub home connect i-dos warranty garantie invoice facture notice manual sav after-sales"
@@ -8909,6 +9027,7 @@ projects:
   - "On scroll, the panel's top bar folds into a compact sticky bar with round icon tabs"
   - "A taller header on phones if you like, the scene under the title and the buttons"
   - "School breaks, public holidays and bridge days drawn in the header: a suitcase and a picture of the season"
+  - "An illustrated header per tab of the panel: the blackboard, the homework to tick, the liaison book to sign, the letter box and the blog's photos on their line"
   homeassistant: 2024.12.0
   keywords: "ent one edifice école primaire school cahier de liaison homework devoirs messages news blog éducation nationale académie neo vacances scolaires school holidays jours fériés pont"
   worksWith:
@@ -9002,6 +9121,9 @@ projects:
   - src: mini-card-public-holiday.png
     caption: "Public holiday"
     group: School breaks
+  - src: panel-news.png
+    caption: "News"
+    group: Panel
   animations:
   - src: refreshing.gif
     dark: refreshing-dark.gif
@@ -9047,6 +9169,7 @@ projects:
   - "Card can list read, signed and sent liaison book messages alongside pending ones (show_read_words)"
   - "A taller header on phones if you like, the scene under the title and the buttons"
   - "School breaks, public holidays and bridge days drawn in the header: a suitcase and a picture of the season"
+  - "An illustrated header per tab of the panel: the playground, a puzzle with a piece missing for each homework left, the children's lockers and the painting corner"
   homeassistant: 2026.6.0
   keywords: "educartable edumoov école primaire school cahier de liaison signature signer homework devoirs actualités news réunion parents rendez-vous sondage cahier de vie livret scolaire notifications attestation enseignant enfants éducation calendrier agenda pièce jointe attachment traduction translate exercices exercises révisions dictée suivre un enfant code de suivi vacances scolaires school holidays jours fériés pont"
   worksWith:
@@ -9434,6 +9557,7 @@ projects:
   - "YAML tab checked before it is applied, each error with its line, Export and Import"
   - "Power margin and load shedding: the margin before the subscribed power, the loads shed or paused, and their journal"
   - "A taller header on phones if you like, the scene under the title and the buttons"
+  - "An illustrated header per tab of the panel, drawn from the live data: the room and its running timers, the power against the limit and the loads paused"
   homeassistant: 2024.12.0
   manual: https://juju35.github.io/ha-house-rules/
   keywords: "house rules automations reflexes plugs prise rallumer extinction automatique timer lights flash alert vacuum aspirateur appliance resume électroménager chime carillon leak fuite presence lights présence lock serrure nap sieste quiet hours yaml panel volets shutters stores blinds rideaux curtains cover_schedule coucher du soleil sunset réveil wake-up bouton button télécommande remote interrupteur zha_event deconz_event appui press veille standby délestage load shedding sonnette doorbell congélateur freezer frigo fridge simulation de présence presence simulation vacances vacation départ departure dry run calendrier calendar énergie économisée energy saved tempo master switch interrupteur général pause cycles fin estimée surplus solaire solar surplus suggestions simulation de présence apprise assist yaml délestage load shedding puissance souscrite subscribed power marge margin kVA"
@@ -9530,6 +9654,10 @@ projects:
   - src: header-vacuum.gif
     dark: header-vacuum-dark.gif
     caption: "The robot vacuum cleaning"
+  - src: header-panel-activity.gif
+    caption: "Panel, Activity"
+  - src: header-panel-power.gif
+    caption: "Panel, Load shedding"
 - slug: ha-notify-hub
   title: Notify Hub
   kind: integration
@@ -9567,6 +9695,7 @@ projects:
   - "View as: an administrator opens and changes another person's choices and inbox"
   - "A taller header on phones if you like, the scene under the title and the buttons"
   - "A notification taken back by its tag once its alert is over, no more reminders"
+  - "An illustrated header per tab: the mailbox, a sorting office, a checkpoint for the quiet hours, a pile of letters per day, and a beacon on a critical notification to acknowledge"
   homeassistant: 2024.12.0
   manual: https://juju35.github.io/ha-notify-hub/
   keywords: "notifications notify mobile app companion phone téléphone priority priorité critical acknowledge acquitter escalation sms quiet hours heures calmes digest résumé duplicates doublons away absence sources journal persistent notification repairs telegram notify entity espresence présence délai delay grace redémarrage restart règles rules abonnement subscription mes notifications my notifications préférences preferences utilisateur user snooze rappel plus tard remind later bouton action button image caméra camera snapshot tag resolve tts annonce vocale voice announcement enceinte speaker astreinte on-call statistiques statistics boîte de réception inbox non lu unread conditions channel canal android volume tts migration assistant"
@@ -11665,6 +11794,7 @@ projects:
   - "Illustrated header: the tank in its boiler room, filled to its level, the liquid swaying"
   - "Gas bottles: butane and propane side by side, the changeover valve, the autonomy and the day to swap"
   - "Septic tank: the days to emptying from the water meter, and the day to book the emptying"
+  - "A header of its own for each kind of tank: heating oil, propane, rainwater, pellets, gas bottles or septic tank"
   homeassistant: 2024.8.0
   keywords: "tank cuve fioul heating oil propane gpl lpg pellets granulés silo rainwater récupérateur eau de pluie mopeka oilfox smart oil gauge level niveau bouteilles de gaz gas bottles butane inverseur changeover fosse septique septic tank vidange emptying"
   worksWith:
@@ -11914,6 +12044,7 @@ projects:
   - "Mini card with a calendar page of the next event"
   - "Illustrated header: bunting, balloons that sway and confetti on the day itself"
   - "Ages and years from a year in the event's title or description, or from a list of birth years (Google contacts birthdays)"
+  - "The header takes the setting of the next event: a birthday table, the beach, a departure hall or a table for two, with confetti on the day itself"
   homeassistant: 2024.8.0
   keywords: "countdown compte à rebours anniversaire birthday vacances holidays voyage trip anniversaire de mariage anniversaries calendrier calendar jours restants âge age année de naissance birth year google contacts"
   worksWith:
@@ -12744,6 +12875,7 @@ projects:
   - "School breaks, public holidays and bridge days drawn in the header, with a picture of the season"
   - "Dates, school, events, meals, shopping, chores and screen time open in the panel itself, lunch and dinner side by side"
   - "Family Link rules changed from the panel by administrators, after a confirmation"
+  - "An illustrated header per tab: the school's front, the library bus, tonight's dish, a star chart per person and the hourglass of the screen time left"
   homeassistant: 2026.11.0
   keywords: "family famille panel panneau enfants children school école pronote ent one educartable skolengo family link temps d'écran screen time mealie bring donetick courses shopping repas meals tâches ménagères chores agenda calendrier calendar poubelles bins saint du jour notes grades moyenne de classe cantine menu présence presence anniversaires birthdays compte à rebours countdown localiser locate ecoledirecte école directe vacances scolaires school holidays jours fériés pont library bibliothèque médiathèque livres books loans prêts emprunts omnis bibliotheek danske biblioteker"
   worksWith:
@@ -12819,6 +12951,9 @@ projects:
   - src: header-public-holiday.png
     caption: "Public holiday"
     group: School breaks
+  - src: panel-settings.png
+    caption: "Settings"
+    group: Panel
 - slug: ha-vehicle-panel
   title: Vehicle Panel
   kind: integration
@@ -12842,6 +12977,7 @@ projects:
   - "The cars' location can be kept for administrators only"
   - "A taller header on phones if you like, the scene under the title and the buttons"
   - "The Vehicle Card's map on the overview and the Map tab: every car with its picture, full screen, dark maps"
+  - "An illustrated header per tab, following the cars: the map with a pin per car, the last trips on road signs, the charger under its carport, the price totem, the workshop"
   homeassistant: 2026.11.0
   keywords: "vehicle véhicule voiture car cars panel panneau renault tesla peugeot volkswagen bmw kia hyundai autonomie range trajets trips consommation consumption carburant fuel entretien maintenance pneus tyres LOA lease leasing kilométrage mileage plaque d'immatriculation plate département carte map itinéraire directions co2 totem prix carte map"
   worksWith:
@@ -12889,6 +13025,12 @@ projects:
   - src: panel-map.png
     caption: "Map tab"
     group: Panel
+  - src: panel-charging.png
+    caption: "Charging"
+    group: Panel
+  - src: panel-garage.png
+    caption: "Garage"
+    group: Panel
 - slug: ha-homelab-panel
   title: Homelab Panel
   kind: integration
@@ -12918,6 +13060,7 @@ projects:
   - "Detailed Proxmox, Docker, NAS, availability and backup views, with a switch back to the summaries"
   - "Media servers, Immich, download clients, DNS filtering and speed tests found by themselves"
   - "OpenMediaVault servers in Storage"
+  - "An illustrated header per tab showing its state: the server room, the harbour of the containers, the shelves of the NAS, the airport of the services, the vault of the backups"
   homeassistant: 2026.11.0
   keywords: "homelab panel panneau proxmox vm lxc docker portainer containers conteneurs nas ugreen synology qnap ups onduleur nut apcupsd uptime kuma reverse proxy certificats certificates sauvegardes backups serveur server mises à jour updates paquets packages ignorer dismiss alertes alerts arcane compose stacks openmediavault omv immich authentik authelia sso single sign-on login sign-in connexion authentification sécurité security"
   worksWith:
@@ -13015,6 +13158,7 @@ projects:
   - "A taller header on phones if you like, the scene under the title and the buttons"
   - "Dedicated router, switch and monitoring views, with the month's connectivity history"
   - "Several DNS filters side by side, and the Wi-Fi shared from the panel"
+  - "An illustrated header per tab drawn from its figures: the house in section, a cord to each named switch port, the shield sorting the DNS queries, the next certificate to expire"
   homeassistant: 2026.11.0
   keywords: "network réseau panel panneau box internet freebox livebox sfr bbox fritzbox starlink routeur router unifi tp-link deco omada opnsense pfsense switch wifi appareils devices adguard pi-hole dns speedtest débit reverse proxy topologie topology ip externe external ip jitter gigue perte de paquets packet loss certificat certificate firmware mise à jour UniFi Insights OPNsense unifi wan passerelle gateway nextdns"
   worksWith:
@@ -13225,6 +13369,9 @@ projects:
   - "Now playing with its artwork, the time left, stop and next"
   - "Films of the same saga, browsing by decade and minimum rating, and Surprise me"
   - "Downloads paused and speed limits switched by administrators"
+  - "An illustrated header per tab, following your data: a box office for the requests, a cinema street for the releases, a conveyor for the downloads, a screen per stream"
+  - "A title's or a person's page has its own address, to share it or open it from a notification"
+  - "The directors and creators of a title, its full cast, its genres to browse, and a search that finds people too"
   manual: https://juju35.github.io/ha-media-hub/
   homeassistant: 2024.12.0
   keywords: "media hub panneau multimédia media panel seerr overseerr jellyseerr demandes requests films séries movies series affiches posters tmdb jellyfin plex emby tautulli sonarr radarr lidarr qbittorrent transmission téléchargements downloads contrôle parental parental control sabnzbd nzbget usenet historique history embymedia music assistant agenda saga collection décennie decade"
@@ -13279,6 +13426,18 @@ projects:
   animations:
   - src: panel-header-playing.gif
     caption: "Header while something plays"
+  - src: panel-header-requests.gif
+    caption: "Requests, two waiting"
+  - src: panel-header-issues.gif
+    caption: "Issues, two problems open"
+  - src: panel-header-calendar.gif
+    caption: "Calendar, releases coming up"
+  - src: panel-header-downloads.gif
+    caption: "Downloads, three running"
+  - src: panel-header-server.gif
+    caption: "Server, two streams"
+  - src: panel-header-settings.gif
+    caption: "Settings, the projection booth"
 - slug: ha-pellet-stock-card
   title: Pellet Stock Card
   kind: card
@@ -14780,6 +14939,7 @@ projects:
   - "An illustrated header: a village under the projects' constellation, the rocket lifting off while installing"
   - "A taller header on phones if you like, the scene under the title and the buttons"
   - "Select all, by category, by room or for the whole list"
+  - "An illustrated header per tab: the home scanned under a magnifier, the rocket, the parcels of what's new, a crane placing cards on the dashboard"
   homeassistant: 2024.12.0
   keywords: "starter démarrage onboarding recommandations recommendations analyse analysis appareils devices pièces rooms installer install marketplace dashboard tableau de bord nouveautés what's new catalogue catalog débutant beginner"
   cardTypes:
@@ -14834,6 +14994,16 @@ projects:
   - src: card-installing.gif
     dark: card-installing-dark.gif
     caption: Installing
+  - src: header-analysis.gif
+    caption: "Analysis, scanning"
+  - src: header-recommend.gif
+    caption: "Recommendations, installing"
+  - src: header-news.gif
+    caption: "What's new"
+  - src: header-dashboard.gif
+    caption: "Dashboard"
+  - src: header-settings.gif
+    caption: "Settings, not saved"
 - slug: ha-generator-card
   title: Generator Card
   kind: card

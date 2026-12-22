@@ -2,6 +2,9 @@
 # which captures and animations each scene shows. Texts live in video/i18n/<lang>.yaml.
 #   anim: file of the project's `animations` (its light `src`; twins also use its `dark` twin)
 #   shot: a file of the project's screenshots/ folder, or `hero`
+#   tour: the screens of a spotlight's second half (texts in i18n, same order); hold = seconds on screen (2.4), and for a
+#         picture taller than the window: head = height of the panel's header and tabs, bottom = where the slide stops,
+#         both in the capture's pixels
 exclude:
 - ha-iptv
 categories:
@@ -142,30 +145,66 @@ focus:
   accent: '#ea5f9f'
   shots:
   - panel-home.png
-  - panel-details.png
+  - panel-requests.png
+  tour:
+  - {shot: panel-home.png, icon: mdiHomeOutline, hold: 3}
+  - {shot: panel-browse.png, icon: mdiFilterVariant}
+  - {shot: panel-details.png, icon: mdiMovieOpenOutline, hold: 2.8}
+  - {shot: panel-requests.png, icon: mdiTicketOutline}
+  - {shot: panel-calendar.png, icon: mdiCalendarMonth}
+  - {shot: panel-downloads.png, icon: mdiDownload}
+  - {shot: panel-server.png, icon: mdiServerNetwork}
 - slug: ha-smart-comfort
   name: Smart Comfort
   accent: '#26a69a'
   shots:
   - panel-overview.png
+  - panel-activity.png
+  tour:
+  - {shot: panel-climate.png, icon: mdiHomeThermometerOutline, hold: 5, head: 132, bottom: 766}
+  - {shot: panel-overview.png, icon: mdiGaugeLow}
+  - {shot: panel-room.png, icon: mdiSofaOutline}
+  - {shot: panel-outdoors.png, icon: mdiTreeOutline}
+  - {shot: panel-alerts.png, icon: mdiBellOutline}
+  - {shot: panel-schedule.png, icon: mdiCalendarClock}
 - slug: ha-system-hub
   name: System Hub
   accent: '#03a9f4'
   shots:
   - panel-status.png
-  - panel-silent-zigbee.png
+  - panel-maintenance.png
+  tour:
+  - {shot: panel-house.png, icon: mdiHomeOutline, hold: 5, head: 268, bottom: 2020}
+  - {shot: panel-house-room.png, icon: mdiSofaOutline, hold: 2.8}
+  - {shot: panel-status.png, icon: mdiHeartPulse}
+  - {shot: panel-system.png, icon: mdiSpeedometer}
+  - {shot: panel-security.png, icon: mdiShieldLockOutline}
+  - {shot: panel-marketplace.png, icon: mdiUpdate}
+  - {shot: panel-silent-zigbee.png, icon: mdiZigbee}
 - slug: ha-house-rules
   name: House Rules
   accent: '#4f46e5'
   shots:
   - panel-activity.png
-  - panel-rooms.png
+  - panel-power.png
+  tour:
+  - {shot: panel-activity.png, icon: mdiPulse, hold: 3.2}
+  - {shot: panel-power.png, icon: mdiTransmissionTower, hold: 2.8}
+  - {shot: panel-rooms.png, icon: mdiHomeOutline}
+  - {shot: panel-journal.png, icon: mdiBookOpenVariant}
 - slug: ha-energy-hub
   name: Energy Hub
   accent: '#ef9f27'
   shots:
   - light-overview.png
-  - light-losses.png
+  - light-home-overview.png
+  tour:
+  - {shot: light-home-meters.png, icon: mdiCounter, hold: 3.6}
+  - {shot: light-home-overview.png, icon: mdiTransmissionTower, hold: 2.8}
+  - {shot: light-home-consumption.png, icon: mdiChartBar}
+  - {shot: light-home-budget.png, icon: mdiPiggyBankOutline}
+  - {shot: light-overview.png, icon: mdiSolarPower, hold: 2.8}
+  - {shot: light-losses.png, icon: mdiMagnifyScan}
 - slug: ha-notify-hub
   name: Notify Hub
   accent: '#e5484d'
@@ -177,7 +216,13 @@ focus:
   accent: '#0d9488'
   shots:
   - panel-due.png
-  - panel-calendar.png
+  - panel-warranties.png
+  tour:
+  - {shot: panel-warranties.png, icon: mdiShieldCheckOutline, hold: 4.4, head: 272, bottom: 1780}
+  - {shot: panel-due.png, icon: mdiWrenchClock, hold: 2.8}
+  - {shot: panel-calendar.png, icon: mdiCalendarMonth}
+  - {shot: panel-history.png, icon: mdiHistory}
+  - {shot: panel-settings.png, icon: mdiTune}
 panels:
 - slug: ha-energy-hub
   shot: light-overview-30d.png

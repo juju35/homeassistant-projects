@@ -1,6 +1,6 @@
 # Presentation video
 
-A ~4 min 1080p video of all the `ha-*` projects, in French and English, generated from the same
+A ~7 min 1080p video of all the `ha-*` projects, in French and English, generated from the same
 data as the site: `src/data/projects.yaml`, each project's README (logos, brand logos) and the
 captures and animations of each repo. Nothing in it is hand-animated: when projects, brands or
 animations change, run it again and the numbers and scenes follow.
@@ -31,11 +31,11 @@ python3 video/render.py --lang fr --scenes 3,13   # re-render those scenes, then
 
 | # | Scene | Content from |
 |---|-------|--------------|
-| 0 | Intro: projects, cards, integrations, themes, brands, animations, panels | counted from `projects.yaml` and READMEs |
+| 0 | Intro, the juju35 banner (`scripts/share_banner.py`): projects, cards, integrations, themes, brands, animations, panels | counted from `projects.yaml` and READMEs |
 | 1 | Wall of brand logos | README header logos (same rules as `src/lib/header-logos.ts`) |
 | 2 | Works with almost every integration: device types → card | `content.yaml` `domains` |
-| 3–7 | Spotlights: an animated « Smart » demo + « Simple » points and the panel | `content.yaml` `focus`, demos in `scene.html` (`demoSC`, `demoSH`, `demoHR`, `demoEH`, `demoMT`) |
-| 8–20 | One scene per category: tiles, « works with » logos, 3 animations | `projects.yaml` + `content.yaml` `categories` |
+| 3–10 | Spotlights: an animated « Smart » demo + « Simple » points and the panel, then a tour of its main screens (all but Seasons and Notify Hub) | `content.yaml` `focus`, demos in `scene.html` (`demoSC`, `demoSH`, `demoHR`, `demoEH`, `demoMT`) |
+| 8–20 | One scene per category: its illustrated header (`public/scenes`), tiles, « works with » logos, 3 animations | `projects.yaml` + `content.yaml` `categories` |
 | 21–22 | Sidebar panels, in a browser window | `content.yaml` `panels` |
 | 23 | Animation grid | `content.yaml` `montage` |
 | 24 | Light and dark: a wipe between the two themes | `content.yaml` `twins` |
@@ -50,6 +50,8 @@ python3 video/render.py --lang fr --scenes 3,13   # re-render those scenes, then
   caption overrides). `scene.html` is written in English; `i18n/fr.yaml` `ui` lists the exact
   English snippets and their French replacement — change both when you change an English string
   (`render.py` stops if a snippet is no longer found).
+- **Tour of a panel** (second half of a spotlight): `tour` of its `focus` entry in `content.yaml` (captures, icons, seconds)
+  and in `i18n/*.yaml` (title and line of each screen, same order).
 - **New spotlight**: add it to `content.yaml` `focus` and `i18n/*.yaml` `focus`, and write its demo
   function in `scene.html` (register it in the `demo` map of `buildFocus`).
 - **New language**: add `i18n/<code>.yaml` (with `ui` pairs) and the flag mapping in `build.py` if needed.

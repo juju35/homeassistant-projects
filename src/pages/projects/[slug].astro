@@ -105,8 +105,8 @@ const aiNoun = isCard ? "cards" : isTheme ? "theme" : "integration";
 
     <!-- Header -->
     <section class="ha-card intro" id="overview">
-      <!-- The project's illustrated header: its category's scene, in its own accent -->
-      <Scene icons={[project.icon, ...category.scene.slice(1)]}>
+      <!-- The project's illustrated header: its category's place -->
+      <Scene place={category.id}>
         <ProjectLogo project={project} own />
         <div class="titles">
           <div class="title-row">

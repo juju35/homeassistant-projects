@@ -47,7 +47,7 @@ const next = items.length
     {groups.map((g) => (
       <section class="ha-card group" id={g.id} style={`--c:${g.accent}`}>
         <h2 class="group-h">
-          <Scene icons={g.scene}>
+          <Scene place={g.id}>
             <span class="logo"><Icon name={g.icon} /></span>
             <span class="titles">
               <span class="group-name">{g.label}</span>
@@ -88,8 +88,8 @@ const next = items.length
 </Base>
 
 <style>
-  .head { padding-top: 24px; }
-  @media (min-width: 900px) { .head { padding-top: 16px; padding-bottom: 16px; } }
+  .head { padding-top: 16px; padding-bottom: 16px; }
+  @media (max-width: 600px) { .head { padding-top: 12px; } }
   .jump { display: flex; gap: 8px; margin-top: 14px; overflow-x: auto; scrollbar-width: none; }
   .jump::-webkit-scrollbar { display: none; }
   .jump .chip { flex: none; padding: 4px 12px; font-size: 13px; }

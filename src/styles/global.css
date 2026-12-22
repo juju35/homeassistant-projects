@@ -12,10 +12,6 @@
   --warning-color: #b7791f;
   --error-color: #c53030;
   /* Illustrated headers (90 px, like the cards): day sky in the light theme, night sky in the dark one */
-  --sky-base: #ffffff;
-  --sky-tint: 12%;
-  --sun: #f5b83d;
-  --stars: 0;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px -12px rgba(0, 0, 0, 0.12);
   --radius: 14px;
   /* Text in an accent colour is darkened on the light theme and lightened on the dark one, for 4.5:1 with every
@@ -40,10 +36,6 @@
   --success-color: #5fd08a;
   --warning-color: #f2b84b;
   --error-color: #f07a78;
-  --sky-base: #121a26;
-  --sky-tint: 18%;
-  --sun: #e6ecf5;
-  --stars: 0.85;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
   color-scheme: dark;
 }
@@ -61,10 +53,6 @@
     --success-color: #5fd08a;
     --warning-color: #f2b84b;
     --error-color: #f07a78;
-    --sky-base: #121a26;
-    --sky-tint: 18%;
-    --sun: #e6ecf5;
-    --stars: 0.85;
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
     color-scheme: dark;
   }
@@ -180,30 +168,52 @@ code, pre { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, mon
 .kind-withcard { --k: #7048e8; }
 .kind-theme { --k: #c2387f; }
 
-/* Illustrated header, 90 px like the cards': a sky tinted by --c (day in the light theme, night in the dark one),
-   the scene drawn by Scene.astro and a ground bar at the bottom; the header's own row sits on top */
+/* Illustrated header, 90 px like the cards': a sky or a wall tinted by --c, the place drawn by scripts/scenes.py (day in
+   the light theme, night in the dark one) and a ground bar at the bottom; the header's own row sits on top */
 .illus {
   position: relative; height: 90px; overflow: hidden;
-  background: color-mix(in srgb, var(--c, var(--primary-color)) var(--sky-tint), var(--sky-base));
+  --near: color-mix(in srgb, var(--c, var(--primary-color)) 9%, var(--card-background-color));
+  background: linear-gradient(90deg, var(--near) 12%, var(--far) 72%);
 }
-.illus-art { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.illus-art .star { fill: #fff; opacity: var(--stars); }
-.illus-art .sun { fill: var(--sun); }
-.illus-art .hill { fill: color-mix(in srgb, var(--c, var(--primary-color)) 22%, var(--sky-base)); }
-.illus-art .ink { fill: color-mix(in srgb, var(--c, var(--primary-color)) 42%, transparent); }
-.illus-art .ground { fill: color-mix(in srgb, var(--c, var(--primary-color)) 62%, var(--sky-base)); }
+.illus.outdoor { --far: light-dark(#a0d2f5, #14224a); }
+.illus.room {
+  --far: light-dark(color-mix(in srgb, var(--c, var(--primary-color)) 24%, #ffffff), color-mix(in srgb, var(--c, var(--primary-color)) 28%, #1a1e2a));
+}
+.illus-art {
+  position: absolute; inset: 0; pointer-events: none;
+  background: var(--scene-light) right top / 1168px 90px no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, transparent max(210px, 33%), #000 calc(max(210px, 33%) + 110px));
+  mask-image: linear-gradient(90deg, transparent max(210px, 33%), #000 calc(max(210px, 33%) + 110px));
+}
+:root[data-theme="dark"] .illus-art { background-image: var(--scene-dark); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .illus-art { background-image: var(--scene-dark); }
+}
+/* Narrow screens: the picture slides so that its main subject stands at the right, before the fold button; a header
+   without that button (project pages, roadmap) has its text further, so the subject goes closer to the edge */
+@media (max-width: 760px) {
+  .illus { --edge: 64px; --fade: 60%; }
+  .illus:has(.fold-btn) { --edge: 96px; --fade: 51%; }
+  .illus-art {
+    background-position: right calc(var(--edge) + var(--focus) - 1168px) top;
+    -webkit-mask-image: linear-gradient(90deg, transparent var(--fade), #000 calc(var(--fade) + 19%));
+    mask-image: linear-gradient(90deg, transparent var(--fade), #000 calc(var(--fade) + 19%));
+  }
+}
+@media (max-width: 480px) { .illus-row > .titles { max-width: 58%; } .illus-row > .fold-btn { margin-left: auto; } }
+.ground { position: absolute; inset: auto 0 0; height: 8px; }
+:root[data-theme="dark"] .ground { filter: brightness(.74); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ground { filter: brightness(.74); } }
+.ground-grass { background: repeating-linear-gradient(90deg, #6bb548 0 18px, #5aa53a 18px 36px); }
+.ground-road {
+  background: linear-gradient(#a7b0ba 1.4px, transparent 1.4px), linear-gradient(90deg, #fff 14px, transparent 14px) 0 4px / 26px 1.6px repeat-x, #7b8591;
+}
+.ground-wood { background: linear-gradient(#c08a4b 1.2px, transparent 1.2px), repeating-linear-gradient(90deg, #b98247 0 1.2px, #d9a566 1.2px 58px); }
+.ground-tile { background: linear-gradient(#98a5b2 1.2px, transparent 1.2px), repeating-linear-gradient(90deg, #98a5b2 0 1px, #b9c4cf 1px 30px); }
+.ground-dark { background: linear-gradient(#8f9cab 1.4px, transparent 1.4px), repeating-linear-gradient(90deg, #5b6775 0 1px, #6d7a89 1px 44px); }
 .illus-row {
-  position: relative; height: 84px; padding: 0 16px;
+  position: relative; height: 82px; padding: 0 16px;
   display: flex; align-items: center; gap: 12px;
-}
-/* Phones: the title takes most of the header, so only the main silhouette stays, small, before the fold button,
-   and the sun moves to the top right corner (CSS transforms override the SVG attributes) */
-@media (max-width: 600px) {
-  .illus-art .side { display: none; }
-  .illus-art .main { transform: translate(1084px, 46px) scale(1.45); }
-  /* No fold button in this header: the silhouette goes to the right edge */
-  .no-fold .illus-art .main { transform: translate(1140px, 46px) scale(1.45); }
-  .illus-art .sun { transform-box: fill-box; transform-origin: center; transform: translate(72px, -8px) scale(0.6); }
 }
 /* The icon pastille stands out from the sky on a card-coloured disc */
 .illus-row > .logo:not(.has-img) {

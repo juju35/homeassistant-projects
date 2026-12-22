@@ -2,7 +2,7 @@
 // "[object Object]" on the page) or a reference to nothing fails here rather than on the site.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { load } from "js-yaml";
 import * as mdi from "@mdi/js";
 
@@ -59,12 +59,21 @@ test("every icon exists in @mdi/js (or is a custom icon)", () => {
   for (const p of projects) assert.ok(ok(p.icon), `${p.slug}: icon ${p.icon}`);
   for (const k of packs ?? []) assert.ok(ok(k.icon), `pack ${k.id}: icon ${k.icon}`);
   for (const c of categories) {
-    for (const i of [c.icon, ...(c.scene ?? [])]) assert.ok(ok(i), `category ${c.id}: icon ${i}`);
+    for (const i of [c.icon]) assert.ok(ok(i), `category ${c.id}: icon ${i}`);
   }
 });
 
 test("a user manual is an https address", () => {
   for (const p of projects.filter((p) => p.manual !== undefined)) {
     assert.match(p.manual, /^https:\/\/\S+$/, `${p.slug}: manual`);
+  }
+});
+
+test("every category has its illustrated header, by day and by night", () => {
+  const places = readFileSync(new URL("../src/lib/scenes.ts", import.meta.url), "utf8");
+  for (const { id } of [...categories, { id: "lost" }]) {
+    assert.match(places, new RegExp(`^  ${id}: \\{`, "m"), `${id}: missing in src/lib/scenes.ts`);
+    for (const theme of ["light", "dark"])
+      assert.ok(existsSync(new URL(`../public/scenes/${id}-${theme}.svg`, import.meta.url)), `${id}-${theme}.svg: run scripts/scenes.py`);
   }
 });

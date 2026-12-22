@@ -16,10 +16,8 @@ export interface Category {
   id: string;
   label: string;
   icon: string;
-  /** Colour of the category's illustrated header (sky, ground bar, icon pastille). */
+  /** Colour of the category (icon pastille, tint of its illustrated header). */
   accent: string;
-  /** Silhouettes of that header: the main one, then two smaller ones (Material Design Icons names). */
-  scene: string[];
 }
 
 /** A few projects that go together for one need, shown as a tile on the home page. */

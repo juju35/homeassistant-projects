@@ -75,7 +75,22 @@ focus:
       - Léger pour l’appareil
       - seule la couche animée est redessinée, et des versions Lite fixes pour les écrans muraux
   ha-media-hub:
-    tag: Votre serveur multimédia dans un panneau latéral, ouvert à toute la maison.
+    tag: Films et séries à parcourir, demander et suivre, dans un seul panneau pour tout le foyer.
+    tour:
+    - - Accueil
+      - lecture en cours, ajouts récents, tendances
+    - - Parcourir
+      - par genre, plateforme, décennie et note
+    - - La page d’un titre
+      - bande-annonce, distribution, saga et saisons à choisir
+    - - Demandes
+      - qui a demandé, le quota restant, un clic pour approuver
+    - - Calendrier
+      - les épisodes, films et albums à venir
+    - - Téléchargements
+      - avancement, débit et historique récent
+    - - Serveur
+      - lectures, bibliothèques, stockage et connexions
     simple:
     - - mdiMovieSearchOutline
       - Parcourir et demander
@@ -87,7 +102,20 @@ focus:
       - Tout le serveur d’un coup d’œil
       - ce qui passe, ce qui arrive, les téléchargements et les disques
   ha-smart-comfort:
-    tag: Des alertes qui comprennent la situation, et une maison qui se règle seule.
+    tag: 'Chaque pièce de la maison d’un coup d’œil : des alertes qui comprennent, et une maison qui se règle seule.'
+    tour:
+    - - La maison, pièce par pièce
+      - chauffage, aération, condensation, isolation, soleil
+    - - Vue d’ensemble
+      - une note de confort et ce qu’il faut traiter d’abord
+    - - Chaque pièce
+      - ses capteurs, ses appareils et ses réglages
+    - - Dehors
+      - quand ouvrir, quand fermer les fenêtres
+    - - Alertes
+      - seuils et délais, une ligne par type
+    - - Planning
+      - heures calmes, heures chères, fraîcheur de la nuit
     simple:
     - - mdiMagicStaff
       - Un bouton « Découvrir »
@@ -99,7 +127,22 @@ focus:
       - Tout dans un panneau
       - chaque pièce se règle en quelques interrupteurs
   ha-system-hub:
-    tag: La santé de Home Assistant notée sur 100, et les pannes réparées avant que vous ne les voyiez.
+    tag: Le soin de Home Assistant et de chaque appareil de la maison, noté sur 100.
+    tour:
+    - - La maison
+      - chaque appareil dans sa pièce, les problèmes en rouge
+    - - Une pièce
+      - ses appareils et leur état
+    - - Statut
+      - la note, et ce qu’il faut traiter d’abord
+    - - Ressources
+      - processeur, mémoire, disque et température
+    - - Sécurité
+      - connexions, comptes, add-ons et exposition
+    - - Mises à jour
+      - d’abord les changements qui vous concernent
+    - - Réseaux
+      - cartes Zigbee, Matter, Z-Wave et Bluetooth
     simple:
     - - mdiToggleSwitchOutline
       - Installer, puis oublier
@@ -112,6 +155,15 @@ focus:
       - la barre latérale dit quand il y a quelque chose à regarder
   ha-house-rules:
     tag: Les réflexes de la maison, fiables et réfléchis, sans écrire une automatisation.
+    tour:
+    - - Activité
+      - alertes, minuteurs et cycles en cours
+    - - Délestage
+      - la marge restante, ce qui est en pause, les coupures évitées
+    - - Pièces
+      - les lumières, les ouvertures et les siestes de chaque pièce
+    - - Journal
+      - ce qui a été fait, ce qui ne l’a pas été, et pourquoi
     simple:
     - - mdiImport
       - Reprend vos automatisations
@@ -119,21 +171,34 @@ focus:
     - - mdiPlayCircleOutline
       - Un bouton « Tester »
       - sur chaque règle, pour voir le résultat tout de suite
-    - - mdiHomeOutline
-      - Pièce par pièce
-      - chaque pièce montre ses règles et ce qui s’y passe
+    - - mdiLightbulbOnOutline
+      - Des règles suggérées
+      - d’après les habitudes de la maison sur 30 jours
   ha-energy-hub:
-    tag: 'Vos panneaux solaires expliqués : ce qu’ils produisent, ce qu’ils perdent et pourquoi.'
+    tag: 'Toute l’énergie de la maison : électricité, eau, gaz et panneaux solaires, expliqués.'
+    tour:
+    - - Électricité, eau et gaz
+      - index, consommation du jour et coût de chaque compteur
+    - - En direct, sans panneaux
+      - le prix du moment, et ce qu’il vaut mieux décaler
+    - - Consommation
+      - ce qui consomme, heure par heure
+    - - Budget
+      - le mois face au budget, où économiser
+    - - En direct, avec panneaux
+      - soleil, batteries, maison et réseau
+    - - Pertes
+      - où est passé chaque kWh perdu, et pourquoi
     simple:
     - - mdiMagnifyScan
       - Rien à câbler
-      - l’installation est détectée seule, sur 24 intégrations solaires
+      - vos compteurs et votre installation solaire sont détectés seuls
     - - mdiViewDashboardOutline
       - Aucun dashboard à construire
       - le panneau complet est prêt dès l’installation
     - - mdiPlayBoxOutline
       - Un mode démo
-      - pour tout essayer avant même d’avoir des panneaux
+      - pour tout essayer avant de rien brancher
   ha-notify-hub:
     tag: 'Toutes les notifications de la maison au même endroit : les bonnes personnes, au bon moment.'
     simple:
@@ -147,7 +212,18 @@ focus:
       - Acquittée une fois
       - depuis le téléphone, la carte ou le panneau, et effacée de tous les téléphones
   ha-maintenance:
-    tag: 'L’entretien de la maison suivi tout seul : filtres, brosses, encre et tâches récurrentes.'
+    tag: 'L’entretien de la maison suivi tout seul : consommables, tâches récurrentes et garanties.'
+    tour:
+    - - Garanties
+      - temps restant, facture, notice et SAV
+    - - À faire
+      - consommables et tâches, le plus urgent d’abord
+    - - Agenda
+      - les 30 prochains jours, saison par saison
+    - - Historique
+      - ce qui a été fait, quand et par qui
+    - - Réglages
+      - seuils, rappel et éléments suivis
     simple:
     - - mdiMagnifyScan
       - Rien à saisir
@@ -156,8 +232,8 @@ focus:
       - Un bouton « Fait »
       - qui remet aussi le compteur de l’appareil à zéro
     - - mdiCalendarMonth
-      - Un agenda des échéances
-      - et un seul rappel par jour, chaque élément une fois
+      - Un seul rappel par jour
+      - échéances et garanties bientôt finies, chaque élément une fois
 captions:
   ha-smart-appliance-card/washer-running.gif: Lave-linge en marche
   ha-vacuum-card/mop-washing.gif: Lavage de la serpillière
@@ -176,10 +252,8 @@ ui:
   - 'Un blueprint met <b style="color:#1d2330">le thème du jour à minuit</b> : les saisons selon la date, Pâques calculé chaque année, les anniversaires en premier.'
 - - My Home Assistant projects
   - Mes projets Home Assistant
-- - Cards, integrations and themes · by Julien (juju35)
-  - Cartes, intégrations et thèmes · par Julien (juju35)
-- - '[D.counts.total,''projects'',''#1d2330''],[D.counts.cards,''cards'',''#6b7385''],[D.counts.integ,''integrations'',''#2563eb''],[D.counts.themes,''themes'',''#c2387f'']'
-  - '[D.counts.total,''projets'',''#1d2330''],[D.counts.cards,''cartes'',''#6b7385''],[D.counts.integ,''intégrations'',''#2563eb''],[D.counts.themes,''thèmes'',''#c2387f'']'
+- - '[[D.counts.total,''projects'',''#0a9dff'',''mdiHomeAssistant''],[D.counts.cards,''cards'',''#ffc107'',''mdiViewDashboardVariant''],[D.counts.integ,''integrations'',''#0fd6a0'',''mdiPuzzle''],[D.counts.themes,''themes'','
+  - '[[D.counts.total,''projets'',''#0a9dff'',''mdiHomeAssistant''],[D.counts.cards,''cartes'',''#ffc107'',''mdiViewDashboardVariant''],[D.counts.integ,''intégrations'',''#0fd6a0'',''mdiPuzzle''],[D.counts.themes,''thèmes'','
 - - '''supported brands and integrations'''
   - '''marques et intégrations compatibles'''
 - - '''sidebar panels'''
@@ -282,8 +356,12 @@ ui:
   - '''Fuite sous l’évier'',[[''mdiAlarmLight'',''Les lumières clignotent''],[''mdiBellRing'',''Puis le carillon''],[''mdiCellphoneMessage'',''Puis une alerte critique'']]'
 - - '''Washer cut off before the end'',[[''mdiRestart'',''Resumed automatically'']]'
   - '''Lave-linge coupé avant la fin'',[[''mdiRestart'',''Relancé automatiquement'']]'
-- - '''Space heater plug turned on'',[[''mdiTimerSandComplete'',''Turned off after an hour'']]'
-  - '''Prise du radiateur d’appoint allumée'',[[''mdiTimerSandComplete'',''Coupée au bout d’une heure'']]'
+- - Too much power drawn at once
+  - Trop de puissance demandée d’un coup
+- - Water heater paused
+  - Chauffe-eau mis en pause
+- - Back on its own, one load at a time
+  - Rétabli tout seul, un appareil à la fois
 - - '[''mdiWeatherNight'',''Quiet hours: no light, no sound''],[''mdiHomeExportOutline'',''Nobody home''],[''mdiShieldLock'',''Alarm armed'']'
   - '[''mdiWeatherNight'',''Heures calmes : pas de lumière ni de son''],[''mdiHomeExportOutline'',''Personne à la maison''],[''mdiShieldLock'',''Alarme armée'']'
 - - AND IT TAKES THE CONTEXT INTO ACCOUNT
@@ -296,12 +374,34 @@ ui:
   - 'Écrêtage : onduleur saturé'
 - - Recurring shading · panel P15
   - Ombrage récurrent · panneau P15
-- - '[[''Production'',21.4,'' kWh'',1],[''Losses'',2.5,'' kWh'',1],[''Self-consumption'',47,'' %'',0],[''Savings'',2.03,'' €'',2]]'
-  - '[[''Production'',21.4,'' kWh'',1],[''Pertes'',2.5,'' kWh'',1],[''Autoconsommation'',47,'' %'',0],[''Économies'',2.03,'' €'',2]]'
-- - .toFixed(tt[3])+tt[2]
-  - .toFixed(tt[3]).replace('.',',')+tt[2]
-- - It compares every hour with what the weather allowed, <b style="color:#1d2330">finds the cause of each loss</b> and explains it plainly.
-  - Il compare chaque heure à ce que la météo permettait, <b style="color:#1d2330">trouve la cause des pertes</b> et l’explique en clair.
+- - '[''Electricity'',''mdiLightningBolt'''
+  - '[''Électricité'',''mdiLightningBolt'''
+- - '[''Water'',''mdiWater'''
+  - '[''Eau'',''mdiWater'''
+- - '[''Gas'',''mdiFire'''
+  - '[''Gaz'',''mdiFire'''
+- - '<span>Today<b'
+  - '<span>Aujourd’hui<b'
+- - 'Cost this month<b'
+  - 'Coût du mois<b'
+- - '''€99.29'''
+  - '''99,29 €'''
+- - '''€17.14'''
+  - '''17,14 €'''
+- - '''€28.87'''
+  - '''28,87 €'''
+- - .toFixed(m[5]);e.querySelector
+  - .toFixed(m[5]).replace('.',',');e.querySelector
+- - '''0.09 m³'''
+  - '''0,09 m³'''
+- - '''0.68 m³'''
+  - '''0,68 m³'''
+- - '[4.6,''mdiShieldCheckOutline'',''Washing machine'',''Bought 2 years ago · invoice kept'',null,''ends in 23 days'',''#d97706'',''Warranty'']'
+  - '[4.6,''mdiShieldCheckOutline'',''Lave-linge'',''Acheté il y a 2 ans · facture gardée'',null,''finit dans 23 jours'',''#d97706'',''Garantie'']'
+- - '''Invoice'''
+  - '''Facture'''
+- - '<b style="color:#1d2330">Electricity, water and gas in one place</b>, with solar panels or without: what each costs, where it goes and what to put off.'
+  - '<b style="color:#1d2330">Électricité, eau et gaz au même endroit</b>, avec ou sans panneaux solaires : ce que chacun coûte, où il part et ce qu’il vaut mieux décaler.'
 - - '[1.4,''mdiRobotVacuum'',''Main brush'',''Robot vacuum · Roborock'',62,''≈ 41 days'',''#16a34a'',''Up to date'']'
   - '[1.4,''mdiRobotVacuum'',''Brosse principale'',''Robot aspirateur · Roborock'',62,''≈ 41 jours'',''#16a34a'',''À jour'']'
 - - '[2.2,''mdiAirPurifier'',''Purifier filter'',''Bedroom · Xiaomi'',12,''≈ 18 days'',''#d97706'',''Soon'']'
@@ -310,20 +410,20 @@ ui:
   - '[3.0,''mdiPrinter'',''Toner noir'',''Imprimante · Brother'',6,''≈ 9 jours'',''#d97706'',''Bientôt'']'
 - - '[3.8,''mdiCoffeeMaker'',''Descale the coffee maker'',''Task · every 2 months'',null,''for 3 days'',''#e5484d'',''Overdue'']'
   - '[3.8,''mdiCoffeeMaker'',''Détartrer la cafetière'',''Tâche · tous les 2 mois'',null,''depuis 3 jours'',''#e5484d'',''En retard'']'
-- - ${i<3?'found by itself':'recurring task'}
-  - ${i<3?'trouvé tout seul':'tâche récurrente'}
-- - Done</div></div>`});
-  - Fait</div></div>`});
-- - Maintenance · 3 items to do
-  - Maintenance · 3 éléments à faire
+- - '[''found by itself'',''found by itself'',''found by itself'',''recurring task'',''warranty'']'
+  - '[''trouvé tout seul'',''trouvé tout seul'',''trouvé tout seul'',''tâche récurrente'',''garantie'']'
+- - '+''Done'':'
+  - '+''Fait'':'
+- - Maintenance · 3 items to do, 1 warranty ending
+  - Maintenance · 3 éléments à faire, 1 garantie bientôt finie
 - - One reminder a day, each item once
   - Un seul rappel par jour, chaque élément une fois
 - - ms.textContent=q>=1?'Up to date · reset':'resetting…'
   - ms.textContent=q>=1?'À jour · remis à zéro':'remise à zéro…'
 - - ms.textContent='Soon · ≈ 18 days'
   - ms.textContent='Bientôt · ≈ 18 jours'
-- - It reads your devices’ sensors, <b style="color:#1d2330">estimates the days left</b> at their rate of wear, and resets the device’s counter once it’s done.
-  - Il lit les capteurs de vos appareils, <b style="color:#1d2330">estime les jours restants</b> à leur rythme d’usure, et remet le compteur de l’appareil à zéro quand c’est fait.
+- - It reads your devices’ sensors, <b style="color:#1d2330">estimates the days left</b> at their rate of wear, and keeps every warranty with its invoice and manual.
+  - Il lit les capteurs de vos appareils, <b style="color:#1d2330">estime les jours restants</b> à leur rythme d’usure, et garde chaque garantie avec sa facture et sa notice.
 - - '''Home Assistant Marketplace'''
   - '''Marketplace Home Assistant'''
 - - const PO=[['Blue Harbour','Series · 2026','#2f6db5','#7fb3e8'],['Paper Moons','Film · 2025','#b5462f','#f0a37f'],['The Long Night','Film · 2026','#3d2f7a','#9f8fe0']];

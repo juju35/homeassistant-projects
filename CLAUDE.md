@@ -43,6 +43,11 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
   fixed **in the project's README**, not here.
 - `src/lib/projects.ts` — `CUSTOM_ICONS` for icons MDI lacks (e.g. `matterLogo`); check an MDI name exists
   in `node_modules/@mdi/js/mdi.js` before using it.
+- `scripts/scenes.py` → `public/scenes/<place>-{light,dark}.svg` — the **illustrated headers**, one place per category
+  (weather station, solar house, server room, school…), by day and by night: home, project pages, roadmap, 404 (`lost`)
+  and the category scenes of the presentation video. Edit the place's function and run `python3 scripts/scenes.py`, never the SVG by hand. A new
+  category needs its place there and its entry in `src/lib/scenes.ts` (sky or room, ground bar, subject shown on a phone);
+  `test/projects-data.test.mjs` checks both.
 - `src/data/code-stats.json` — line counts of the stats page (`/stats/`, linked from the top bar and the home page
   category bar), written by `scripts/code-stats.mjs` (git + cloc); `deploy.yml` recounts before each build and falls
   back to the committed snapshot. See « Keeping the stats current » below.
@@ -105,7 +110,7 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
   login, several entries allowed.
 - Themes are a kind of their own (`kind: theme`); dashboard plugins without card types show as such.
 - Layout follows the ha-* card charter (« C · Rayons illustrés »: one illustrated 90 px header per
-  category). Check rendering in **Safari/WebKit**. Keep share pictures, home-screen icons, the official
+  category, each a place of its own). Check rendering in **Safari/WebKit**. Keep share pictures, home-screen icons, the official
   Marketplace badge colour and the rounded Buy Me a Coffee button. No mention of the owner's city.
 - Visual reworks: propose design options to choose from before implementing.
 - **What's new** (`src/lib/whats-new.ts`, `src/lib/news.mjs`, `src/pages/index.astro`): the home page section must highlight
@@ -140,6 +145,10 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
    follow `projects.yaml` by itself. Whenever a project is added or removed (or the counts moved), regenerate
    the English video and its poster in the same PR (see the next routine: `build.py --lang en`,
    `render.py --lang en`, then `render.py --lang en --site`) and check `tour.jpg` shows the new counts.
+   All the thumbnails share the look of the **juju35 banner** (sky, house, shelf, cream strip with gauges, Home Assistant
+   logo and « juju35 »): home `og.png` (live counts), project `og/<slug>.png` (title, capture on the shelf, facts) and the
+   video's intro. `scripts/share_banner.py` cuts the banner into their backdrops (`src/assets/share-*.png`,
+   `banner-{name,line}.svg`, `video/assets/intro.jpg`): run it again when the banner changes.
    **Share pictures** (the thumbnails of the home `og.png` and of every project page `og/<slug>.png`) are drawn at
    build time from `projects.yaml` and the hero capture, so they are always current on the site — but messaging apps
    and social sites cache them **by URL**. The pages therefore link them as `og/<slug>.png?v=<hash of the PNG>`

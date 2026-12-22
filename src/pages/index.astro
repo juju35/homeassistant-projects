@@ -8,7 +8,6 @@ import Support from "../components/Support.astro";
 import AskAI from "../components/AskAI.astro";
 import Scene from "../components/Scene.astro";
 import Banner from "../components/Banner.astro";
-import MobileHeroBanner from "../components/MobileHeroBanner.astro";
 import StarterPromo from "../components/StarterPromo.astro";
 import { categories, contributors, contributorsByLogin, packs, projects, OWNER } from "../lib/projects";
 import { kindCounts } from "../lib/kinds";
@@ -29,7 +28,7 @@ const themes = counts.theme;
 const LANGUAGES = 22;
 const base = import.meta.env.BASE_URL;
 // Length of public/video/tour.mp4 (written by video/render.py --site), shown under the player
-const TOUR_MINUTES = 5;
+const TOUR_MINUTES = 7;
 const animations = projects.reduce((n, p) => n + (p.animations?.length ?? 0), 0);
 // Within a category, projects in alphabetical order of their name
 const byTitle = (a: { title: string }, b: { title: string }) =>
@@ -61,9 +60,6 @@ const groups = categories
     <div class="ha-card hero-card" style="--c:var(--primary-color)">
       <h1 class="sr-only">Home Assistant projects</h1>
       <Banner />
-      <div class="hero-mobile-head" aria-hidden="true">
-        <MobileHeroBanner />
-      </div>
       <div class="hero-body">
       <div class="hero-search" role="search">
         {/* The page's only search field: it moves to #q-dock, in the filters, once this place is scrolled away */}
@@ -251,7 +247,7 @@ const groups = categories
       <section class="ha-card group" id={g.id} data-group style={`--c:${g.accent}`}>
         <h2 class="group-h">
           <button class="group-toggle" type="button" aria-expanded="true" aria-controls={`${g.id}-items`}>
-            <Scene icons={g.scene}>
+            <Scene place={g.id}>
               <span class="logo"><Icon name={g.icon} /></span>
               <span class="titles">
                 <span class="group-name">{g.label}<span class="status-dot"></span></span>
@@ -521,12 +517,8 @@ const groups = categories
   @media (min-width: 900px) {
     :global(:root.nav-banner) .hero { padding-top: 16px; }
   }
-  .hero-mobile-head { display: none; border-bottom: 1px solid var(--divider-color); }
   .hero-title { display: flex; align-items: center; gap: 10px; }
   .hero-body { padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 16px; }
-  @media (max-width: 600px) {
-    .hero-mobile-head { display: block; }
-  }
   .hero-sub { font-size: 13px; margin-top: 2px; }
   .lead { margin: 0; max-width: 70ch; color: var(--secondary-text-color); font-size: 15px; }
   /* Video tour beside the intro text; under it on narrow screens */
