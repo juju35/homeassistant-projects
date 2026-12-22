@@ -38,5 +38,6 @@ export function roadmapMarkdown(items, categories) {
   };
   section("New projects", "new", (i) => `**${i.title}** \`${i.id}\``);
   section("Improvements of existing projects", "improvement", (i) => `**${i.title}** — ${repo(i.project)}`);
+  if (!items.length) lines.push("", "Every idea planned so far is built.");
   return lines.join("\n") + "\n";
 }

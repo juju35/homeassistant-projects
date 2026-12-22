@@ -8,10 +8,3 @@ items:
   # New projects
 
   # Improvements of existing projects
-  - id: ha-home-energy-panel
-    type: improvement
-    project: ha-energy-hub
-    title: Homes without solar panels
-    category: energy
-    status: in-progress
-    summary: "Add a non-solar view with Linky, Tempo, EcoWatt, monthly budget, top consumers, standby use and meters."
