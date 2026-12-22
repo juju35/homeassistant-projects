@@ -113,6 +113,11 @@ ha-zlinky-card:
   entity_ids: ['^sensor\..*(linky|zlinky).*$']
   country: FR
   card: {type: zlinky-card, scope: home}
+ha-peak-offpeak-card:
+  integrations: [linkytic]
+  entity_ids: ['^sensor\..*(linky|zlinky|teleinfo).*$']
+  country: FR
+  card: {type: peak-offpeak-card, scope: home}
 ha-tempo-card:
   integrations: [rte_tempo, edf_tempo]
   entity_ids: ['^sensor\..*tempo.*(couleur|color|colour).*$', '^sensor\..*rte_tempo.*$']
