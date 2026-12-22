@@ -17,14 +17,14 @@ the project concerned.
 
 | Idea | What | Status |
 |---|---|---|
-| **Grid carbon intensity card** `ha-carbon-card` | Match hourly RTE carbon intensity to household consumption to estimate emissions and find low-carbon hours. If only the grid signal is available, extend ha-ecowatt-card. | To validate |
+| **Grid carbon intensity card** `ha-carbon-card` | How clean the electricity grid is right now, hour by hour over the week, the hours usually clean and what the home emits | In progress |
 | **Generator card** `ha-generator-card` | A backup generator: fuel, running hours, service, automatic starts during outages and monthly tests | In progress |
 
 ### Home control
 
 | Idea | What | Status |
 |---|---|---|
-| **Wine cellar card** `ha-wine-cellar-card` | Check whether an existing inventory can supply bottle locations and drinking windows to suggest wines to open this year. | To validate |
+| **Wine cellar card** `ha-wine-cellar-card` | The bottles to open first, where they lie on the plan of their rack, and the climate of the cellar | In progress |
 
 ### Security & presence
 
@@ -49,8 +49,8 @@ the project concerned.
 
 | Idea | What | Status |
 |---|---|---|
-| **Sleep card** `ha-sleep-card` | Compare sleep duration, regularity and trends per person once sleep sensors from different providers report comparable data. | To validate |
-| **Medication tracking integration and card** `ha-medication` | Validate persistent dose records and stock tracking across restarts before showing daily doses, missed entries and refill reminders in a companion card. | To validate |
+| **Sleep card** `ha-sleep-card` | Everyone's last night against their own goal, the week from bedtime to wake-up, how regular it is and the trend, whatever the tracker | In progress |
+| **Medication tracking integration and card** `ha-medication` | Doses due, taken or missed for each person and pet, the week as a pillbox and the days left in each stock | In progress |
 | **Care panel** `ha-care-panel` | Validate activity, door and fall sensors and test inactivity alerts for false alarms before combining them with medication reminders. | In progress |
 
 ## Improvements of existing projects
