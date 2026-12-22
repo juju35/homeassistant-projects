@@ -52,6 +52,7 @@ const [bannerLight, bannerDark] = await Promise.all([
 ---
 
 <Base
+  navInBanner
   jsonLd={{
     "@type": "WebSite",
     name: "Home Assistant projects",
@@ -92,6 +93,31 @@ const [bannerLight, bannerDark] = await Promise.all([
       <script is:inline>
         for (const i of document.currentScript.previousElementSibling.querySelectorAll("img"))
           if (getComputedStyle(i).display !== "none") { i.fetchPriority = "high"; i.loading = "eager"; }
+      </script>
+      {/* Wide screens: the site's menu, in place of the banner's gauges; back in the top bar once scrolled away */}
+      <div class="nav-dock" id="nav-dock"></div>
+      <script is:inline>
+        (() => {
+          const root = document.documentElement;
+          const dock = document.getElementById("nav-dock");
+          const nav = document.getElementById("site-nav");
+          const bar = nav.parentElement;
+          const wide = matchMedia("(min-width: 900px)");
+          const place = () => {
+            const stuck = wide.matches && dock.getBoundingClientRect().top < 0;
+            const to = wide.matches && !stuck ? dock : bar;
+            root.classList.toggle("nav-stuck", stuck);
+            if (nav.parentElement === to) return;
+            // Moving the menu drops the keyboard focus: give it back
+            const focused = nav.contains(document.activeElement) ? document.activeElement : null;
+            to.append(nav);
+            focused?.focus({ preventScroll: true });
+          };
+          addEventListener("scroll", place, { passive: true });
+          addEventListener("resize", place);
+          wide.addEventListener("change", place);
+          place();
+        })();
       </script>
       <div class="hero-mobile-head" aria-hidden="true">
         <MobileHeroBanner />
@@ -552,6 +578,16 @@ const [bannerLight, bannerDark] = await Promise.all([
   .hero-card { overflow: hidden; }
   .hero-banner { border-bottom: 1px solid var(--divider-color); }
   .banner-img { width: 100%; height: auto; }
+  .nav-dock { display: none; }
+  @media (min-width: 900px) {
+    :global(:root.nav-banner) .hero { padding-top: 16px; }
+    /* The picture down to its ground line (374 of its 510 px): the menu replaces the gauges under it */
+    :global(:root.nav-banner) .hero-banner { aspect-ratio: 2172 / 374; overflow: hidden; border-bottom: 0; }
+    :global(:root.nav-banner) .nav-dock {
+      display: flex; align-items: center; height: 60px; padding: 0 16px;
+      background: light-dark(#f8f4f1, #06112b); border-bottom: 1px solid var(--divider-color);
+    }
+  }
   .hero-mobile-head { display: none; border-bottom: 1px solid var(--divider-color); }
   .hero-title { display: flex; align-items: center; gap: 10px; }
   .hero-body { padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 16px; }
