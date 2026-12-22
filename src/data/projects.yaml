@@ -1627,11 +1627,14 @@ projects:
   category: energy
   icon: mdiSolarPowerVariant
   accent: '#f9a935'
-  tagline: 'A sidebar panel for solar installations: production, self-consumption, batteries down to the cells, panel efficiency, production losses and payback.'
-  summary: 'An integration and sidebar panel that reads the solar, battery, meter and forecast integrations you already have (Enphase, Huawei, SolarEdge, Fronius, SMA, Solax, Solarman, Victron, Powerwall, OpenDTU, Anker Solix, EcoFlow, Zendure, Marstek, BMS BLE, ZLinky, Solcast and more), detects most of them by itself, and finds where the production goes: clipping, shading, soiling, export limitation and outages, with methods from the PV monitoring literature. A demo mode lets you try every screen without any equipment.'
+  tagline: 'A sidebar panel for the energy of the home: solar production, batteries, losses and payback or, without solar panels, the price, the budget, the standby use and the meters.'
+  summary: 'An integration and sidebar panel that reads the solar, battery, meter and forecast integrations you already have (Enphase, Huawei, SolarEdge, Fronius, SMA, Solax, Solarman, Victron, Powerwall, OpenDTU, Anker Solix, EcoFlow, Zendure, Marstek, BMS BLE, ZLinky, Solcast and more), detects most of them by itself, and finds where the production goes: clipping, shading, soiling, export limitation and outages, with methods from the PV monitoring literature. In a home without solar panels, it shows what electricity costs now, today and this month instead. A demo mode lets you try every screen without any equipment.'
   highlights:
   - Detection from the Energy dashboard and 27 integration profiles, YAML to override anything
-  - "Illustrated banner following the sun, the battery and the alerts, folding into a compact bar on scroll"
+  - "Homes without solar panels: price of the kWh, cost of the day, budget and forecast of the month, standby use and what to put off, with Tempo and EcoWatt"
+  - "The day hour by hour under its tariff and EcoWatt periods, what uses electricity, and 7 days as a heat map"
+  - "Electricity, water and gas meters with their index, daily use and cost"
+  - "Illustrated header following the sun, the clouds, the battery, the tariff period and the alerts, with a scene of its own for each tab, folding into a compact bar on scroll"
   - Live energy flow, the day's KPIs with their trend and the production chart over today, 7 days, 30 days or 12 months
   - Yield of each panel on a roof drawing, strings compared, performance index after IEC 61724-1
   - "Losses explained: clipping, recurring shading per panel, soiling, string mismatch, export limitation and outages, as events with their status"
@@ -1659,7 +1662,7 @@ projects:
   - "A taller header on phones if you like, the scene under the title and the buttons"
   homeassistant: 2024.12.0
   manual: https://juju35.github.io/ha-energy-hub/
-  keywords: "solar photovoltaïque photovoltaic pv panneaux solaires onduleur inverter batterie battery cellules cells bms écrêtage clipping ombrage shading encrassement soiling pertes losses autoconsommation self-consumption rendement amortissement payback enphase huawei solaredge fronius sma solax solarman victron powerwall opendtu anker solix ecoflow zendure marstek indevolt hoymiles zlinky linky denky tasmota teleinfo solcast forecast.solar comparateur offres tarif edf tempo zen week-end zen flex heures creuses rte tempo irradiance ensoleillement météo weather nébulosité ecowitt weatherflow indevolt denky hoymiles s-miles hibattery gros consommateurs large consumers borne de recharge ev charger wallbox pompe à chaleur heat pump climatisation chauffe-eau water heater compteur séparé separate meter second tarif foxess modbus fusionsolar fusionsolarplus strings chaînes orientation azimut azimuth inclinaison tilt kwc kwp capacité capacity prix de revente export price spot injection surplus système systems plusieurs installations multi-system coût par système téléphone mobile phone"
+  keywords: "solar photovoltaïque photovoltaic pv panneaux solaires onduleur inverter batterie battery cellules cells bms écrêtage clipping ombrage shading encrassement soiling pertes losses autoconsommation self-consumption rendement amortissement payback enphase huawei solaredge fronius sma solax solarman victron powerwall opendtu anker solix ecoflow zendure marstek indevolt hoymiles zlinky linky denky tasmota teleinfo solcast forecast.solar comparateur offres tarif edf tempo zen week-end zen flex heures creuses rte tempo irradiance ensoleillement météo weather nébulosité ecowitt weatherflow indevolt denky hoymiles s-miles hibattery gros consommateurs large consumers borne de recharge ev charger wallbox pompe à chaleur heat pump climatisation chauffe-eau water heater compteur séparé separate meter second tarif foxess modbus fusionsolar fusionsolarplus strings chaînes orientation azimut azimuth inclinaison tilt kwc kwp capacité capacity prix de revente export price spot injection surplus système systems plusieurs installations multi-system coût par système téléphone mobile phone sans panneaux without solar veille standby budget facture bill ecowatt compteur eau water gaz gas"
   worksWith:
   - slug: ha-energy-card
     why: "The live power flow on a dashboard"

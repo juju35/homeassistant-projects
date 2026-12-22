@@ -15,10 +15,3 @@ items:
     category: climate
     status: in-progress
     summary: "Room by room: heating, airing, condensation, thermal efficiency, solar gains and the water heater, in one sidebar panel"
-  - id: ha-home-energy-panel
-    type: improvement
-    project: ha-energy-hub
-    title: Homes without solar panels
-    category: energy
-    status: in-progress
-    summary: "Add a non-solar view with Linky, Tempo, EcoWatt, monthly budget, top consumers, standby use and meters."
