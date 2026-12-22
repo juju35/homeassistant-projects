@@ -11,7 +11,6 @@ the project concerned.
 
 | Idea | What | Status |
 |---|---|---|
-| **Hub'Eau water open data** `ha-hubeau` | French water open data, with cards: nearby river levels and flood warnings, the tap water quality of your town, groundwater and drought | In progress |
 | **Surf and swell card** `ha-surf-card` | Swell, period, wind and direction at your spots, with the best slot of the day | Planned |
 
 ### Energy
@@ -19,7 +18,6 @@ the project concerned.
 | Idea | What | Status |
 |---|---|---|
 | **Grid carbon intensity card** `ha-carbon-card` | Match hourly RTE carbon intensity to household consumption to estimate emissions and find low-carbon hours. If only the grid signal is available, extend ha-ecowatt-card. | To validate |
-| **Electricity offer comparator integration and card** `ha-tariff-card` | Replay the actual Linky load curve against Base, peak/off-peak, Tempo and weekend rates. Show annual savings and suitable subscribed power on the card. | In progress |
 | **Generator card** `ha-generator-card` | A backup generator: fuel, running hours, service, automatic starts during outages and monthly tests | Planned |
 
 ### Home control
@@ -32,14 +30,7 @@ the project concerned.
 
 | Idea | What | Status |
 |---|---|---|
-| **Security panel** `ha-security-panel` | Alarm, cameras, locks, openings, detectors, doorbell and presence on one page, with an « is everything closed? » check before leaving or going to bed | In progress |
 | **Data breach card** `ha-breach-card` | Check how to query Have I Been Pwned privately and flag new breaches without exposing family email addresses on the dashboard. | To validate |
-
-### Network & smart home
-
-| Idea | What | Status |
-|---|---|---|
-| **MQTT broker card** `ha-mqtt-card` | The MQTT broker: connected clients, messages per second, the busiest topics and the clients gone quiet | In progress |
 
 ### Servers & homelab
 

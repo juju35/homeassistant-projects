@@ -18,12 +18,6 @@ items:
     category: energy
     status: validation
     summary: "Match hourly RTE carbon intensity to household consumption to estimate emissions and find low-carbon hours. If only the grid signal is available, extend ha-ecowatt-card."
-  - id: ha-tariff-card
-    type: new
-    title: Electricity offer comparator integration and card
-    category: energy
-    status: in-progress
-    summary: "Replay the actual Linky load curve against Base, peak/off-peak, Tempo and weekend rates. Show annual savings and suitable subscribed power on the card."
   - id: ha-van-card
     type: new
     title: Camper van and boat card
@@ -36,18 +30,6 @@ items:
     category: family
     status: validation
     summary: "Compare sleep duration, regularity and trends per person once sleep sensors from different providers report comparable data."
-  - id: ha-hubeau
-    type: new
-    title: Hub'Eau water open data
-    category: climate
-    status: in-progress
-    summary: "French water open data, with cards: nearby river levels and flood warnings, the tap water quality of your town, groundwater and drought"
-  - id: ha-security-panel
-    type: new
-    title: Security panel
-    category: security
-    status: in-progress
-    summary: "Alarm, cameras, locks, openings, detectors, doorbell and presence on one page, with an « is everything closed? » check before leaving or going to bed"
   - id: ha-wine-cellar-card
     type: new
     title: Wine cellar card
@@ -66,12 +48,6 @@ items:
     category: energy
     status: planned
     summary: "A backup generator: fuel, running hours, service, automatic starts during outages and monthly tests"
-  - id: ha-mqtt-card
-    type: new
-    title: MQTT broker card
-    category: network
-    status: in-progress
-    summary: "The MQTT broker: connected clients, messages per second, the busiest topics and the clients gone quiet"
   - id: ha-cloud-bill-card
     type: new
     title: Cloud bill card
