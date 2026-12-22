@@ -16,8 +16,8 @@ items:
     type: new
     title: Grid carbon intensity card
     category: energy
-    status: validation
-    summary: "Match hourly RTE carbon intensity to household consumption to estimate emissions and find low-carbon hours. If only the grid signal is available, extend ha-ecowatt-card."
+    status: in-progress
+    summary: "How clean the electricity grid is right now, hour by hour over the week, the hours usually clean and what the home emits"
   - id: ha-van-card
     type: new
     title: Camper van and boat card
@@ -28,14 +28,14 @@ items:
     type: new
     title: Sleep card
     category: family
-    status: validation
-    summary: "Compare sleep duration, regularity and trends per person once sleep sensors from different providers report comparable data."
+    status: in-progress
+    summary: "Everyone's last night against their own goal, the week from bedtime to wake-up, how regular it is and the trend, whatever the tracker"
   - id: ha-wine-cellar-card
     type: new
     title: Wine cellar card
     category: home
-    status: validation
-    summary: "Check whether an existing inventory can supply bottle locations and drinking windows to suggest wines to open this year."
+    status: in-progress
+    summary: "The bottles to open first, where they lie on the plan of their rack, and the climate of the cellar"
   - id: ha-surf-card
     type: new
     title: Surf and swell card
@@ -64,8 +64,8 @@ items:
     type: new
     title: Medication tracking integration and card
     category: family
-    status: validation
-    summary: "Validate persistent dose records and stock tracking across restarts before showing daily doses, missed entries and refill reminders in a companion card."
+    status: in-progress
+    summary: "Doses due, taken or missed for each person and pet, the week as a pillbox and the days left in each stock"
   - id: ha-care-panel
     type: new
     title: Care panel
