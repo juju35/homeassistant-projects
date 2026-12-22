@@ -10,7 +10,7 @@ items:
     type: new
     title: Local AI server card
     category: servers
-    status: validation
+    status: in-progress
     summary: "Check which servers expose loaded models, VRAM, token throughput and queue depth. Track cloud API costs separately where available."
   - id: ha-carbon-card
     type: new
@@ -22,7 +22,7 @@ items:
     type: new
     title: Camper van and boat card
     category: car
-    status: planned
+    status: in-progress
     summary: "A camper van, a van or a boat: the leisure battery, fresh and grey water tanks, gas, onboard solar and position"
   - id: ha-sleep-card
     type: new
@@ -40,13 +40,13 @@ items:
     type: new
     title: Surf and swell card
     category: climate
-    status: planned
+    status: in-progress
     summary: "Swell, period, wind and direction at your spots, with the best slot of the day"
   - id: ha-generator-card
     type: new
     title: Generator card
     category: energy
-    status: planned
+    status: in-progress
     summary: "A backup generator: fuel, running hours, service, automatic starts during outages and monthly tests"
   - id: ha-cloud-bill-card
     type: new
