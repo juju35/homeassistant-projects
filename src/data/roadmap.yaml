@@ -13,19 +13,19 @@ items:
     project: ha-smart-comfort
     title: Room climate overview
     category: climate
-    status: planned
+    status: in-progress
     summary: "Room by room: heating, airing, condensation, thermal efficiency, solar gains and the water heater, in one sidebar panel"
   - id: ha-home-energy-panel
     type: improvement
     project: ha-energy-hub
     title: Homes without solar panels
     category: energy
-    status: planned
+    status: in-progress
     summary: "Add a non-solar view with Linky, Tempo, EcoWatt, monthly budget, top consumers, standby use and meters."
   - id: ha-sky-pass-card
     type: improvement
     project: ha-sky-card
     title: Satellite passes
     category: climate
-    status: planned
+    status: in-progress
     summary: "The next visible passes of the ISS and other satellites: height, direction and viewing conditions"
