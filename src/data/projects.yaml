@@ -2768,6 +2768,8 @@ projects:
     why: "The home room by room"
   - slug: ha-timeline-card
     why: "Who came and went today"
+  - slug: ha-care-panel
+    why: "A watch without a camera over someone who lives alone"
   cardTypes:
   - presence-card
   - presence-mini-card
@@ -5727,8 +5729,8 @@ projects:
   category: car
   icon: mdiCar
   accent: '#e1b000'
-  tagline: Vehicle and map cards for connected cars of any brand.
-  summary: Range, fuel, battery, mileage, charging, lock, location and actions for Renault, Tesla, Volvo, Stellantis, the VW group, Kia and Hyundai, Toyota, Mercedes-Benz and more, with the brand's logo, the car's picture and an optional section for the Orange Internet On the move data plan.
+  tagline: Vehicle and map cards for connected cars and e-bikes of any brand.
+  summary: Range, fuel, battery, mileage, charging, lock, location and actions for Renault, Tesla, Volvo, Stellantis, the VW group, Kia and Hyundai, Toyota, Mercedes-Benz and more, with the brand's logo, the car's picture and an optional section for the Orange Internet On the move data plan. E-bikes have their own profile, with the theft alert, the next service, the range by assist mode and the rides of the week.
   highlights:
   - 18 car integrations found by themselves, entities matched by their translation keys
   - The maker's spelling of the model, and no model repeated when it is the device's name
@@ -5746,8 +5748,10 @@ projects:
   - "Outside temperature from the sensor of your choice, an outdoor sensor of the home for a car that has none"
   - "Licence plates of other countries: Belgium, Luxembourg, the Netherlands, Germany, Italy, Spain, the UK, Switzerland and more"
   - "Driving or Parked in the status pill, from a motion or speed sensor or the mileage; a tap on it opens the car's map"
+  - "E-bikes from Specialized, Cowboy, Stromer, or with a Bosch or Mahle motor: a big drawing, the lock and theft alert, the next service"
+  - "E-bike range by assist mode, with your destinations within reach, and the rides of the last seven days"
   homeassistant: 2024.8.0
-  keywords: "car vehicle ev plaque immatriculation licence plate extra tiles renault dacia tesla volvo skoda subaru nissan peugeot citroen opel fiat jeep stellantis kia hyundai toyota lexus volkswagen audi seat cupra mercedes polestar ford tank fuel charge tyre tire pressure plaque étrangère country belgique luxembourg pays-bas allemagne italie espagne portugal royaume-uni suisse"
+  keywords: "car vehicle ev plaque immatriculation licence plate extra tiles renault dacia tesla volvo skoda subaru nissan peugeot citroen opel fiat jeep stellantis kia hyundai toyota lexus volkswagen audi seat cupra mercedes polestar ford tank fuel charge tyre tire pressure plaque étrangère country belgique luxembourg pays-bas allemagne italie espagne portugal royaume-uni suisse vélo électrique vae e-bike ebike electric bike bosch cowboy stromer specialized mahle antivol vol theft alert"
   worksWith:
   - slug: ha-renault-picture
     why: "Shows the official MyRenault photo of your Renault on the card"
@@ -5826,6 +5830,21 @@ projects:
     dark: lease-dark.png
     caption: Lease tracking
     group: Vehicle card
+  - src: bike.png
+    caption: E-bike, locked, with the rides
+    group: E-bike
+  - src: bike-riding.png
+    caption: E-bike riding, range by mode
+    group: E-bike
+  - src: mini-bike.png
+    caption: Mini card
+    group: E-bike
+  - src: mini-bike-low.png
+    caption: Mini card, low range
+    group: E-bike
+  - src: mini-bike-theft.png
+    caption: Mini card, theft alert
+    group: E-bike
   - src: mini.png
     dark: mini-dark.png
     caption: Renault Captur
@@ -5878,6 +5897,11 @@ projects:
   - src: lease.gif
     dark: lease-dark.gif
     caption: Lease section unfolding and folding back
+  - src: bike-wind.gif
+    caption: "E-bike: wind while riding"
+  - src: bike-alert.gif
+    caption: "E-bike: theft alert"
+
 - slug: ha-renault-picture
   title: Renault Picture
   kind: integration
@@ -8332,6 +8356,8 @@ projects:
     why: "The intrusion alarm, beside the smoke and gas detectors"
   - slug: ha-room-card
     why: "The sensors of each room, next to its detectors"
+  - slug: ha-care-panel
+    why: "Who is told when a detector goes off in the home of a relative"
   cardTypes:
   - safety-card
   - safety-mini-card
@@ -9130,6 +9156,8 @@ projects:
     why: "Solar loss and battery alerts in the user's language"
   - slug: ha-timeline-card
     why: "Everything that happened at home today"
+  - slug: ha-breach-card
+    why: "A message when a new breach shows up"
   cardTypes:
   - notify-hub-card
   hero:
@@ -12215,6 +12243,8 @@ projects:
     why: "The nursery: the live video, crying and the night"
   - slug: ha-ent-ecoledirecte
     why: "Timetable, homework and grades from EcoleDirecte"
+  - slug: ha-breach-card
+    why: "The data breaches of the family's addresses"
   hero:
     src: panel-today.png
     caption: "Today tab"
@@ -12338,6 +12368,8 @@ projects:
     why: "The network side of the homelab"
   - slug: ha-ai-card
     why: "The server that runs the AI models"
+  - slug: ha-cloud-bill-card
+    why: "What the servers in the cloud cost"
   hero:
     src: panel-overview.png
     caption: "Overview tab"
@@ -13771,6 +13803,8 @@ projects:
     why: "The calendar the renewals live in"
   - slug: ha-energy-budget-card
     why: "The month's other budget"
+  - slug: ha-cloud-bill-card
+    why: "The cloud bills, which change every month"
   cardTypes:
   - subscriptions-card
   - subscriptions-mini-card
@@ -14124,3 +14158,175 @@ projects:
   animations:
   - src: ai-answering.gif
     caption: "Answering"
+- slug: ha-breach-card
+  title: Breach Card
+  kind: card
+  category: security
+  icon: mdiShieldAlert
+  accent: "#c0392b"
+  tagline: "Data breaches from Have I Been Pwned: who is concerned in the family, what leaked and what to do, without showing an email address."
+  summary: "An illustrated card for data breaches, on the Have I Been Pwned integration: a new breach comes first, with what leaked and the steps to take, then one line per address of the family and the history. Addresses are never shown: each has the name you give it, or a mask."
+  highlights:
+  - "New breach first: when it happened, how many accounts, and what leaked"
+  - "What to do, step by step, from what leaked: password, reused passwords, two-step sign-in, bank statements"
+  - "Steps ticked, breaches handled and reminders kept by Home Assistant, the same on every device"
+  - "Addresses never shown: a name of your choice, or a mask"
+  - "One line per address of the family, a tap lists its breaches"
+  - "History by year, folded by default"
+  - "Illustrated header: a safe, closed when all is handled, open with its letters escaping when a breach is new"
+  - "Mini card with the new breaches, the steps left and the total"
+  homeassistant: 2024.8.0
+  keywords: "fuite de données data breach have i been pwned hibp haveibeenpwned mot de passe password email adresse piratage hack leak compromis sécurité security vie privée privacy double authentification 2fa coffre-fort"
+  worksWith:
+  - slug: ha-family-panel
+    why: "The family's day on one page"
+  - slug: ha-notify-hub
+    why: "A message when a new breach shows up"
+  cardTypes:
+  - breach-card
+  - breach-mini-card
+  hero:
+    src: breach-new.png
+    caption: "A new breach"
+    group: Card
+  screenshots:
+  - src: breach-ok.png
+    caption: "All clear"
+    group: Card
+  - src: breach-history.png
+    caption: "History"
+    group: Card
+  - src: breach-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: breach-mini-new.png
+    caption: "A new breach"
+    group: Mini card
+  - src: breach-mini-ok.png
+    caption: "All clear"
+    group: Mini card
+  - src: breach-mini-zoom.png
+    caption: "Zoomed in"
+    group: Mini card
+  animations:
+  - src: breach-letters.gif
+    caption: "Letters leaving the safe"
+- slug: ha-cloud-bill-card
+  title: Cloud Bill Card
+  kind: card
+  category: servers
+  icon: mdiCloudOutline
+  accent: "#1971c2"
+  tagline: "Your cloud bill: spent this month, expected at its end, the budget, each provider and the service that suddenly costs more."
+  summary: "An illustrated card for what you pay to AWS, Azure, Google Cloud, OVHcloud, Scaleway, Hetzner and others, from their cost sensors: the month so far against the budget, an estimate for its end, the curve beside last month's, each provider and service, and what rises."
+  highlights:
+  - "Spent this month and expected at its end, all providers together"
+  - "Budget bar, at risk when the estimate goes past it"
+  - "Curve of the month beside last month's"
+  - "Each provider compared with the same time last month"
+  - "The service that suddenly costs more comes first"
+  - "Services folded by default: where the money goes"
+  - "Any provider with a cost sensor, from an integration, REST or a template"
+  - "Illustrated header: a cloud prints the bill, longer as the budget goes"
+  - "Mini card with spent, expected and the budget"
+  homeassistant: 2024.8.0
+  keywords: "facture cloud bill coût cost aws azure google cloud gcp ovh ovhcloud scaleway hetzner digitalocean cloudflare backblaze oracle budget hébergement hosting serveur server finops dépenses spending prévision forecast"
+  worksWith:
+  - slug: ha-subscriptions-card
+    why: "The fixed subscriptions and their renewals"
+  - slug: ha-homelab-panel
+    why: "The servers you run at home"
+  cardTypes:
+  - cloud-bill-card
+  - cloud-bill-mini-card
+  hero:
+    src: cloud-bill-budget.png
+    caption: "On budget"
+    group: Card
+  screenshots:
+  - src: cloud-bill-over.png
+    caption: "Over budget"
+    group: Card
+  - src: cloud-bill-services.png
+    caption: "Services"
+    group: Card
+  - src: cloud-bill-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: cloud-bill-mini-budget.png
+    caption: "On budget"
+    group: Mini card
+  - src: cloud-bill-mini-over.png
+    caption: "Over budget"
+    group: Mini card
+  - src: cloud-bill-mini-zoom.png
+    caption: "Zoomed in"
+    group: Mini card
+  animations:
+  - src: cloud-bill-receipt.gif
+    caption: "The bill printing"
+  - src: cloud-bill-over-budget.gif
+    caption: "Over budget"
+- slug: ha-care-panel
+  title: Care Panel
+  kind: integration
+  withCard: false
+  category: family
+  icon: mdiHomeHeart
+  accent: "#7a5590"
+  tagline: "Watch over someone who lives alone, without a camera: the last movement, the day, and who is asked when it stays quiet for too long."
+  summary: "A Care panel in the sidebar for a relative who lives alone, from the motion and door sensors of the home: the last movement on a plan of the rooms, the day as it goes, the outings, the medication and what changes over the weeks. When it stays quiet for too long, the speaker asks, then the neighbours and the family are told. It is a help between people who know each other, not a medical alarm."
+  highlights:
+  - "Last movement on a plan of the rooms, never a camera"
+  - "Quiet for too long: the speaker asks aloud, then the neighbours, then the family"
+  - "A movement stops the alert, and those who were told are told that too"
+  - "I am going and All is well buttons on the notification"
+  - "Fall sensors, call buttons and smoke detectors tell everyone at once"
+  - "The day: up, outings and their length, medication"
+  - "Trends: movements by hour, the usual hour of getting up, the days unlike the others"
+  - "Medication times, ticked by a sensor or in the panel"
+  - "Tells the family when no sensor answers any more"
+  - "Count of what needs someone in the sidebar, administrators only by default"
+  homeassistant: 2026.11.0
+  keywords: "aide à domicile maintien à domicile personne âgée senior elderly care parent grand-mère grandma living alone vivre seul inactivité inactivity mouvement motion chute fall sos bouton d'appel téléassistance médicaments medication pilulier pill box voisins neighbours famille family sans caméra no camera"
+  worksWith:
+  - slug: ha-presence-card
+    why: "Who is home, on a dashboard"
+  - slug: ha-safety-card
+    why: "The smoke, gas and leak detectors on a dashboard"
+  hero:
+    src: panel-today.png
+    caption: "Today tab"
+    group: Panel
+  screenshots:
+  - src: panel-alert.png
+    caption: "No movement for too long"
+    group: Panel
+  - src: panel-home.png
+    caption: "Home tab"
+    group: Panel
+  - src: panel-trends.png
+    caption: "Trends tab"
+    group: Panel
+  - src: panel-medication.png
+    caption: "Medication tab"
+    group: Panel
+  - src: panel-contacts.png
+    caption: "Contacts tab"
+    group: Panel
+  - src: panel-settings.png
+    caption: "Settings tab"
+    group: Panel
+  - src: panel-phone.png
+    caption: "On a phone"
+    group: Phone
+  - src: panel-phone-alert.png
+    caption: "An alert on a phone"
+    group: Phone
+  animations:
+  - src: banner-calm.gif
+    caption: "Top bar, all is well"
+  - src: banner-alert.gif
+    caption: "Top bar during an alert"
+  - src: plan-here.gif
+    caption: "The last movement on the plan"

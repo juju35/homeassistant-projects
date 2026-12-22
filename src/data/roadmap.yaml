@@ -24,30 +24,12 @@ items:
     category: home
     status: in-progress
     summary: "The bottles to open first, where they lie on the plan of their rack, and the climate of the cellar"
-  - id: ha-cloud-bill-card
-    type: new
-    title: Cloud bill card
-    category: servers
-    status: in-progress
-    summary: "Check provider billing APIs for usage-based costs, monthly projections and increases by service. Keep fixed fees in ha-subscriptions-card."
-  - id: ha-breach-card
-    type: new
-    title: Data breach card
-    category: security
-    status: in-progress
-    summary: "Check how to query Have I Been Pwned privately and flag new breaches without exposing family email addresses on the dashboard."
   - id: ha-medication
     type: new
     title: Medication tracking integration and card
     category: family
     status: in-progress
     summary: "Doses due, taken or missed for each person and pet, the week as a pillbox and the days left in each stock"
-  - id: ha-care-panel
-    type: new
-    title: Care panel
-    category: family
-    status: in-progress
-    summary: "Validate activity, door and fall sensors and test inactivity alerts for false alarms before combining them with medication reminders."
 
   # Improvements of existing projects
   - id: ha-sso-card
@@ -64,13 +46,6 @@ items:
     category: maintenance
     status: planned
     summary: "Warranties and invoices of the home's equipment: when each warranty ends, the after-sales contact and the manual"
-  - id: ha-ebike-card
-    type: improvement
-    project: ha-vehicle-card
-    title: E-bike profile
-    category: car
-    status: in-progress
-    summary: "Electric bikes from Bosch eBike, Cowboy, VanMoof and more: battery, range, distance, service and anti-theft"
   - id: ha-climate-panel
     type: improvement
     project: ha-smart-comfort
