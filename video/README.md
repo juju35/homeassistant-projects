@@ -1,6 +1,6 @@
 # Presentation video
 
-A ~6 min 1080p video of all the `ha-*` projects, in French and English, generated from the same
+A ~7 min 1080p video of all the `ha-*` projects, in French and English, generated from the same
 data as the site: `src/data/projects.yaml`, each project's README (logos, brand logos) and the
 captures and animations of each repo. Nothing in it is hand-animated: when projects, brands or
 animations change, run it again and the numbers and scenes follow.
@@ -34,7 +34,7 @@ python3 video/render.py --lang fr --scenes 3,13   # re-render those scenes, then
 | 0 | Intro: projects, cards, integrations, themes, brands, animations, panels | counted from `projects.yaml` and READMEs |
 | 1 | Wall of brand logos | README header logos (same rules as `src/lib/header-logos.ts`) |
 | 2 | Works with almost every integration: device types → card | `content.yaml` `domains` |
-| 3–10 | Spotlights: an animated « Smart » demo + « Simple » points and the panel, then a tour of its main screens (Smart Comfort, System Hub, Energy Hub, Maintenance) | `content.yaml` `focus`, demos in `scene.html` (`demoSC`, `demoSH`, `demoHR`, `demoEH`, `demoMT`) |
+| 3–10 | Spotlights: an animated « Smart » demo + « Simple » points and the panel, then a tour of its main screens (all but Seasons and Notify Hub) | `content.yaml` `focus`, demos in `scene.html` (`demoSC`, `demoSH`, `demoHR`, `demoEH`, `demoMT`) |
 | 8–20 | One scene per category: tiles, « works with » logos, 3 animations | `projects.yaml` + `content.yaml` `categories` |
 | 21–22 | Sidebar panels, in a browser window | `content.yaml` `panels` |
 | 23 | Animation grid | `content.yaml` `montage` |
