@@ -20,8 +20,10 @@ interface Props {
   noindex?: boolean;
   /** Structured data for search engines (schema.org), merged with the page's URL and share picture. */
   jsonLd?: Record<string, unknown>;
+  /** The page has a #nav-dock in its banner: on wide screens the menu starts there, the top bar shows once it is scrolled away. */
+  navInBanner?: boolean;
 }
-const { title, description, image: imagePath = "og.png", noindex = false, jsonLd } = Astro.props;
+const { title, description, image: imagePath = "og.png", noindex = false, jsonLd, navInBanner = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const base = import.meta.env.BASE_URL;
 const pageTitle = title === "Home Assistant projects" ? title : `${title} · Home Assistant projects`;
@@ -72,6 +74,7 @@ const ld = jsonLd && !noindex
         }
       } catch {}
     </script>
+    {navInBanner && <script is:inline>document.documentElement.classList.add("nav-banner");</script>}
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -81,7 +84,7 @@ const ld = jsonLd && !noindex
           <span class="logo sm" style="--c:#41bdf5"><Icon name="mdiHomeAssistant" /></span>
           <span class="brand-text"><b>Home Assistant</b> projects</span>
         </a>
-        <nav class="actions">
+        <nav class="actions" id="site-nav" aria-label="Site">
           <a class="brands-btn" href={`${base}brands/`} title="Every brand and integration, and the projects that support it" aria-label="Brands"><Icon name="mdiTagMultipleOutline" /><span>Brands</span></a>
           <a class="brands-btn stats-btn" href={`${base}stats/`} title="Code statistics of every project" aria-label="Code statistics"><Icon name="mdiChartBar" /><span>Stats</span></a>
           <a class="brands-btn roadmap-btn" href={`${base}roadmap/`} title="What comes next: new projects and improvements" aria-label="Roadmap"><Icon name="mdiMapMarkerPath" /><span>Roadmap</span></a>
@@ -170,6 +173,14 @@ const ld = jsonLd && !noindex
     border-bottom: 1px solid var(--divider-color);
   }
   .bar { display: flex; align-items: center; gap: 12px; height: 60px; }
+  /* Home page on wide screens: the menu starts in the banner (#nav-dock). The bar takes no room, and covers the
+     menu's strip at the very moment it reaches the top of the screen. Without JavaScript the bar stays as it is. */
+  @media (min-width: 900px) {
+    :global(:root.nav-banner) .topbar { position: fixed; left: 0; right: 0; }
+    :global(:root.nav-banner:not(.nav-stuck)) .topbar { visibility: hidden; }
+    :global(#nav-dock) .actions { width: 100%; margin: 0; }
+    :global(#nav-dock) .coffee-btn { margin-left: auto; }
+  }
   .brand { display: flex; align-items: center; gap: 10px; font-size: 16px; }
   .brand b { font-weight: 500; }
   .brand-text { color: var(--secondary-text-color); }
