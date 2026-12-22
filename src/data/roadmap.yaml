@@ -12,30 +12,12 @@ items:
     category: servers
     status: in-progress
     summary: "Check which servers expose loaded models, VRAM, token throughput and queue depth. Track cloud API costs separately where available."
-  - id: ha-carbon-card
-    type: new
-    title: Grid carbon intensity card
-    category: energy
-    status: in-progress
-    summary: "How clean the electricity grid is right now, hour by hour over the week, the hours usually clean and what the home emits"
   - id: ha-van-card
     type: new
     title: Camper van and boat card
     category: car
     status: in-progress
     summary: "A camper van, a van or a boat: the leisure battery, fresh and grey water tanks, gas, onboard solar and position"
-  - id: ha-sleep-card
-    type: new
-    title: Sleep card
-    category: family
-    status: in-progress
-    summary: "Everyone's last night against their own goal, the week from bedtime to wake-up, how regular it is and the trend, whatever the tracker"
-  - id: ha-wine-cellar-card
-    type: new
-    title: Wine cellar card
-    category: home
-    status: in-progress
-    summary: "The bottles to open first, where they lie on the plan of their rack, and the climate of the cellar"
   - id: ha-surf-card
     type: new
     title: Surf and swell card
@@ -60,12 +42,6 @@ items:
     category: security
     status: in-progress
     summary: "Check how to query Have I Been Pwned privately and flag new breaches without exposing family email addresses on the dashboard."
-  - id: ha-medication
-    type: new
-    title: Medication tracking integration and card
-    category: family
-    status: in-progress
-    summary: "Doses due, taken or missed for each person and pet, the week as a pillbox and the days left in each stock"
   - id: ha-care-panel
     type: new
     title: Care panel

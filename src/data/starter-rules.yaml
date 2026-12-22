@@ -484,3 +484,13 @@ ha-family-panel:
 ha-social-stats:
   integrations: [youtube]
   domain: social_stats
+ha-carbon-card:
+  integrations: [co2signal]
+  entity_ids: ['^sensor\..*(co2|carbon)_intensity$']
+  card: {type: carbon-card, scope: home}
+ha-wine-cellar-card:
+  integrations: [wine_cellar]
+ha-sleep-card:
+  integrations: [sleepiq, oura]
+  entity_ids: ['^sensor\..*(sleep_duration|time_asleep|total_sleep)']
+  card: {type: sleep-card, scope: home}

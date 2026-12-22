@@ -1235,6 +1235,8 @@ projects:
     why: "Its room scenes on a whole dashboard for wall panels"
   - slug: ha-airing-card
     why: "Whether to air the room now"
+  - slug: ha-wine-cellar-card
+    why: "The cellar's climate and its bottles"
   cardTypes:
   - room-card
   - room-mini-card
@@ -2150,6 +2152,8 @@ projects:
   worksWith:
   - slug: ha-tempo-card
     why: "Two signals of the French grid: the Tempo colour of the day and the EcoWatt level of the hour"
+  - slug: ha-carbon-card
+    why: "How clean the grid is, hour by hour"
   cardTypes:
   - ecowatt-card
   - ecowatt-mini-card
@@ -4573,6 +4577,9 @@ projects:
   - "PETLIBRO feeders (Granary, Space, Air, One RFID, Granary Vision), Dockstream fountains and the Luma litter box"
   homeassistant: 2024.8.0
   keywords: "animaux chat chien distributeur fontaine litière pet cat dog feeder fountain litter box petkit eversweet pura max purobot litter-robot whisker tuya poids weight portions croquettes kibble petlibro granary dockstream luma"
+  worksWith:
+  - slug: ha-medication
+    why: "The pets' medicines"
   cardTypes:
   - pet-card
   - pet-mini-card
@@ -9116,6 +9123,8 @@ projects:
     why: "Solar loss and battery alerts in the user's language"
   - slug: ha-timeline-card
     why: "Everything that happened at home today"
+  - slug: ha-medication
+    why: "The doses due and missed, as events"
   cardTypes:
   - notify-hub-card
   hero:
@@ -11238,6 +11247,8 @@ projects:
     why: "Other to-do lists of the home"
   - slug: ha-family-panel
     why: "The meal plan and shopping list in the Family panel"
+  - slug: ha-wine-cellar-card
+    why: "A bottle ready for the meal"
   cardTypes:
   - meal-card
   - meal-mini-card
@@ -11727,6 +11738,8 @@ projects:
     why: "The household chores of the whole family"
   - slug: ha-family-day-card
     why: "Is there school tomorrow"
+  - slug: ha-sleep-card
+    why: "How long everyone slept"
   cardTypes:
   - routine-card
   - routine-mini-card
@@ -12034,6 +12047,8 @@ projects:
     why: "Weather-normalized room cooling rates alongside airing guidance"
   - slug: ha-condensation-card
     why: "Window dew-point margin and 24-hour humidity exposure when deciding to air"
+  - slug: ha-sleep-card
+    why: "How everyone slept"
   cardTypes:
   - airing-card
   - airing-mini-card
@@ -12113,6 +12128,8 @@ projects:
     why: "What stays on standby while nothing runs"
   - slug: ha-energy-budget-card
     why: "The month's energy budget"
+  - slug: ha-carbon-card
+    why: "The carbon behind each kWh"
   cardTypes:
   - energy-ranking-card
   - energy-ranking-mini-card
@@ -13636,6 +13653,8 @@ projects:
     why: "EDF Tempo days and their price"
   - slug: ha-standby-card
     why: "The standby that eats into the budget"
+  - slug: ha-carbon-card
+    why: "What the same kWh emit"
   cardTypes:
   - energy-budget-card
   - energy-budget-mini-card
@@ -13855,3 +13874,256 @@ projects:
   - src: card-installing.gif
     dark: card-installing-dark.gif
     caption: Installing
+- slug: ha-carbon-card
+  title: Carbon Card
+  kind: card
+  category: energy
+  icon: mdiLeaf
+  accent: "#2f9e44"
+  tagline: "How clean the electricity grid is right now, the week hour by hour, the usual clean hours and what the home emits."
+  summary: "An illustrated card for the carbon intensity of the electricity grid: how clean the power is now against the usual one at this hour, the last seven days hour by hour, the hours that are usually clean, what the home emitted today and what an appliance started now would emit."
+  highlights:
+  - "The grid now on a low, medium or high scale, against the usual one at this hour"
+  - "The last seven days, a square an hour"
+  - "The two slots of the day that are usually the cleanest"
+  - "What the home emitted today and over seven days"
+  - "What a dishwasher, a washing machine or a car charge started now would emit"
+  - "Low-carbon and fossil shares, or each source with your own sensors"
+  - "No set-up: the intensity sensor and the Energy dashboard's meter are found by themselves"
+  - "Illustrated header: wind turbines slowing under a sky that greys as the grid gets dirtier"
+  - "Mini card with the grid now, the home today and the next clean hours"
+  homeassistant: 2024.8.0
+  keywords: "carbone carbon co2 intensité intensity réseau grid électricité electricity émissions emissions empreinte footprint bas-carbone low-carbon fossile electricity maps heures propres énergie energy climat"
+  worksWith:
+  - slug: ha-ecowatt-card
+    why: "The tension on the French grid"
+  - slug: ha-energy-ranking-card
+    why: "The appliances behind the home's emissions"
+  - slug: ha-energy-budget-card
+    why: "What the same kWh cost"
+  cardTypes:
+  - carbon-card
+  - carbon-mini-card
+  hero:
+    src: carbon-low.png
+    caption: "Low"
+    group: Card
+  screenshots:
+  - src: carbon-medium.png
+    caption: "Medium"
+    group: Card
+  - src: carbon-high.png
+    caption: "High"
+    group: Card
+  - src: carbon-home.png
+    caption: "Home today"
+    group: Card
+  - src: carbon-appliances.png
+    caption: "If you start it now"
+    group: Card
+  - src: carbon-power.png
+    caption: "What makes the power"
+    group: Card
+  - src: carbon-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: carbon-mini-low.png
+    caption: "Low"
+    group: Mini card
+  - src: carbon-mini-high.png
+    caption: "High"
+    group: Mini card
+  - src: carbon-mini-zoom.png
+    caption: "Zoomed in"
+    group: Mini card
+  animations:
+  - src: carbon-turbines-low.gif
+    caption: "Turbines, clean grid"
+  - src: carbon-turbines-high.gif
+    caption: "Turbines, dirty grid"
+- slug: ha-wine-cellar-card
+  title: Wine Cellar Card
+  kind: card
+  category: home
+  icon: mdiBottleWine
+  accent: "#8c2238"
+  tagline: "The bottles to open first, where they lie on the plan of their rack, and the climate of the cellar."
+  summary: "An illustrated card for a wine cellar: the bottles past their best or in their last year, the ones ready to drink, where each lies on the plan of its rack, and the cellar's temperature, humidity and door. It reads any inventory: an entity, an action or a list in YAML."
+  highlights:
+  - "The bottles to open first, then the ones ready now and the ones to keep"
+  - "The plan of each rack, opened from the place of a bottle"
+  - "Any inventory: an entity's attribute, an action that answers with the bottles, or a list in YAML"
+  - "Opened: a confirmed button that calls an action of yours"
+  - "Temperature, humidity and door, with limits to set"
+  - "Illustrated header: a vaulted cellar that reddens when it is too warm"
+  - "Mini card with the bottles ready, their last year and the temperature"
+  homeassistant: 2024.8.0
+  keywords: "cave à vin wine cellar vin wine bouteille bottle casier rack garde drinking window millésime vintage apogée température humidité cellartracker inventaire inventory"
+  worksWith:
+  - slug: ha-meal-card
+    why: "The meal the bottle goes with"
+  - slug: ha-room-card
+    why: "The climate of the other rooms"
+  cardTypes:
+  - wine-cellar-card
+  - wine-cellar-mini-card
+  hero:
+    src: wine-cellar-ready.png
+    caption: "Bottles to open first"
+    group: Card
+  screenshots:
+  - src: wine-cellar-rack.png
+    caption: "Rack plan"
+    group: Card
+  - src: wine-cellar-slot.png
+    caption: "A slot chosen"
+    group: Card
+  - src: wine-cellar-warm.png
+    caption: "Too warm"
+    group: Card
+  - src: wine-cellar-plain.png
+    caption: "Without drinking dates"
+    group: Card
+  - src: wine-cellar-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: wine-cellar-mini-ready.png
+    caption: "Ready"
+    group: Mini card
+  - src: wine-cellar-mini-warm.png
+    caption: "Too warm"
+    group: Mini card
+  - src: wine-cellar-mini-zoom.png
+    caption: "Zoomed in"
+    group: Mini card
+- slug: ha-sleep-card
+  title: Sleep Card
+  kind: card
+  category: family
+  icon: mdiSleep
+  accent: "#6d5cc0"
+  tagline: "How everyone slept against their own goal, the week from bedtime to wake-up and the trend, whatever the tracker."
+  summary: "An illustrated card for the family's sleep: each person's last night against their own goal, their week from bedtime to wake-up, how regular it is, the sleep stages and the trend over eight weeks, whatever the brand of the tracker."
+  highlights:
+  - "A ring per person: the last night against their own goal"
+  - "The last seven nights side by side, and the most regular bedtime"
+  - "A person's week from bedtime to wake-up, opened with a tap"
+  - "Sleep stages of the last night, when the tracker gives them"
+  - "Trend over eight weeks"
+  - "Different brands of trackers on the same card"
+  - "No set-up: a person per device with a sleep duration"
+  - "Illustrated header: a bedroom, sunny by day, someone asleep under the moon by night"
+  - "Mini card with a figure per person"
+  homeassistant: 2024.8.0
+  keywords: "sommeil sleep nuit night coucher bedtime réveil wake-up phases stages profond deep paradoxal rem régularité tendance trend montre watch bague ring matelas mattress withings fitbit google health oura sleepiq"
+  worksWith:
+  - slug: ha-routine-card
+    why: "The routine of the morning after"
+  - slug: ha-airing-card
+    why: "When to air the bedroom"
+  cardTypes:
+  - sleep-card
+  - sleep-mini-card
+  hero:
+    src: sleep-family.png
+    caption: "Everyone"
+    group: Card
+  screenshots:
+  - src: sleep-one.png
+    caption: "One person"
+    group: Card
+  - src: sleep-asleep.png
+    caption: "Asleep"
+    group: Card
+  - src: sleep-beds.png
+    caption: "Bedtimes"
+    group: Card
+  - src: sleep-stages.png
+    caption: "Sleep stages and trend"
+    group: Card
+  - src: sleep-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: sleep-mini-family.png
+    caption: "Everyone"
+    group: Mini card
+  - src: sleep-mini-one.png
+    caption: "One person"
+    group: Mini card
+  - src: sleep-mini-zoom.png
+    caption: "Zoomed in"
+    group: Mini card
+  animations:
+  - src: sleep-zzz.gif
+    caption: "Asleep"
+- slug: ha-medication
+  title: Medication
+  kind: integration
+  withCard: true
+  category: family
+  icon: mdiPill
+  accent: "#0b8199"
+  tagline: "The medicines of the family and the pets: doses due, taken or missed, the week as a pillbox and the days left in each stock."
+  summary: "Follows the medicines of each person or pet: doses due, taken, skipped or missed, kept across restarts, and a stock counted down with the days left. Ships cards with the next dose and its Taken button, the week as a pillbox and what is left to check. It reminds and records; it checks no dose."
+  highlights:
+  - "One entry per person or pet: times, days, note, treatment dates and a pause for each medicine"
+  - "Doses due, taken, skipped or missed, kept across restarts"
+  - "Stock with the days left and a warning before it runs out"
+  - "Card included: the next dose with its Taken button and the week as a pillbox"
+  - "Any dose undone or corrected afterwards"
+  - "A ring per person when several are followed"
+  - "Events for your reminders, and actions to take, skip, undo and refill"
+  - "Names of the medicines hidden on a shared screen"
+  - "Local only, with no name in the diagnostics"
+  - "Mini card with the dose to take or the day in figures"
+  homeassistant: 2025.4.0
+  keywords: "médicament medication medicine traitement treatment pilulier pillbox dose prise rappel reminder comprimé pill stock ordonnance prescription animal pet santé health pharmacie"
+  worksWith:
+  - slug: ha-pet-card
+    why: "The pets' food, water and litter"
+  - slug: ha-notify-hub
+    why: "Reminders sent where they are seen"
+  cardTypes:
+  - medication-card
+  - medication-mini-card
+  hero:
+    src: medication-due.png
+    caption: "Next dose"
+    group: Card
+  screenshots:
+  - src: medication-missed.png
+    caption: "Missed"
+    group: Card
+  - src: medication-done.png
+    caption: "All taken"
+    group: Card
+  - src: medication-cell.png
+    caption: "A compartment"
+    group: Card
+  - src: medication-stock.png
+    caption: "Stock"
+    group: Card
+  - src: medication-history.png
+    caption: "Last 30 days"
+    group: Card
+  - src: medication-masked.png
+    caption: "Names hidden"
+    group: Card
+  - src: medication-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: medication-mini-due.png
+    caption: "Next dose"
+    group: Mini card
+  - src: medication-mini-missed.png
+    caption: "Missed"
+    group: Mini card
+  - src: medication-mini-done.png
+    caption: "All taken"
+    group: Mini card
+  - src: medication-mini-zoom.png
+    caption: "Zoomed in"
+    group: Mini card
+  animations:
+  - src: medication-ring.gif
+    caption: "A dose is due"
