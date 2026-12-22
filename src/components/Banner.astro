@@ -1,7 +1,8 @@
 ---
-// The juju35/juju35 banner (light and dark). On wide screens the site's menu takes the place of its gauges: Base.astro
-// draws the menu in the top bar, the script moves it here, and back once this place is scrolled away.
-// The page passes `navInBanner` to Base. Phones have MobileHeroBanner instead, on the home page.
+// The juju35/juju35 banner (light and dark; phones have the closer view of MobileHeroBanner). The site's menu takes the
+// place of its gauges: Base.astro draws the menu in the top bar, the script moves it here, and back once this place is
+// scrolled away. The page passes `navInBanner` to Base.
+import MobileHeroBanner from "./MobileHeroBanner.astro";
 import { OWNER } from "../lib/projects";
 import { optimizedSet } from "../lib/optimize";
 
@@ -41,7 +42,8 @@ const [bannerLight, bannerDark] = await Promise.all([
   for (const i of document.currentScript.previousElementSibling.querySelectorAll("img"))
     if (i.getClientRects().length) { i.fetchPriority = "high"; i.loading = "eager"; }
 </script>
-{/* Wide screens: the site's menu, in place of the banner's gauges; back in the top bar once scrolled away */}
+<div class="hero-mobile-head"><MobileHeroBanner /></div>
+{/* The site's menu, in place of the banner's gauges; back in the top bar once scrolled away */}
 <div class="nav-dock" id="nav-dock"></div>
 <script is:inline>
   (() => {
@@ -49,10 +51,9 @@ const [bannerLight, bannerDark] = await Promise.all([
     const dock = document.getElementById("nav-dock");
     const nav = document.getElementById("site-nav");
     const bar = nav.parentElement;
-    const wide = matchMedia("(min-width: 900px)");
     const place = () => {
-      const stuck = wide.matches && dock.getBoundingClientRect().top < 0;
-      const to = wide.matches && !stuck ? dock : bar;
+      const stuck = dock.getBoundingClientRect().top < 0;
+      const to = stuck ? bar : dock;
       root.classList.toggle("nav-stuck", stuck);
       if (nav.parentElement === to) return;
       // Moving the menu drops the keyboard focus: give it back
@@ -62,22 +63,22 @@ const [bannerLight, bannerDark] = await Promise.all([
     };
     addEventListener("scroll", place, { passive: true });
     addEventListener("resize", place);
-    wide.addEventListener("change", place);
     place();
   })();
 </script>
 
 <style>
-  .hero-banner { border-bottom: 1px solid var(--divider-color); }
+  /* The picture down to its ground line (374 of its 510 px): the menu replaces the gauges under it */
+  .hero-banner { aspect-ratio: 2172 / 374; overflow: hidden; }
   .banner-img { width: 100%; height: auto; }
-  .nav-dock { display: none; }
-  @media (max-width: 600px) { .hero-banner { display: none; } }
-  @media (min-width: 900px) {
-    /* The picture down to its ground line (374 of its 510 px): the menu replaces the gauges under it */
-    :global(:root.nav-banner) .hero-banner { aspect-ratio: 2172 / 374; overflow: hidden; border-bottom: 0; }
-    :global(:root.nav-banner) .nav-dock {
-      display: flex; align-items: center; height: 60px; padding: 0 16px;
-      background: light-dark(#f8f4f1, #06112b); border-bottom: 1px solid var(--divider-color);
-    }
+  .hero-mobile-head { display: none; }
+  .nav-dock {
+    display: flex; align-items: center; height: 60px; padding: 0 16px;
+    background: light-dark(#f8f4f1, #06112b); border-bottom: 1px solid var(--divider-color);
+  }
+  @media (max-width: 600px) {
+    .hero-banner { display: none; }
+    .hero-mobile-head { display: block; }
+    .nav-dock { height: 56px; padding: 0 12px; }
   }
 </style>
