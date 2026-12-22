@@ -36,6 +36,8 @@ const byTitle = (a: { title: string }, b: { title: string }) =>
   a.title.localeCompare(b.title, "en", { sensitivity: "base", numeric: true });
 // New projects and major feature releases, at most one per project
 const [latest, fresh] = await Promise.all([featuredNews(12), newSlugs()]);
+// Examples under the search field of the hero: each one finds several projects
+const SEARCH_EXAMPLES = ["Zigbee", "Linky", "Shelly", "Solar", "Pool", "Vacuum"];
 // The brands most projects support, and how many there are in all
 const allBrands = await brands();
 const topBrands = [...allBrands].sort((a, b) => b.projects.length - a.projects.length || a.name.localeCompare(b.name, "en")).slice(0, 12);
@@ -95,6 +97,20 @@ const [bannerLight, bannerDark] = await Promise.all([
         <MobileHeroBanner />
       </div>
       <div class="hero-body">
+      <div class="hero-search" role="search">
+        {/* The page's only search field: it moves to #q-dock, in the filters, once this place is scrolled away */}
+        <div class="q-home" id="q-home"><label class="search">
+          <Icon name="mdiMagnify" />
+          <input type="search" id="q" placeholder="Search projects, brands, features" autocomplete="off" enterkeyhint="search" aria-label="Search a card, an integration or a theme" />
+          <kbd class="kbd" aria-hidden="true">/</kbd>
+          <button class="search-clear" type="button" id="q-clear" aria-label="Clear the search" title="Clear the search" hidden><Icon name="mdiClose" /></button>
+        </label></div>
+        <div class="examples" role="group" aria-label="Search examples">
+          <span class="muted">Try</span>
+          {SEARCH_EXAMPLES.map((e) => <button class="chip example" type="button" data-example={e} aria-pressed="false">{e}</button>)}
+        </div>
+      </div>
+      {/* Steps aside during a search, with the Starter banner, so the results come right under the field */}
       <div class="hero-intro">
       <div class="hero-text">
       <p class="lead">
@@ -153,11 +169,7 @@ const [bannerLight, bannerDark] = await Promise.all([
     <button class="sort-btn" type="button" id="sort" data-sort="az" aria-pressed="false" title="Sort by popularity (downloads, then stars)">
       <Icon name="mdiSortAlphabeticalAscending" class="sort-az" /><Icon name="mdiFire" class="sort-pop" /><Icon name="mdiSortCalendarDescending" class="sort-new" /><span class="sort-l">A–Z</span>
     </button>
-    <label class="search tile">
-      <Icon name="mdiMagnify" />
-      <input type="search" id="q" placeholder="Search projects, brands, features" autocomplete="off" aria-label="Search a card or an integration" />
-      <kbd class="kbd" aria-hidden="true">/</kbd>
-    </label>
+    <div class="q-dock" id="q-dock"></div>
   </section>
   <p class="sr-only" id="results" role="status" aria-live="polite"></p>
 
@@ -373,6 +385,10 @@ const [bannerLight, bannerDark] = await Promise.all([
   {
     let kind = "all";
     const q = document.getElementById("q") as HTMLInputElement;
+    const clearQ = document.getElementById("q-clear") as HTMLButtonElement;
+    const examples = [...document.querySelectorAll<HTMLButtonElement>("[data-example]")];
+    const bar = document.querySelector<HTMLElement>(".sticky")!;
+    const tour = document.querySelector<HTMLVideoElement>(".tour video");
     const cards = [...document.querySelectorAll<HTMLElement>(".project")];
     const groups = [...document.querySelectorAll<HTMLElement>("[data-group]")];
     const jumps = [...document.querySelectorAll<HTMLAnchorElement>(".jump a")];
@@ -420,6 +436,11 @@ const [bannerLight, bannerDark] = await Promise.all([
       document.getElementById("empty")!.hidden = any;
       // While searching or filtering, the news, packs, AI and support sections step aside for the results
       document.body.classList.toggle("filtering", !!term || kind !== "all");
+      // A search also hides the intro, the figures, the video and the Starter banner above the filters
+      document.body.classList.toggle("searching", !!term);
+      if (term) tour?.pause();
+      clearQ.hidden = !term;
+      for (const b of examples) b.setAttribute("aria-pressed", String(b.dataset.example!.toLowerCase() === term));
       // Shareable: ?kind=card&q=nas (replaceState, so typing doesn't flood the history)
       const url = new URL(location.href);
       kind === "all" ? url.searchParams.delete("kind") : url.searchParams.set("kind", kind);
@@ -429,6 +450,7 @@ const [bannerLight, bannerDark] = await Promise.all([
       document.getElementById("empty-text")!.textContent =
         `No ${label ?? "project"} ${term ? `matches “${q.value.trim()}”` : "here"}.`;
     };
+    const setQuery = (v: string) => { q.value = v; apply(); };
     document.getElementById("clear")!.addEventListener("click", () => {
       q.value = "";
       document.querySelector<HTMLButtonElement>('.seg[data-filter="all"]')!.click();
@@ -443,7 +465,16 @@ const [bannerLight, bannerDark] = await Promise.all([
         apply();
       }),
     );
-    q.addEventListener("input", apply);
+    q.addEventListener("input", () => {
+      apply();
+      // Typed from further down the page: back to the first results, right under the filters
+      const first = groups.find((g) => !g.hidden) ?? document.getElementById("empty")!;
+      const top = first.getBoundingClientRect().top + scrollY - bar.offsetHeight - 61 - 12;
+      if (q.value.trim() && scrollY > top) scrollTo({ top, behavior: "instant" });
+    });
+    clearQ.addEventListener("click", () => { setQuery(""); q.focus(); });
+    for (const b of examples)
+      b.addEventListener("click", () => setQuery(b.getAttribute("aria-pressed") === "true" ? "" : b.dataset.example!));
     // Sort, one click to the next: A–Z (the order of the page), popular (release downloads, then GitHub stars),
     // newest (repository creation date, newest first)
     const sortBtn = document.getElementById("sort") as HTMLButtonElement;
@@ -489,10 +520,27 @@ const [bannerLight, bannerDark] = await Promise.all([
       }
     });
     q.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && q.value) { q.value = ""; apply(); }
+      if (e.key === "Escape" && q.value) setQuery("");
+      // Enter: the results are already there, only the phone's keyboard is in the way
+      if (e.key === "Enter" && touch.matches) q.blur();
     });
+    // The search field lives under the banner, and in the filters while that place is out of sight
+    const touch = matchMedia("(hover: none)");
+    const home = document.getElementById("q-home")!;
+    const dock = document.getElementById("q-dock")!;
+    const field = q.closest<HTMLElement>(".search")!;
+    let homeSeen = true;
+    const place = () => {
+      const to = homeSeen ? home : dock;
+      const typing = document.activeElement === q;
+      // Moving the field drops its focus: on a phone it stays in the filters until the typing ends
+      if (field.parentElement === to || (typing && homeSeen && touch.matches)) return;
+      to.append(field);
+      if (typing && !touch.matches) q.focus({ preventScroll: true });
+    };
+    new IntersectionObserver(([e]) => { homeSeen = e.isIntersecting; place(); }, { rootMargin: "-61px 0px 0px" }).observe(home);
+    q.addEventListener("blur", () => setTimeout(place));
     // Divider under the filters once they stick under the top bar
-    const bar = document.querySelector(".sticky")!;
     const onScroll = () => bar.classList.toggle("stuck", bar.getBoundingClientRect().top <= 62);
     addEventListener("scroll", onScroll, { passive: true });
     onScroll();
@@ -655,15 +703,46 @@ const [bannerLight, bannerDark] = await Promise.all([
   .sort-btn[data-sort="popular"] { color: var(--primary-text-color); background: color-mix(in srgb, #f4511e 12%, var(--card-background-color)); }
   .sort-btn[data-sort="newest"] :global(.sort-new) { display: block; color: var(--primary-color); }
   .sort-btn[data-sort="newest"] { color: var(--primary-text-color); background: color-mix(in srgb, var(--primary-color) 12%, var(--card-background-color)); }
+  .q-dock { flex: 1; min-width: 220px; max-width: 420px; margin-left: auto; }
+  .q-dock:empty { display: none; }
   .search {
-    flex: 1; min-width: 220px; max-width: 420px; margin-left: auto;
     display: flex; align-items: center; gap: 8px;
     height: 40px; padding: 0 14px; border-radius: 20px;
     background: var(--card-background-color); border: 1px solid var(--divider-color);
     color: var(--secondary-text-color);
   }
-  .search svg { width: 20px; height: 20px; flex: none; }
-  .search input { all: unset; flex: 1; min-width: 0; font-size: 14px; color: var(--primary-text-color); }
+  .search :global(svg) { width: 20px; height: 20px; flex: none; color: var(--primary-color); }
+  .search input { all: unset; flex: 1; min-width: 0; font-size: 14px; color: var(--primary-text-color); text-overflow: ellipsis; }
+  .search input::placeholder { color: var(--secondary-text-color); opacity: 1; }
+  .search input::-webkit-search-cancel-button { display: none; }
+  .q-dock .search { border-color: color-mix(in srgb, var(--primary-color) 55%, var(--divider-color)); }
+  /* Under the banner: the first thing to use on the page (its height is kept while the field is in the filters) */
+  .q-home { height: 54px; }
+  .hero-search { display: flex; flex-direction: column; gap: 10px; }
+  .q-home .search {
+    height: 54px; box-sizing: border-box; padding: 0 18px; gap: 12px; border-radius: 27px;
+    border: 2px solid var(--primary-color); cursor: text;
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary-color) 12%, transparent);
+  }
+  .q-home .search > :global(svg) { width: 24px; height: 24px; }
+  .q-home input { font-size: 17px; }
+  .search-clear {
+    all: unset; cursor: pointer; flex: none; width: 36px; height: 36px; margin-right: -8px; border-radius: 50%;
+    display: grid; place-items: center;
+  }
+  .search-clear[hidden] { display: none; }
+  .search-clear :global(svg) { width: 20px; height: 20px; color: var(--secondary-text-color); }
+  .search-clear:hover { background: var(--secondary-background-color); }
+  .search-clear:focus-visible, .example:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 1px; }
+  .examples { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; }
+  .example {
+    border: 0; cursor: pointer; font: 500 13px/1.4 var(--font); padding: 5px 12px;
+    color: color-mix(in srgb, var(--primary-color), var(--ink) var(--ink-amt));
+    background: color-mix(in srgb, var(--primary-color) 12%, transparent);
+  }
+  .example:hover { background: color-mix(in srgb, var(--primary-color) 20%, transparent); }
+  .example[aria-pressed="true"] { color: var(--card-background-color); background: var(--primary-color); }
+  :global(body.searching) :is(.hero-intro, .legend), :global(body.searching .starter-promo) { display: none; }
   /* Focus ring of the search field (the input itself draws none) */
   .search:focus-within { border-color: var(--focus-color); outline: 2px solid var(--focus-color); outline-offset: 1px; }
   .kbd {
@@ -746,7 +825,7 @@ const [bannerLight, bannerDark] = await Promise.all([
   @media (max-width: 760px) {
     .stats { grid-template-columns: repeat(2, 1fr); }
     .stat .sub { white-space: nowrap; }
-    .search { max-width: none; margin-left: 0; }
+    .q-dock { max-width: none; margin-left: 0; }
   }
   /* minmax(0, 1fr), not 1fr (= minmax(auto, 1fr)): the column must not grow to a card's min-content width (316px at 320px) */
   @media (max-width: 380px) { .grid { grid-template-columns: minmax(0, 1fr); } }
@@ -768,7 +847,16 @@ const [bannerLight, bannerDark] = await Promise.all([
     .seg-l { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .seg-i { display: block; }
     .seg .n { display: none; }
-    .search { min-width: 0; height: 40px; }
+    .q-dock { min-width: 0; }
+    /* The whole row for the field while it is being typed in */
+    .toolbar:has(.q-dock :focus) :is(.segmented, .sort-btn) { display: none; }
+    .q-home, .q-home .search { height: 50px; }
+    .q-home .search { padding: 0 14px; gap: 10px; }
+    .q-home input { font-size: 16px; }
+    .examples { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px; }
+    .examples::-webkit-scrollbar { display: none; }
+    .examples > * { flex: none; }
+    .example { min-height: 34px; }
     .sort-btn { flex: none; width: 40px; padding: 0; justify-content: center; }
     .sort-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
     .sticky .jump { display: none; }
