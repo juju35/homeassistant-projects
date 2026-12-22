@@ -484,3 +484,17 @@ ha-family-panel:
 ha-social-stats:
   integrations: [youtube]
   domain: social_stats
+ha-generator-card:
+  integrations: [rehlko, generac]
+  entity_ids: ['^sensor\..*(generator|genset).*$']
+  card: {type: generator-card, scope: home}
+ha-surf-card:
+  integrations: [beach_weather]
+  card: {type: surf-card, scope: home}
+ha-van-card:
+  entity_ids: ['^sensor\.(camper|motorhome|campervan|boat|caravan)_.*$']
+  card: {type: van-card, scope: home}
+ha-ai-card:
+  integrations: [localai_monitor]
+  entity_ids: ['^sensor\.ollama_.*$']
+  card: {type: ai-card, scope: home}

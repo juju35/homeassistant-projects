@@ -285,6 +285,8 @@ projects:
     why: "Whether to cover the plants tonight"
   - slug: ha-beehive-card
     why: "The hives that fly in this weather"
+  - slug: ha-surf-card
+    why: "The swell and the wind at your surf spots"
   cardTypes:
   - weather-plus-card
   - weather-plus-mini-card
@@ -1509,6 +1511,8 @@ projects:
     why: "The devices that use the most"
   - slug: ha-energy-budget-card
     why: "The month's spending against its budget"
+  - slug: ha-van-card
+    why: "The solar panels and battery of a van or a boat"
   cardTypes:
   - energy-card
   - energy-mini-card
@@ -1643,6 +1647,8 @@ projects:
     why: "The Tempo day colors, to save the sun for red days"
   - slug: ha-notify-hub
     why: "Its loss and battery alerts delivered through the hub"
+  - slug: ha-generator-card
+    why: "The backup generator during an outage"
   hero:
     src: light-overview.png
     dark: dark-overview.png
@@ -2004,6 +2010,8 @@ projects:
     why: "Treated water consumption and salt regenerations downstream of the water meter"
   - slug: ha-energy-budget-card
     why: "The month's spending against its budget"
+  - slug: ha-generator-card
+    why: "The energy a generator supplies in an outage"
   hero:
     src: card.png
     caption: "Utility Meter Card"
@@ -5059,6 +5067,8 @@ projects:
     why: "The containers in the Homelab panel"
   - slug: ha-immich-card
     why: "Immich, often one of these containers"
+  - slug: ha-ai-card
+    why: "The AI models running in a container"
   cardTypes:
   - docker-card
   - docker-mini-card
@@ -5410,6 +5420,8 @@ projects:
     why: "The NAS the UPS protects"
   - slug: ha-homelab-panel
     why: "The UPS in the Homelab panel"
+  - slug: ha-generator-card
+    why: "The generator that takes over from the battery"
   cardTypes:
   - ups-card
   - ups-mini-card
@@ -5747,6 +5759,8 @@ projects:
     why: "Every car in one sidebar panel"
   - slug: ha-garage-card
     why: "The garage the car is parked in"
+  - slug: ha-van-card
+    why: "The living side of a camper van: water, gas and battery"
   cardTypes:
   - vehicle-card
   - vehicle-mini-card
@@ -11908,6 +11922,8 @@ projects:
     why: "The weather at the seaside"
   - slug: ha-sky-card
     why: "The sun and the moon behind the tides"
+  - slug: ha-surf-card
+    why: "The best slot to surf with that tide"
   cardTypes:
   - tide-card
   - tide-mini-card
@@ -12320,6 +12336,8 @@ projects:
     why: "Certificates and domains on a dashboard"
   - slug: ha-network-panel
     why: "The network side of the homelab"
+  - slug: ha-ai-card
+    why: "The server that runs the AI models"
   hero:
     src: panel-overview.png
     caption: "Overview tab"
@@ -13855,3 +13873,254 @@ projects:
   - src: card-installing.gif
     dark: card-installing-dark.gif
     caption: Installing
+- slug: ha-generator-card
+  title: Generator Card
+  kind: card
+  category: energy
+  icon: mdiEngineOutline
+  accent: "#b45309"
+  tagline: "Would the backup generator start tonight? Its checks, fuel and service; during an outage, the power flow, the load and the time left."
+  summary: "An illustrated card for a backup generator. At rest, one tile sums up the checks before an outage, with the fuel and how long it lasts, the starter battery, the next test and the service. During an outage, it shows where the power comes from, the load, the fuel left and what the generator feeds, and turns red when the engine did not start."
+  highlights:
+  - "Ready for an outage: fuel, starter battery, automatic mode, alarms and service in one tile, the failing checks named"
+  - "Fuel level, volume and how long it lasts"
+  - "During an outage: the grid, the generator, the transfer switch and the home, with the line that carries the power"
+  - "Load against the rated power"
+  - "Did not start: the card turns red when the engine stays still after an outage"
+  - "What it feeds, with a pause button per load to spare the fuel"
+  - "Last 12 months of running hours, with the months it was never tested"
+  - "Maintenance by running hours: oil, filters, plugs"
+  - "Test and stop buttons, always asked first"
+  - "Illustrated header: the storm, the smoke and the line on the ground during an outage"
+  - "Mini card with the fuel, the battery and the service, or the outage and the load"
+  homeassistant: 2024.8.0
+  keywords: "groupe électrogène générateur generator genset backup secours coupure de courant outage blackout rehlko kohler generac genmon essence diesel carburant fuel transfer switch inverseur entretien notstromaggregat"
+  worksWith:
+  - slug: ha-ups-card
+    why: "The battery that covers the seconds before the generator starts"
+  - slug: ha-energy-hub
+    why: "The home's production and consumption, day by day"
+  - slug: ha-utility-meter-card
+    why: "The electricity, gas and water meters"
+  cardTypes:
+  - generator-card
+  - generator-mini-card
+  hero:
+    src: generator-ready.png
+    caption: "Ready"
+    group: Card
+  screenshots:
+  - src: generator-outage.png
+    caption: "During an outage"
+    group: Card
+  - src: generator-failed.png
+    caption: "Did not start"
+    group: Card
+  - src: generator-service.png
+    caption: "Service due, the last months"
+    group: Card
+  - src: generator-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: generator-mini-ready.png
+    caption: "Ready"
+    group: Mini card
+  - src: generator-mini-outage.png
+    caption: "During an outage"
+    group: Mini card
+  - src: generator-mini-zoom.png
+    caption: "Zoomed in"
+    group: Mini card
+  animations:
+  - src: generator-outage-loop.gif
+    caption: "Outage"
+  - src: generator-failed-loop.gif
+    caption: "Did not start"
+- slug: ha-surf-card
+  title: Surf Card
+  kind: card
+  category: climate
+  icon: mdiSurfing
+  accent: "#0e7490"
+  tagline: "When to go in the water: swell, wind and tide hour by hour at your spots, with the best slot of the day."
+  summary: "An illustrated card for surfers: the swell, the wind and the tide hour by hour at your spots, a mark out of ten for each hour of daylight and the best slot of the day, under a wave as big as the swell. Your spots are ranked, and the card says when it is flat or too big for you."
+  highlights:
+  - "Best slot of the day, highlighted on the chart and said in words"
+  - "A mark out of ten for each hour, from the swell, its period, the wind and the direction of the beach"
+  - "Swell bars, wind arrows in knots (offshore, cross-shore, onshore) and the tide's curve"
+  - "Several spots, ranked, a tap to switch"
+  - "Too big over your own limit, and flat"
+  - "Water temperature with the wetsuit that goes with it"
+  - "Metres or feet, following Home Assistant"
+  - "Illustrated header: the wave is as big as the swell, the surfer rides it or waits"
+  - "Mini card with the mark of up to three spots"
+  homeassistant: 2024.8.0
+  keywords: "surf houle swell vague wave spot plage beach vent wind offshore onshore marée tide période period température de l'eau water temperature combinaison wetsuit beach weather bodyboard windsurf"
+  worksWith:
+  - slug: ha-tide-card
+    why: "The full tide table of your port"
+  - slug: ha-weather-card
+    why: "The weather of the day at the beach"
+  cardTypes:
+  - surf-card
+  - surf-mini-card
+  hero:
+    src: surf-good.png
+    caption: "A good day"
+    group: Card
+  screenshots:
+  - src: surf-spots.png
+    caption: "Your spots"
+    group: Card
+  - src: surf-big.png
+    caption: "Too big"
+    group: Card
+  - src: surf-flat.png
+    caption: "Flat"
+    group: Card
+  - src: surf-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: surf-mini-good.png
+    caption: "A good day"
+    group: Mini card
+  - src: surf-mini-flat.png
+    caption: "Flat"
+    group: Mini card
+  - src: surf-mini-zoom.png
+    caption: "Zoomed in"
+    group: Mini card
+  animations:
+  - src: surf-wave.gif
+    caption: "Good day"
+  - src: surf-flat-sea.gif
+    caption: "Flat"
+- slug: ha-van-card
+  title: Van Card
+  kind: card
+  category: car
+  icon: mdiVanUtility
+  accent: "#1f7f95"
+  tagline: "A camper van or a boat, cut open: tanks, gas, battery and sun, how many days you can stay and the list before leaving."
+  summary: "An illustrated card for a camper van, a motorhome, a caravan or a sailing boat, drawn in section: the tanks, the gas, the leisure battery and the solar panels where they are on board, how many days you can stay from what the last week really used, buttons for what is on board, and the list before you drive or sail."
+  highlights:
+  - "Cutaway of the van or the boat, its tanks filled to their level"
+  - "You can stay until: the day the first of the water, the gas or the battery gives up"
+  - "Days left for each, from what the last week really used"
+  - "Before you drive or sail: your own checklist, what is left to do first"
+  - "Level of the van, side and front"
+  - "Boats: anchor holding or dragging, bilge, depth and wind"
+  - "Buttons for the pump, the lights, the heating"
+  - "Alerts: water low, grey tank full, gas low, battery low, water in the bilge"
+  - "Illustrated header: the van by the sea; the boat at anchor, under sail or in a chop"
+  - "Mini card with the tanks and the battery, or the sea under way"
+  homeassistant: 2024.8.0
+  keywords: "van fourgon camping-car campervan motorhome caravane caravan bateau boat voilier sailboat réservoir tank eaux grises grey water gaz gas propane batterie de service leisure battery solaire solar victron mopeka ancre anchor mouillage cale bilge niveau level rv"
+  worksWith:
+  - slug: ha-vehicle-card
+    why: "The car or the van as a vehicle: range, doors, position"
+  - slug: ha-energy-card
+    why: "The solar panels and batteries of the house"
+  cardTypes:
+  - van-card
+  - van-mini-card
+  hero:
+    src: van-camper.png
+    caption: "Camper van"
+    group: Card
+  screenshots:
+  - src: van-boat.png
+    caption: "Boat"
+    group: Card
+  - src: van-leaving.png
+    caption: "Before you drive"
+    group: Card
+  - src: van-low.png
+    caption: "Water low"
+    group: Card
+  - src: van-dragging.png
+    caption: "Anchor dragging"
+    group: Card
+  - src: van-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: van-mini-camper.png
+    caption: "Camper van"
+    group: Mini card
+  - src: van-mini-sailing.png
+    caption: "Under way"
+    group: Mini card
+  - src: van-mini-zoom.png
+    caption: "Zoomed in"
+    group: Mini card
+  animations:
+  - src: van-boat-anchor.gif
+    caption: "At anchor"
+  - src: van-boat-sailing.gif
+    caption: "Under sail"
+  - src: van-boat-dragging.gif
+    caption: "Dragging"
+- slug: ha-ai-card
+  title: Local AI Card
+  kind: card
+  category: servers
+  icon: mdiBrain
+  accent: "#6d5bd0"
+  tagline: "The server that runs your AI models at home: video memory by model, what is loaded, what fits, the graphics card and the queue."
+  summary: "An illustrated card for a local AI server such as Ollama or LocalAI: the video memory with a piece per model, the models loaded with their size and the time they have left, the models on disk with the ones that fit, the graphics card, the speed and the queue, for one or several servers."
+  highlights:
+  - "Video memory in one bar, a piece per model"
+  - "Models in memory: their size, what they are for and the time left"
+  - "Models on disk: the ones that fit and the ones too big"
+  - "Load and unload a model with a tap, through your own scripts or REST commands"
+  - "Graphics card use, temperature and power"
+  - "Speed in tokens per second and requests waiting"
+  - "Several servers, a ring each"
+  - "Memory full: the card turns red"
+  - "Illustrated header: the computer's lights follow the server, the screen sleeps at rest"
+  - "Mini card with the memory, the speed and the queue"
+  homeassistant: 2024.8.0
+  keywords: "ia intelligence artificielle ai llm ollama localai gpu vram mémoire vidéo carte graphique graphics card nvidia modèle model tokens inference local serveur server glances"
+  worksWith:
+  - slug: ha-homelab-panel
+    why: "The whole homelab in one panel"
+  - slug: ha-docker-card
+    why: "The containers the AI server runs in"
+  cardTypes:
+  - ai-card
+  - ai-mini-card
+  hero:
+    src: ai-busy.png
+    caption: "Answering"
+    group: Card
+  screenshots:
+  - src: ai-servers.png
+    caption: "Several servers"
+    group: Card
+  - src: ai-disk.png
+    caption: "On disk"
+    group: Card
+  - src: ai-full.png
+    caption: "Memory full"
+    group: Card
+  - src: ai-idle.png
+    caption: "At rest"
+    group: Card
+  - src: ai-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: ai-mini-busy.png
+    caption: "Answering"
+    group: Mini card
+  - src: ai-mini-full.png
+    caption: "Memory full"
+    group: Mini card
+  - src: ai-mini-servers.png
+    caption: "Several servers"
+    group: Mini card
+  - src: ai-mini-zoom.png
+    caption: "Zoomed in"
+    group: Mini card
+  animations:
+  - src: ai-answering.gif
+    caption: "Answering"

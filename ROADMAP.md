@@ -7,18 +7,11 @@ the project concerned.
 
 ## New projects
 
-### Climate & weather
-
-| Idea | What | Status |
-|---|---|---|
-| **Surf and swell card** `ha-surf-card` | Swell, period, wind and direction at your spots, with the best slot of the day | In progress |
-
 ### Energy
 
 | Idea | What | Status |
 |---|---|---|
 | **Grid carbon intensity card** `ha-carbon-card` | How clean the electricity grid is right now, hour by hour over the week, the hours usually clean and what the home emits | In progress |
-| **Generator card** `ha-generator-card` | A backup generator: fuel, running hours, service, automatic starts during outages and monthly tests | In progress |
 
 ### Home control
 
@@ -36,14 +29,7 @@ the project concerned.
 
 | Idea | What | Status |
 |---|---|---|
-| **Local AI server card** `ha-ai-card` | Check which servers expose loaded models, VRAM, token throughput and queue depth. Track cloud API costs separately where available. | In progress |
 | **Cloud bill card** `ha-cloud-bill-card` | Check provider billing APIs for usage-based costs, monthly projections and increases by service. Keep fixed fees in ha-subscriptions-card. | In progress |
-
-### Car & travel
-
-| Idea | What | Status |
-|---|---|---|
-| **Camper van and boat card** `ha-van-card` | A camper van, a van or a boat: the leisure battery, fresh and grey water tanks, gas, onboard solar and position | In progress |
 
 ### Family & school
 
