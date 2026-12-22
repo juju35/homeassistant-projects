@@ -27,13 +27,6 @@ the project concerned.
 | Idea | What | Status |
 |---|---|---|
 | **Wine cellar card** `ha-wine-cellar-card` | Check whether an existing inventory can supply bottle locations and drinking windows to suggest wines to open this year. | To validate |
-| **Second home** `ha-second-home` | A second home from afar, with a panel: frost protection, alarm, humidity, outages, last visits, a « ready for arrival » check and preheating before you come | In progress |
-
-### Garden, pool & pets
-
-| Idea | What | Status |
-|---|---|---|
-| **Outdoor panel** `ha-outdoor-panel` | One sidebar panel for outside: garden, vegetable garden, greenhouse, chicken coop, beehives, compost, frost, pool, mower, pumps and plants | In progress |
 
 ### Security & presence
 
@@ -42,17 +35,10 @@ the project concerned.
 | **Security panel** `ha-security-panel` | Alarm, cameras, locks, openings, detectors, doorbell and presence on one page, with an « is everything closed? » check before leaving or going to bed | In progress |
 | **Data breach card** `ha-breach-card` | Check how to query Have I Been Pwned privately and flag new breaches without exposing family email addresses on the dashboard. | To validate |
 
-### Appliances & media
-
-| Idea | What | Status |
-|---|---|---|
-| **Cooking probe and connected grill card** `ha-cooking-card` | Meat probes, BBQ thermometers and connected grills (Meater, Inkbird and more, plus the Napoleon Home and Weber Connect Unofficial integrations): grill temperature with animated flames, each probe against its target and doneness, time left from the trend, gas tank or hub battery, and a ready alert | In progress |
-
 ### Network & smart home
 
 | Idea | What | Status |
 |---|---|---|
-| **VPN card** `ha-vpn-card` | Tailscale, WireGuard and NetBird peers: online or not, last handshake, exit node, traffic and an alert when a remote node drops | In progress |
 | **MQTT broker card** `ha-mqtt-card` | The MQTT broker: connected clients, messages per second, the busiest topics and the clients gone quiet | In progress |
 
 ### Servers & homelab
