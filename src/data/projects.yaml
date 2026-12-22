@@ -8260,19 +8260,21 @@ projects:
   category: climate
   icon: mdiWeatherSunny
   accent: '#ffa000'
-  tagline: "The sun, the moon, the lunar phase and the season, in one animated sky."
-  summary: "The sun's path drawn in a sky band whose colours follow its height, with the golden and blue hours; the moon and its phase at night; daylight, moon, dawn and dusk, and the season on tiles below."
+  tagline: "The sun, the moon, the season and the next passes of the space station, in one animated sky."
+  summary: "The sun's path drawn in a sky band whose colours follow its height, with the golden and blue hours; the moon and its phase at night; daylight, moon, dawn and dusk, the season and the next satellite passes on tiles below."
   highlights:
   - "The sun's arc in a sky band that follows its elevation: day, golden hour, blue hour, night"
   - "Moon drawn with its real phase, illumination, next full and new moon"
   - "Daylight duration and its change since yesterday"
   - "Dawn, dusk, solar noon, elevation and azimuth in the details"
   - "Season and days to the next solstice or equinox"
+  - "Next visible passes of the ISS and other satellites: time, direction, height, clouds and brightness"
+  - "During a pass, the sky band follows the satellite live and the header tells where to look"
   - "Sun, Moon, Season and Lunar Phase integrations, with local computations as a fallback"
   - "Mini card that unfolds to the full card"
   - "Illustrated header: the arc of the day or the night, the sun or the moon sliding to where it is"
   homeassistant: 2024.8.0
-  keywords: "sun moon lunar phase season sunrise sunset golden hour blue hour astronomy daylight"
+  keywords: "sun moon lunar phase season sunrise sunset golden hour blue hour astronomy daylight satellite ISS space station Tiangong Starlink passes passage station spatiale N2YO"
   worksWith:
   - slug: ha-weather-card
     why: "The weather of the day"
@@ -8303,6 +8305,14 @@ projects:
     dark: card-details-dark.png
     caption: "Details"
     group: Card
+  - src: satellite-next-light.png
+    dark: satellite-next.png
+    caption: "Next pass of the space station"
+    group: Card
+  - src: satellite-live-light.png
+    dark: satellite-live.png
+    caption: "The space station passing over"
+    group: Card
   - src: card-core-light.png
     dark: card-core.png
     caption: "Core integrations only"
@@ -8318,6 +8328,14 @@ projects:
   - src: mini-card-night-light.png
     dark: mini-card-night.png
     caption: "Night"
+    group: Mini card
+  - src: mini-satellite-next-light.png
+    dark: mini-satellite-next.png
+    caption: "Next satellite pass"
+    group: Mini card
+  - src: mini-satellite-live-light.png
+    dark: mini-satellite-live.png
+    caption: "Satellite pass under way"
     group: Mini card
   - src: mini-card-narrow.png
     dark: mini-card-narrow-dark.png
@@ -8340,6 +8358,9 @@ projects:
   - src: tiles.gif
     dark: tiles-dark.gif
     caption: Tiles
+  - src: satellite-light.gif
+    dark: satellite.gif
+    caption: "Satellite pass"
   - src: mini-strip.gif
     dark: mini-strip-dark.gif
     caption: Mini card strip
