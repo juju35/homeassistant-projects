@@ -1,0 +1,31 @@
+---
+// Head of the Brands, Stats and Roadmap pages: on wide screens the home page's banner and menu, with the page's
+// title under them in the same card; the title alone on narrower ones. Extra lines (a category row) go in the slot.
+import Banner from "./Banner.astro";
+import Icon from "./Icon.astro";
+
+interface Props {
+  icon: string;
+  title: string;
+}
+const { icon, title } = Astro.props;
+---
+
+<div class="page-card">
+  <div class="page-banner"><Banner /></div>
+  <div class="page-text">
+    <h1 class="section-title"><Icon name={icon} />{title}</h1>
+    <slot />
+  </div>
+</div>
+
+<style>
+  .page-banner { display: none; }
+  h1.section-title { font-size: 22px; margin: 0; }
+  .page-text > :global(.lead) { margin: 6px 0 0; font-size: 15px; }
+  @media (min-width: 900px) {
+    .page-card { background: var(--card-background-color); border: 1px solid var(--divider-color); border-radius: var(--radius); overflow: hidden; }
+    .page-banner { display: block; }
+    .page-text { padding: 16px 20px 18px; }
+  }
+</style>

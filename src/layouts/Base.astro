@@ -26,6 +26,9 @@ interface Props {
 const { title, description, image: imagePath = "og.png", noindex = false, jsonLd, navInBanner = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const base = import.meta.env.BASE_URL;
+// The menu's entry of the page being read, highlighted
+const here = Astro.url.pathname.slice(base.length).replace(/\/$|(?:\/|^)index\.html$/, "");
+const current = (path: string) => (!noindex && here === path ? "page" : undefined);
 const pageTitle = title === "Home Assistant projects" ? title : `${title} · Home Assistant projects`;
 const image = new URL(`${base}${await versionedImage(imagePath)}`, Astro.site).href;
 // "<" escaped so a description can never close the script element
@@ -85,9 +88,10 @@ const ld = jsonLd && !noindex
           <span class="brand-text"><b>Home Assistant</b> projects</span>
         </a>
         <nav class="actions" id="site-nav" aria-label="Site">
-          <a class="brands-btn" href={`${base}brands/`} title="Every brand and integration, and the projects that support it" aria-label="Brands"><Icon name="mdiTagMultipleOutline" /><span>Brands</span></a>
-          <a class="brands-btn stats-btn" href={`${base}stats/`} title="Code statistics of every project" aria-label="Code statistics"><Icon name="mdiChartBar" /><span>Stats</span></a>
-          <a class="brands-btn roadmap-btn" href={`${base}roadmap/`} title="What comes next: new projects and improvements" aria-label="Roadmap"><Icon name="mdiMapMarkerPath" /><span>Roadmap</span></a>
+          <a class="brands-btn home-btn" href={base} aria-current={current("")} title="Every project" aria-label="Home"><Icon name="mdiHomeOutline" /><span>Home</span></a>
+          <a class="brands-btn" href={`${base}brands/`} aria-current={current("brands")} title="Every brand and integration, and the projects that support it" aria-label="Brands"><Icon name="mdiTagMultipleOutline" /><span>Brands</span></a>
+          <a class="brands-btn stats-btn" href={`${base}stats/`} aria-current={current("stats")} title="Code statistics of every project" aria-label="Code statistics"><Icon name="mdiChartBar" /><span>Stats</span></a>
+          <a class="brands-btn roadmap-btn" href={`${base}roadmap/`} aria-current={current("roadmap")} title="What comes next: new projects and improvements" aria-label="Roadmap"><Icon name="mdiMapMarkerPath" /><span>Roadmap</span></a>
           <a class="brands-btn community-btn" href={DISCUSSIONS} target="_blank" rel="noopener" title="Questions, ideas and setups: the GitHub discussions" aria-label="Community"><Icon name="mdiForumOutline" /><span>Community</span></a>
           <a class="coffee-btn" href={COFFEE} target="_blank" rel="noopener" title="Buy me a coffee" aria-label="Buy me a coffee">
             <svg class="coffee-cup" aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="#0D0C22" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M6.9 10.2 8.2 21.1c.1.6.5.9 1 .9h5.6c.5 0 .9-.3 1-.9l1.3-10.9" fill="#fff"/><path d="M7.4 12.6c1.6-.7 3.3.5 4.9-.1 1.4-.6 2.7-.6 4.1-.2L16.7 10.2H7.3Z" fill="#FFDD00" stroke="none"/><rect x="5.3" y="7.4" width="13.4" height="2.9" rx="1.45" fill="#FFDD00"/><path d="M8.4 7.3V5.6c0-.9 1.6-1.9 3.6-1.9s3.6 1 3.6 1.9v1.7" fill="#FFDD00"/></g></svg><span>Buy me a coffee</span>
@@ -173,7 +177,7 @@ const ld = jsonLd && !noindex
     border-bottom: 1px solid var(--divider-color);
   }
   .bar { display: flex; align-items: center; gap: 12px; height: 60px; }
-  /* Home page on wide screens: the menu starts in the banner (#nav-dock). The bar takes no room, and covers the
+  /* Pages with the banner, on wide screens: the menu starts in the banner (#nav-dock). The bar takes no room, and covers the
      menu's strip at the very moment it reaches the top of the screen. Without JavaScript the bar stays as it is. */
   @media (min-width: 900px) {
     :global(:root.nav-banner) .topbar { position: fixed; left: 0; right: 0; }
@@ -181,7 +185,7 @@ const ld = jsonLd && !noindex
     :global(#nav-dock) .actions { width: 100%; margin: 0; }
     :global(#nav-dock) .coffee-btn { margin-left: auto; }
   }
-  .brand { display: flex; align-items: center; gap: 10px; font-size: 16px; }
+  .brand { flex: none; white-space: nowrap; display: flex; align-items: center; gap: 10px; font-size: 16px; }
   .brand b { font-weight: 500; }
   .brand-text { color: var(--secondary-text-color); }
   .brand-text b { color: var(--primary-text-color); }
@@ -195,15 +199,21 @@ const ld = jsonLd && !noindex
   }
   .brands-btn :global(svg) { width: 18px; height: 18px; color: var(--primary-color); }
   .brands-btn:hover { background: color-mix(in srgb, var(--primary-color) 10%, var(--card-background-color)); }
+  .brands-btn[aria-current] {
+    color: color-mix(in srgb, var(--primary-color), var(--ink) var(--ink-amt));
+    background: color-mix(in srgb, var(--primary-color) 16%, var(--card-background-color));
+    border-color: color-mix(in srgb, var(--primary-color) 55%, transparent);
+  }
   .brands-btn:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 2px; }
-  @media (max-width: 680px) {
-    .brands-btn { width: 36px; padding: 0; justify-content: center; }
-    .brands-btn span { display: none; }
+  /* In the top bar beside the site's name; in the banner the labels have room from 900 px */
+  @media (max-width: 1080px) {
+    .bar .brands-btn { width: 36px; padding: 0; justify-content: center; }
+    .bar .brands-btn span { display: none; }
   }
   /* LinkedIn stays in the footer: the top bar keeps room for the rest on narrow screens */
-  @media (max-width: 560px) { .linkedin { display: none; } }
+  @media (max-width: 640px) { .linkedin { display: none; } }
   /* GitHub too on phones (also in the footer), to make room for the Stats pill */
-  @media (max-width: 520px) { .github { display: none; } }
+  @media (max-width: 600px) { .github { display: none; } }
   /* Buy Me a Coffee, on every page: the official button (yellow pill, the take-away cup, Cookie lettering in BMC navy) */
   .coffee-btn {
     display: inline-flex; align-items: center; gap: 5px; flex: none; height: 36px; padding: 0 16px 0 10px; margin-right: 6px;
@@ -214,12 +224,13 @@ const ld = jsonLd && !noindex
   .coffee-cup { width: 26px; height: 26px; flex: none; }
   .coffee-btn:hover { filter: brightness(1.04); }
   .coffee-btn:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 2px; }
-  /* Phones: the cup alone in the yellow pill, so Brands, Stats, Roadmap and Community all keep their place */
-  @media (max-width: 470px) {
+  /* Tablets and phones: the cup alone in the yellow pill, so Home, Brands, Stats, Roadmap and Community all keep their place */
+  @media (max-width: 760px) {
     .coffee-btn { width: 36px; padding: 0; justify-content: center; }
     .coffee-btn span { display: none; }
   }
   /* Narrowest phones: a smaller button so the theme switch still fits */
+  @media (max-width: 340px) { .home-btn { display: none; } } /* the logo leads there too */
   @media (max-width: 360px) {
     .actions { gap: 0; }
     .coffee-btn { width: 32px; height: 32px; margin-right: 4px; }
@@ -235,7 +246,7 @@ const ld = jsonLd && !noindex
     padding-top: 32px; padding-bottom: 40px; font-size: 13px;
   }
   .footer a { color: var(--primary-text-color); font-weight: 500; }
-  @media (max-width: 480px) { .brand-text { display: none; } }
+  @media (max-width: 560px) { .brand-text { display: none; } }
   .to-top {
     position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 9;
     width: 44px; height: 44px; border-radius: 50%;

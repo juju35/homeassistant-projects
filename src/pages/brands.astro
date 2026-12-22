@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
+import PageHead from "../components/PageHead.astro";
 import ProjectLogo from "../components/ProjectLogo.astro";
 import { brands } from "../lib/brands";
 import { brandKind } from "../lib/brand-kinds.mjs";
@@ -21,10 +22,11 @@ const nByIntegration = list.filter((b) => b.projects.some((p) => p.kind === "int
 const fold = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 ---
 
-<Base title="Brands" description={`The ${list.length} brands and integrations the Home Assistant projects work with, and which project supports each.`}>
+<Base navInBanner title="Brands" description={`The ${list.length} brands and integrations the Home Assistant projects work with, and which project supports each.`}>
   <section class="wrap head">
-    <h1 class="section-title"><Icon name="mdiTagMultipleOutline" />Brands &amp; integrations</h1>
-    <p class="muted lead">{list.length} brands and integrations, and the cards and integrations that support them.</p>
+    <PageHead icon="mdiTagMultipleOutline" title="Brands & integrations">
+      <p class="muted lead">{list.length} brands and integrations, and the cards and integrations that support them.</p>
+    </PageHead>
     <div class="tools">
       <div class="segmented" role="group" aria-label="Type" data-group="type">
         <button class="seg active" type="button" data-v="all" aria-pressed="true"><span class="seg-l">All</span> <span class="n">{list.length}</span></button>
@@ -126,15 +128,13 @@ const fold = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCa
     });
     // Coming from a project page: the brand is highlighted
     const hit = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    if (hit?.classList.contains("brand-card")) hit.classList.add("hit");
+    if (hit && hit.classList.contains("brand-card")) hit.classList.add("hit");
   }
 </script>
 
 <style>
   .head { padding-top: 24px; }
-  h1.section-title { font-size: 22px; margin: 0; }
-  h1.section-title :global(svg) { width: 22px; height: 22px; }
-  .lead { margin: 6px 0 0; font-size: 15px; }
+  @media (min-width: 900px) { .head { padding-top: 16px; } }
   .tools {
     position: sticky; top: 61px; z-index: 5; display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
     margin-top: 16px; padding: 10px 0;
