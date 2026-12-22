@@ -287,6 +287,8 @@ projects:
     why: "The hives that fly in this weather"
   - slug: ha-surf-card
     why: "The swell and the wind at your surf spots"
+  - slug: ha-hubeau
+    why: "The river, the tap water, the groundwater and the drought"
   cardTypes:
   - weather-plus-card
   - weather-plus-mini-card
@@ -1733,6 +1735,8 @@ projects:
     why: "Solar production and home batteries"
   - slug: ha-energy-ranking-card
     why: "Which devices make up the total"
+  - slug: ha-tariff-card
+    why: "The electricity offers priced on the meter's year"
   cardTypes:
   - zlinky-card
   - zlinky-mini-card
@@ -2016,6 +2020,8 @@ projects:
     why: "The month's spending against its budget"
   - slug: ha-generator-card
     why: "The energy a generator supplies in an outage"
+  - slug: ha-hubeau
+    why: "The quality of the tap water"
   hero:
     src: card.png
     caption: "Utility Meter Card"
@@ -2103,6 +2109,8 @@ projects:
     why: "What each device costs at the day's price"
   - slug: ha-energy-budget-card
     why: "The month's spending against its budget"
+  - slug: ha-tariff-card
+    why: "Whether Tempo is the cheapest offer for your home"
   cardTypes:
   - tempo-card
   - tempo-mini-card
@@ -2781,6 +2789,8 @@ projects:
     why: "Who came and went today"
   - slug: ha-care-panel
     why: "A watch without a camera over someone who lives alone"
+  - slug: ha-security-panel
+    why: "What is still open when everyone leaves"
   cardTypes:
   - presence-card
   - presence-mini-card
@@ -2931,6 +2941,8 @@ projects:
     why: "A guest mode with the door code and the alarm"
   - slug: ha-second-home
     why: "A holiday home watched and warmed from afar"
+  - slug: ha-security-panel
+    why: "The alarm with everything still open, on one page"
   cardTypes:
   - alarm-card
   - alarm-mini-card
@@ -3033,6 +3045,8 @@ projects:
     why: "A guest mode with the door code and the lock"
   - slug: ha-second-home
     why: "A holiday home watched and warmed from afar"
+  - slug: ha-security-panel
+    why: "The locks with the openings and the alarm, on one page"
   cardTypes:
   - smartlock-card
   - smartlock-mini-card
@@ -3131,6 +3145,8 @@ projects:
     why: "When each door and window opened today"
   - slug: ha-home-efficiency-card
     why: "Window contact sensors exclude aired intervals from cooling measurements"
+  - slug: ha-security-panel
+    why: "Is everything closed? One answer for the whole home"
   cardTypes:
   - opening-card
   - opening-mini-card
@@ -3253,6 +3269,8 @@ projects:
     why: "The whole nursery for a baby camera: sound, climate, the night"
   - slug: ha-second-home
     why: "A holiday home watched and warmed from afar"
+  - slug: ha-security-panel
+    why: "The cameras with the alarm and the openings, on one page"
   cardTypes:
   - home-camera-card
   - home-camera-mini-card
@@ -8318,6 +8336,8 @@ projects:
     why: "The sun and the moon"
   - slug: ha-laundry-card
     why: "Rain alerts before bringing the laundry in from the clothesline"
+  - slug: ha-hubeau
+    why: "What the rain does to the river and the groundwater"
   cardTypes:
   - rain-card
   - rain-mini-card
@@ -8394,6 +8414,8 @@ projects:
     why: "Who is told when a detector goes off in the home of a relative"
   - slug: ha-second-home
     why: "A holiday home watched and warmed from afar"
+  - slug: ha-security-panel
+    why: "The detectors with the alarm and the openings, on one page"
   cardTypes:
   - safety-card
   - safety-mini-card
@@ -9881,6 +9903,8 @@ projects:
     why: "The Z-Wave devices"
   - slug: ha-bluetooth-card
     why: "The Bluetooth devices and proxies"
+  - slug: ha-mqtt-card
+    why: "What Zigbee2MQTT says on the broker"
   cardTypes:
   - zigbee-card
   - zigbee-mini-card
@@ -12497,6 +12521,8 @@ projects:
     why: "The servers side of the homelab"
   - slug: ha-vpn-card
     why: "The VPN peers and the remote sites"
+  - slug: ha-mqtt-card
+    why: "The MQTT broker and who talks on it"
   hero:
     src: panel-overview.png
     caption: "Overview tab"
@@ -14942,3 +14968,261 @@ projects:
   animations:
   - src: medication-ring.gif
     caption: "A dose is due"
+- slug: ha-mqtt-card
+  title: MQTT Card
+  kind: card
+  category: network
+  icon: mdiMessageProcessing
+  accent: "#660066"
+  tagline: "Who talks on your MQTT broker and on which topics, the devices gone quiet, the clients and the messages over 24 h."
+  summary: "An illustrated card for your MQTT broker: the sources that talk the most, counted live, the busiest topics of each, the devices offline or gone quiet, the connected clients, the messages over 24 hours and the traffic."
+  highlights:
+  - "The five busiest sources, each line as thick as its share of the messages"
+  - "The busiest topics of a source, to find the plug that reports ten times a second"
+  - "Devices gone quiet: offline, or without news for a day"
+  - "Clients, retained and dropped messages, version and uptime of the broker"
+  - "Messages over 24 hours and the traffic in and out"
+  - "Zigbee2MQTT, ESPHome, Tasmota, Shelly, Frigate and more recognised by name"
+  - "The live view for administrators, the broker's sensors and the 24 h curve for everyone"
+  - "Illustrated header: envelopes running along the cables to the broker, grey when it is offline"
+  - "Mini card with the messages, the clients and what went quiet"
+  homeassistant: 2024.8.0
+  keywords: "mqtt broker courtier mosquitto topic sujet message messages zigbee2mqtt esphome tasmota shelly frigate octoprint valetudo teslamate owntracks ebusd zwave js ui rtl_433 theengs clients trafic traffic silencieux offline hors ligne"
+  worksWith:
+  - slug: ha-zigbee-card
+    why: "The Zigbee network behind Zigbee2MQTT"
+  - slug: ha-network-panel
+    why: "The rest of the network on one page"
+  cardTypes:
+  - mqtt-card
+  - mqtt-mini-card
+  hero:
+    src: mqtt-ok.png
+    caption: "Who talks"
+    group: Card
+  screenshots:
+  - src: mqtt-topics.png
+    caption: "A source's topics"
+    group: Card
+  - src: mqtt-quiet.png
+    caption: "Gone quiet"
+    group: Card
+  - src: mqtt-user.png
+    caption: "Without the administrator's rights"
+    group: Card
+  - src: mqtt-offline.png
+    caption: "Offline"
+    group: Card
+  - src: mqtt-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: mqtt-mini-ok.png
+    caption: "Connected"
+    group: Mini card
+  - src: mqtt-mini-quiet.png
+    caption: "Gone quiet"
+    group: Mini card
+  - src: mqtt-mini-zoom.png
+    caption: "Zoomed in"
+    group: Mini card
+  animations:
+  - src: mqtt-messages.gif
+    caption: "Messages"
+- slug: ha-tariff-card
+  title: Tariff Card
+  kind: card
+  category: energy
+  icon: mdiScaleBalance
+  accent: "#1f7a44"
+  tagline: "The French electricity offers priced on your own last twelve months, to know which one costs the least."
+  summary: "An illustrated card that compares the French electricity offers on your own meter: Base, peak / off-peak, Tempo and the offers you add, priced hour by hour over your last twelve months, with what the best one saves, month by month, and whether your subscribed power fits."
+  highlights:
+  - "Your last twelve months replayed hour by hour with each offer"
+  - "One answer: the best offer and what it saves over a year"
+  - "Month by month against your contract, the dearer months in red"
+  - "Base, peak / off-peak and Tempo built in, at every subscribed power"
+  - "Your own offers: weekend, a chosen day, any price by day and hour"
+  - "Tempo with the real colours of the past days, and what the red days cost"
+  - "Subscribed power checked against your highest draw"
+  - "The Energy dashboard's meter used without any option"
+  - "Illustrated header: a Linky meter and the offers swaying on a line, the cheapest one ticked"
+  - "Mini card with the best offer, what it saves and the year's cost"
+  homeassistant: 2024.8.0
+  keywords: "tarif tariff offre offer électricité electricity comparateur comparison edf base heures creuses heures pleines off-peak peak tempo linky zlinky week-end weekend abonnement subscription puissance souscrite kva facture bill économies savings fournisseur supplier"
+  worksWith:
+  - slug: ha-tempo-card
+    why: "The Tempo colour of today and tomorrow"
+  - slug: ha-zlinky-card
+    why: "The Linky meter whose indexes are compared"
+  cardTypes:
+  - tariff-card
+  - tariff-mini-card
+  hero:
+    src: tariff-save.png
+    caption: "The best offer"
+    group: Card
+  screenshots:
+  - src: tariff-offers.png
+    caption: "Every offer"
+    group: Card
+  - src: tariff-month.png
+    caption: "A month's figures"
+    group: Card
+  - src: tariff-best.png
+    caption: "The best offer already"
+    group: Card
+  - src: tariff-short.png
+    caption: "Less than a year of history"
+    group: Card
+  - src: tariff-tight.png
+    caption: "Subscribed power too tight"
+    group: Card
+  - src: tariff-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: tariff-mini-save.png
+    caption: "A better offer"
+    group: Mini card
+  - src: tariff-mini-best.png
+    caption: "The best offer already"
+    group: Mini card
+  - src: tariff-mini-zoom.png
+    caption: "Zoomed in"
+    group: Mini card
+  animations:
+  - src: tariff-offers.gif
+    caption: "Offers"
+- slug: ha-hubeau
+  title: "Hub'Eau"
+  kind: integration
+  withCard: true
+  category: climate
+  icon: mdiWaves
+  accent: "#0b6f95"
+  tagline: "The water around your home in France: the river and its flood vigilance, the tap water, the groundwater and the drought."
+  summary: "Follows the water around your home in France from public open data, without any account: the level and flow of the nearest river with its flood vigilance, the analysis of the tap water, the depth of the groundwater and the drought restrictions. Ships a card that shows them all in one cross-section of the ground."
+  highlights:
+  - "Level, flow and trend of the nearest river, with your own alert level and the past floods"
+  - "Flood vigilance of your section of the river: green, yellow, orange or red"
+  - "Tap water: compliant or not, with nitrates, chlorine, hardness, pH and pesticides"
+  - "Groundwater depth, low or high for the season"
+  - "Drought restrictions of your address and the usages concerned"
+  - "Card included: a cross-section with the river, the well, the house and its trees at their real level"
+  - "Nearby stations found by themselves, no account and no key"
+  - "Mini card with the water on two lines"
+  homeassistant: 2025.8.0
+  keywords: "eau water hubeau hub'eau vigicrues vigieau rivière river crue flood inondation vigilance débit flow niveau level eau potable tap water nitrates dureté hardness chlore nappe phréatique groundwater piézomètre sécheresse drought restrictions arrosage france"
+  worksWith:
+  - slug: ha-weather-card
+    why: "The weather, with the water restrictions"
+  - slug: ha-rain-card
+    why: "The rain that is coming"
+  - slug: ha-utility-meter-card
+    why: "The water the home uses"
+  cardTypes:
+  - hubeau-card
+  - hubeau-mini-card
+  hero:
+    src: card.png
+    caption: "The river rising"
+    group: Card
+  screenshots:
+  - src: flood.png
+    caption: "Orange flood vigilance"
+    group: Card
+  - src: tap-water.png
+    caption: "Tap water analysis"
+    group: Card
+  - src: groundwater.png
+    caption: "Groundwater over 12 months"
+    group: Card
+  - src: drought.png
+    caption: "Drought restrictions"
+    group: Card
+  - src: narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: mini.png
+    caption: "The water on two lines"
+    group: Mini card
+  - src: mini-flood.png
+    caption: "Flood vigilance"
+    group: Mini card
+  - src: mini-zoom.png
+    caption: "Opened"
+    group: Mini card
+  animations:
+  - src: river.gif
+    caption: "River"
+- slug: ha-security-panel
+  title: Security Panel
+  kind: integration
+  withCard: false
+  category: security
+  icon: mdiShieldHome
+  accent: "#2f5fb0"
+  tagline: "Is everything closed? Openings, locks, alarm, cameras, detectors and people on one page, with the buttons that close and arm."
+  summary: "A Security panel in the sidebar that answers one question: is everything closed? The doors, windows, garage doors, gates and locks still open with the button that closes them, the alarm and its modes, the cameras live, the smoke, gas, carbon monoxide and leak detectors, who is home and what happened lately, all found by themselves whatever their brand."
+  highlights:
+  - "Is everything closed? The answer first, then each thing still open, for how long, with its Close or Lock button"
+  - "Leaving and Going to bed: locks, closes, then arms the alarm once everything it closes is closed"
+  - "Never a false all closed: a sensor that does not answer is said"
+  - "The alarm's modes in the top bar, on every tab"
+  - "Cameras live, with sound, fullscreen, pan & tilt, HD / SD and privacy"
+  - "Smoke, carbon monoxide, gas, leaks, tampering and motion, with the low batteries"
+  - "Openings, locks, alarm, doorbell and people over 24 hours or 7 days"
+  - "Sidebar badge: how many things are still open, red during an alert"
+  - "Illustrated top bar that follows the home, tall on phones if you like"
+  - "Nothing to list by hand, 22 languages"
+  homeassistant: 2025.8.0
+  keywords: "sécurité security panel panneau alarme alarm alarmo serrure lock porte door fenêtre window garage portail gate caméra camera fumée smoke monoxyde gaz gas fuite leak détecteur detector sonnette doorbell présence presence tout fermé everything closed partir leaving coucher bedtime ring verisure nuki reolink unifi protect frigate"
+  worksWith:
+  - slug: ha-alarm-card
+    why: "The alarm on a dashboard"
+  - slug: ha-smartlock-card
+    why: "The locks on a dashboard"
+  - slug: ha-opening-card
+    why: "The doors and windows on a dashboard"
+  - slug: ha-camera
+    why: "The cameras in a panel and cards of their own"
+  - slug: ha-safety-card
+    why: "The smoke, gas and leak detectors on a dashboard"
+  - slug: ha-presence-card
+    why: "Who is home, on a dashboard"
+  hero:
+    src: panel-overview.png
+    caption: "Overview tab"
+    group: Panel
+  screenshots:
+  - src: panel-leaving.png
+    caption: "Leaving: what will be closed"
+    group: Panel
+  - src: panel-alert.png
+    caption: "A water leak"
+    group: Panel
+  - src: panel-openings.png
+    caption: "Openings tab"
+    group: Panel
+  - src: panel-cameras.png
+    caption: "Cameras tab"
+    group: Panel
+  - src: panel-detectors.png
+    caption: "Detectors tab"
+    group: Panel
+  - src: panel-activity.png
+    caption: "Activity tab"
+    group: Panel
+  - src: panel-settings.png
+    caption: "Settings tab"
+    group: Panel
+  - src: panel-phone.png
+    caption: "On a phone"
+    group: Panel
+  - src: panel-phone-tall.png
+    caption: "On a phone, tall header"
+    group: Panel
+  animations:
+  - src: banner-open.gif
+    caption: "Two things open"
+  - src: banner-alarm.gif
+    caption: "Alarm triggered"

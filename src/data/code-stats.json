@@ -2652,6 +2652,74 @@
    }
   },
   {
+   "slug": "ha-outdoor-panel",
+   "files": 120,
+   "lines": 13484,
+   "comments": 488,
+   "frontend": 3571,
+   "python": 1742,
+   "shared": 0,
+   "i18n": 6314,
+   "tests": 816,
+   "docs": 396,
+   "config": 645,
+   "languages": {
+    "JavaScript": 3571,
+    "Python": 1742
+   }
+  },
+  {
+   "slug": "ha-second-home",
+   "files": 111,
+   "lines": 14757,
+   "comments": 461,
+   "frontend": 2557,
+   "python": 1681,
+   "shared": 0,
+   "i18n": 8492,
+   "tests": 983,
+   "docs": 399,
+   "config": 645,
+   "languages": {
+    "Python": 1681,
+    "JavaScript": 2557
+   }
+  },
+  {
+   "slug": "ha-cooking-card",
+   "files": 78,
+   "lines": 7785,
+   "comments": 601,
+   "frontend": 1744,
+   "python": 39,
+   "shared": 1050,
+   "i18n": 2974,
+   "tests": 1054,
+   "docs": 382,
+   "config": 542,
+   "languages": {
+    "JavaScript": 2794,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-vpn-card",
+   "files": 78,
+   "lines": 7024,
+   "comments": 559,
+   "frontend": 1509,
+   "python": 39,
+   "shared": 971,
+   "i18n": 2556,
+   "tests": 1029,
+   "docs": 378,
+   "config": 542,
+   "languages": {
+    "JavaScript": 2480,
+    "Python": 39
+   }
+  },
+  {
    "slug": "ha-starter",
    "files": 122,
    "lines": 13261,
@@ -2853,6 +2921,74 @@
    "languages": {
     "JavaScript": 2220,
     "Python": 1179
+   }
+  },
+  {
+   "slug": "ha-mqtt-card",
+   "files": 84,
+   "lines": 5892,
+   "comments": 543,
+   "frontend": 1491,
+   "python": 39,
+   "shared": 847,
+   "i18n": 1544,
+   "tests": 995,
+   "docs": 428,
+   "config": 548,
+   "languages": {
+    "JavaScript": 2338,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-tariff-card",
+   "files": 80,
+   "lines": 6120,
+   "comments": 535,
+   "frontend": 1328,
+   "python": 39,
+   "shared": 983,
+   "i18n": 1852,
+   "tests": 954,
+   "docs": 420,
+   "config": 544,
+   "languages": {
+    "JavaScript": 2311,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-hubeau",
+   "files": 77,
+   "lines": 7124,
+   "comments": 324,
+   "frontend": 710,
+   "python": 1416,
+   "shared": 0,
+   "i18n": 2640,
+   "tests": 1321,
+   "docs": 417,
+   "config": 620,
+   "languages": {
+    "JavaScript": 710,
+    "Python": 1416
+   }
+  },
+  {
+   "slug": "ha-security-panel",
+   "files": 114,
+   "lines": 11557,
+   "comments": 728,
+   "frontend": 3976,
+   "python": 572,
+   "shared": 0,
+   "i18n": 5059,
+   "tests": 868,
+   "docs": 393,
+   "config": 689,
+   "languages": {
+    "JavaScript": 3976,
+    "Python": 572
    }
   }
  ]

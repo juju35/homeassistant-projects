@@ -527,3 +527,19 @@ ha-cooking-card:
 ha-vpn-card:
   integrations: [tailscale, tailscale_helper, netbird, wg_easy, wgdashboard, wgdashboard_monitor, headscale_monitor]
   card: {type: vpn-card, scope: home}
+ha-mqtt-card:
+  integrations: [mqtt]
+  card: {type: mqtt-card, scope: home}
+ha-tariff-card:
+  integrations: [linkytic]
+  entity_ids: ['^sensor\..*(linky|zlinky|teleinfo).*$']
+  country: FR
+  card: {type: tariff-card, scope: home}
+ha-hubeau:
+  entities: [weather]
+  country: FR
+  domain: hubeau
+ha-security-panel:
+  entities: [alarm_control_panel, lock, "binary_sensor:door", "binary_sensor:window", "binary_sensor:garage_door"]
+  min: 2
+  domain: security_panel
