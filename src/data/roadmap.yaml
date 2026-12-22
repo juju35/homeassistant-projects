@@ -8,10 +8,3 @@ items:
   # New projects
 
   # Improvements of existing projects
-  - id: ha-climate-panel
-    type: improvement
-    project: ha-smart-comfort
-    title: Room climate overview
-    category: climate
-    status: in-progress
-    summary: "Room by room: heating, airing, condensation, thermal efficiency, solar gains and the water heater, in one sidebar panel"
