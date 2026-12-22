@@ -1739,6 +1739,26 @@ projects:
     dark: dark-phone-tall.png
     caption: "On a phone, tall header"
     group: Panel
+  - src: light-home-overview.png
+    dark: dark-home-overview.png
+    caption: Overview
+    group: Without solar panels
+  - src: light-home-overview-mobile.png
+    dark: dark-home-overview-mobile.png
+    caption: Overview on a phone
+    group: Without solar panels
+  - src: light-home-consumption.png
+    dark: dark-home-consumption.png
+    caption: Consumption
+    group: Without solar panels
+  - src: light-home-budget.png
+    dark: dark-home-budget.png
+    caption: Budget
+    group: Without solar panels
+  - src: light-home-meters.png
+    dark: dark-home-meters.png
+    caption: Meters
+    group: Without solar panels
 - slug: ha-zlinky-card
   title: ZLinky Card
   kind: card
