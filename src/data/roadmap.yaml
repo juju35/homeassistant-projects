@@ -60,7 +60,7 @@ items:
     category: security
     status: validation
     summary: "Check how to query Have I Been Pwned privately and flag new breaches without exposing family email addresses on the dashboard."
-  - id: ha-medication-card
+  - id: ha-medication
     type: new
     title: Medication tracking integration and card
     category: family

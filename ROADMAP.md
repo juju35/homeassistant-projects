@@ -50,7 +50,7 @@ the project concerned.
 | Idea | What | Status |
 |---|---|---|
 | **Sleep card** `ha-sleep-card` | Compare sleep duration, regularity and trends per person once sleep sensors from different providers report comparable data. | To validate |
-| **Medication tracking integration and card** `ha-medication-card` | Validate persistent dose records and stock tracking across restarts before showing daily doses, missed entries and refill reminders in a companion card. | To validate |
+| **Medication tracking integration and card** `ha-medication` | Validate persistent dose records and stock tracking across restarts before showing daily doses, missed entries and refill reminders in a companion card. | To validate |
 | **Care panel** `ha-care-panel` | Validate activity, door and fall sensors and test inactivity alerts for false alarms before combining them with medication reminders. | To validate |
 
 ## Improvements of existing projects
