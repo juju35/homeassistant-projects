@@ -506,3 +506,13 @@ ha-cloud-bill-card:
   integrations: [aws_cost]
   entity_ids: ['^sensor\..*(aws|azure|google_cloud|ovh|ovhcloud|scaleway|hetzner|digitalocean)_.*cost.*$']
   card: {type: cloud-bill-card, scope: home}
+ha-carbon-card:
+  integrations: [co2signal]
+  entity_ids: ['^sensor\..*(co2|carbon)_intensity$']
+  card: {type: carbon-card, scope: home}
+ha-wine-cellar-card:
+  integrations: [wine_cellar]
+ha-sleep-card:
+  integrations: [sleepiq, oura]
+  entity_ids: ['^sensor\..*(sleep_duration|time_asleep|total_sleep)']
+  card: {type: sleep-card, scope: home}

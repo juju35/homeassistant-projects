@@ -2786,6 +2786,74 @@
     "Python": 1245,
     "JavaScript": 1926
    }
+  },
+  {
+   "slug": "ha-carbon-card",
+   "files": 80,
+   "lines": 5488,
+   "comments": 511,
+   "frontend": 1041,
+   "python": 39,
+   "shared": 1040,
+   "i18n": 1720,
+   "tests": 761,
+   "docs": 345,
+   "config": 542,
+   "languages": {
+    "JavaScript": 2081,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-wine-cellar-card",
+   "files": 79,
+   "lines": 6006,
+   "comments": 487,
+   "frontend": 1038,
+   "python": 39,
+   "shared": 1067,
+   "i18n": 2215,
+   "tests": 762,
+   "docs": 343,
+   "config": 542,
+   "languages": {
+    "JavaScript": 2105,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-sleep-card",
+   "files": 80,
+   "lines": 5525,
+   "comments": 518,
+   "frontend": 1107,
+   "python": 39,
+   "shared": 1088,
+   "i18n": 1674,
+   "tests": 749,
+   "docs": 326,
+   "config": 542,
+   "languages": {
+    "JavaScript": 2195,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-medication",
+   "files": 132,
+   "lines": 14498,
+   "comments": 667,
+   "frontend": 2220,
+   "python": 1179,
+   "shared": 0,
+   "i18n": 8525,
+   "tests": 1405,
+   "docs": 435,
+   "config": 734,
+   "languages": {
+    "JavaScript": 2220,
+    "Python": 1179
+   }
   }
  ]
 }

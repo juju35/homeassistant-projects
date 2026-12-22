@@ -6,30 +6,6 @@
 # ROADMAP.md is generated from this file: `node scripts/roadmap.mjs` (a unit test checks it is in sync).
 items:
   # New projects
-  - id: ha-carbon-card
-    type: new
-    title: Grid carbon intensity card
-    category: energy
-    status: in-progress
-    summary: "How clean the electricity grid is right now, hour by hour over the week, the hours usually clean and what the home emits"
-  - id: ha-sleep-card
-    type: new
-    title: Sleep card
-    category: family
-    status: in-progress
-    summary: "Everyone's last night against their own goal, the week from bedtime to wake-up, how regular it is and the trend, whatever the tracker"
-  - id: ha-wine-cellar-card
-    type: new
-    title: Wine cellar card
-    category: home
-    status: in-progress
-    summary: "The bottles to open first, where they lie on the plan of their rack, and the climate of the cellar"
-  - id: ha-medication
-    type: new
-    title: Medication tracking integration and card
-    category: family
-    status: in-progress
-    summary: "Doses due, taken or missed for each person and pet, the week as a pillbox and the days left in each stock"
 
   # Improvements of existing projects
   - id: ha-sso-card
