@@ -4,3 +4,5 @@
 
 Ideas for the `ha-*` Home Assistant projects that are not built yet. Suggestions are welcome in the issues of
 the project concerned.
+
+Every idea planned so far is built.
