@@ -341,46 +341,57 @@ function demoHR(f,X,Y,W,H){
     const k=ease((t-9.2)/.5);$('hc').style.opacity=k;$('hc').style.transform=`translateY(${(1-k)*12}px)`}];
 }
 function demoEH(f,X,Y,W,H){
-  const cx=X+50,cw=W-100,cy=Y+60,ch=290,h0=6,h1=21,CAP=3.7;
+  // solar production explained, then the three meters of the home
+  const cx=X+50,cw=W-100,cy=Y+56,ch=200,h0=6,h1=21,CAP=3.7;
   const pot=x=>4.7*Math.exp(-Math.pow((x-13.4)/3.1,2)),act=x=>{let v=Math.min(pot(x),CAP);if(x>15.4&&x<16.9)v*=1-.48*Math.sin((x-15.4)/1.5*Math.PI);return v};
   const tx=x=>cx+(x-h0)/(h1-h0)*cw,ty=v=>cy+ch-v/5*ch;const N=150,xs=Array.from({length:N},(_,i)=>h0+i*(h1-h0)/(N-1));
   const P=xs.map((x,i)=>`${i?'L':'M'}${tx(x).toFixed(1)},${ty(pot(x)).toFixed(1)}`).join('');
   const A='M'+tx(h0)+','+ty(0)+xs.map(x=>`L${tx(x).toFixed(1)},${ty(act(x)).toFixed(1)}`).join('')+`L${tx(h1)},${ty(0)}Z`;
-  const band=(a,b,c)=>{const s=xs.filter(x=>x>=a&&x<=b);return 'M'+s.map(x=>`${tx(x).toFixed(1)},${ty(pot(x)).toFixed(1)}`).join('L')+'L'+s.reverse().map(x=>`${tx(x).toFixed(1)},${ty(act(x)).toFixed(1)}`).join('L')+'Z'};
+  const band=(a,b)=>{const s=xs.filter(x=>x>=a&&x<=b);return 'M'+s.map(x=>`${tx(x).toFixed(1)},${ty(pot(x)).toFixed(1)}`).join('L')+'L'+s.reverse().map(x=>`${tx(x).toFixed(1)},${ty(act(x)).toFixed(1)}`).join('L')+'Z'};
   let h=`<svg class="abs" style="left:0;top:0" width="1920" height="1080"><defs><linearGradient id="eg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${f.accent}" stop-opacity=".55"/><stop offset="1" stop-color="${f.accent}" stop-opacity=".08"/></linearGradient><clipPath id="ec"><rect id="ecr" x="${cx}" y="${cy-30}" width="0" height="${ch+60}"/></clipPath></defs>
     <line x1="${cx}" x2="${cx+cw}" y1="${ty(0)}" y2="${ty(0)}" stroke="#d5dae3"/>
     ${[8,11,14,17,20].map(x=>`<text x="${tx(x)}" y="${ty(0)+24}" text-anchor="middle" font-size="15" fill="#8a92a3">${x} h</text>`).join('')}
     <g clip-path="url(#ec)"><path d="${A}" fill="url(#eg)" stroke="${f.accent}" stroke-width="3"/><path d="${P}" fill="none" stroke="#8a92a3" stroke-width="2" stroke-dasharray="6 6"/>
     <path id="b1" d="${band(11.0,15.8)}" fill="#e5484d" opacity="0"/><path id="b2" d="${band(15.4,16.9)}" fill="#7c3aed" opacity="0"/></g></svg>`;
   h+=`<div class="abs" style="left:${cx}px;top:${cy-44}px;display:flex;gap:22px;font-size:16px;font-weight:650;color:#566073"><span style="display:flex;align-items:center;gap:7px"><i style="width:22px;border-top:2px dashed #8a92a3"></i>Expected production (weather)</span><span style="display:flex;align-items:center;gap:7px"><i style="width:22px;height:10px;background:${hex(f.accent,.5)};border-radius:3px"></i>Actual production</span></div>`;
-  h+=`<div class="abs" id="l1" style="left:${tx(14.3)}px;top:${ty(4.4)}px;opacity:0"><div style="font-size:16px;font-weight:700;color:#e5484d;background:#fff;border:1px solid #f3b4b6;border-radius:999px;padding:5px 12px;white-space:nowrap">Clipping: inverter saturated</div></div>`;
-  h+=`<div class="abs" id="l2" style="left:${tx(16.2)}px;top:${ty(2.6)-10}px;opacity:0"><div style="font-size:16px;font-weight:700;color:#7c3aed;background:#fff;border:1px solid #d4c6fb;border-radius:999px;padding:5px 12px;white-space:nowrap">Recurring shading · panel P15</div></div>`;
-  const tiles=[['Production',21.4,' kWh',1],['Losses',2.5,' kWh',1],['Self-consumption',47,' %',0],['Savings',2.03,' €',2]];
-  const TW=(W-100-3*14)/4;
-  tiles.forEach((tt,i)=>{h+=`<div class="abs" id="et${i}" style="left:${cx+i*(TW+14)}px;top:${Y+430}px;width:${TW}px;height:96px;border-radius:16px;background:#fff;border:1px solid #e3e7ef;padding:14px 16px;opacity:0"><div style="font-size:15px;color:#6b7385;font-weight:600">${tt[0]}</div><div class="num" style="font-size:32px;font-weight:800;margin-top:4px;color:${i==1?'#e5484d':'#1d2330'}">0</div></div>`});
-  h+=`<div class="abs" id="sk" style="left:${cx}px;top:${Y+560}px;width:${cw}px;font-size:19px;color:#566073;line-height:1.4">It compares every hour with what the weather allowed, <b style="color:#1d2330">finds the cause of each loss</b> and explains it plainly.</div>`;
-  return [h,t=>{const p=clamp((t-1.4)/6.5);$('ecr').setAttribute('width',cw*p);
+  h+=`<div class="abs" id="l1" style="left:${tx(14.6)}px;top:${ty(4.75)}px;opacity:0"><div style="font-size:16px;font-weight:700;color:#e5484d;background:#fff;border:1px solid #f3b4b6;border-radius:999px;padding:5px 12px;white-space:nowrap">Clipping: inverter saturated</div></div>`;
+  h+=`<div class="abs" id="l2" style="left:${tx(16.4)}px;top:${ty(2.7)-10}px;opacity:0"><div style="font-size:16px;font-weight:700;color:#7c3aed;background:#fff;border:1px solid #d4c6fb;border-radius:999px;padding:5px 12px;white-space:nowrap">Recurring shading · panel P15</div></div>`;
+  // name, icon, colour, index before / after, decimals, unit, today, month's cost, the last 14 days
+  const meters=[['Electricity','mdiLightningBolt','#b9770e',49036,49051,0,'kWh','15 kWh','€99.29',[8,7,6,8,9,7,6,8,9,8,7,6,8,7]],
+                ['Water','mdiWater','#2b88d9',988.61,988.70,2,'m³','0.09 m³','€17.14',[5,6,8,5,4,6,7,8,8,9,7,9,8,5]],
+                ['Gas','mdiFire','#7a6fd6',12886.21,12886.89,2,'m³','0.68 m³','€28.87',[8,8,7,6,8,7,6,8,7,8,9,7,8,6]]];
+  const MW=(cw-2*16)/3,MY=Y+318;
+  meters.forEach((m,i)=>{h+=`<div class="abs" id="em${i}" style="left:${cx+i*(MW+16)}px;top:${MY}px;width:${MW}px;height:272px;border-radius:18px;background:#fff;border:1px solid #e3e7ef;box-shadow:0 6px 20px rgba(30,40,80,.06);padding:14px 16px;opacity:0">
+      <div style="display:flex;align-items:center;gap:9px;font-size:18px;font-weight:750"><div class="pill" style="width:34px;height:34px;background:${hex(m[2],.14)}">${svg(m[1],21,m[2])}</div>${m[0]}</div>
+      <div style="margin-top:10px;height:46px;border-radius:9px;background:#26323a;color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font-family:ui-monospace,Menlo,monospace;font-size:24px;letter-spacing:2px"><span class="ix"></span><span style="font-size:14px;letter-spacing:0;opacity:.75">${m[6]}</span></div>
+      <div style="display:flex;justify-content:space-between;margin-top:11px;font-size:14px;color:#6b7385"><span>Today<b style="display:block;font-size:19px;color:#1d2330;margin-top:1px">${m[7]}</b></span><span style="text-align:right">Cost this month<b style="display:block;font-size:19px;color:#1d2330;margin-top:1px">${m[8]}</b></span></div>
+      <div style="position:absolute;left:16px;right:16px;bottom:14px;height:62px;display:flex;align-items:flex-end;gap:4px">${m[9].map(v=>`<i class="br" data-v="${v}" style="flex:1;height:0;border-radius:3px 3px 0 0;background:${hex(m[2],.85)}"></i>`).join('')}</div></div>`});
+  h+=`<div class="abs" id="sk" style="left:${cx}px;top:${Y+616}px;width:${cw}px;font-size:19px;color:#566073;line-height:1.4"><b style="color:#1d2330">Electricity, water and gas in one place</b>, with solar panels or without: what each costs, where it goes and what to put off.</div>`;
+  return [h,t=>{const p=clamp((t-1.2)/4.2);$('ecr').setAttribute('width',cw*p);
     const hp=h0+p*(h1-h0);$('b1').setAttribute('opacity',hp>13.6?.35*ease((hp-13.6)/1.5):0);$('b2').setAttribute('opacity',hp>16.6?.4*ease((hp-16.6)/1):0);
     $('l1').style.opacity=hp>13.8?ease((hp-13.8)/1.2):0;$('l2').style.opacity=hp>16.8?ease((hp-16.8)/1):0;
-    tiles.forEach((tt,i)=>{const k=clamp((t-7.6-i*.18)/.9);const e=$('et'+i);e.style.opacity=ease(k*2);e.querySelector('.num').textContent=(tt[1]*easeIO(k)).toFixed(tt[3])+tt[2]});
-    $('sk').style.opacity=ease((t-9.4)/.6)}];
+    meters.forEach((m,i)=>{const s=t-4.8-i*.45,k=ease(s/.5);const e=$('em'+i);e.style.opacity=k;e.style.transform=`translateY(${(1-k)*18}px)`;
+      const v=(m[3]+(m[4]-m[3])*easeIO((s-.3)/2.2)).toFixed(m[5]);e.querySelector('.ix').textContent=v.padStart(m[5]?9:6,'0');
+      e.querySelectorAll('.br').forEach((b,j)=>{b.style.height=`${b.dataset.v/9*62*ease((s-.4-j*.05)/.5)}px`})});
+    $('sk').style.opacity=ease((t-8.2)/.6)}];
 }
 function demoMT(f,X,Y,W,H){
   const it=[[1.4,'mdiRobotVacuum','Main brush','Robot vacuum · Roborock',62,'≈ 41 days','#16a34a','Up to date'],
             [2.2,'mdiAirPurifier','Purifier filter','Bedroom · Xiaomi',12,'≈ 18 days','#d97706','Soon'],
             [3.0,'mdiPrinter','Black toner','Printer · Brother',6,'≈ 9 days','#d97706','Soon'],
-            [3.8,'mdiCoffeeMaker','Descale the coffee maker','Task · every 2 months',null,'for 3 days','#e5484d','Overdue']];
+            [3.8,'mdiCoffeeMaker','Descale the coffee maker','Task · every 2 months',null,'for 3 days','#e5484d','Overdue'],
+            [4.6,'mdiShieldCheckOutline','Washing machine','Bought 2 years ago · invoice kept',null,'ends in 23 days','#d97706','Warranty']];
   let h='';const LX=X+36,LW=W-72;
-  it.forEach((e,i)=>{const y=Y+24+i*112;
-    h+=`<div class="abs" id="mi${i}" style="left:${LX}px;top:${y}px;width:${LW}px;height:98px;border-radius:16px;background:#fff;border:1px solid #e3e7ef;display:flex;align-items:center;gap:16px;padding:0 18px;opacity:0">
+  it.forEach((e,i)=>{const y=Y+18+i*98;
+    h+=`<div class="abs" id="mi${i}" style="left:${LX}px;top:${y}px;width:${LW}px;height:88px;border-radius:16px;background:#fff;border:1px solid #e3e7ef;display:flex;align-items:center;gap:16px;padding:0 18px;opacity:0">
       <div class="pill" style="width:50px;height:50px;flex:none;background:${hex(f.accent,.12)}">${svg(e[1],28,f.accent)}</div>
-      <div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:10px"><span style="font-size:19px;font-weight:700">${e[2]}</span><span id="mf${i}" style="font-size:13px;font-weight:700;color:${f.accent};background:${hex(f.accent,.12)};padding:3px 9px;border-radius:999px">${i<3?'found by itself':'recurring task'}</span></div>
+      <div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:10px"><span style="font-size:19px;font-weight:700">${e[2]}</span><span id="mf${i}" style="font-size:13px;font-weight:700;color:${f.accent};background:${hex(f.accent,.12)};padding:3px 9px;border-radius:999px">${['found by itself','found by itself','found by itself','recurring task','warranty'][i]}</span></div>
         <div style="font-size:15px;color:#6b7385;margin-top:3px">${e[3]}</div>
         ${e[4]!==null?`<div style="margin-top:8px;height:8px;border-radius:4px;background:#eef1f6;width:340px;overflow:hidden"><div id="mb${i}" style="height:100%;width:${e[4]}%;background:${e[6]};border-radius:4px"></div></div>`:''}</div>
-      <div style="text-align:right;flex:none;width:190px"><div id="mv${i}" style="font-size:22px;font-weight:800;color:${e[6]}">${e[4]!==null?e[4]+' %':''}</div><div id="ms${i}" style="font-size:15px;font-weight:650;color:${e[6]}">${e[7]} · ${e[5]}</div></div>
-      <div id="md${i}" style="flex:none;font-size:15px;font-weight:700;padding:8px 14px;border-radius:999px;border:1px solid ${hex(f.accent,.4)};color:${f.accent};display:flex;gap:6px;align-items:center">${svg('mdiCheck',18,f.accent)}Done</div></div>`});
-  h+=`<div class="abs" id="mn" style="left:${LX}px;top:${Y+484}px;width:${LW}px;height:70px;border-radius:18px;background:#1d2330;color:#fff;display:flex;align-items:center;gap:14px;padding:0 18px;opacity:0;box-shadow:0 12px 30px rgba(30,40,80,.25)">${svg('mdiCellphoneMessage',28,'#5eead4')}<div><div style="font-size:17px;font-weight:700">Maintenance · 3 items to do</div><div style="font-size:15px;opacity:.75">One reminder a day, each item once</div></div></div>`;
-  h+=`<div class="abs" id="sk" style="left:${LX}px;top:${Y+590}px;width:${LW}px;font-size:19px;color:#566073;line-height:1.4">It reads your devices’ sensors, <b style="color:#1d2330">estimates the days left</b> at their rate of wear, and resets the device’s counter once it’s done.</div>`;
+      <div style="text-align:right;flex:none;width:250px"><div id="mv${i}" style="font-size:22px;font-weight:800;color:${e[6]}">${e[4]!==null?e[4]+' %':''}</div><div id="ms${i}" style="font-size:15px;font-weight:650;color:${e[6]}">${e[7]} · ${e[5]}</div></div>
+      <div id="md${i}" style="flex:none;font-size:15px;font-weight:700;padding:8px 14px;border-radius:999px;border:1px solid ${hex(f.accent,.4)};color:${f.accent};display:flex;gap:6px;align-items:center">${i<4?svg('mdiCheck',18,f.accent)+'Done':svg('mdiFileDocumentOutline',18,f.accent)+'Invoice'}</div></div>`});
+  h+=`<div class="abs" id="mn" style="left:${LX}px;top:${Y+518}px;width:${LW}px;height:70px;border-radius:18px;background:#1d2330;color:#fff;display:flex;align-items:center;gap:14px;padding:0 18px;opacity:0;box-shadow:0 12px 30px rgba(30,40,80,.25)">${svg('mdiCellphoneMessage',28,'#5eead4')}<div><div style="font-size:17px;font-weight:700">Maintenance · 3 items to do, 1 warranty ending</div><div style="font-size:15px;opacity:.75">One reminder a day, each item once</div></div></div>`;
+  h+=`<div class="abs" id="sk" style="left:${LX}px;top:${Y+612}px;width:${LW}px;font-size:19px;color:#566073;line-height:1.4">It reads your devices’ sensors, <b style="color:#1d2330">estimates the days left</b> at their rate of wear, and keeps every warranty with its invoice and manual.</div>`;
   return [h,t=>{it.forEach((e,i)=>{const k=ease((t-e[0])/.45);const el=$('mi'+i);el.style.opacity=k;el.style.transform=`translateX(${(1-k)*30}px)`});
     // press Done on the purifier filter
     const q=clamp((t-5.8)/.9),d=$('md1');d.style.background=t>5.6&&t<6.4?hex(f.accent,.18):'transparent';d.style.transform=`scale(${t>5.6&&t<5.9?.94:1})`;
@@ -458,6 +469,27 @@ function demoNH(f,X,Y,W,H){
     const a=$('na'),ok=t>7.6;a.style.transform=`scale(${t>7.4&&t<7.65?.94:1})`;a.style.background=ok?'rgba(94,234,212,.22)':'rgba(255,255,255,.14)';
     $('ns').textContent=ok?TX[12]:'Notify Hub · critical';$('sk').style.opacity=ease((t-9.2)/.6)}];
 }
+// Second half of a spotlight with a `tour`: its main screens in a large window, their names beside it. The panel's header and
+// tabs stay under the window bar; a `bottom` lets the content under them slide up to show a tall picture whole.
+const TOUR_AT=11.4;
+function tourOf(f){
+  const L=f.tour,n=L.length,X=80,Y=200,STEP=Math.min(128,Math.floor(836/n)),FX=640,FW=1200,FH=836,BAR=40,VH=FH-BAR;
+  let at=TOUR_AT+.35;const S=L.map(p=>{const s=at;at+=p.hold;return s});DUR=at+.35;
+  let h=`<div class="abs" id="tf" style="left:${FX}px;top:${Y}px;width:${FW}px;height:${FH}px;border-radius:20px;overflow:hidden;background:#fff;border:1px solid #e3e7ef;box-shadow:0 30px 90px rgba(30,40,80,.18);opacity:0">
+    <div style="height:${BAR}px;background:#eef1f6;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid #e3e7ef"><i class="dot" style="background:#ff5f57"></i><i class="dot" style="background:#febc2e"></i><i class="dot" style="background:#28c840"></i><div style="margin-left:14px;font-size:15px;color:#6b7385">Home Assistant · ${f.name}</div></div>`;
+  L.forEach((p,i)=>{const k=FW/p.w,img=id=>`<img ${id?`id="${id}"`:''} src="${p.file}" style="position:absolute;left:0;top:0;width:${FW}px;height:${p.h*k}px">`;
+    h+=`<div class="abs" id="tp${i}" style="left:0;top:${BAR}px;width:${FW}px;height:${VH}px;overflow:hidden;opacity:0;background:#f3f5f9">${img('ti'+i)}${p.bottom?`<div style="position:absolute;left:0;top:0;width:${FW}px;height:${p.head*k}px;overflow:hidden">${img()}</div>`:''}</div>`});
+  h+=`</div>`;
+  L.forEach((p,i)=>{h+=`<div class="abs" id="tl${i}" style="left:${X}px;top:${Y+i*STEP}px;width:520px;height:${STEP-12}px;border-radius:18px;border:1px solid transparent;display:flex;align-items:center;gap:16px;padding:0 18px;opacity:0">
+    <div class="pill" style="width:50px;height:50px;flex:none;background:${hex(f.accent,.14)}">${svg(p.icon,28,f.accent)}</div><div><div style="font-size:22px;font-weight:750">${p.title}</div><div style="font-size:16.5px;color:#566073;margin-top:3px;line-height:1.3">${p.sub}</div></div></div>`});
+  return [h,t=>{
+    const u=t-TOUR_AT,k=ease(u/.6);const w=$('tf');w.style.opacity=k;w.style.transform=`translateY(${(1-k)*30}px)`;
+    L.forEach((p,i)=>{const s=i?S[i]:TOUR_AT,en=S[i]+p.hold,last=i===n-1,on=t>=S[i]-.1&&(last||t<en-.1);
+      $('tp'+i).style.opacity=(i?clamp((t-s+.15)/.3):1)*(last?1:clamp((en+.15-t)/.3));
+      if(p.bottom){const d=Math.max(0,p.bottom*FW/p.w-VH);$('ti'+i).style.transform=`translateY(${-d*easeIO((t-S[i]-.8)/1.4)}px)`}
+      const e=$('tl'+i),q=ease((u-.15-i*.06)/.4);e.style.opacity=q*(on?1:.75);e.style.transform=`translateX(${(q-1)*20}px)`;
+      e.style.background=on?'#fff':'transparent';e.style.borderColor=on?hex(f.accent,.55):'transparent';e.style.boxShadow=on?`0 8px 26px ${hex(f.accent,.18)}`:'none'})}];
+}
 function buildFocus(f){
   DUR=f.slug==='ha-seasons'?19:15;
   let h=`<div class="glow" style="background:radial-gradient(1000px 700px at 30% 60%, ${hex(f.accent,.10)}, transparent 70%)"></div>`;
@@ -478,12 +510,15 @@ function buildFocus(f){
   h+=`<div class="abs" id="sl" style="left:${FX}px;top:${FY+FH+34}px;display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800;letter-spacing:1.5px;color:${f.accent}">${svg('mdiGestureTapButton',24,f.accent)}SIMPLE</div>`;
   f.simple.forEach((p,i)=>{h+=`<div class="abs" id="sm${i}" style="left:${FX}px;top:${FY+FH+76+i*92}px;width:${FW}px;height:80px;border-radius:18px;background:#fff;border:1px solid #e3e7ef;box-shadow:0 4px 16px rgba(30,40,80,.06);display:flex;align-items:center;gap:16px;padding:0 18px">
     <div class="pill" style="width:48px;height:48px;flex:none;background:${hex(f.accent,.14)}">${svg(p[0],27,f.accent)}</div><div><div style="font-size:20px;font-weight:750">${p[1]}</div><div style="font-size:16.5px;color:#566073;margin-top:3px">${p[2]}</div></div></div>`});
+  const END=f.tour.length?TOUR_AT:DUR,tour=f.tour.length?tourOf(f):null;
+  if(tour)h=h.replace('<div class="abs" id="dc"','<div class="abs" id="half" style="left:0;top:0;width:1920px;height:1080px"><div class="abs" id="dc"')+`</div>${tour[0]}`;
   root.innerHTML=h;
   return t=>{
+    if(tour){$('half').style.opacity=1-clamp((t-TOUR_AT+.35)/.35);tour[1](t)}
     rise('fn',t,.05);rise('dc',t,.3,20);rise('dl',t,.5,10);
     $('dm').style.opacity=ease((t-.6)/.5);demo[1](t);
     const fr=$('ff');fr.style.opacity=ease((t-.5)/.5);fr.style.transform=`translateY(${(1-ease((t-.5)/.6))*24}px)`;
-    shots.forEach((p,i)=>{const SL=(DUR-.8)/shots.length,st=.5+i*SL,en=st+SL;const a=clamp((t-st+.15)/.35)*(i==shots.length-1?1:clamp((en+.15-t)/.35));$('sp'+i).style.opacity=a;$('si'+i).style.transform=`scale(${1+0.02*clamp((t-st)/SL)})`});
+    shots.forEach((p,i)=>{const SL=(END-.8)/shots.length,st=.5+i*SL,en=st+SL;const a=clamp((t-st+.15)/.35)*(i==shots.length-1?1:clamp((en+.15-t)/.35));$('sp'+i).style.opacity=a;$('si'+i).style.transform=`scale(${1+0.02*clamp((t-st)/SL)})`});
     rise('sl',t,2.0,10);f.simple.forEach((p,i)=>{const e=$('sm'+i);const k=ease((t-2.2-i*.25)/.45);e.style.opacity=k;e.style.transform=`translateX(${(1-k)*24}px)`});
     fadeAll(t);
   };
