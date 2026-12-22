@@ -8424,7 +8424,7 @@ projects:
   category: maintenance
   icon: mdiTools
   accent: '#31b3a1'
-  tagline: "The upkeep of the home: your devices' consumables found by themselves, your recurring chores, all with a due date."
+  tagline: "The upkeep of the home: your devices' consumables found by themselves, your recurring chores and your warranties, all with a due date."
   summary: "The consumables of your devices (vacuum brushes and filters, purifier filters, printer ink and toner, the tanks of a robot's dock) are found by themselves among their sensors, and recurring chores such as descaling, smoke detector tests or the boiler service are added in a couple of clicks. Everything gets a due date, the most urgent first, with a daily reminder, a calendar, a history, a sidebar panel and a card."
   highlights:
   - "Consumables found automatically among the device sensors, whatever the language Home Assistant runs in"
@@ -8433,6 +8433,8 @@ projects:
   - "Robot dock tanks and liquids: clean water, dirty water, cleaning fluid, detergent and dust bin"
   - "Manual tasks every N days, weeks or months, in categories, with an icon of your choice"
   - "Overdue, soon and up to date, the most urgent first, with thresholds of your own"
+  - "Warranties tab: when each warranty ends, its invoice and manual kept in Home Assistant, and the after-sales contact"
+  - "Warranties ending soon in the daily reminder, the calendar and a sensor"
   - "Daily reminder through any notify action or Notify Hub, each item once"
   - "Calendar entity with the due dates, and maintenance.done, add_task and remove_task actions"
   - "Sidebar panel with the due items grouped by device, a calendar, the history and the settings, and a count while something is overdue"
@@ -8445,7 +8447,7 @@ projects:
   - "SmartTub reminders reset or snoozed in the spa from Maintenance, once it confirms"
   homeassistant: 2024.12.0
   manual: https://juju35.github.io/ha-maintenance/
-  keywords: "maintenance entretien consumables consommables filter filtre brush brosse mop serpillière ink encre toner drum tambour cartridge cartouche descaling détartrage smoke detector test chaudière boiler service chores tâches reminder rappel calendar roborock xiaomi ecovacs brother ipp homekit dock tank réservoir compteur counter smarttub home connect i-dos"
+  keywords: "maintenance entretien consumables consommables filter filtre brush brosse mop serpillière ink encre toner drum tambour cartridge cartouche descaling détartrage smoke detector test chaudière boiler service chores tâches reminder rappel calendar roborock xiaomi ecovacs brother ipp homekit dock tank réservoir compteur counter smarttub home connect i-dos warranty garantie invoice facture notice manual sav after-sales"
   worksWith:
   - slug: ha-notify-hub
     why: "Sends its daily reminders"
@@ -8465,6 +8467,12 @@ projects:
     caption: "Due tab"
     group: Panel
   screenshots:
+  - src: panel-warranties.png
+    caption: "Warranties tab"
+    group: Panel
+  - src: panel-warranty-form.png
+    caption: "A warranty and its documents"
+    group: Panel
   - src: panel-calendar.png
     dark: panel-calendar-dark.png
     caption: "Calendar tab"
@@ -11761,18 +11769,21 @@ projects:
   category: family
   icon: mdiBroom
   accent: '#7048e8'
-  tagline: "Everyone's chores of the day in one checklist, the overdue ones first, and the kids' points."
-  summary: "Cards for household chores from Chore Helper, Donetick, Grocy, KidsChores or any to-do list: one checklist of the day with each person's avatar, the overdue chores first, a tap to tick one off, a filter per person and the kids' points toward their reward."
+  tagline: "Everyone's chores of the day in one checklist, the overdue ones first, the kids' points and their pocket money."
+  summary: "Cards for household chores from Chore Helper, Donetick, Grocy, KidsChores or any to-do list: one checklist of the day with each person's avatar, the overdue chores first, a tap to tick one off, a filter per person the kids' points toward their reward, and their pocket money saved in a jar for a goal."
   highlights:
   - "One checklist of the day, each chore with its person's avatar and points"
   - "Overdue chores first, with how long they have waited"
   - "Tick off with a tap: to-do items, Chore Helper chores, Grocy chores"
   - "A filter per person and the kids' points left before the reward"
+  - "Pocket money: a jar per child that fills with coins, the savings goal and the day it is reached"
+  - "Money added or withdrawn with its reason, the latest movements and a curve, and chores that pay their points in money"
+  - "Weekly allowance paid by an automation blueprint, even with no dashboard open"
   - "Chore Helper, Donetick, Grocy, KidsChores and any to-do list"
   - "Mini card with the chores done as a progress ring"
   - "Illustrated header: a tidy room where the broom sweeps while chores are left, stars once all is done"
   homeassistant: 2024.8.0
-  keywords: "chores tâches ménagères corvées household ménage enfants kids points reward récompense donetick grocy chore helper kidschores todo"
+  keywords: "chores tâches ménagères corvées household ménage enfants kids points reward récompense donetick grocy chore helper kidschores todo pocket money argent de poche allowance savings épargne tirelire piggy bank objectif goal"
   worksWith:
   - slug: ha-meal-card
     why: "The meals of the same household"
@@ -11814,6 +11825,18 @@ projects:
   - src: chores-mini-zoom.png
     caption: "Zoomed in"
     group: Mini card
+  - src: chores-money.png
+    caption: "Pocket money"
+    group: Pocket money
+  - src: chores-money-kid.png
+    caption: "One child and the movements"
+    group: Pocket money
+  - src: chores-money-withdraw.png
+    caption: "Withdrawing money"
+    group: Pocket money
+  - src: chores-mini-money.png
+    caption: "Mini card"
+    group: Pocket money
   animations:
   - src: chores-sweeping.gif
     caption: "Sweeping animation"
@@ -12653,6 +12676,8 @@ projects:
   - "Illustrated top bar: a house with its garden and bins, by day or night with the theme, a status pill and whether there is school tomorrow"
   - "Today: one card per child, tomorrow's first and last lesson, To handle with its action (tick homework or a chore, sign a word, read the messages, +15 min), who's home, tonight's dinner, birthdays and countdowns"
   - "School: the timetable with cancelled and changed lessons, homework, words to sign, grades with the class average, absences, the canteen's menu and the school's news"
+  - "Library: a bookcase per child with the return date of each book, what goes back first and the reservations"
+  - "Library loans from Danske Biblioteker, Bibliotheek.be and OMNIS with Renew, or from one to-do list per child for any other library"
   - "Agenda: the family calendars over a week, one colour per calendar"
   - "Meals: the week as plates, a day planned or changed in Mealie, the shopping list by aisle"
   - "Chores: the week's chores, done, due or overdue, ticked off from the panel"
@@ -12665,7 +12690,7 @@ projects:
   - "Dates, school, events, meals, shopping, chores and screen time open in the panel itself, lunch and dinner side by side"
   - "Family Link rules changed from the panel by administrators, after a confirmation"
   homeassistant: 2026.11.0
-  keywords: "family famille panel panneau enfants children school école pronote ent one educartable skolengo family link temps d'écran screen time mealie bring donetick courses shopping repas meals tâches ménagères chores agenda calendrier calendar poubelles bins saint du jour notes grades moyenne de classe cantine menu présence presence anniversaires birthdays compte à rebours countdown localiser locate ecoledirecte école directe vacances scolaires school holidays jours fériés pont"
+  keywords: "family famille panel panneau enfants children school école pronote ent one educartable skolengo family link temps d'écran screen time mealie bring donetick courses shopping repas meals tâches ménagères chores agenda calendrier calendar poubelles bins saint du jour notes grades moyenne de classe cantine menu présence presence anniversaires birthdays compte à rebours countdown localiser locate ecoledirecte école directe vacances scolaires school holidays jours fériés pont library bibliothèque médiathèque livres books loans prêts emprunts omnis bibliotheek danske biblioteker"
   worksWith:
   - slug: ha-pronote-card
     why: "Each child's lessons, homework and averages"
@@ -12696,6 +12721,12 @@ projects:
   screenshots:
   - src: panel-school.png
     caption: "School tab"
+    group: Panel
+  - src: panel-library.png
+    caption: "Library tab"
+    group: Panel
+  - src: panel-library-todo.png
+    caption: "Library tab, from to-do lists"
     group: Panel
   - src: panel-agenda.png
     caption: "Agenda tab"
@@ -12810,7 +12841,7 @@ projects:
   category: servers
   icon: mdiServer
   accent: '#4d596f'
-  tagline: "Your homelab on one page: Proxmox, Docker, NAS, UPS, services, backups and certificates."
+  tagline: "Your homelab on one page: Proxmox, Docker, NAS, UPS, services, backups, certificates and sign-ins."
   summary: "A Homelab panel in the sidebar, for administrators: your Proxmox VE hosts and machines, the Docker containers, several NAS side by side, the UPS, the Uptime Kuma monitors, the reverse proxy, the backups and the certificates, read from the integrations you already have, with a machine's or a container's start, restart and stop one click away."
   highlights:
   - "Illustrated top bar: the Proxmox rack, a drawing per NAS model, the UPS and cables, by day or night with the theme, and a status pill"
@@ -12820,6 +12851,8 @@ projects:
   - "Storage: one card per NAS (UGREEN, Synology, QNAP) with volumes, temperature and drives, then the UPS"
   - "Services: Uptime Kuma monitors, the reverse proxy hosts and the certificates with their days left"
   - "Backups: Home Assistant's last and next backup and the last backup of each Proxmox host"
+  - "Sign-ins: the last 24 hours of Authentik, with the active sessions, the failures by account and address and the applications opened"
+  - "An alert when one address fails to sign in again and again, and Authelia's counters hour by hour"
   - "Confirmation before a restart or a stop; empty tabs hidden; thresholds for certificates and drives"
   - "Administrators only, light and dark themes, phones and desktops, 22 languages"
   - "Settings › Devices: hide a device, read any of its figures from another entity (Beszel, Glances…) or add one the panel missed"
@@ -12831,7 +12864,7 @@ projects:
   - "Media servers, Immich, download clients, DNS filtering and speed tests found by themselves"
   - "OpenMediaVault servers in Storage"
   homeassistant: 2026.11.0
-  keywords: "homelab panel panneau proxmox vm lxc docker portainer containers conteneurs nas ugreen synology qnap ups onduleur nut apcupsd uptime kuma reverse proxy certificats certificates sauvegardes backups serveur server mises à jour updates paquets packages ignorer dismiss alertes alerts arcane compose stacks openmediavault omv immich"
+  keywords: "homelab panel panneau proxmox vm lxc docker portainer containers conteneurs nas ugreen synology qnap ups onduleur nut apcupsd uptime kuma reverse proxy certificats certificates sauvegardes backups serveur server mises à jour updates paquets packages ignorer dismiss alertes alerts arcane compose stacks openmediavault omv immich authentik authelia sso single sign-on login sign-in connexion authentification sécurité security"
   worksWith:
   - slug: ha-proxmox
     why: "Proxmox VE on dashboards and in its own panel"
@@ -12872,6 +12905,12 @@ projects:
     group: Panel
   - src: panel-backups.png
     caption: "Backups tab"
+    group: Panel
+  - src: panel-signins.png
+    caption: "Sign-ins tab, Authentik"
+    group: Panel
+  - src: panel-signins-authelia.png
+    caption: "Sign-ins tab, Authelia"
     group: Panel
   - src: panel-confirm.png
     caption: "Confirming a restart"

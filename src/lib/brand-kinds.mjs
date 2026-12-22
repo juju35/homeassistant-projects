@@ -6,7 +6,7 @@
 export const INTEGRATIONS = new Set([
   "adguard-home", "alarmo", "alexa-devices", "alexa-media-player", "android-tv", "anniversaries", "anylist",
   "apc-ups-daemon", "apcupsd", "apex-fusion-local", "apple-find-my", "apsystems-ecu-reader", "arcane",
-  "atlantic-cozytouch", "auto-backup", "baby-buddy", "backrest", "beach-weather", "bermuda-ble", "blitzortung",
+  "atlantic-cozytouch", "authelia", "authentik", "auto-backup", "baby-buddy", "backrest", "beach-weather", "bermuda-ble", "blitzortung",
   "bonap", "bosch-indego", "bring", "cable-modem", "caldav", "carbon-intensity-uk", "certificate-expiry", "cookidoo",
   "counter", "daikin-onecta", "deconz", "deluge", "dns-ip", "docker", "dockhand", "donetick", "duplicati",
   "duplicati-monitor", "dwd-weather-warnings", "ebusd", "eclipse-mosquitto", "edf-tempo", "electricity-maps", "emby",
