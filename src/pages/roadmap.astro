@@ -47,7 +47,7 @@ const next = items.length
     {groups.map((g) => (
       <section class="ha-card group" id={g.id} style={`--c:${g.accent}`}>
         <h2 class="group-h">
-          <Scene icons={g.scene}>
+          <Scene place={g.id}>
             <span class="logo"><Icon name={g.icon} /></span>
             <span class="titles">
               <span class="group-name">{g.label}</span>

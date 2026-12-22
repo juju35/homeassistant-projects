@@ -7,6 +7,7 @@ import satori from "satori";
 import { Resvg } from "@resvg/resvg-js";
 import { icon, kindLabel, categories, projects, shotUrl, type Project } from "./projects";
 import { kindCounts } from "./kinds";
+import { PLACES } from "./scenes";
 
 const require = createRequire(import.meta.url);
 const font = (w: number) => readFileSync(require.resolve(`@fontsource/roboto/files/roboto-latin-${w}-normal.woff`));
@@ -81,25 +82,24 @@ async function hero(p: Project) {
   }
 }
 
-// The illustrated header of the cards (Scene.astro), day sky, drawn in the scene's own 1200×90 units: right-aligned
-// and bottom-aligned like preserveAspectRatio="xMaxYMax", at a scale (1.25) that keeps the silhouettes in the right
-// part of the picture, clear of the title; the sky goes on above the scene's top
-const SKY = { tint: 12, base: CARD_BG, sun: "#f5b83d" };
-function scene(icons: string[], c: string, width: number, height: number) {
-  const k = 1.25;
-  const [w, ht] = [width / k, height / k];
-  const [main, left, right] = icons;
-  const path = (name: string | undefined, t: string, fill: string) =>
-    name ? `<path transform="${t}" fill="${fill}" d="${icon(name)}"/>` : "";
-  const ink42 = `${c}6b`;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="${1200 - w} ${90 - ht} ${w} ${ht}">`
-    + `<rect x="${1200 - w}" y="${90 - ht}" width="${w}" height="${ht}" fill="${mix(c, SKY.tint, SKY.base)}"/>`
-    + `<circle cx="1080" cy="22" r="11" fill="${SKY.sun}"/>`
-    + `<path d="M620 84 Q760 58 880 70 T1090 60 T1200 64 V84 Z" fill="${mix(c, 22, SKY.base)}"/>`
-    + path(left, "translate(858 48) scale(1.5)", ink42)
-    + path(main, "translate(918 18) scale(2.75)", ink42)
-    + path(right, "translate(1010 48) scale(1.5)", ink42)
-    + `<rect x="${1200 - w}" y="84" width="${w}" height="6" fill="${mix(c, 62, SKY.base)}"/></svg>`;
+// The illustrated header of the cards (Scene.astro) by day: the place's picture at the header's height, its main subject
+// at the right, fading towards the title. Without a category (the home page), the house of Home control.
+const GROUND = { grass: "#5fab3f", road: "#7b8591", wood: "#d9a566", tile: "#b9c4cf", dark: "#6d7a89" };
+function scene(place: string, c: string, width: number, height: number) {
+  const p = PLACES[place];
+  const w = (width * 90) / height;
+  const x = Math.min(p.focus - w + 92, 1168 - w);
+  const art = readFileSync(`public/scenes/${place}-light.svg`, "utf8").replace(/^<svg[^>]*>|<\/svg>\s*$/g, "");
+  const far = p.outdoor ? "#a0d2f5" : mix(c, 24, CARD_BG);
+  const stops = (a: string, b: string) => `<stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/>`;
+  const line = (id: string, from: number, to: number, s: string) =>
+    `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${x + w * from}" x2="${x + w * to}" y1="0" y2="0">${s}</linearGradient>`;
+  const box = `x="${x}" y="0" width="${w}"`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="${x} 0 ${w} 90"><defs>`
+    + line("sky", 0.12, 0.8, stops(mix(c, 9, CARD_BG), far)) + line("fade", 0.68, 0.8, stops("#000", "#fff"))
+    + `<mask id="m" maskUnits="userSpaceOnUse" ${box} height="90"><rect ${box} height="90" fill="url(#fade)"/></mask></defs>`
+    + `<rect ${box} height="90" fill="url(#sky)"/><g mask="url(#m)">${art}</g>`
+    + `<rect x="${x}" y="82" width="${w}" height="8" fill="${GROUND[p.ground]}"/></svg>`;
   return { type: "img", props: { src: `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`, width, height, style: { position: "absolute", top: 0, left: 0 } } };
 }
 
@@ -110,11 +110,11 @@ const footer = (size = 22) =>
 // at this picture's scale), its row (pastille, title, status, coloured line) on the sky
 const CARD = { w: OG.width - 80, h: OG.height - 80 };
 const HEADER = 150;
-const card = (c: string, icons: string[], row: unknown[], body: Node) =>
+const card = (c: string, place: string, row: unknown[], body: Node) =>
   h("div", { width: OG.width, height: OG.height, background: BG, alignItems: "center", justifyContent: "center", fontFamily: "Roboto" },
     h("div", { width: CARD.w, height: CARD.h, flexDirection: "column", background: CARD_BG, borderRadius: 28, boxShadow: "0 1px 2px rgba(0,0,0,.04), 0 12px 32px -16px rgba(0,0,0,.18)", overflow: "hidden" },
       h("div", { position: "relative", width: CARD.w, height: HEADER, flex: "none" },
-        scene(icons, c, CARD.w, HEADER),
+        scene(place, c, CARD.w, HEADER),
         h("div", { position: "relative", height: HEADER - 8, padding: "0 40px", alignItems: "center", gap: 24 }, ...row)),
       body));
 const titles = (title: string, size: number, line: string, lineColor: string, status = SUCCESS) =>
@@ -134,7 +134,7 @@ async function drawHome() {
         h("div", { fontSize: 36, fontWeight: 700, color: TEXT, lineHeight: 1.1 }, v),
         h("div", { fontSize: 20, fontWeight: 500, color: ink(c) }, l)));
   return png(
-    card(PRIMARY, ["mdiHomeOutline", "mdiSolarPanel", "mdiCarHatchback"],
+    card(PRIMARY, "home",
       [pastille("mdiHomeAssistant", PRIMARY, 88, CARD_BG), titles("Home Assistant projects", 52, "All on the Marketplace · by juju35", SUCCESS)],
       h("div", { flex: 1, flexDirection: "column", justifyContent: "space-between", padding: "26px 40px 30px" },
         h("div", { fontSize: 27, color: MUTED, lineHeight: 1.35 }, "Custom cards, integrations and themes that look at home in Home Assistant"),
@@ -161,7 +161,7 @@ async function drawProject(p: Project) {
   const sh = shot ? Math.round(shot.h * scale) : 0;
   const shown = Math.min(sh, box.h);
   return png(
-    card(p.accent, [p.icon, ...(category?.scene.slice(1) ?? [])],
+    card(p.accent, p.category,
       [pastille(p.icon, p.accent, 88, CARD_BG), titles(p.title, p.title.length > 22 ? 44 : 52, `${kindLabel(p)} · ${category?.label ?? ""}`, kind, SUCCESS)],
       h("div", { flex: 1, gap: 36, padding: "28px 40px" },
         h("div", { flex: 1, flexDirection: "column", justifyContent: "space-between", minWidth: 0 },

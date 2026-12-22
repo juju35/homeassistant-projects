@@ -247,7 +247,7 @@ const groups = categories
       <section class="ha-card group" id={g.id} data-group style={`--c:${g.accent}`}>
         <h2 class="group-h">
           <button class="group-toggle" type="button" aria-expanded="true" aria-controls={`${g.id}-items`}>
-            <Scene icons={g.scene}>
+            <Scene place={g.id}>
               <span class="logo"><Icon name={g.icon} /></span>
               <span class="titles">
                 <span class="group-name">{g.label}<span class="status-dot"></span></span>

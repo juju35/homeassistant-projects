@@ -16,9 +16,9 @@ export interface Category {
   id: string;
   label: string;
   icon: string;
-  /** Colour of the category's illustrated header (sky, ground bar, icon pastille). */
+  /** Colour of the category (icon pastille, tint of its illustrated header). */
   accent: string;
-  /** Silhouettes of that header: the main one, then two smaller ones (Material Design Icons names). */
+  /** Silhouettes of its scene in the presentation video: the main one, then two smaller ones (Material Design Icons names). */
   scene: string[];
 }
 
