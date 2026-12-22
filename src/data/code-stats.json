@@ -74,34 +74,34 @@
   {
    "slug": "ha-heating-card",
    "files": 90,
-   "lines": 15738,
-   "comments": 1229,
-   "frontend": 5803,
+   "lines": 15804,
+   "comments": 1247,
+   "frontend": 5836,
    "python": 39,
    "shared": 0,
    "i18n": 5344,
-   "tests": 3072,
-   "docs": 926,
+   "tests": 3102,
+   "docs": 929,
    "config": 554,
    "languages": {
-    "JavaScript": 5803,
+    "JavaScript": 5836,
     "Python": 39
    }
   },
   {
    "slug": "ha-room-card",
    "files": 244,
-   "lines": 21554,
-   "comments": 1560,
-   "frontend": 6208,
+   "lines": 21571,
+   "comments": 1565,
+   "frontend": 6211,
    "python": 39,
    "shared": 1579,
    "i18n": 7182,
-   "tests": 4503,
-   "docs": 1515,
+   "tests": 4513,
+   "docs": 1519,
    "config": 528,
    "languages": {
-    "JavaScript": 7787,
+    "JavaScript": 7790,
     "Python": 39
    }
   },
@@ -142,18 +142,18 @@
   {
    "slug": "ha-energy-hub",
    "files": 191,
-   "lines": 32751,
-   "comments": 1563,
-   "frontend": 4381,
-   "python": 6446,
+   "lines": 33114,
+   "comments": 1589,
+   "frontend": 4386,
+   "python": 6545,
    "shared": 0,
-   "i18n": 15226,
-   "tests": 3982,
-   "docs": 1375,
+   "i18n": 15352,
+   "tests": 4081,
+   "docs": 1409,
    "config": 1341,
    "languages": {
-    "JavaScript": 4013,
-    "Python": 6446,
+    "JavaScript": 4018,
+    "Python": 6545,
     "CSS": 283,
     "Astro": 85
    }
@@ -195,17 +195,17 @@
   {
    "slug": "ha-cover-card",
    "files": 81,
-   "lines": 9155,
-   "comments": 749,
-   "frontend": 3266,
+   "lines": 9361,
+   "comments": 756,
+   "frontend": 3288,
    "python": 39,
    "shared": 0,
-   "i18n": 2884,
-   "tests": 1707,
-   "docs": 725,
+   "i18n": 3016,
+   "tests": 1754,
+   "docs": 730,
    "config": 534,
    "languages": {
-    "JavaScript": 3266,
+    "JavaScript": 3288,
     "Python": 39
    }
   },
@@ -1029,14 +1029,14 @@
   {
    "slug": "ha-carburants-france",
    "files": 117,
-   "lines": 16243,
-   "comments": 1179,
+   "lines": 16269,
+   "comments": 1182,
    "frontend": 3356,
    "python": 2611,
    "shared": 0,
    "i18n": 5298,
-   "tests": 3379,
-   "docs": 949,
+   "tests": 3401,
+   "docs": 953,
    "config": 650,
    "languages": {
     "JavaScript": 3356,
@@ -1836,17 +1836,17 @@
   {
    "slug": "ha-dashboard-header",
    "files": 38,
-   "lines": 6495,
-   "comments": 497,
-   "frontend": 3980,
+   "lines": 6520,
+   "comments": 499,
+   "frontend": 4002,
    "python": 39,
    "shared": 0,
    "i18n": 0,
    "tests": 1028,
-   "docs": 914,
+   "docs": 917,
    "config": 534,
    "languages": {
-    "JavaScript": 3980,
+    "JavaScript": 4002,
     "Python": 39
    }
   },
@@ -2365,17 +2365,17 @@
   {
    "slug": "ha-home-efficiency-card",
    "files": 71,
-   "lines": 4434,
-   "comments": 242,
-   "frontend": 2149,
+   "lines": 4510,
+   "comments": 251,
+   "frontend": 2170,
    "python": 39,
    "shared": 0,
    "i18n": 1058,
-   "tests": 444,
-   "docs": 239,
+   "tests": 493,
+   "docs": 245,
    "config": 505,
    "languages": {
-    "JavaScript": 2149,
+    "JavaScript": 2170,
     "Python": 39
    }
   },
@@ -2705,17 +2705,34 @@
   {
    "slug": "ha-cooking-card",
    "files": 78,
-   "lines": 7785,
-   "comments": 601,
-   "frontend": 1744,
+   "lines": 7880,
+   "comments": 606,
+   "frontend": 1747,
    "python": 39,
-   "shared": 1050,
-   "i18n": 2974,
-   "tests": 1054,
-   "docs": 382,
+   "shared": 1054,
+   "i18n": 3018,
+   "tests": 1094,
+   "docs": 386,
    "config": 542,
    "languages": {
-    "JavaScript": 2794,
+    "JavaScript": 2801,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-toilet-card",
+   "files": 82,
+   "lines": 7604,
+   "comments": 553,
+   "frontend": 1274,
+   "python": 39,
+   "shared": 1394,
+   "i18n": 2886,
+   "tests": 994,
+   "docs": 475,
+   "config": 542,
+   "languages": {
+    "JavaScript": 2668,
     "Python": 39
    }
   },
@@ -2920,6 +2937,23 @@
    "config": 542,
    "languages": {
     "JavaScript": 2195,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-fitness-card",
+   "files": 80,
+   "lines": 7121,
+   "comments": 547,
+   "frontend": 1357,
+   "python": 39,
+   "shared": 1449,
+   "i18n": 2490,
+   "tests": 865,
+   "docs": 379,
+   "config": 542,
+   "languages": {
+    "JavaScript": 2806,
     "Python": 39
    }
   },
