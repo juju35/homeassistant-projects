@@ -484,6 +484,20 @@ ha-family-panel:
 ha-social-stats:
   integrations: [youtube]
   domain: social_stats
+ha-generator-card:
+  integrations: [rehlko, generac]
+  entity_ids: ['^sensor\..*(generator|genset).*$']
+  card: {type: generator-card, scope: home}
+ha-surf-card:
+  integrations: [beach_weather]
+  card: {type: surf-card, scope: home}
+ha-van-card:
+  entity_ids: ['^sensor\.(camper|motorhome|campervan|boat|caravan)_.*$']
+  card: {type: van-card, scope: home}
+ha-ai-card:
+  integrations: [localai_monitor]
+  entity_ids: ['^sensor\.ollama_.*$']
+  card: {type: ai-card, scope: home}
 ha-carbon-card:
   integrations: [co2signal]
   entity_ids: ['^sensor\..*(co2|carbon)_intensity$']
@@ -494,3 +508,19 @@ ha-sleep-card:
   integrations: [sleepiq, oura]
   entity_ids: ['^sensor\..*(sleep_duration|time_asleep|total_sleep)']
   card: {type: sleep-card, scope: home}
+ha-mqtt-card:
+  integrations: [mqtt]
+  card: {type: mqtt-card, scope: home}
+ha-tariff-card:
+  integrations: [linkytic]
+  entity_ids: ['^sensor\..*(linky|zlinky|teleinfo).*$']
+  country: FR
+  card: {type: tariff-card, scope: home}
+ha-hubeau:
+  entities: [weather]
+  country: FR
+  domain: hubeau
+ha-security-panel:
+  entities: [alarm_control_panel, lock, "binary_sensor:door", "binary_sensor:window", "binary_sensor:garage_door"]
+  min: 2
+  domain: security_panel

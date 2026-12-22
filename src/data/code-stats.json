@@ -943,18 +943,18 @@
   },
   {
    "slug": "ha-vehicle-card",
-   "files": 108,
-   "lines": 13260,
-   "comments": 830,
-   "frontend": 4233,
+   "files": 112,
+   "lines": 14651,
+   "comments": 875,
+   "frontend": 4819,
    "python": 39,
    "shared": 0,
-   "i18n": 4492,
-   "tests": 2842,
-   "docs": 1088,
+   "i18n": 5064,
+   "tests": 3010,
+   "docs": 1153,
    "config": 566,
    "languages": {
-    "JavaScript": 4233,
+    "JavaScript": 4819,
     "Python": 39
    }
   },
@@ -2192,19 +2192,19 @@
   },
   {
    "slug": "ha-vehicle-panel",
-   "files": 143,
-   "lines": 12531,
-   "comments": 542,
-   "frontend": 4391,
-   "python": 347,
+   "files": 144,
+   "lines": 12689,
+   "comments": 554,
+   "frontend": 4446,
+   "python": 359,
    "shared": 0,
-   "i18n": 5951,
-   "tests": 718,
-   "docs": 423,
+   "i18n": 6014,
+   "tests": 739,
+   "docs": 430,
    "config": 701,
    "languages": {
-    "JavaScript": 4391,
-    "Python": 347
+    "JavaScript": 4446,
+    "Python": 359
    }
   },
   {
@@ -2669,6 +2669,74 @@
    }
   },
   {
+   "slug": "ha-generator-card",
+   "files": 78,
+   "lines": 7180,
+   "comments": 552,
+   "frontend": 1170,
+   "python": 39,
+   "shared": 1321,
+   "i18n": 2930,
+   "tests": 786,
+   "docs": 392,
+   "config": 542,
+   "languages": {
+    "JavaScript": 2491,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-surf-card",
+   "files": 78,
+   "lines": 5631,
+   "comments": 540,
+   "frontend": 1028,
+   "python": 39,
+   "shared": 1255,
+   "i18n": 1566,
+   "tests": 831,
+   "docs": 370,
+   "config": 542,
+   "languages": {
+    "JavaScript": 2283,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-van-card",
+   "files": 78,
+   "lines": 6847,
+   "comments": 554,
+   "frontend": 1118,
+   "python": 39,
+   "shared": 1540,
+   "i18n": 2402,
+   "tests": 826,
+   "docs": 380,
+   "config": 542,
+   "languages": {
+    "JavaScript": 2658,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-ai-card",
+   "files": 78,
+   "lines": 5986,
+   "comments": 523,
+   "frontend": 1002,
+   "python": 39,
+   "shared": 1144,
+   "i18n": 2050,
+   "tests": 805,
+   "docs": 404,
+   "config": 542,
+   "languages": {
+    "JavaScript": 2146,
+    "Python": 39
+   }
+  },
+  {
    "slug": "ha-carbon-card",
    "files": 80,
    "lines": 5488,
@@ -2734,6 +2802,74 @@
    "languages": {
     "JavaScript": 2220,
     "Python": 1179
+   }
+  },
+  {
+   "slug": "ha-mqtt-card",
+   "files": 84,
+   "lines": 5892,
+   "comments": 543,
+   "frontend": 1491,
+   "python": 39,
+   "shared": 847,
+   "i18n": 1544,
+   "tests": 995,
+   "docs": 428,
+   "config": 548,
+   "languages": {
+    "JavaScript": 2338,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-tariff-card",
+   "files": 80,
+   "lines": 6120,
+   "comments": 535,
+   "frontend": 1328,
+   "python": 39,
+   "shared": 983,
+   "i18n": 1852,
+   "tests": 954,
+   "docs": 420,
+   "config": 544,
+   "languages": {
+    "JavaScript": 2311,
+    "Python": 39
+   }
+  },
+  {
+   "slug": "ha-hubeau",
+   "files": 77,
+   "lines": 7124,
+   "comments": 324,
+   "frontend": 710,
+   "python": 1416,
+   "shared": 0,
+   "i18n": 2640,
+   "tests": 1321,
+   "docs": 417,
+   "config": 620,
+   "languages": {
+    "JavaScript": 710,
+    "Python": 1416
+   }
+  },
+  {
+   "slug": "ha-security-panel",
+   "files": 114,
+   "lines": 11557,
+   "comments": 728,
+   "frontend": 3976,
+   "python": 572,
+   "shared": 0,
+   "i18n": 5059,
+   "tests": 868,
+   "docs": 393,
+   "config": 689,
+   "languages": {
+    "JavaScript": 3976,
+    "Python": 572
    }
   }
  ]

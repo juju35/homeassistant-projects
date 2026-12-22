@@ -6,30 +6,6 @@
 # ROADMAP.md is generated from this file: `node scripts/roadmap.mjs` (a unit test checks it is in sync).
 items:
   # New projects
-  - id: ha-ai-card
-    type: new
-    title: Local AI server card
-    category: servers
-    status: in-progress
-    summary: "Check which servers expose loaded models, VRAM, token throughput and queue depth. Track cloud API costs separately where available."
-  - id: ha-van-card
-    type: new
-    title: Camper van and boat card
-    category: car
-    status: in-progress
-    summary: "A camper van, a van or a boat: the leisure battery, fresh and grey water tanks, gas, onboard solar and position"
-  - id: ha-surf-card
-    type: new
-    title: Surf and swell card
-    category: climate
-    status: in-progress
-    summary: "Swell, period, wind and direction at your spots, with the best slot of the day"
-  - id: ha-generator-card
-    type: new
-    title: Generator card
-    category: energy
-    status: in-progress
-    summary: "A backup generator: fuel, running hours, service, automatic starts during outages and monthly tests"
   - id: ha-cloud-bill-card
     type: new
     title: Cloud bill card
