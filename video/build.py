@@ -191,6 +191,9 @@ def main():
     # Categories
     cat_of = {p["slug"]: p["category"] for p in active}
     cats = []
+    # The illustrated headers of the site: sky or room, ground bar and main subject (src/lib/scenes.ts)
+    places = {m[1]: {"outdoor": m[2] == "true", "ground": m[3], "focus": int(m[4])} for m in re.finditer(
+        r'(\w+): \{ outdoor: (\w+), ground: "(\w+)", focus: (\d+) \}', (VIDEO.parent / "src/lib/scenes.ts").read_text())}
     for c in site["categories"]:
         ps = sorted((p for p in active if p["category"] == c["id"]), key=lambda p: p["title"].lower())
         if not ps:
@@ -201,9 +204,9 @@ def main():
             if n:
                 ranked.append((-(n / len(b["projects"])), -n, b["name"].lower(), b))
         ranked.sort(key=lambda r: r[:3])
-        icons.update([c["icon"], *c["scene"]], (p["icon"] for p in ps))
+        icons.update([c["icon"]], (p["icon"] for p in ps))
         cats.append({"id": c["id"], **text["categories"][c["id"]], "accent": c["accent"], "icon": c["icon"],
-                     "scene": c["scene"],
+                     "place": places[c["id"]],
                      "projects": [{"t": p["title"], "k": p["kind"], "i": p["icon"], "a": p["accent"]} for p in ps],
                      "anims": [media(m) for m in content["categories"].get(c["id"], [])],
                      "brands": [{"name": r[3]["name"], "file": r[3]["file"]} for r in ranked]})

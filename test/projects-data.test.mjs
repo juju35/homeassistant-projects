@@ -59,7 +59,7 @@ test("every icon exists in @mdi/js (or is a custom icon)", () => {
   for (const p of projects) assert.ok(ok(p.icon), `${p.slug}: icon ${p.icon}`);
   for (const k of packs ?? []) assert.ok(ok(k.icon), `pack ${k.id}: icon ${k.icon}`);
   for (const c of categories) {
-    for (const i of [c.icon, ...(c.scene ?? [])]) assert.ok(ok(i), `category ${c.id}: icon ${i}`);
+    for (const i of [c.icon]) assert.ok(ok(i), `category ${c.id}: icon ${i}`);
   }
 });
 

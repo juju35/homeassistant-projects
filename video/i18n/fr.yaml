@@ -252,10 +252,8 @@ ui:
   - 'Un blueprint met <b style="color:#1d2330">le thème du jour à minuit</b> : les saisons selon la date, Pâques calculé chaque année, les anniversaires en premier.'
 - - My Home Assistant projects
   - Mes projets Home Assistant
-- - Cards, integrations and themes · by Julien (juju35)
-  - Cartes, intégrations et thèmes · par Julien (juju35)
-- - '[D.counts.total,''projects'',''#1d2330''],[D.counts.cards,''cards'',''#6b7385''],[D.counts.integ,''integrations'',''#2563eb''],[D.counts.themes,''themes'',''#c2387f'']'
-  - '[D.counts.total,''projets'',''#1d2330''],[D.counts.cards,''cartes'',''#6b7385''],[D.counts.integ,''intégrations'',''#2563eb''],[D.counts.themes,''thèmes'',''#c2387f'']'
+- - '[[D.counts.total,''projects'',''#0a9dff'',''mdiHomeAssistant''],[D.counts.cards,''cards'',''#ffc107'',''mdiViewDashboardVariant''],[D.counts.integ,''integrations'',''#0fd6a0'',''mdiPuzzle''],[D.counts.themes,''themes'','
+  - '[[D.counts.total,''projets'',''#0a9dff'',''mdiHomeAssistant''],[D.counts.cards,''cartes'',''#ffc107'',''mdiViewDashboardVariant''],[D.counts.integ,''intégrations'',''#0fd6a0'',''mdiPuzzle''],[D.counts.themes,''thèmes'','
 - - '''supported brands and integrations'''
   - '''marques et intégrations compatibles'''
 - - '''sidebar panels'''

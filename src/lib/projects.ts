@@ -18,8 +18,6 @@ export interface Category {
   icon: string;
   /** Colour of the category (icon pastille, tint of its illustrated header). */
   accent: string;
-  /** Silhouettes of its scene in the presentation video: the main one, then two smaller ones (Material Design Icons names). */
-  scene: string[];
 }
 
 /** A few projects that go together for one need, shown as a tile on the home page. */
