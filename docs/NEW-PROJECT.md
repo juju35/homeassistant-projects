@@ -58,7 +58,9 @@ The owner creates the repository; the v1 is then pushed on a branch and opened a
    release workflow, no force push). `ha-room-card` is the model, not older repos with a classic branch protection.
 3. **Secrets** `APP_ID` / `APP_PRIVATE_KEY` of the `juju35-screenshots` GitHub App (the bot that commits screenshots
    on PR branches).
-4. An initial commit on `main` holding the **`LICENSE`** (MIT, holder `juju35`) — not an empty one: the HACS validation
+4. **Dependabot security updates** — turn on the alerts, then the security updates (commands below). They are repository
+   settings: `dependabot.yml` (§13) only schedules the version updates and does not enable them.
+5. An initial commit on `main` holding the **`LICENSE`** (MIT, holder `juju35`) — not an empty one: the HACS validation
    reads the licence of the default branch, so with an empty `main` it fails on the v1 PR until the merge. Then the v1
    on a branch (`feat/v1`) and a PR.
 
@@ -98,6 +100,9 @@ gh repo edit juju35/<repo> \
   --enable-squash-merge --enable-merge-commit=false --enable-rebase-merge=false --delete-branch-on-merge \
   --enable-discussions=false
 gh api -X PATCH repos/juju35/<repo> -f squash_merge_commit_title=PR_TITLE -f squash_merge_commit_message=PR_BODY
+gh api -X PUT repos/juju35/<repo>/vulnerability-alerts       # Dependabot alerts, required by the next one
+gh api -X PUT repos/juju35/<repo>/automated-security-fixes   # Dependabot security updates
+gh api repos/juju35/<repo>/automated-security-fixes          # check: "enabled": true
 ```
 
 Commits on these repos are made with the **juju35** identity (`juju35 <julienstephan29@gmail.com>`), never an
@@ -679,7 +684,7 @@ titles verbatim (this site and the Marketplace read them).
 
 - [ ] Design variant chosen; name and card types checked (no clash with an existing repo or type)
 - [ ] Repo created: description and topics per §2, homepage on this site, squash only (title + description), rulesets, App
-      secrets, `LICENSE` in the initial commit
+      secrets, Dependabot alerts and security updates on, `LICENSE` in the initial commit
 - [ ] Layout of §3; MIT licence holder `juju35`; no `dist/` committed
 - [ ] Charter: tiles 10 px, 40 px pastille, status pill, no filled button, 90 px illustrated header with ground bar,
       day/night from the theme, light + dark, checked in WebKit
