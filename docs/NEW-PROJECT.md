@@ -416,7 +416,7 @@ only new dead code fails).
 | `lint.yml` | push/PR, `workflow_call` | pre-commit, Ruff and Biome with **annotations in the PR**, Duplication (jscpd), Dead code (vulture) — all blocking |
 | `hacs.yml` | push/PR, weekly | HACS/Marketplace validation (`category: plugin` / `integration` / `theme`) |
 | `screenshots.yml` | PR on sources + manual | `screenshots` renders without a token, `commit` commits the captures with the App token |
-| `release.yml` | push on main (feat/fix) + manual | reuses lint/validate/hacs, `build` reads the version and builds, `release` tags and publishes |
+| `release.yml` | manual only (`workflow_dispatch`) | reuses lint/validate/hacs, `build` reads the version and builds, `release` tags and publishes |
 | `release-notes.yml` | manual (tag) | rewrites a release's notes |
 | `pages.yml` | docs changes + called by release | user manual on GitHub Pages |
 | `cleanup-branches.yml` | PR closed + schedule | deletes merged branches |
@@ -449,9 +449,10 @@ Jobs needing apt run in a Debian 12 container. `dependabot.yml`: github-actions 
   the CHANGELOG, no bump and no version in the title. The next bump turns that heading into its own `## X.Y.Z - date`.
 - **Commits / PR titles**: English, Conventional Commits, imperative, lower case, ≤ 72 chars; a bumping PR carries the
   version in parentheses: `fix: keep the popup at the top of the card (1.13.1) (#55)`.
-- **Releases are automatic** on every `feat` / `fix` squash-merge whose version has no tag yet; other bumps (`perf`…)
-  wait for the next feat/fix or `gh workflow run release.yml -R juju35/<repo>`. Notes gather the CHANGELOG sections since
-  the previous tag (`release-notes.sh VERSION PREVIOUS`). **Never create a tag by hand.**
+- **No merge publishes a release**, a `feat` or a `fix` included: `release.yml` has no `push` trigger, and the owner starts
+  it by hand (`gh workflow run release.yml -R juju35/<repo>`). It publishes the version of `main` when it has no tag yet;
+  what is still under `## Unreleased` needs its bump first. Notes gather the CHANGELOG sections since the previous tag
+  (`release-notes.sh VERSION PREVIOUS`). **Never create a tag by hand, nor start a release he did not ask for.**
 - Card releases attach the bundle (`<repo>.js` + language files); integration releases a zip (`zip_release`).
 
 ## 15. README
@@ -490,7 +491,8 @@ Details that were missed before:
   restart Home Assistant », « Or manually » with the 4 numbered steps, then `### Manual`.
 - **How it works** of an integration ends with « To debug: » and the `logger:` YAML for `custom_components.<domain>`.
 - **Development**: the commands in a `bash` block, a paragraph on the source layout and the Screenshots workflow; **Releasing**:
-  the numbered steps naming **every** place of the version (manifest, `const.py`, the panel constant, CHANGELOG).
+  the numbered steps naming **every** place of the version (manifest, `const.py`, the panel constant, CHANGELOG), then
+  the Release workflow run by hand.
 - **Translations**: the sentence « … follow the language of Home Assistant », a `| Language | Code |` table of the
   22 languages (French first), « Contributions for additional languages are welcome! ».
 - **License**: `[MIT](https://github.com/juju35/<repo>/blob/main/LICENSE)` — **absolute links only** (`LICENSE`,
@@ -592,7 +594,7 @@ A convention decided for every `ha-*` repo (a lint rule, a workflow, a README se
 - each repo's `CLAUDE.md` is updated in the same PR, and **this guide too**, so new repos start with the convention;
 - no bump unless what users install changes (§14).
 
-The owner reviews feature PRs (and their release) before they are merged; maintenance roll-outs may be merged on green
+The owner reviews feature PRs before they are merged, and starts the releases himself; maintenance roll-outs may be merged on green
 CI when he asked for it.
 
 ## 22. Templates
