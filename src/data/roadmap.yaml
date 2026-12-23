@@ -6,5 +6,113 @@
 # ROADMAP.md is generated from this file: `node scripts/roadmap.mjs` (a unit test checks it is in sync).
 items:
   # New projects
+  - id: ha-radar-card
+    type: new
+    title: Presence radar card
+    category: security
+    status: planned
+    summary: "mmWave radars such as the LD2450: the room seen from above, the people in it live, and detection zones drawn on the plan with a finger or the mouse"
+  - id: ha-documents-card
+    type: new
+    title: Documents card
+    category: everyday
+    status: planned
+    summary: "Paperless-ngx: the inbox to sort, the latest scans, a search and the documents with a deadline"
+  - id: ha-sms
+    type: new
+    title: SMS integration and card
+    category: network
+    status: planned
+    summary: "Send and receive text messages through a 4G modem or USB stick: commands from allowed numbers only, and a fallback for Notify Hub when the Internet is down"
+  - id: ha-risques-france
+    type: new
+    title: Natural and industrial risks of your town (France)
+    category: climate
+    status: planned
+    summary: "French open data from Géorisques, with a card: earthquakes, clay soils, radon, industrial sites and the natural disaster orders of your town"
+  - id: ha-kubernetes-card
+    type: new
+    title: Kubernetes card
+    category: servers
+    status: validation
+    summary: "Nodes, failing pods, deployments and updates of a cluster. Check first what the existing integrations expose."
+  - id: ha-intrusion-card
+    type: new
+    title: Intrusion card
+    category: security
+    status: validation
+    summary: "Banned addresses and attacks by service and country, from CrowdSec or Fail2ban. Check first how to read the decisions from Home Assistant."
+  - id: ha-budget-card
+    type: new
+    title: Household budget card
+    category: everyday
+    status: planned
+    summary: "The month's envelopes and what is left to spend, from Firefly III or Actual Budget, with the amounts hidden until tapped"
+  - id: ha-rental-panel
+    type: new
+    title: Holiday rental panel
+    category: home
+    status: validation
+    summary: "A holiday let in one sidebar panel: arrivals and departures from the booking calendars, temporary lock codes, cleaning and heating between two stays"
+  - id: ha-epaper
+    type: new
+    title: E-paper displays
+    category: home
+    status: validation
+    summary: "The ha-* cards redrawn for e-paper screens: bins, school, weather and calendar in few colours, refreshed only when something changes"
+  - id: ha-esphome-card
+    type: new
+    title: ESPHome card
+    category: network
+    status: planned
+    summary: "Every ESPHome device: online or not, version, Wi-Fi signal, last restart, and the updates to run together"
+  - id: ha-baby-care-card
+    type: new
+    title: Baby care card
+    category: family
+    status: planned
+    summary: "Feeds, diapers, naps and growth from Baby Buddy, with the time since the last one and one-tap logging"
 
   # Improvements of existing projects
+  - id: camera-recordings-timeline
+    type: improvement
+    project: ha-camera
+    title: Recordings timeline
+    category: security
+    status: priority
+    summary: "A timeline to browse a camera's recordings and jump to a moment (issue #151)"
+  - id: camera-overlay-autohide
+    type: improvement
+    project: ha-camera
+    title: Overlay that hides itself
+    category: security
+    status: planned
+    summary: "The controls and badges over the video fade out after a few seconds and come back on tap (issue #149)"
+  - id: camera-fullscreen-stream
+    type: improvement
+    project: ha-camera
+    title: Another stream in full screen
+    category: security
+    status: planned
+    summary: "Choose a different stream for full screen, such as SD in the card and HD in full screen (issue #148)"
+  - id: room-overview-indicators
+    type: improvement
+    project: ha-room-card
+    title: Indicators in the room overview
+    category: home
+    status: planned
+    summary: "The indicators of the room cards, on the tiles of the overview card too (issue #195)"
+  - id: transport-bike-share
+    type: improvement
+    project: ha-public-transport
+    title: Bike share stations
+    category: car
+    status: planned
+    summary: "Bikes and free docks at your bike share stations, next to the departures"
+  - id: transport-park-and-ride
+    type: improvement
+    project: ha-public-transport
+    title: Park and ride spaces
+    category: car
+    status: planned
+    summary: "Free spaces in the park and ride car parks of the network, also useful to Commute Card"
