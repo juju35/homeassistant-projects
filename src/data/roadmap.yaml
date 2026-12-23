@@ -74,6 +74,13 @@ items:
     summary: "Feeds, diapers, naps and growth from Baby Buddy, with the time since the last one and one-tap logging"
 
   # Improvements of existing projects
+  - id: tapo-hub-live-video
+    type: improvement
+    project: ha-tapo
+    title: Live video of the cameras behind a hub
+    category: security
+    status: validation
+    summary: "A camera entity for the battery cameras of a Tapo hub, which have no RTSP stream. Check first that their own stream can be played without draining the battery."
   - id: transport-bike-share
     type: improvement
     project: ha-public-transport

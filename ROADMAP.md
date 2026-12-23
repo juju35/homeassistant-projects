@@ -55,6 +55,12 @@ the project concerned.
 
 ## Improvements of existing projects
 
+### Security & presence
+
+| Idea | What | Status |
+|---|---|---|
+| **Live video of the cameras behind a hub** — [ha-tapo](https://github.com/juju35/ha-tapo) | A camera entity for the battery cameras of a Tapo hub, which have no RTSP stream. Check first that their own stream can be played without draining the battery. | To validate |
+
 ### Car & travel
 
 | Idea | What | Status |
