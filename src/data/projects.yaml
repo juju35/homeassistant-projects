@@ -277,6 +277,10 @@ projects:
     why: "The swell and the wind at your surf spots"
   - slug: ha-hubeau
     why: "The river, the tap water, the groundwater and the drought"
+  - slug: ha-commute-card
+    why: "The rain on the way to work"
+  - slug: ha-snow
+    why: "The avalanche risk and the snow of a massif"
   cardTypes:
   - weather-plus-card
   - weather-plus-mini-card
@@ -3786,6 +3790,8 @@ projects:
     why: "Outdoor drying windows and electricity savings beside connected washers and dryers"
   - slug: ha-cooking-card
     why: "The meat probes and the grill"
+  - slug: ha-product-recalls
+    why: "Know when one of them is recalled"
   cardTypes:
   - smart-appliance-card
   - smart-appliance-mini-card
@@ -4820,6 +4826,8 @@ projects:
   worksWith:
   - slug: ha-medication
     why: "The pets' medicines"
+  - slug: ha-pet-health
+    why: "The vaccines, the weight and the visits to the vet"
   cardTypes:
   - pet-card
   - pet-mini-card
@@ -5937,6 +5945,8 @@ projects:
     why: "Solar production to charge from the sun"
   - slug: ha-solar-router-card
     why: "Charges on the solar surplus"
+  - slug: ha-charging-stations-france
+    why: "The public stations around you"
   cardTypes:
   - ev-charger-card
   - ev-charger-mini-card
@@ -6023,6 +6033,10 @@ projects:
     why: "The garage the car is parked in"
   - slug: ha-van-card
     why: "The living side of a camper van: water, gas and battery"
+  - slug: ha-commute-card
+    why: "When to leave with it"
+  - slug: ha-charging-stations-france
+    why: "Where to charge it away from home"
   cardTypes:
   - vehicle-card
   - vehicle-mini-card
@@ -6318,6 +6332,8 @@ projects:
     why: "Uses your station prices to compute the cost per km"
   - slug: ha-vehicle-panel
     why: "The Fuel tab of the Vehicles panel"
+  - slug: ha-charging-stations-france
+    why: "The charging stations around you"
   cardTypes:
   - carburants-france-card
   - carburants-france-mini-card
@@ -6974,6 +6990,9 @@ projects:
   - "Header banner follows the next departure's line mode including trains, and polling can pause by weekday, time range or dates"
   homeassistant: 2024.12.0
   keywords: "transports en commun bus métro metro tram star rennes paris idfm île-de-france lyon tcl strasbourg cts toulouse tisséo bordeaux tbm montpellier tam nantes naolib lille ilévia brest bibus rouen nice tours angers le havre public transport departures horaires gtfs gtfs-rt sncf tgv ouigo intercités ter transilien rer train gare station quai le vélo star bike share vélo libre-service parc relais park and ride"
+  worksWith:
+  - slug: ha-commute-card
+    why: "When to leave for them"
   cardTypes:
   - public-transport-card
   - public-transport-mini-card
@@ -8634,6 +8653,8 @@ projects:
     why: "Standalone card option for helper-based equipment tracking and annual expense logs"
   - slug: ha-toilet-card
     why: "The descaling and the filter of the shower toilet"
+  - slug: ha-product-recalls
+    why: "Know when one of them is recalled"
   cardTypes:
   - maintenance-card
   hero:
@@ -10408,6 +10429,8 @@ projects:
     why: "The Bluetooth devices and proxies"
   - slug: ha-mqtt-card
     why: "What Zigbee2MQTT says on the broker"
+  - slug: ha-lorawan-card
+    why: "The LoRaWAN devices"
   cardTypes:
   - zigbee-card
   - zigbee-mini-card
@@ -10512,6 +10535,8 @@ projects:
     why: "The Z-Wave devices"
   - slug: ha-bluetooth-card
     why: "The Bluetooth devices and proxies"
+  - slug: ha-lorawan-card
+    why: "The LoRaWAN devices"
   cardTypes:
   - matter-card
   - matter-mini-card
@@ -10584,6 +10609,8 @@ projects:
     why: "The Z-Wave mesh among its silent devices"
   - slug: ha-bluetooth-card
     why: "The Bluetooth devices and proxies"
+  - slug: ha-lorawan-card
+    why: "The LoRaWAN devices"
   cardTypes:
   - zwave-card
   - zwave-mini-card
@@ -15805,6 +15832,8 @@ projects:
     why: "The pets' food, water and litter"
   - slug: ha-notify-hub
     why: "Reminders sent where they are seen"
+  - slug: ha-pet-health
+    why: "The health record of the pets"
   cardTypes:
   - medication-card
   - medication-mini-card
@@ -16109,3 +16138,321 @@ projects:
     caption: "Two things open"
   - src: banner-alarm.gif
     caption: "Alarm triggered"
+- slug: ha-lorawan-card
+  title: "LoRaWAN Card"
+  kind: card
+  category: network
+  icon: mdiRadioTower
+  accent: "#2f8f5b"
+  tagline: "Your LoRaWAN network: every sensor with its signal and battery, the gateways that hear it, and the ones that went quiet."
+  summary: "Built on Home Assistant's LoRaWAN integration, with ChirpStack, The Things Network or SenseCAP: every device is found by itself with its last reading, its signal and its battery, next to the gateways that hear it. A sensor that stops sending keeps its last value in Home Assistant: the card watches the time of its last message instead and says so in red."
+  highlights:
+  - "Silent devices in red: a frozen reading no longer looks like a good one"
+  - "One tile per device: main reading, signal of its last message, battery and network server"
+  - "One tile per gateway: the devices it hears, its best signal, the last message it relayed"
+  - "Map tab: each device linked to every gateway that received its last message, coloured by signal"
+  - "Device detail: signal and SNR at each gateway, join, downlink margin and DevEUI"
+  - "Animated banner of the gateway and its devices, a silent one turning red"
+  - "Mini card with the network's status and counts, opening the full card"
+  - "Devices found by themselves, 22 languages"
+  homeassistant: 2026.11.0
+  keywords: "lorawan lora chirpstack the things network ttn sensecap seeed milesight dragino gateway passerelle réseau network capteur sensor longue portée long range iot snr rssi signal carte map silencieux silent"
+  worksWith:
+  - slug: ha-zigbee-card
+    why: "The Zigbee devices"
+  - slug: ha-zwave-card
+    why: "The Z-Wave devices"
+  - slug: ha-matter-card
+    why: "The Matter and Thread devices"
+  - slug: ha-device-card
+    why: "The batteries of every device"
+  cardTypes:
+  - lorawan-card
+  - lorawan-mini-card
+  hero:
+    src: card.png
+    caption: "A silent device"
+    group: Card
+  screenshots:
+  - src: card-healthy.png
+    caption: "Healthy network"
+    group: Card
+  - src: card-map.png
+    caption: "Map tab"
+    group: Card
+  - src: card-detail.png
+    caption: "Device detail"
+    group: Card
+  - src: card-classic.png
+    caption: "Classic header"
+    group: Card
+  - src: mini-card.png
+    caption: "With issues"
+    group: Mini card
+  - src: mini-card-healthy.png
+    caption: "Healthy network"
+    group: Mini card
+  - src: mini-card-zoom.png
+    caption: "Opened"
+    group: Mini card
+  animations:
+  - src: banner.gif
+    caption: "Gateway and devices"
+  - src: banner-silent.gif
+    caption: "With a silent device"
+- slug: ha-product-recalls
+  title: "Product Recalls"
+  kind: integration
+  withCard: true
+  category: everyday
+  icon: mdiAlertDecagram
+  accent: "#c62828"
+  tagline: "Know when a product you own is recalled in France, with what to do and until when you can be refunded."
+  summary: "Compares the brand and the model of your devices, twice a day, with the French public register RappelConso. The comparison is made inside Home Assistant: the list of your devices is never sent anywhere. Ships a card that says what the risk is, what to do and until when you can be refunded."
+  highlights:
+  - "A recalled product at home turns a sensor on, when both the brand and the whole model match"
+  - "Recalls to check: those of a brand you own, when the model is another one or is not known"
+  - "Brands to follow for what has no device: food, toys, tools, cosmetics"
+  - "What to do, step by step, with the refund, the official sheet and the phone number"
+  - "Handled: a recall dealt with goes away on every dashboard"
+  - "Your devices are compared at home, their list is never sent"
+  - "Mini card with the state of the home and the most serious recall"
+  - "No account and no key, 22 languages"
+  homeassistant: 2025.8.0
+  keywords: "rappel produit product recall rappelconso rappel conso dgccrf consommation danger risque remboursement refund sécurité safety électroménager appliance jouet toy alimentaire food marque brand france"
+  worksWith:
+  - slug: ha-maintenance
+    why: "The upkeep and the warranties of what you own"
+  - slug: ha-smart-appliance-card
+    why: "The appliances on a dashboard"
+  cardTypes:
+  - product-recalls-card
+  - product-recalls-mini-card
+  hero:
+    src: card.png
+    caption: "A recalled product and what to check"
+    group: Card
+  screenshots:
+  - src: sheet.png
+    caption: "The sheet of a recall"
+    group: Card
+  - src: clear.png
+    caption: "Nothing recalled"
+    group: Card
+  - src: narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: mini.png
+    caption: "A recalled product"
+    group: Mini card
+  - src: mini-clear.png
+    caption: "Nothing recalled"
+    group: Mini card
+  animations:
+  - src: scan.gif
+    caption: "Scanner"
+- slug: ha-commute-card
+  title: "Commute Card"
+  kind: card
+  category: car
+  icon: mdiClockOutline
+  accent: "#1565c0"
+  tagline: "When should I leave? A countdown from the traffic, the next departures and the rain."
+  summary: "Answers one question: when should I leave? It takes the time you have to be there, the traffic, the next departures and the rain, and counts down to the moment to go, by car, public transport, bike or on foot, from the travel times and the departures you already have in Home Assistant."
+  highlights:
+  - "« Leave in 19 min », amber under 10 minutes, red when it is time to go"
+  - "Timeline of every way to go against the time of arrival, with the walks and the rain"
+  - "By car, bike or on foot, with the extra minutes of traffic"
+  - "Public transport: the last departure that arrives on time, with its delay"
+  - "Time to arrive fixed, or read from an alarm, a time helper or a calendar"
+  - "Rain on the way, from the forecast of your weather entity"
+  - "Illustrated header where it rains when it will rain on you"
+  - "Mini card with when to leave and the time of each way to go"
+  homeassistant: 2025.8.0
+  keywords: "trajet commute travel time temps de trajet travail work école school quand partir when to leave waze google maps here trafic traffic embouteillage bus métro tram train vélo bike marche walk pluie rain départ departure retard delay"
+  worksWith:
+  - slug: ha-public-transport
+    why: "The next departures of your stop"
+  - slug: ha-weather-card
+    why: "The weather and its forecast"
+  - slug: ha-vehicle-card
+    why: "The car, its range and its charge"
+  cardTypes:
+  - commute-card
+  - commute-mini-card
+  hero:
+    src: card.png
+    caption: "19 minutes left, by car"
+    group: Card
+  screenshots:
+  - src: card-soon.png
+    caption: "Time to leave"
+    group: Card
+  - src: card-list.png
+    caption: "Without the timeline"
+    group: Card
+  - src: narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: mini-card.png
+    caption: "Default view"
+    group: Mini card
+  - src: mini-card-zoom.png
+    caption: "Opened"
+    group: Mini card
+  animations:
+  - src: banner-rain.gif
+    caption: "Rain on the way"
+- slug: ha-charging-stations-france
+  title: "Charging Stations France"
+  kind: integration
+  withCard: true
+  category: car
+  icon: mdiEvStation
+  accent: "#2e7d32"
+  tagline: "The public charging stations around you in France: free points, power, price and opening hours."
+  summary: "Follows the public charging stations around a place in France, from the national register: which points are free right now, for the networks that publish it, their power, their connectors, their price and their opening hours. Ships a card that shows each station, down to the plan of its bays."
+  highlights:
+  - "Free, in use or out of order: the state of each point, near real time"
+  - "The nearest free point in an open station, with its distance, for your automations"
+  - "Only what charges your car: a minimum power and your connectors"
+  - "A station seen from above, one bay per point"
+  - "Price, bank card, reserved access, accessible spaces and height limit"
+  - "Directions in one tap"
+  - "Several places: home, work, the holidays"
+  - "No account and no key, 22 languages"
+  homeassistant: 2025.8.0
+  keywords: "borne de recharge bornes publiques charging station irve voiture électrique electric car ev ccs chademo type 2 ionity izivia electra fastned lidl puissance power kw prix price disponibilité available libre free transport.data.gouv france"
+  worksWith:
+  - slug: ha-ev-charger-card
+    why: "The charger at home"
+  - slug: ha-vehicle-card
+    why: "The charge and the range of the car"
+  - slug: ha-carburants-france
+    why: "The fuel prices around you"
+  cardTypes:
+  - charging-stations-card
+  - charging-stations-mini-card
+  hero:
+    src: card.png
+    caption: "Four stations around home"
+    group: Card
+  screenshots:
+  - src: station.png
+    caption: "A station from above"
+    group: Card
+  - src: full.png
+    caption: "Everything is taken"
+    group: Card
+  - src: narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: mini.png
+    caption: "The nearest free point"
+    group: Mini card
+  - src: mini-full.png
+    caption: "Nothing free"
+    group: Mini card
+  animations:
+  - src: charging.gif
+    caption: "Charger"
+- slug: ha-snow
+  title: "Snow"
+  kind: integration
+  withCard: true
+  category: climate
+  icon: mdiImageFilterHdr
+  accent: "#1e6fb8"
+  tagline: "The avalanche risk and the snow of a French massif, on a cross-section of the mountain."
+  summary: "Reads the daily avalanche bulletin of Météo-France for a massif of the Alps, the Pyrenees or Corsica: the risk by altitude, the dangerous slopes, the snow depth and the fresh snow. Ships a card that draws them on a cross-section of the mountain. It helps to prepare an outing and does not replace the official bulletin."
+  highlights:
+  - "Avalanche risk by altitude, from 1 to 5, and the days after"
+  - "Dangerous slopes on a compass rose"
+  - "Snow depth at each altitude, on the north and the south slopes"
+  - "Fresh snow day by day, past and expected"
+  - "The bulletin in one tap: skiers, natural avalanches, quality and stability of the snow"
+  - "An expired bulletin is never shown"
+  - "It snows in the header when it has snowed in the massif"
+  - "35 massifs, with a free Météo-France key"
+  homeassistant: 2025.8.0
+  keywords: "neige snow avalanche risque risk bra bulletin météo-france meteo france massif montagne mountain ski randonnée hors-piste freeride alpes alps pyrénées pyrenees corse corsica enneigement snow depth hauteur neige fraîche fresh snow france"
+  worksWith:
+  - slug: ha-weather-card
+    why: "The weather and its forecast"
+  cardTypes:
+  - snow-card
+  - snow-mini-card
+  hero:
+    src: card.png
+    caption: "Considerable risk above 2,200 m"
+    group: Card
+  screenshots:
+  - src: bulletin.png
+    caption: "The bulletin"
+    group: Card
+  - src: low.png
+    caption: "Low risk"
+    group: Card
+  - src: off-season.png
+    caption: "Out of season"
+    group: Card
+  - src: narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: mini.png
+    caption: "Default view"
+    group: Mini card
+  animations:
+  - src: snowfall.gif
+    caption: "Snowfall"
+- slug: ha-pet-health
+  title: "Pet Health"
+  kind: integration
+  withCard: true
+  category: outdoor
+  icon: mdiPaw
+  accent: "#8a5a2b"
+  tagline: "The health record of your pets: vaccines, weight, parasite treatments, visits to the vet and what comes next."
+  summary: "Keeps the health record of your pets in Home Assistant, without any service: vaccines, weight, parasite treatments, visits to the vet, and what comes next. Ships a card to read it and to write in it. It is a memo: it does not replace your vet, nor the official passport or booklet."
+  highlights:
+  - "Vaccines, treatments and visits: the last one, the next one and a reminder before it is due"
+  - "« Done » in one tap, with the same interval as last time"
+  - "Weight curve over a year, with the ideal range of your pet"
+  - "Write from the card: a weight, a visit, a vaccine, a treatment"
+  - "Your own sensors if you like: time outside, litter box, next dose"
+  - "Dogs, cats, rabbits, birds, horses and others"
+  - "Everything stays in Home Assistant, in its backups"
+  - "Mini card with what each pet needs next"
+  homeassistant: 2025.8.0
+  keywords: "animal animaux pet chien dog chat cat lapin rabbit cheval horse oiseau bird santé health carnet record vaccin vaccine vermifuge antiparasitaire parasite puce tique flea tick poids weight vétérinaire vet rappel reminder"
+  worksWith:
+  - slug: ha-pet-card
+    why: "The feeders, fountains and litter boxes"
+  - slug: ha-medication
+    why: "The doses to give and their reminders"
+  cardTypes:
+  - pet-health-card
+  - pet-health-mini-card
+  hero:
+    src: card.png
+    caption: "Two pets and what comes next"
+    group: Card
+  screenshots:
+  - src: pet.png
+    caption: "The record of a pet"
+    group: Card
+  - src: add-weight.png
+    caption: "Writing a weight"
+    group: Card
+  - src: late.png
+    caption: "A vaccine that is overdue"
+    group: Card
+  - src: narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: mini.png
+    caption: "Default view"
+    group: Mini card
+  animations:
+  - src: wag.gif
+    caption: "Everything is up to date"

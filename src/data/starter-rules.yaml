@@ -554,3 +554,20 @@ ha-security-panel:
   entities: [alarm_control_panel, lock, "binary_sensor:door", "binary_sensor:window", "binary_sensor:garage_door"]
   min: 2
   domain: security_panel
+ha-lorawan-card:
+  integrations: [lorawan, chirpstack, thethingsnetwork_lorawan, sensecap_lorawan]
+  card: {type: lorawan-card, scope: home}
+ha-product-recalls:
+  integrations: [home_connect, miele, lg_thinq, smartthings, electrolux, whirlpool, dyson_local, roborock, ecovacs, xiaomi_miio, tplink, shelly]
+  country: FR
+  domain: product_recalls
+ha-commute-card:
+  integrations: [waze_travel_time, google_travel_time, here_travel_time]
+  card: {type: commute-card, scope: home}
+ha-charging-stations-france:
+  integrations: [renault, tesla_fleet, teslemetry, volvo, myskoda, nissan_leaf, stellantis_vehicles, kia_uvo, hyundai_kia_connect, bmw_connected_drive, volkswagen_we_connect_id, audiconnect, polestar_api]
+  country: FR
+  domain: charging_stations_france
+ha-pet-health:
+  integrations: [petkit, litterrobot, petlibro, tuya_petkit, tractive]
+  domain: pet_health
