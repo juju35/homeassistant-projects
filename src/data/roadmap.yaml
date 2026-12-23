@@ -74,34 +74,6 @@ items:
     summary: "Feeds, diapers, naps and growth from Baby Buddy, with the time since the last one and one-tap logging"
 
   # Improvements of existing projects
-  - id: camera-recordings-timeline
-    type: improvement
-    project: ha-camera
-    title: Recordings timeline
-    category: security
-    status: priority
-    summary: "A timeline to browse a camera's recordings and jump to a moment (issue #151)"
-  - id: camera-overlay-autohide
-    type: improvement
-    project: ha-camera
-    title: Overlay that hides itself
-    category: security
-    status: planned
-    summary: "The controls and badges over the video fade out after a few seconds and come back on tap (issue #149)"
-  - id: camera-fullscreen-stream
-    type: improvement
-    project: ha-camera
-    title: Another stream in full screen
-    category: security
-    status: planned
-    summary: "Choose a different stream for full screen, such as SD in the card and HD in full screen (issue #148)"
-  - id: room-overview-indicators
-    type: improvement
-    project: ha-room-card
-    title: Indicators in the room overview
-    category: home
-    status: planned
-    summary: "The indicators of the room cards, on the tiles of the overview card too (issue #195)"
   - id: transport-bike-share
     type: improvement
     project: ha-public-transport

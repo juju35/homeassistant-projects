@@ -55,20 +55,6 @@ the project concerned.
 
 ## Improvements of existing projects
 
-### Home control
-
-| Idea | What | Status |
-|---|---|---|
-| **Indicators in the room overview** — [ha-room-card](https://github.com/juju35/ha-room-card) | The indicators of the room cards, on the tiles of the overview card too (issue #195) | Planned |
-
-### Security & presence
-
-| Idea | What | Status |
-|---|---|---|
-| **Recordings timeline** — [ha-camera](https://github.com/juju35/ha-camera) | A timeline to browse a camera's recordings and jump to a moment (issue #151) | Priority |
-| **Overlay that hides itself** — [ha-camera](https://github.com/juju35/ha-camera) | The controls and badges over the video fade out after a few seconds and come back on tap (issue #149) | Planned |
-| **Another stream in full screen** — [ha-camera](https://github.com/juju35/ha-camera) | Choose a different stream for full screen, such as SD in the card and HD in full screen (issue #148) | Planned |
-
 ### Car & travel
 
 | Idea | What | Status |
