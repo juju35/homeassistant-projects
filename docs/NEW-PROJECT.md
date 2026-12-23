@@ -224,8 +224,8 @@ Every card has an illustrated header (style « flight / train board »):
   cards — e.g. `family_link:logo`. Real logos are used where they exist (Proxmox, Renault).
 - A card shipped by an integration lives in `src/`, is assembled into `custom_components/<domain>/frontend/` and served
   with `StaticPathConfig` + `add_extra_js_url` (versioned `?v=<version>`), so no separate resource is needed.
-- Admin-only actions and websocket endpoints when they change configuration or expose personal data; throttle actions
-  that hit a cloud API.
+- Admin-only actions and websocket endpoints when they change configuration or expose personal data (« Access, data and
+  limits » below); throttle actions that hit a cloud API.
 - **No deprecated registry calls**: iterate the devices of an integration with `dr.async_entries_for_config_entry()` per
   config entry (or `async_entries_for_device`), never `device_registry.devices.values()` / `.items()`; link a
   sub-device with `via_device_id`, not `via_device`. The test harness turns these warnings into failures on recent HA
@@ -244,6 +244,31 @@ Every card has an illustrated header (style « flight / train board »):
   do not name them in commits or the CHANGELOG.
 - Features that cost resources (hooks, scans) are **optional modules / toggles**, on by default only when they cost
   nothing measurable.
+
+### Access, data and limits
+
+A Home Assistant user who is not an administrator can call any action, websocket command or view the code leaves open:
+hiding a button is not a check.
+
+- **The same rule on every door**: when the websocket command needs an administrator, so does the action that does the
+  same thing, and the entity (`button`, `switch`, `number`, `select`, `time`) when it opens the same right.
+- **Administrators only**: change, read or export the configuration, parental controls, someone's location. Use
+  `@websocket_api.require_admin` for the commands and an `access.py` for the actions (`require_admin(hass, call.context)`,
+  model: `ha-family-link`). A call **without a user** (`context.user_id is None`) is an automation: always allowed.
+- **Rights per entity**: an action or command that acts on entities checks `check_entity(entity_id, POLICY_CONTROL)` for
+  each; one that returns states, an inventory or a map checks `POLICY_READ`, and leaves out what the user may not read.
+- **Personal data** (health, scans, children, messages): kept to its owner and the administrators, or a setting that says
+  who sees it. An HTTP view checks the user, not only that they are signed in. The entities stay visible to every user:
+  say so in the README, and put nothing in their attributes that should not be.
+- The card and the panel **hide what the user cannot do** (`hass.user.is_admin`), instead of showing an error on click.
+- **Diagnostics** end up in public issues: no token, address, person, phone, calendar or free text; number the names
+  rather than drop them when the links between them help.
+- **Everything read from outside has a limit**, checked while reading (`iter_chunked`), not once received: answers,
+  uploads, and the unpacked size of a zip.
+- **Python requirements**: an exact version (`==`), the one the tests run on. When Home Assistant pins the same library
+  itself (`onvif-zeep-async`, `pyicloud`), a range: two exact versions would fight at every start.
+- **HTML**: every value from a state, a name or a server goes through the escape helper, URLs in `src` / `href` included;
+  a CSS value from the options is validated before it reaches a `<style>`.
 
 ## 8. Panels
 
@@ -355,7 +380,8 @@ alarm, calendar, to-do, House Rules…) and the dashboard banners of `ha-dashboa
   flow, coordinator, entities, services, diagnostics, translations, the card layout, and the workflows themselves
   (e.g. version places in `release.yml`). A second job runs them on the **minimum HA** of `hacs.json`. Cover what must
   survive a restart (unload, set up again, the stored state is read back) and the edge cases of §7 (warning while
-  working, short loss of connection, restart gap).
+  working, short loss of connection, restart gap). Cover who may do what: each protected action, command and view is
+  called by a user without rights (refused), an administrator and an automation (`Context()`).
 - **Integrations with a panel** — also `node --test test/*.test.mjs` on the assembled panel, in its own **Panel tests**
   job of `validate.yml` (build the frontend first): every tab renders, no `undefined` / `NaN`, forms kept on update.
 - Tests must not depend on the current date or time (freeze it).
@@ -384,12 +410,17 @@ only new dead code fails).
 | `validate.yml` | push/PR on main, weekly, `workflow_call` | **Version consistency**, Hassfest, Tests (latest HA), Tests (minimum HA), Card tests / Panel tests, Translation split |
 | `lint.yml` | push/PR, `workflow_call` | pre-commit, Ruff and Biome with **annotations in the PR**, Duplication (jscpd), Dead code (vulture) — all blocking |
 | `hacs.yml` | push/PR, weekly | HACS/Marketplace validation (`category: plugin` / `integration` / `theme`) |
-| `screenshots.yml` | PR on sources + manual | render and commit captures with the App token |
-| `release.yml` | push on main (feat/fix) + manual | reuses lint/validate/hacs, reads the version, builds, tags, publishes |
+| `screenshots.yml` | PR on sources + manual | `screenshots` renders without a token, `commit` commits the captures with the App token |
+| `release.yml` | push on main (feat/fix) + manual | reuses lint/validate/hacs, `build` reads the version and builds, `release` tags and publishes |
 | `release-notes.yml` | manual (tag) | rewrites a release's notes |
 | `pages.yml` | docs changes + called by release | user manual on GitHub Pages |
 | `cleanup-branches.yml` | PR closed + schedule | deletes merged branches |
 | `stale.yml` | schedule | stale after 60 days, closed after 7 (`confirmed`, `pinned` exempt) |
+
+**No write token where code runs**: a job that installs packages or runs the repo's code (build, tests, captures) is
+`contents: read`, checks out with `persist-credentials: false` and hands its files over as an artifact. A second job, the
+only one that can write, runs nothing from the repo: `release` (`contents: write`) publishes, `commit` creates the App
+token (`permission-contents: write`) and pushes the captures. Model: `ha-weather-card`.
 
 Jobs needing apt run in a Debian 12 container. `dependabot.yml`: github-actions and pre-commit, monthly, grouped.
 
@@ -409,6 +440,8 @@ Jobs needing apt run in a Debian 12 container. `dependabot.yml`: github-actions 
     tag). Add it to `Version consistency` in a new repo so the PR fails instead.
 - `CHANGELOG.md`: `## X.Y.Z - YYYY-MM-DD`, then `### Features` | `### Fixes` | `### Performance` | `### Maintenance`
   (`### Breaking changes` when needed) — this site reads those headings for « What's new ».
+- **A change that waits for the next version** (no release wanted now): its entry goes under `## Unreleased` at the top of
+  the CHANGELOG, no bump and no version in the title. The next bump turns that heading into its own `## X.Y.Z - date`.
 - **Commits / PR titles**: English, Conventional Commits, imperative, lower case, ≤ 72 chars; a bumping PR carries the
   version in parentheses: `fix: keep the popup at the top of the card (1.13.1) (#55)`.
 - **Releases are automatic** on every `feat` / `fix` squash-merge whose version has no tag yet; other bumps (`perf`…)
@@ -653,12 +686,14 @@ titles verbatim (this site and the Marketplace read them).
 - [ ] Mini card + detail button, visual editor (« both » / « YAML only »), `pickerDefine()` previews
 - [ ] Integration: manifest `categories` from HA's list, `VERSION` in `const.py`, brand icon in the common style, min HA
       and latest HA tested, no deprecated registry calls, restart-proof state
+- [ ] Access: actions, commands, views and entities follow the same rights (§7), tested without rights; diagnostics
+      without names; reads limited; requirements pinned
 - [ ] Panel: illustrated top bar + tabs, Settings last, folds on scroll and on compact screens (icon pills), transparent background, sidebar badge
 - [ ] 22 languages, English-only bundle + split files
 - [ ] Screenshots generated by the bot, light/dark, mock data, one GIF per animation, `check_screenshots.py` green
 - [ ] Unit tests (node and/or pytest), charter test, min-HA job
 - [ ] pre-commit (commitlint, ruff, biome, node --check, screenshots-used), jscpd, vulture
-- [ ] Workflows of §13, Dependabot
+- [ ] Workflows of §13 (no write token in the jobs that run code), Dependabot
 - [ ] `ISSUE_TEMPLATE/config.yml` contact links to the site's Discussions (§19), Discussions left off on the repo
 - [ ] CHANGELOG `## 1.0.0 - date`, versions consistent everywhere
 - [ ] `SECURITY.md`, issue templates (Marketplace wording), `.gitignore`, `commitlint.config.js`, Dependabot
