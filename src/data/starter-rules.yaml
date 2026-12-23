@@ -521,6 +521,9 @@ ha-sleep-card:
   integrations: [sleepiq, oura]
   entity_ids: ['^sensor\..*(sleep_duration|time_asleep|total_sleep)']
   card: {type: sleep-card, scope: home}
+ha-fitness-card:
+  integrations: [garmin_connect, google_health, withings, oura, whoop, suunto_app, polar, ultrahuman, zepp2hass, intervals_icu, healthsync, ha_strava, peloton, zwift]
+  card: {type: fitness-card, scope: home}
 ha-outdoor-panel:
   entities: [lawn_mower, valve]
   entity_ids: ['^[a-z_]+\..*(garden|jardin|pool|piscine|greenhouse|serre|compost|poulailler|chicken_coop|beehive|ruche).*$']
@@ -529,6 +532,9 @@ ha-outdoor-panel:
 ha-cooking-card:
   integrations: [meater, togrill, probe_plus, napoleon_home, weber_connect, traeger, pitboss]
   card: {type: cooking-card, scope: home}
+ha-toilet-card:
+  integrations: [geberit_aquaclean, viclean, axent_toilet, smart_toilet_ble, toto_washlet, toto_washlet_ir, alpha_bidet_infrared, jomoo_sq9650_ble, smart_bidet]
+  card: {type: toilet-card, scope: home}
 ha-vpn-card:
   integrations: [tailscale, tailscale_helper, netbird, wg_easy, wgdashboard, wgdashboard_monitor, headscale_monitor]
   card: {type: vpn-card, scope: home}

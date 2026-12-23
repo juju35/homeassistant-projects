@@ -8632,6 +8632,8 @@ projects:
     why: "The cars' tasks in the Vehicles panel"
   - slug: ha-home-maintenance-card
     why: "Standalone card option for helper-based equipment tracking and annual expense logs"
+  - slug: ha-toilet-card
+    why: "The descaling and the filter of the shower toilet"
   cardTypes:
   - maintenance-card
   hero:
@@ -12412,6 +12414,8 @@ projects:
     why: "Is there school tomorrow"
   - slug: ha-sleep-card
     why: "How long everyone slept"
+  - slug: ha-fitness-card
+    why: "The steps and the workouts of the day"
   cardTypes:
   - routine-card
   - routine-mini-card
@@ -13531,6 +13535,8 @@ projects:
     why: "Aggregates salt autonomy alongside your other household supplies"
   - slug: ha-home-maintenance-card
     why: "Tracks softener service intervals and parts budget in the maintenance queue"
+  - slug: ha-toilet-card
+    why: "The shower toilet and its next descaling"
   cardTypes:
   - water-softener-card
   - water-softener-mini-card
@@ -14850,6 +14856,94 @@ projects:
     caption: "Ready"
   - src: cooking-oven-glow.gif
     caption: "Oven"
+- slug: ha-toilet-card
+  title: Toilet Card
+  kind: card
+  category: appliances
+  icon: mdiToilet
+  accent: "#0f8a8a"
+  tagline: "Smart shower toilets: the commands, the shower settings, the night light and the descaling, without telling who is using it."
+  summary: "An illustrated card for smart shower toilets (Geberit AquaClean, TOTO Washlet, Villeroy & Boch ViClean, Axent and more): the commands, the settings of the shower and of the night light, then the descaling and the filter. Private by default: it never tells that someone is there."
+  highlights:
+  - "Shower, lady shower, dryer, stop, flush, lid, odour extraction and night light: only what your toilet has"
+  - "Spray intensity, spray arm position and water temperature, step by step"
+  - "Night light off, on or when someone comes near, with its brightness and seven colours on a Mera Comfort"
+  - "Days left before the next descaling and the filter change, and the descaling followed step by step (Geberit)"
+  - "Errors reported by the toilet, first on the card"
+  - "Private by default: nothing tells that someone is seated, nor that the shower runs, unless you ask for it"
+  - "Nine integrations, by Bluetooth or infrared: Geberit AquaClean, ViClean, Axent, TOTO Washlet, Alpha Bidet, Jomoo and generic smart toilets"
+  - "Illustrated header: the toilet in section, with its jet, its warm air, its flush and its night light in the real colour"
+  - "Mini card with the header alone, zooming to the full card"
+  homeassistant: 2024.8.0
+  keywords: "toilettes wc toilet cuvette abattant lavant wc lavant wc japonais japanese toilet bidet washlet douchette shower séchoir dryer chasse d'eau flush détartrage descaling filtre odeurs odour veilleuse night light geberit aquaclean mera sela alba toto villeroy boch viclean axent alpha bidet jomoo salle de bain bathroom"
+  worksWith:
+  - slug: ha-water-softener-card
+    why: "Softer water, less limescale in the toilet"
+  - slug: ha-maintenance
+    why: "The rest of the household upkeep"
+  cardTypes:
+  - toilet-card
+  - toilet-mini-card
+  hero:
+    src: toilet-ready.png
+    caption: "Ready"
+    group: Card
+  screenshots:
+  - src: toilet-light.png
+    caption: "Night light"
+    group: Card
+  - src: toilet-descaling.png
+    caption: "Descaling"
+    group: Card
+  - src: toilet-shower.png
+    caption: "Shower running"
+    group: Card
+  - src: toilet-error.png
+    caption: "Error"
+    group: Card
+  - src: toilet-alba.png
+    caption: "AquaClean Alba"
+    group: Card
+  - src: toilet-viclean.png
+    caption: "Villeroy & Boch ViClean"
+    group: Card
+  - src: toilet-axent.png
+    caption: "Axent"
+    group: Card
+  - src: toilet-lamp.png
+    caption: "Coloured lamp"
+    group: Card
+  - src: toilet-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: toilet-mini-ready.png
+    caption: "Ready"
+    group: Mini card
+  - src: toilet-mini-shower.png
+    caption: "Shower running"
+    group: Mini card
+  - src: toilet-mini-zoom.png
+    caption: "Zoomed in"
+    group: Mini card
+  animations:
+  - src: toilet-anim-shower.gif
+    caption: "Shower"
+  - src: toilet-anim-lady.gif
+    caption: "Lady shower"
+  - src: toilet-anim-dryer.gif
+    caption: "Dryer"
+  - src: toilet-anim-flush.gif
+    caption: "Flush"
+  - src: toilet-anim-odour.gif
+    caption: "Odour extraction"
+  - src: toilet-anim-light.gif
+    caption: "Night light"
+  - src: toilet-anim-descaling.gif
+    caption: "Descaling"
+  - src: toilet-anim-cleaning.gif
+    caption: "Spray arm cleaning"
+  - src: toilet-anim-error.gif
+    caption: "Error"
 - slug: ha-vpn-card
   title: VPN Card
   kind: card
@@ -15576,6 +15670,8 @@ projects:
     why: "The routine of the morning after"
   - slug: ha-airing-card
     why: "When to air the bedroom"
+  - slug: ha-fitness-card
+    why: "The day after the night: energy, steps and activities"
   cardTypes:
   - sleep-card
   - sleep-mini-card
@@ -15611,6 +15707,75 @@ projects:
   animations:
   - src: sleep-zzz.gif
     caption: "Asleep"
+- slug: ha-fitness-card
+  title: Fitness Card
+  kind: card
+  category: family
+  icon: mdiRun
+  accent: "#1f9d57"
+  tagline: "Your energy, steps, intensity and sleep in one dial, then the measures and the latest activities, from any watch, ring, band or phone."
+  summary: "An illustrated card for your fitness: the energy you have left in the middle of three rings (steps, intensity minutes and sleep) against your goals, then the day's curve, the measures, the latest activities and the steps of the week, whatever the brand of the tracker."
+  highlights:
+  - "One dial: the energy, readiness or recovery score inside three rings, the steps, the intensity minutes and the sleep"
+  - "Your energy over 24 hours with the night behind, or the last two weeks of a daily score"
+  - "Resting heart rate, VO₂ max, HRV, calories, distance, recovery time and training load, when the tracker has them"
+  - "The last five activities, with the pace, heart rate, climb and time in each heart rate zone"
+  - "The steps of the last seven days and the days on goal"
+  - "15 integrations found by themselves: Garmin Connect, Google Health, Withings, Apple Health, Oura, WHOOP, Suunto, Polar, Strava and more"
+  - "Several devices on one card: the watch for the sleep, the phone for the steps"
+  - "Illustrated header: a runner on a mountain trail, by day or by night, whose shirt takes the colour of the status"
+  - "Mini card with the score and the steps, zooming to the full card"
+  homeassistant: 2024.8.0
+  keywords: "fitness sport santé health forme montre watch bague ring bracelet band téléphone phone pas steps sommeil sleep énergie body battery readiness récupération recovery fréquence cardiaque heart rate vfc hrv vo2 max calories course running vélo cycling entraînement workout training activité activity garmin connect google health fitbit pixel watch withings apple health santé connect oura whoop suunto polar ultrahuman zepp amazfit intervals.icu healthsync strava peloton zwift"
+  worksWith:
+  - slug: ha-sleep-card
+    why: "The nights of the whole family in detail"
+  - slug: ha-routine-card
+    why: "The routine that makes room for the workout"
+  cardTypes:
+  - fitness-card
+  - fitness-mini-card
+  hero:
+    src: fitness-watch.png
+    caption: "A watch"
+    group: Card
+  screenshots:
+  - src: fitness-phone.png
+    caption: "A phone"
+    group: Card
+  - src: fitness-drained.png
+    caption: "Low energy"
+    group: Card
+  - src: fitness-energy.png
+    caption: "Energy of the day"
+    group: Card
+  - src: fitness-activities.png
+    caption: "Latest activities, with the route"
+    group: Card
+  - src: fitness-band.png
+    caption: "A band"
+    group: Card
+  - src: fitness-sport.png
+    caption: "Activities only"
+    group: Card
+  - src: fitness-narrow.png
+    caption: "Narrow"
+    group: Card
+  - src: fitness-mini-watch.png
+    caption: "Energy"
+    group: Mini card
+  - src: fitness-mini-drained.png
+    caption: "Low energy"
+    group: Mini card
+  - src: fitness-mini-phone.png
+    caption: "Without a score"
+    group: Mini card
+  - src: fitness-mini-zoom.png
+    caption: "Zoomed in"
+    group: Mini card
+  animations:
+  - src: fitness-runner.gif
+    caption: "Runner"
 - slug: ha-medication
   title: Medication
   kind: integration
