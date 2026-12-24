@@ -50,5 +50,5 @@ the project concerned.
 
 | Idea | What | Status |
 |---|---|---|
-| **Documents card** `ha-documents-card` | Paperless-ngx: the inbox to sort, the latest scans, a search and the documents with a deadline | In progress |
+| **Documents integration and card** `ha-documents` | Paperless-ngx: the documents to sort with their first page, the deadlines to come and a search in all of them, for the users you choose | In progress |
 | **Household budget card** `ha-budget-card` | The month's envelopes and what is left to spend, from Firefly III or Actual Budget, with the amounts hidden until tapped | In progress |

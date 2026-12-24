@@ -12,12 +12,12 @@ items:
     category: security
     status: in-progress
     summary: "mmWave radars such as the LD2450: the room seen from above, the people in it live, and detection zones drawn on the plan with a finger or the mouse"
-  - id: ha-documents-card
+  - id: ha-documents
     type: new
-    title: Documents card
+    title: Documents integration and card
     category: everyday
     status: in-progress
-    summary: "Paperless-ngx: the inbox to sort, the latest scans, a search and the documents with a deadline"
+    summary: "Paperless-ngx: the documents to sort with their first page, the deadlines to come and a search in all of them, for the users you choose"
   - id: ha-sms
     type: new
     title: SMS integration and card
