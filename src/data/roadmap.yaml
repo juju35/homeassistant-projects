@@ -12,12 +12,6 @@ items:
     category: security
     status: in-progress
     summary: "mmWave radars such as the LD2450: the room seen from above, the people in it live, and detection zones drawn on the plan with a finger or the mouse"
-  - id: ha-documents
-    type: new
-    title: Documents integration and card
-    category: everyday
-    status: in-progress
-    summary: "Paperless-ngx: the documents to sort with their first page, the deadlines to come and a search in all of them, for the users you choose"
   - id: ha-sms
     type: new
     title: SMS integration and card
@@ -42,12 +36,6 @@ items:
     category: security
     status: in-progress
     summary: "Banned addresses from CrowdSec and Fail2ban in one card: by scenario or jail, with the country and the time left when the source gives them"
-  - id: ha-budget-card
-    type: new
-    title: Household budget card
-    category: everyday
-    status: in-progress
-    summary: "The month's envelopes and what is left to spend, from Firefly III or Actual Budget, with the amounts hidden until tapped"
   - id: ha-rental-panel
     type: new
     title: Holiday rental panel
@@ -60,15 +48,3 @@ items:
     category: home
     status: in-progress
     summary: "An integration that draws ready-made screens for e-paper displays as images: bins, school, weather and calendar in few colours, refreshed only when something changes"
-  - id: ha-esphome-card
-    type: new
-    title: ESPHome card
-    category: network
-    status: in-progress
-    summary: "Every ESPHome device: online or not, version, Wi-Fi signal, last restart, and the updates to run together"
-  - id: ha-baby-care-card
-    type: new
-    title: Baby care card
-    category: family
-    status: in-progress
-    summary: "Feeds, diapers, naps and growth from Baby Buddy, with the time since the last one and one-tap logging"
