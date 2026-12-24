@@ -583,3 +583,18 @@ ha-budget-card:
 ha-documents:
   integrations: [paperless_ngx]
   domain: documents
+ha-radar-card:
+  entity_ids: ['^sensor\..*_target_1_x$']
+ha-kubernetes-card:
+  integrations: [kubernetes]
+  card: {type: kubernetes-card, scope: home}
+ha-intrusion-card:
+  integrations: [crowdsec, fail2ban]
+  card: {type: intrusion-card, scope: home}
+ha-risques-france:
+  entities: [person]
+  country: FR
+  domain: risques_france
+ha-epaper:
+  integrations: [opendisplay, open_epaper_link, gicisky, fraimic]
+  domain: epaper

@@ -53,7 +53,7 @@ categories:
   icon: mdiWrenchClock
   accent: '#a16207'
 - id: themes
-  label: Themes
+  label: Themes & displays
   icon: mdiThemeLightDark
   accent: '#c2387f'
 # Packs of the home page: a few projects that go together for one need, for visitors who start from what they
@@ -461,6 +461,7 @@ projects:
   - "Dehumidifier power timers, remaining time and active high-humidity, defrost and fault indicators"
   - "Two-speed ventilation controls, timed boost and power monitoring"
   - "Humidifier and dehumidifier timers as buttons, with the time left"
+  - "A tap on a measurement opens its graph, on the air conditioner and heat pump cards"
   homeassistant: 2024.8.0
   keywords: "air conditioner ac clim climatisation purifier dyson xiaomi midea fan ventilateur climate filter heat pump pompe à chaleur pac air water eau chaude ecs altherma aquarea ecodan toug t.one aldes daikin onecta melcloud mitsubishi vicare viessmann vitocal myuplink nibe atlantic cozytouch overkiz alfea hitachi yutaki humidifier humidificateur dehumidifier déshumidificateur diffuser diffuseur huile essentielle essential oil aroma vocolinc flowerbud mistflow homekit portasplit rituals perfume genie multi-zone zones géothermie geothermal ground source water source nappe forage borehole well lake cop scop modbus ventilation vmc double flux simple flux mvhr hrv heat recovery comfoconnect zehnder comfoair duco renson vallox prana flow-it bypass boost ceiling fan ventilateur de plafond bond big ass fans modern forms hunter reverse circulateur circulation plancher chauffant switchbot air purifier table circulator fan standing circulator sur pied battery vornado evaporative humidifier sonde température pièce room sensor breezeless easycool duo cube déshumidificateur dehumidifier tower fan prise connectée smart plug infrarouge infrared ir broadlink tuya zs06 moes ufo-r11 télécommande remote venta ah510 tuya local entretien maintenance capteur humidité pièce room humidity lecture seule read-only minuterie timer deux vitesses two-speed"
   worksWith:
@@ -1260,7 +1261,11 @@ projects:
   - "Protected plugs that the card never switches: the router, a fridge, a camera"
   - "A tap on a light that opens a dashboard of your choice instead of switching it"
   - "The room's power draw from every power sensor, the same figure on the room and the overview"
-  - "Lights header with the room's own decor and lamps, thirteen rooms from the living room to the loggia, lit in the colours of its lights"
+  - "Header with its subject first: one lamp per light in its own colour, the room drawn quietly behind, thirteen rooms from the living room to the loggia"
+  - "Groups of plugs, yours or Home Assistant's, switched together, the protected plugs left alone"
+  - "Solar production told apart from the consumption, with a chip of its own"
+  - "Your own indicators on the tiles of the overview"
+  - "A garage with its door at its real position in the picture"
   homeassistant: 2024.8.0
   keywords: "room area leak door window motion presence lights plugs switch environment co2 humidity scenes philips hue pièce room card area zone thermostat climate volets covers media lecteur électroménager appliances lave-linge washer indicateurs indicators serrure lock nuki verrou photo picture image icône icon hide_status volet roulant roller shutter radiateur radiator climatiseur split pompe à chaleur heat pump sans fenêtre no window étage floor group_by puissance pièce room power pression atmosphérique air pressure baromètre barometer tuiles tiles ordre order tri sort réorganiser reorder"
   worksWith:
@@ -1455,6 +1460,12 @@ projects:
   - src: lights-garage.png
     caption: "Lights, garage"
     group: Lights
+  - src: switch-groups.png
+    caption: "Groups of plugs"
+    group: Plugs
+  - src: switch-groups-open.png
+    caption: "A group unfolded"
+    group: Plugs
   animations:
   - src: sensors-blink.gif
     dark: sensors-blink-dark.gif
@@ -1691,6 +1702,7 @@ projects:
   - "On a phone, the energy flow drawn top to bottom, and sales and battery charging below zero on the day's chart"
   - "Position detected and manual solar panels on each roof in YAML and share one meter across several cells"
   - "A taller header on phones if you like, the scene under the title and the buttons"
+  - "EDF's EJP option: the peak days in red with their hours, the next one as soon as it is known, compared with the offers on sale"
   homeassistant: 2024.12.0
   manual: https://juju35.github.io/ha-energy-hub/
   keywords: "solar photovoltaïque photovoltaic pv panneaux solaires onduleur inverter batterie battery cellules cells bms écrêtage clipping ombrage shading encrassement soiling pertes losses autoconsommation self-consumption rendement amortissement payback enphase huawei solaredge fronius sma solax solarman victron powerwall opendtu anker solix ecoflow zendure marstek indevolt hoymiles zlinky linky denky tasmota teleinfo solcast forecast.solar comparateur offres tarif edf tempo zen week-end zen flex heures creuses rte tempo irradiance ensoleillement météo weather nébulosité ecowitt weatherflow indevolt denky hoymiles s-miles hibattery gros consommateurs large consumers borne de recharge ev charger wallbox pompe à chaleur heat pump climatisation chauffe-eau water heater compteur séparé separate meter second tarif foxess modbus fusionsolar fusionsolarplus strings chaînes orientation azimut azimuth inclinaison tilt kwc kwp capacité capacity prix de revente export price spot injection surplus système systems plusieurs installations multi-system coût par système téléphone mobile phone sans panneaux without solar veille standby budget facture bill ecowatt compteur eau water gaz gas"
@@ -1926,7 +1938,7 @@ projects:
   - "Pedestrian opening of a gate, from its own button or switch, a position or a script"
   - "Mini card with a detail button showing the full card; for one cover, its position and round buttons"
   - "Covers without feedback (radio RTS motors) shown closed at rest, and an inverted position for awnings reporting it the wrong way round"
-  - "Illustrated facade header with the covers drawn at their position, moving as they open and close"
+  - "Illustrated header with the covers drawn big at their position, moving as they open and close"
   - "Pergola louvres turning with the tilt, the sun shining between them"
   - "Next automatic opening and closing times as tiles, from a sensor or an input_datetime"
   - "Travel time option: the picture, slider and percentage follow the estimated position while a motor that reports it only once stopped moves"
@@ -1934,7 +1946,8 @@ projects:
   - "External venetian blinds (BSO) whose lamellae turn with the tilt, the sun passing between them"
   - Slats drawn at their real angle when the cover describes its tilt (Home Assistant 2026.12)
   - "Four-panel sliding glass door with two moving centre panels and a horizontal slider"
-  - "The header shows the place around the covers: a room, a flowered facade, a drive, a walled garden, a terrace or a pool"
+  - "Behind the covers, their place: a room, a facade, a drive, a walled garden, a terrace or a pool, with the daylight coming in when they open"
+  - "Speed of the motors that can change it (Somfy io through Overkiz): slow, medium or fast"
   homeassistant: 2024.8.0
   keywords: "volet roulant store rideau portail porte de garage shutter blind curtain awning garage gate somfy tahoma overkiz shelly velux knx zigbee z-wave rts no feedback invert portail battant swing gate pedestrian piéton barrière barrier levante volets battants hinged shutters pergola bioclimatique louvre lames horaires schedule travel time temps de course position estimée store de fenêtre window awning store projection à l'italienne drop arm bso brise-soleil orientable external venetian blind porte basculante up-and-over porte enroulable roller garage door volet de piscine pool cover couverture piscine volet de toit roof shutter velux baie vitrée sliding glass door"
   worksWith:
@@ -2086,7 +2099,7 @@ projects:
   - "Animated water and gas meters, mini card with a detail button"
   - "Electricity meters too (kWh): consumption, cost and live power, drawn as a smart meter, a spinning-disc Ferraris meter or a DIN-rail sub-meter"
   - "Gas in kWh with the daily conversion factor read from a sensor (GRDF), or a fixed one"
-  - "Illustrated header with the meter in its place: water in the cellar, electricity by the panel, gas on the house front"
+  - "Illustrated header with the meter drawn big, its index readable at a glance, red on a leak or an overload"
   - "Latest complete day view and side-by-side comparison of two meters over matching hours with signed difference and coverage"
   - "Water flowing without a break in the daytime too, and an Unusual use warning when today runs at twice the usual"
   - "Veolia, Suez, SEDIF, Agur and Eaux de Marseille statistics read on the day of use, without any setting"
@@ -2792,7 +2805,7 @@ projects:
   - "Plants with moisture, fertility, light, temperature and battery gauges"
   - "Animated garden: sprinkler, rain cloud, thirsty plant"
   - "Mini card with a detail button showing the full card"
-  - "Illustrated garden header: the sprinkler spraying, the rain cloud, the plant wilting when it needs water"
+  - "Illustrated garden header: a large sprinkler between its tomato plants, the rain, and the cracked soil when they are thirsty"
   - "The valve's flow and water meter while a zone waters (SONOFF SWV, LinkTap…)"
   - "Your own sensors under each zone as pills, and sections renamed as you like"
   - "Per-zone watering history, optional zone helpers and winter pause controls on both cards"
@@ -2874,6 +2887,8 @@ projects:
   worksWith:
   - slug: ha-calendar-card
     why: "The whole calendar, collections included"
+  - slug: ha-epaper
+    why: "The bins to put out on an e-paper display"
   cardTypes:
   - waste-card
   - waste-mini-card
@@ -2922,8 +2937,9 @@ projects:
   - Direction of travel from the Proximity integration
   - Travel time home for people away, from a Waze or Google Maps sensor
   - Mini card on a single row with a zoom button
-  - "Illustrated living room header: everyone at home on the sofa, an empty cushion for each one away"
+  - "Illustrated house header: a lit window for everyone at home, the same one every day, dark for those who are out"
   - "A battery sensor of your own per person"
+  - "The figure at each window of your choice: man, woman, boy, girl, grandfather or grandmother"
   homeassistant: 2024.8.0
   keywords: "person people home away zone device tracker proximity batterie battery"
   worksWith:
@@ -3200,6 +3216,8 @@ projects:
     why: "A holiday home watched and warmed from afar"
   - slug: ha-security-panel
     why: "The locks with the openings and the alarm, on one page"
+  - slug: ha-rental-panel
+    why: "A code per stay for a holiday let"
   cardTypes:
   - smartlock-card
   - smartlock-mini-card
@@ -3284,6 +3302,7 @@ projects:
   - Compact mini card and a journal card of its own
   - "Vibration sensors: a closed door or window trembles amber, the day's vibrations on the timeline and the Journal"
   - "Each opening drawn where it stands: the hall, the living room, the garden or the front of the house, the garden showing through what is open"
+  - "Illustrated header with the door, window or gate drawn big, swinging, sliding or rolling up as it opens on the daylight"
   homeassistant: 2024.8.0
   keywords: "door window opening contact sensor lock handle tilt doorbell pet flap trapdoor electrical panel breaker porte fenêtre ouverture serrure poignée oscillo-battant chatière tableau électrique aqara sonoff zigbee zwave matter shelly vibration choc shock"
   worksWith:
@@ -3413,6 +3432,9 @@ projects:
   - "Battery and cloud cameras on the mini card: the last motion picture or capture with its age, and a capture button"
   - "Mini card live player on demand, in a popup at the top of the card"
   - "A taller header on phones if you like, the scene under the title and the buttons"
+  - "Recordings on a timeline, under the cards and in a tab of the panel: the 24 hours of the day, a tap to play that moment, days, speed, download and favourites"
+  - "Zoom up to 5× by pinching, a double tap or the wheel, in the grid as in fullscreen"
+  - "Fullscreen in HD whatever the grid plays, and the buttons over the image that fade out by themselves if you like"
   homeassistant: 2024.12.0
   keywords: "camera cctv privacy ptz frigate reolink tapo webrtc go2rtc panel frigate go2rtc reolink unifi protect onvif ezviz arlo netatmo événements events preset picture in picture PiP image dans l'image wake lock notifications détection detection bell cloche baby bébé babyphone c840 c225 pleurs crying sound son veilleuse night light sirène siren suivi tracking"
   worksWith:
@@ -3486,6 +3508,12 @@ projects:
   - src: phone-tall.png
     caption: "On a phone, tall header"
     group: Panel
+  - src: panel-recordings.png
+    caption: "Recordings tab"
+    group: Panel
+  - src: card-zoom.png
+    caption: "Zoomed in"
+    group: Card
   animations:
   - src: live.gif
     dark: live-dark.gif
@@ -3521,7 +3549,7 @@ projects:
   summary: "Cards for baby monitors, found by themselves from the monitor's device: an illustrated nursery that follows the baby (calm, noise, crying, face covered, out of the crib), the live video with pan and tilt, the temperature and humidity against their ideal range, the sound of the last hour, the night light, the lullaby and the night so far — for the Tapo C840 with Tapo Cameras and any other baby monitor integration."
   highlights:
   - "Status at a glance: calm, noise, crying, face covered, out of the crib, fence crossed, privacy or offline"
-  - "Illustrated nursery: the mobile turning, the night light glowing, sound waves when the baby cries, day and night"
+  - "Illustrated nursery with the baby first: asleep, or in tears with sound waves, a picture of its own for each alert, day and night"
   - Live video in the card with its sound, HD / SD, picture in picture and fullscreen with the screen kept awake
   - "Pan and tilt pad, preset positions, and in fullscreen the night light, tracking and the alarm after a confirmation"
   - Temperature and humidity against their ideal range, heart rate and oxygen (Owlet)
@@ -3532,6 +3560,9 @@ projects:
   - "Mini card: the camera's picture edge to edge with the sound and the night on it, quick buttons, and Live in a player at the top of the card"
   - "Privacy in the header, the video edge to edge, motion and sounds marked on the picture as on the Camera cards"
   - Visual editor, 22 languages
+  - "Recordings of the day on a timeline: a tap to play that moment, speed, download and favourites"
+  - "Zoom up to 5× by pinching or a double tap, and fullscreen in HD"
+  - "Header picture of your choice: the parent's unit, the crib from above, the bassinet or a portrait"
   homeassistant: 2024.8.0
   keywords: "baby monitor babyphone bébé baby nursery chambre de bébé pleurs crying cry bruit noise veilleuse night light berceuse lullaby tapo c840 philips avent cuboai nanit owlet harbor hatch baby buddy frigate nuit sommeil sleep température humidité ptz caméra camera"
   worksWith:
@@ -3581,6 +3612,21 @@ projects:
   - src: bm-mini-player.png
     caption: "Live player"
     group: Mini card
+  - src: bm-recordings.png
+    caption: "The recordings of the day"
+    group: Card
+  - src: bm-zoom.png
+    caption: "Zoomed in"
+    group: Card
+  - src: bm-mini-crib.png
+    caption: "Crib picture"
+    group: Mini card
+  - src: bm-mini-bassinet.png
+    caption: "Bassinet picture"
+    group: Mini card
+  - src: bm-mini-portrait.png
+    caption: "Portrait picture"
+    group: Mini card
   animations:
   - src: bm-mini-calm-anim.gif
     caption: "Calm: the mobile turning"
@@ -3605,6 +3651,10 @@ projects:
   - Pan and tilt by an angle, presets to go to, save or delete
   - DHCP discovery, reconfigure, re-authentication and diagnostics
   - "Tapo C840 baby camera: the night light as a dimmable light, baby sleep, leaving, safe fence and caregiver detections, face cover detection"
+  - "SD card recordings in the media browser, by camera and by day, with an automatic copy kept for the days you choose"
+  - "Doorbells with a quick response, chimes, and the H200 and H500 hubs with the cameras behind them"
+  - "Automatic alarm with its mode, volume and duration, patrol, text on the image, HDR and floodlight on detection"
+  - "The camera's clock set to Home Assistant's time"
   homeassistant: 2025.8.0
   keywords: "tapo tp-link camera onvif privacy ptz detection motion person local c840 baby bébé babyphone veilleuse night light pleurs"
   worksWith:
@@ -3697,7 +3747,7 @@ projects:
   - "Open the door or the gate after a confirmation, quick messages, mute"
   - "Ring, Reolink, UniFi Protect, Nest, Tapo, DoorBird, Matter, Frigate and more"
   - "Mini card with a detail button showing the full card"
-  - "Illustrated house front header, the doorbell drawn by the door, ringing with sound waves"
+  - "Illustrated header with the doorbell first, ringing with sound waves, and the visitor in the field of its camera"
   - "Live view on a tap of the snapshot, with Hold to talk and Hold to open"
   - "Auto-hide at rest until a ring, motion or person is detected, leaving no gap in a sections view"
   homeassistant: 2024.8.0
@@ -3783,6 +3833,7 @@ projects:
   - "WashData: washers, dryers and dishwashers watched through their smart plug, with the phase, the recognised program, the finish time, Pause and Stop"
   - "Miele@LAN local integration and built-in Electrolux integration (Electrolux, AEG, Zanussi, Frigidaire) with brand logos"
   - "Coffee machines: cups of the day, beans, water and grounds left, and the descaling countdown"
+  - "The picture follows the phase of the program: wash, rinse, dry and spin, with every integration"
   homeassistant: 2024.8.0
   keywords: "home connect home connect local bosch siemens neff gaggenau constructa miele miele@lan electrolux aeg zanussi frigidaire smartthings samsung lg thinq whirlpool maytag kitchenaid matter dishwasher washer washing machine dryer oven microwave hob coffee hood fridge freezer wine styler appliance localthings hon haier candy hoover prise connectée commandes départ différé delayed start fin différée finish in start in eau water litres liters consommation essorage spin réglages settings lessive detergent washdata machine à café coffee machine expresso espresso détartrage descaling grains beans"
   worksWith:
@@ -4010,13 +4061,21 @@ projects:
   - src: washer-delayed.gif
     dark: washer-delayed-dark.gif
     caption: Washing machine delayed start
+  - src: dishwasher-rinse.gif
+    caption: "Dishwasher rinsing"
+  - src: dishwasher-drying.gif
+    caption: "Dishwasher drying"
+  - src: washer-rinse.gif
+    caption: "Washing machine rinsing"
+  - src: washer-spin.gif
+    caption: "Washing machine spinning"
 - slug: ha-vacuum-card
   title: Vacuum Card
   kind: card
   category: appliances
   icon: mdiRobotVacuum
   accent: '#ea0029'
-  tagline: Robot vacuum cards for Roborock, Xiaomi, Dreame, Ecovacs, Dyson, iRobot, SwitchBot, Narwal, Matter and Valetudo robots.
+  tagline: Robot vacuum cards for Roborock, Xiaomi, Dreame, Ecovacs, Dyson, iRobot, SwitchBot, Narwal, Eufy, Matter and Valetudo robots.
   summary: A drawn device picture matching about 130 models, brand colours, battery, status, current room, cleaning settings and room cleaning, with animations while cleaning, returning or washing the mop.
   highlights:
   - About 130 models recognised, drawn picture per model
@@ -4037,6 +4096,7 @@ projects:
   - "Dreame: the wash map of the last job beside the live map, full screen on a click"
   - "Narwal robots drawn per model (Flow, Freo, JX) in front of their station, with Empty bin, Wash mop and Dry mop"
   - "Robots that run Valetudo, over MQTT: their model, errors, rooms to clean and the valetudo-map-card map, fitted to the card and full screen on a click"
+  - "Eufy robots of the Eufy Robovac MQTT integration, with a drawing for all 46 models and their station"
   homeassistant: 2024.8.0
   keywords: "robot vacuum roborock xiaomi mijia dreame ecovacs dyson irobot roomba braava mop map 3d passes passages repeat switchbot k10 k11 k11+ pro k20 fusionplatform s1 s10 s20 s30 omnistation last map dernière carte x50 ultra station base auto-vidage self-wash matter iRobot Roomba Braava roomba_plus Roomba+ wash map narwal flow freo jx valetudo mqtt valetudo-map-card mova viomi eureka"
   worksWith:
@@ -4146,6 +4206,12 @@ projects:
   - src: card-dreame-wash.png
     caption: "Dreame wash map"
     group: Card
+  - src: card-eufy.png
+    caption: "A Eufy robot"
+    group: Card
+  - src: mini-card-eufy.png
+    caption: "A Eufy robot"
+    group: Mini card
   animations:
   - src: cleaning.gif
     dark: cleaning-dark.gif
@@ -4220,6 +4286,7 @@ projects:
   - "Animated illustrated header with the state as a status pill"
   - "iRobot Roomba and Braava robots of the Roomba+ integration: rooms drawn from its room map, the robot in the header from its model"
   - "Dreame robots of the Dreame Vacuum integration: named rooms, live paths, obstacles, saved multi-floor maps and 3D view"
+  - "Maps of Eufy, Narwal, Ecovacs and Valetudo robots drawn like the others, with their rooms, dock and path"
   homeassistant: 2025.12.1
   keywords: "roborock vacuum map floor plan rooms live robot path 3d three.js zones no-go saros qrevo aspirateur carte vue 3d enregistrée saved view caméra camera iRobot Roomba Braava roomba_plus Roomba+ dreame dreame_vacuum"
   worksWith:
@@ -4938,6 +5005,7 @@ projects:
   - "Cable modems of any provider through Cable Modem Monitor (DOCSIS): status, uptime and reboot"
   - "SFR Box 8 through the SFR Box Plus integration"
   - "Outages history: the month as a calendar, the last outages and their cause, twelve months of downtime"
+  - "Bell Giga Hub found by itself, through either of its integrations"
   homeassistant: 2024.8.0
   keywords: "freebox free livebox orange sfr bbox bouygues fritz fritzbox avm vodafone swisscom sagemcom kpn proximus telekom speedport bt eir bell huawei lte zte starlink router internet box wifi speedtest librespeed fast.com câble cable modem docsis cable modem monitor rogers shaw comcast vodafone kabel sfr box 8 sfr box plus coupure internet outage panne disponibilité availability historique history"
   worksWith:
@@ -5401,6 +5469,7 @@ projects:
   - Versions in the footer with an update chip for each pending update
   - Mini card with a detail button switching to the full card
   - "Animated header: the DNS requests running through the shield, the bad ones stopped"
+  - "Technitium DNS filtered by its Advanced Blocking app: its state, pause and resume"
   homeassistant: 2024.8.0
   keywords: "adguard pihole pi-hole technitium dns blocker ads filter queries blocked"
   worksWith:
@@ -5445,6 +5514,9 @@ projects:
     dark: mini-card-zoom-dark.png
     caption: Mini card zoomed in
     group: Mini card
+  - src: card-technitium-advanced.png
+    caption: "Technitium DNS with Advanced Blocking"
+    group: Card
   animations:
   - src: anim-protection-on.gif
     dark: anim-protection-on-dark.gif
@@ -6327,6 +6399,7 @@ projects:
   - "Set up without following any station, for the map of every station around you"
   - "Animated fuel station header, its price totem showing the card's cheapest prices"
   - "Your vehicles on the stations card, each with its fuel and tank: what a full tank or a top-up costs at every station"
+  - "The fuels in your order, dragged into place in the visual editor"
   homeassistant: 2024.12.0
   keywords: "fuel gas station prix carburants essence gazole diesel e10 sp95 france véhicule vehicle plein full tank réservoir"
   worksWith:
@@ -6834,10 +6907,11 @@ projects:
   - "Animated record, equalizer and drawn speakers, TVs and receivers"
   - "Several players in one card, hidden while nothing plays if you like"
   - "Mini card with a detail button showing the full card"
-  - "Illustrated media room header with the player's own device drawn big, animated as it plays"
+  - "Illustrated header with the player's own device drawn big, sound waves in the colour of the source as it plays"
   - "Long titles cut, wrapped on a few lines or scrolling as a marquee"
   - Favorites with an icon of your own when they have no picture
   - Stop button beside pause on players that offer both
+  - "The drawn device of your choice (`picture`), Nest Mini and TV boxes included"
   homeassistant: 2024.8.0
   keywords: "media player multiroom musique enceinte sonos music assistant squeezebox google cast chromecast airplay spotify tv receiver jellyfin alexa echo amazon homepod apple tv philips ambilight remote marquee défilement titre long favoris icône android tv google tv androidtv_remote télécommande"
   worksWith:
@@ -6990,6 +7064,7 @@ projects:
   - "STAR bike stations and park-and-rides around a stop: bikes and free spaces as sensors, and an Around the stop strip on the card"
   - "Bikes and P+R card: STAR bike stations and park-and-rides followed on their own, a gauge per station"
   - "Header banner follows the next departure's line mode including trains, and polling can pause by weekday, time range or dates"
+  - "Bike stations of Vélib', Vélo'v, Vélhop and about 40 other networks, and the park-and-rides of Lyon and Strasbourg"
   homeassistant: 2024.12.0
   keywords: "transports en commun bus métro metro tram star rennes paris idfm île-de-france lyon tcl strasbourg cts toulouse tisséo bordeaux tbm montpellier tam nantes naolib lille ilévia brest bibus rouen nice tours angers le havre public transport departures horaires gtfs gtfs-rt sncf tgv ouigo intercités ter transilien rer train gare station quai le vélo star bike share vélo libre-service parc relais park and ride"
   worksWith:
@@ -7551,6 +7626,11 @@ projects:
   - "A taller header on phones if you like, the scene under the title and the buttons"
   - "Failing CI put forward: a flag on the repository, a red count on the sidebar and a notification"
   - "An illustrated header per tab, following your repositories: a red light when a CI fails, one bug in a jar per open issue, a train joining main for your pull requests"
+  - "Merge from the panel through the GitHub CLI, once the checks pass, or Update a pull request behind its base branch"
+  - "Dependabot pull requests of all your repositories merged together, one after the other"
+  - "Running CI tab: the GitHub Actions runs under way, with their jobs and the step in progress"
+  - "Ask AI: Claude, ChatGPT, Gemini, Perplexity or Grok opened with a prompt already written, yours if you like"
+  - "Repositories awaiting a release first, with their commits since the last one, and merged branches told apart"
   homeassistant: 2026.11.0
   keywords: "github repositories repos stars issues pull requests releases commits git panel notifications downloads badge branches branche delete supprimer new repository nouveau dépôt create gh cli rulesets protections my issues mes issues ci checks actions workflow"
   worksWith:
@@ -7623,6 +7703,9 @@ projects:
   - src: phone-tall.png
     caption: "On a phone, tall header"
     group: Panel
+  - src: panel-runs.png
+    caption: "Running CI tab"
+    group: Panel
   animations:
   - src: anim-issues.gif
     dark: anim-issues-dark.gif
@@ -7636,8 +7719,6 @@ projects:
   - src: anim-night.gif
     dark: anim-night-dark.gif
     caption: "Header at night"
-  - src: anim-panel.gif
-    caption: "Panel top bar"
   - src: anim-panel-owned.gif
     caption: "My repositories"
   - src: anim-panel-myissues.gif
@@ -7656,6 +7737,8 @@ projects:
     caption: "New repository"
   - src: anim-panel-settings.gif
     caption: "Settings"
+  - src: anim-panel-runs.gif
+    caption: "Running CI"
 - slug: ha-system-hub
   title: System Hub
   kind: integration
@@ -7720,6 +7803,9 @@ projects:
   - "A taller header on phones if you like, the scene under the title and the buttons"
   - "House plan drawn as a house cut open, in six styles: each room with its furniture, its first problem in words and its devices, lit when a light is on"
   - "A header of its own for every tab, following its status: dials at the real values, the lowest batteries, the boxes of the updates waiting"
+  - "ESPHome nodes: offline, Bluetooth proxies without a free slot, weak signals, updates, and those whose API is not encrypted"
+  - "An update ignored for good, in all of Home Assistant, and offered again whenever you like"
+  - "Backups that are never deleted by themselves, and why each one is still there"
   homeassistant: 2024.12.0
   manual: https://juju35.github.io/ha-system-hub/
   keywords: "system monitor containers add-ons supervisor database recorder security logs updates backups sentinel watchdog reload silent devices zigbee batteries git versioning automations cleanup orphans panel admin modules status mesh map zwave z-wave js bluetooth ble proxy proxies qui entend qui who hears whom recorder exclude entity_globs configuration conseillée advised configuration réseau maillage sécurité security connexions sortantes outbound raccourcis shortcuts purge nettoyage fichiers files mcp_backups disk wear usure disque SSD eMMC durée de vie démarrage startup lenteur slow breaking changes changements incompatibles références cassées broken references renommée renamed prévision disque disk forecast certificats certificates automations inactives inactive firmware micrologiciel ota mode maintenance rapport hebdomadaire weekly report z-wave js ui zwave-js-ui zwavejs2mqtt mqtt host health supervisor resolution center configuration invalid sign-in expired sessions sign out orphaned statistics statistiques orphelines leftovers résidus www blueprints house plan connections dependencies compare paths entity id change impact preview why didn't it run dry run code audit administration actions proxmox backup unifi omada thread yaml system_hub.yaml energy énergie statistics statistiques access review revue des accès tokens voice assist pipeline troubleshoot dépannage ping reconfigure single point of failure debug esphome mqtt outages pannes recycle bin corbeille retention rétention quiet hours heures calmes inventory inventaire health events"
@@ -8121,6 +8207,9 @@ projects:
   - src: panel-house-room.png
     caption: "House, a room and its devices"
     group: Panel
+  - src: panel-silent-esphome.png
+    caption: "ESPHome health"
+    group: Panel
   animations:
   - src: card-batteries-due.gif
     dark: card-batteries-due-dark.gif
@@ -8376,6 +8465,7 @@ projects:
   - "Apple TV, Android TV Remote, Philips TV, Samsung, LG webOS, Roku, Fire TV, Freebox Player and Kodi, any key overridable"
   - "Mini card that unfolds to the full remote"
   - "The brand of the integration as a badge on the header's icon"
+  - "AV receivers: Denon, Marantz and Yamaha, with their on-screen menu"
   homeassistant: 2024.8.0
   keywords: "remote tv apple tv android tv philips samsung lg webos roku fire tv freebox kodi d-pad media"
   worksWith:
@@ -8424,6 +8514,9 @@ projects:
     dark: mini-card-zoom-dark.png
     caption: "Mini card zoomed in to the full remote"
     group: Mini card
+  - src: card-receiver.png
+    caption: "An AV receiver"
+    group: Card
   animations:
   - src: playing.gif
     dark: playing-dark.gif
@@ -8719,7 +8812,7 @@ projects:
   - "Suggestion chips, by area or your own"
   - "Safe markdown in the answers"
   - "Voice-first mini card that unfolds to the full chat"
-  - "Illustrated living room header, the smart speaker's light ring following the conversation"
+  - "Illustrated header with the speaker first, its light ring and its speech bubble following the conversation"
   homeassistant: 2025.6.0
   keywords: "assist voice conversation chat ai llm gemini openai ollama pipeline speech"
   worksWith:
@@ -8853,6 +8946,7 @@ projects:
   - Water leak sensors too, a wet one sounding in red like the others, smoke, CO and gas still ranked first
   - Reads Home Assistant's own device classes, so any smoke, CO, gas or water leak sensor works
   - "Heat detectors (kitchen heat alarms) ranked right after smoke, with a heat scene in the header"
+  - "Illustrated header with the detectors drawn big, the one sounding in front, and in amber the one to check with its reason"
   homeassistant: 2024.8.0
   keywords: "smoke carbon monoxide co gas water leak moisture flood detector alarm fire fumée monoxyde gaz fuite d'eau inondation détecteur shelly nest protect netatmo kidde x-sense aqara heiman frient fibaro first alert zigbee z-wave matter chaleur heat x-sense xh02 détecteur de chaleur cuisine kitchen"
   worksWith:
@@ -8961,6 +9055,7 @@ projects:
   - "Today's heating on a 24 h strip over the off-peak hours, a run at the peak rate in red"
   - "Peak and off-peak tariffs weight daily electricity costs by consumption at each period"
   - Mini card with a hot-water ring and the key readings, zooming to the full card
+  - "What heats the water drawn next to the tank: the outdoor unit of a heat pump, or the solar panel of a PV router"
   homeassistant: 2024.8.0
   keywords: "water heater cumulus coût cost price prix m3 standby maintien en température chauffe-eau ballon eau chaude dhw ecs boiler heat pump thermodynamique relay smart plug off-peak heures creuses pv router routeur solaire photovoltaïque surplus autoconsommation mk2pvrouter msunpv f1atb"
   worksWith:
@@ -9157,10 +9252,6 @@ projects:
   - src: refreshing.gif
     dark: refreshing-dark.gif
     caption: Refreshing
-  - src: panel-header-homework.gif
-    caption: "Panel header, homework left"
-  - src: panel-header-messages.gif
-    caption: "Panel header, unread messages"
   - src: card-header-homework.gif
     caption: "Card header, homework left"
   - src: card-header-messages.gif
@@ -9300,10 +9391,6 @@ projects:
   - src: refreshing.gif
     dark: refreshing-dark.gif
     caption: Refreshing
-  - src: panel-header-liaison-book.gif
-    caption: "Panel header, liaison book to sign"
-  - src: panel-header-homework.gif
-    caption: "Panel header, homework left"
   - src: card-header-liaison-book.gif
     caption: "Card header, liaison book to sign"
   - src: card-header-homework.gif
@@ -9458,7 +9545,7 @@ projects:
   - "Twelve fixtures, found from the name in any language or set with kind: bulb, filament, pendant, cluster, chandelier, ceiling light, floor lamp, desk lamp, spotlight, tree, garland, LED strip"
   - "Colour temperature over the light's own range, white tones, colours and the light's effects"
   - "Scenes as chips, and the lights of a group as tiles that light up one by one"
-  - "Illustrated header with the fixture in its room, a tree twinkling and a chandelier flickering, by day or night"
+  - "Illustrated header with the fixture drawn big, filling the picture with its own colour and brightness, by day or night"
   - "Mini card with the state and the tone on its banner, zooming to the full card"
   - "What a tap and a long press do, as on a tile: switch, details, navigate or an action of your own"
   - "Christmas tree in detail: tinsel, baubles and presents, its fairy lights following the light's colour and effect"
@@ -9741,6 +9828,8 @@ projects:
     why: "A message when a new breach shows up"
   - slug: ha-medication
     why: "The doses due and missed, as events"
+  - slug: ha-sms
+    why: "Alerts by SMS when the Internet is down"
   cardTypes:
   - notify-hub-card
   hero:
@@ -10878,6 +10967,7 @@ projects:
   - "Header and side panel left calm, so the illustrated dashboard banners keep their look"
   - "The status palette of the ha-* cards, readable over the snow, the moon and the tree"
   - "Stays fixed behind the page on iPhone and iPad too"
+  - "Scenery redrawn in fine detail: Santa's lacquered sleigh, a fir drawn bough by bough, a log chalet and a moon with its craters"
   homeassistant: 2026.12.0
   keywords: "theme thème christmas noël noel santa père noël traîneau sleigh reindeer rennes sapin tree snow neige starry night chalet frosted glass verre dépoli animated animé lite light dark clair sombre"
   worksWith:
@@ -10917,6 +11007,7 @@ projects:
   - "Self-contained: the scenery is embedded in the theme, nothing to copy to /local/"
   - "The status palette of the ha-* cards, readable over every scenery"
   - "Christmas redrawn: a real fir with tinsel and glass baubles, a snowy country and a lacquered sleigh"
+  - "Every scene redrawn in fine detail: real houses, trees, people and skies, northern lights in winter, fireworks over a mountain lake for New Year"
   homeassistant: 2026.12.0
   keywords: "theme thème seasons saisons saisonnier seasonal printemps spring été summer automne autumn fall hiver winter saint-valentin valentine's day valentin cœurs hearts saint-patrick st patrick's day lutin leprechaun trèfle shamrock clover bière beer pub pâques easter halloween citrouille pumpkin fantôme ghost sorcière witch noël christmas nouvel an new year anniversaire birthday wedding mariage anniversaire de mariage lunar new year nouvel an lunaire chinois dragon pagoda pagode diwali haveli diya rangoli ramadan eid aïd mosquée mosque iftar hanukkah hanoucca hanukkiah dreidel king's day kings day koningsdag amsterdam pride fiertés saint-nicolas saint nicholas père fouettard saint-lucie saint lucy lucia épiphanie epiphany galette des rois chandeleur candlemas crêpe carnaval carnival mardi gras 1er mai may day muguet fête des mères mothers day fête des pères fathers day fête de la musique music day 14 juillet bastille day tour eiffel eiffel tower rentrée back to school oktoberfest thanksgiving dinde turkey jour des morts day of the dead ofrenda holi blueprint automatique animated animé lite light dark clair sombre"
   animations:
@@ -11547,6 +11638,8 @@ projects:
     why: "Its room scenes in every header"
   - slug: ha-dashboard-header
     why: "The same illustrated headers on your other dashboards"
+  - slug: ha-epaper
+    why: "The same house on e-paper displays"
   cardTypes:
   - wall-panel-card
   hero:
@@ -12001,7 +12094,7 @@ projects:
   - "Weekly allowance paid by an automation blueprint, even with no dashboard open"
   - "Chore Helper, Donetick, Grocy, KidsChores and any to-do list"
   - "Mini card with the chores done as a progress ring"
-  - "Illustrated header: a tidy room where the broom sweeps while chores are left, stars once all is done"
+  - "Illustrated header: the board of the day's chores, a box ticked for each one done, red when overdue"
   homeassistant: 2024.8.0
   keywords: "chores tâches ménagères corvées household ménage enfants kids points reward récompense donetick grocy chore helper kidschores todo pocket money argent de poche allowance savings épargne tirelire piggy bank objectif goal"
   worksWith:
@@ -12384,7 +12477,7 @@ projects:
   - "The last 7 days, a cell per day with mail"
   - "Any opening, vibration or motion sensor: Zigbee, Z-Wave, ESPHome, MQTT"
   - "Mini card with since when mail waits and the parcels"
-  - "Illustrated header: a picket fence and the mailbox, its red flag rising while mail waits"
+  - "Illustrated header: a large mailbox, open on its letters with its red flag up while mail waits"
   homeassistant: 2024.8.0
   keywords: "mailbox boîte aux lettres courrier mail letterbox facteur colis parcel capteur vibration ouverture zigbee aqara"
   worksWith:
@@ -12437,7 +12530,7 @@ projects:
   - "A status that turns red when the routine is late, with a pulsing badge"
   - "The week's stars, with a goal and a reward"
   - "Mini card with a progress ring"
-  - "Illustrated header: the sun rises with the morning's progress, the windows go dark one by one in the evening"
+  - "Illustrated header: the steps of the routine with their icons, ticked once done, the one in progress in a ring that fills with its timer"
   homeassistant: 2024.8.0
   keywords: "routine matin soir morning evening enfants kids children étapes steps checklist liste minuteur timer étoiles stars récompense reward brossage des dents cartable"
   worksWith:
@@ -12503,7 +12596,7 @@ projects:
   - "Repeats folded into one row, the first rows then Show all"
   - "Only the entities you choose, or all but some"
   - "Mini card with the last entry and how long ago"
-  - "Illustrated header: a house whose door opens and whose beacon pulses on an alert"
+  - "Illustrated header: the last entries of the day on their line, the latest one larger, an active alert pulsing in red"
   homeassistant: 2024.8.0
   keywords: "timeline chronologie journal logbook historique history événements events aujourd'hui today activité activity maison home alerte alert"
   worksWith:
@@ -12681,7 +12774,7 @@ projects:
   - "Optional play button for a media player, a source, a script or Jellyfin Live TV"
   - "XMLTV EPG, Programme TNT FR, open-epg, What's On TV, Freeview, calendars, mixed in one card"
   - "Mini card with the programme to watch"
-  - "Illustrated header: a living room whose television lights up while on air"
+  - "Illustrated header: a large television with what is on, its Live label and its progress"
   homeassistant: 2024.8.0
   keywords: "programme tv tv guide guide tv ce soir tonight prime time chaînes channels epg xmltv tnt freeview film movie série series sport jellyfin télévision television"
   worksWith:
@@ -12822,6 +12915,7 @@ projects:
   - "Any Lovelace card of your own in the detail popup, per device if you like"
   - "Now tab: the power each device draws at the moment, ranked and updated live"
   - "Week, month and year as the last 7, 30 and 365 days if you prefer rolling periods"
+  - "Detail with this year too, a tap on a period to see its chart, and a button that turns the device off"
   homeassistant: 2024.8.0
   keywords: "énergie energy consommation consumption classement ranking top appareils devices kwh coût cost prix price tableau énergie energy dashboard linky zlinky tempo tibber nord pool shelly année year amont upstream onduleur UPS sous-compteur prix par appareil device price facture bill heures creuses détail detail popup graphique chart tap_action popup_card puissance instantanée power now maintenant glissant rolling period_mode"
   worksWith:
@@ -13123,6 +13217,8 @@ projects:
     why: "The server that runs the AI models"
   - slug: ha-cloud-bill-card
     why: "What the servers in the cloud cost"
+  - slug: ha-kubernetes-card
+    why: "The Kubernetes clusters, their pods and their nodes"
   hero:
     src: panel-overview.png
     caption: "Overview tab"
@@ -14500,6 +14596,7 @@ projects:
   - "Illustrated header: the month's calendar, the meter and a piggy bank whose coins run out"
   - "Mini card with the budget's status"
   - "Contract year: monthly installments settled once a year, projected to the end of the contract"
+  - "Contract projection that follows the seasons, for a home heated with electricity, without waiting for a year of history"
   homeassistant: 2024.8.0
   keywords: "budget énergie energy budget électricité electricity mois month projection dépense spending coût cost tableau énergie energy dashboard tirelire contrat contract mensualisation échéancier installments régularisation"
   worksWith:
@@ -14777,6 +14874,7 @@ projects:
   - "Visits written down with their length and who opened, when the lock or the alarm says it"
   - "Alerts on your phones: frost, leak, smoke or gas, power cut, failed step"
   - "The lowest temperatures since your last stay, with the visits and the outages on the curve"
+  - "Recordings of the cameras on a timeline, with zoom on the picture and their names hidden if you like"
   homeassistant: 2026.11.0
   keywords: "résidence secondaire maison secondaire maison de vacances second home holiday home vacation home chalet cabin seaside mobil-home gel frost hors-gel préchauffage preheating chauffage heating alarme alarm vanne d'eau water main fuite leak coupure de courant power cut internet séjour stay visite visit ménage cleaner alarmo nuki tado netatmo vicare ferienhaus tweede huis"
   worksWith:
@@ -14792,6 +14890,8 @@ projects:
     why: "The smoke, gas and leak detectors"
   - slug: ha-smartlock-card
     why: "The front door lock and who opened it"
+  - slug: ha-rental-panel
+    why: "The bookings, the codes and the cleaning when you let it"
   hero:
     src: panel-overview.png
     caption: "Overview tab"
@@ -14821,6 +14921,9 @@ projects:
   - src: panel-phone.png
     caption: "On a phone"
     group: Panel
+  - src: panel-recordings.png
+    caption: "The recordings of the cameras"
+    group: Panel
 - slug: ha-cooking-card
   title: Cooking Card
   kind: card
@@ -14840,6 +14943,7 @@ projects:
   - "Illustrated header: a gas grill with its flames and smoke, or the oven with the roast"
   - "Meater, Inkbird, ToGrill, Probe Plus, Napoleon Home, Weber Connect, Traeger and Pit Boss found by themselves"
   - "Mini card with the grill and up to three probes, °C or °F"
+  - "A cook set up in the app shown before it starts, with its meat and its target"
   homeassistant: 2024.8.0
   keywords: "cuisson cooking sonde probe thermomètre thermometer viande meat barbecue bbq grill four oven fumoir smoker plancha repos rest à point saignant meater inkbird togrill probe plus napoleon weber connect traeger pit boss gaz gas pellets grillthermometer"
   worksWith:
@@ -14886,6 +14990,9 @@ projects:
   - src: cooking-mini-zoom.png
     caption: "Zoomed in"
     group: Mini card
+  - src: cooking-set.png
+    caption: "A cook set up, before it starts"
+    group: Card
   animations:
   - src: cooking-flames.gif
     caption: "Flames"
@@ -15762,6 +15869,9 @@ projects:
   - "Several devices on one card: the watch for the sleep, the phone for the steps"
   - "Illustrated header: a runner on a mountain trail, by day or by night, whose shirt takes the colour of the status"
   - "Mini card with the score and the steps, zooming to the full card"
+  - "Measures of your choice in your order, 30 days of any of them, and the week of each ring with the days in a row at the goal"
+  - "Garmin's stress, the parts of its readiness score and the usual range of the HRV"
+  - "Sets and reps of the strength workouts, and the activities on the energy curve"
   homeassistant: 2024.8.0
   keywords: "fitness sport santé health forme montre watch bague ring bracelet band téléphone phone pas steps sommeil sleep énergie body battery readiness récupération recovery fréquence cardiaque heart rate vfc hrv vo2 max calories course running vélo cycling entraînement workout training activité activity garmin connect google health fitbit pixel watch withings apple health santé connect oura whoop suunto polar ultrahuman zepp amazfit intervals.icu healthsync strava peloton zwift"
   worksWith:
@@ -15810,9 +15920,23 @@ projects:
   - src: fitness-mini-zoom.png
     caption: "Zoomed in"
     group: Mini card
+  - src: fitness-readiness.png
+    caption: "Why this readiness"
+    group: Card
+  - src: fitness-sleep-week.png
+    caption: "The week of a ring"
+    group: Card
+  - src: fitness-month.png
+    caption: "30 days of a measure"
+    group: Card
+  - src: fitness-older.png
+    caption: "Older activities"
+    group: Card
   animations:
   - src: fitness-runner.gif
     caption: "Runner"
+  - src: fitness-rings.gif
+    caption: "The rings filling up"
 - slug: ha-medication
   title: Medication
   kind: integration
@@ -15833,6 +15957,7 @@ projects:
   - "Names of the medicines hidden on a shared screen"
   - "Local only, with no name in the diagnostics"
   - "Mini card with the dose to take or the day in figures"
+  - "Doses seen and recorded only by the users you choose for each person"
   homeassistant: 2025.4.0
   keywords: "médicament medication medicine traitement treatment pilulier pillbox dose prise rappel reminder comprimé pill stock ordonnance prescription animal pet santé health pharmacie"
   worksWith:
@@ -16113,6 +16238,8 @@ projects:
     why: "The smoke, gas and leak detectors on a dashboard"
   - slug: ha-presence-card
     why: "Who is home, on a dashboard"
+  - slug: ha-intrusion-card
+    why: "The addresses banned by CrowdSec and Fail2ban"
   hero:
     src: panel-overview.png
     caption: "Overview tab"
@@ -16280,6 +16407,7 @@ projects:
   - "Rain on the way, from the forecast of your weather entity"
   - "Illustrated header where it rains when it will rain on you"
   - "Mini card with when to leave and the time of each way to go"
+  - "Park and ride: the drive, then the metro or the bus, with the free spaces of the car park and another way when it is full"
   homeassistant: 2025.8.0
   keywords: "trajet commute travel time temps de trajet travail work école school quand partir when to leave waze google maps here trafic traffic embouteillage bus métro tram train vélo bike marche walk pluie rain départ departure retard delay"
   worksWith:
@@ -16311,6 +16439,15 @@ projects:
     group: Mini card
   - src: mini-card-zoom.png
     caption: "Opened"
+    group: Mini card
+  - src: card-park-ride.png
+    caption: "A park and ride"
+    group: Card
+  - src: card-park-ride-full.png
+    caption: "The car park is full"
+    group: Card
+  - src: mini-card-park-ride.png
+    caption: "A park and ride"
     group: Mini card
   animations:
   - src: banner-rain.gif
@@ -16493,6 +16630,8 @@ projects:
     why: "The health of Home Assistant itself, updates included"
   - slug: ha-mqtt-card
     why: "The devices that speak MQTT, Tasmota and others"
+  - slug: ha-radar-card
+    why: "The room seen from above by an LD2450 radar"
   cardTypes:
   - esphome-card
   - esphome-mini-card
@@ -16710,3 +16849,487 @@ projects:
     caption: "Documents to sort"
   - src: banner-deadline.gif
     caption: "A deadline near"
+- slug: ha-radar-card
+  title: Radar Card
+  kind: card
+  category: security
+  icon: mdiRadar
+  accent: "#1e6fb8"
+  tagline: "The room seen from above by a presence radar: who is there, where and moving or still, with the zones drawn on the plan."
+  summary: "From an LD2450 radar in ESPHome: up to three people live on the plan of the room with their trail, their speed and their distance. The detection zones are drawn on the plan with a finger or the mouse and kept in the radar itself, and each one tells the hours it was occupied today."
+  highlights:
+  - "The room from above, up to three people live with their trail, green when they move, purple when they are still"
+  - "Zones dragged, resized, added or removed on the plan, written in the radar only on Save"
+  - "The day of each zone: who is there and since when, how long and at what hours it was occupied"
+  - "A zone people only walk through, like a door, counts the passes instead"
+  - "Your furniture drawn on the plan, names and icons for the zones, metres or feet"
+  - "Zones moved with the keyboard too"
+  - "Illustrated header: someone walks, someone sits, both or nobody"
+  - "Mini card with the zone occupied and who moves, zooming to the full card"
+  - "Visual editor, 22 languages"
+  homeassistant: 2026.11.0
+  keywords: "radar présence presence mmwave ld2450 hi-link hlk esphome mouvement motion occupation occupancy zone zones plan pièce room personne target millimétrique"
+  worksWith:
+  - slug: ha-room-card
+    why: "The rest of the room: lights, plugs, openings"
+  - slug: ha-esphome-card
+    why: "The ESPHome board of the radar: signal and updates"
+  - slug: ha-presence-card
+    why: "Who is home, by name"
+  cardTypes:
+  - radar-card
+  - radar-mini-card
+  hero:
+    src: card.png
+    caption: "Two people in the room"
+    group: Card
+  screenshots:
+  - src: card-zones.png
+    caption: "Drawing the zones"
+    group: Card
+  - src: card-empty.png
+    caption: "Nobody"
+    group: Card
+  - src: card-classic.png
+    caption: "Classic header"
+    group: Card
+  - src: mini-card.png
+    caption: "Someone in a zone"
+    group: Mini card
+  - src: mini-card-empty.png
+    caption: "Nobody"
+    group: Mini card
+  - src: mini-card-zoom.png
+    caption: "Unfolded"
+    group: Mini card
+  animations:
+  - src: banner.gif
+    caption: "Someone walks and someone sits"
+  - src: banner-moving.gif
+    caption: "Someone walks"
+  - src: banner-still.gif
+    caption: "Someone sits still"
+  - src: banner-empty.gif
+    caption: "Nobody"
+- slug: ha-kubernetes-card
+  title: Kubernetes Card
+  kind: card
+  category: servers
+  icon: mdiKubernetes
+  accent: "#326ce5"
+  tagline: "Your Kubernetes clusters, what is wrong first: the pods that fail with the reason in plain words, the stalled workloads and the nodes."
+  summary: "The pods that fail come first, with why in plain words: out of memory, image not found, no node with enough room. Then the workloads short of copies, the failed jobs, the certificates and the volumes, and the nodes with a box per pod. When all is well the card stays small. It only reads: it changes nothing in the cluster."
+  highlights:
+  - "Failing pods first, with the reason in plain words, their restarts and how long they have been waiting"
+  - "What needs a look: a workload short of copies or stalled, a failed job, a certificate, a volume"
+  - "Nodes with their processor, their memory and a box per pod, and the pressure they are under"
+  - "Namespaces, folded: workloads ready and what each one uses, those with a problem first"
+  - "Read only: nothing is changed in the cluster"
+  - "On top of either of the two Kubernetes integrations"
+  - "Illustrated header: the helm of a container ship, a container on fire when something fails"
+  - "Mini card with one line for the first problem, zooming to the full card"
+  - "Visual editor, 22 languages"
+  homeassistant: 2026.11.0
+  keywords: "kubernetes k8s k3s cluster pod pods node nodes deployment namespace crashloopbackoff oomkilled helm container conteneur orchestration metrics-server homelab talos rancher"
+  worksWith:
+  - slug: ha-homelab-panel
+    why: "The rest of the homelab on one page"
+  - slug: ha-docker-card
+    why: "The containers outside the cluster"
+  - slug: ha-proxmox
+    why: "The virtual machines the nodes run on"
+  cardTypes:
+  - kubernetes-card
+  - kubernetes-mini-card
+  hero:
+    src: card.png
+    caption: "Pods that fail, and why"
+    group: Card
+  screenshots:
+  - src: card-healthy.png
+    caption: "All is well"
+    group: Card
+  - src: card-namespaces.png
+    caption: "The namespaces"
+    group: Card
+  - src: card-classic.png
+    caption: "Classic header"
+    group: Card
+  - src: mini-card.png
+    caption: "A pod that fails"
+    group: Mini card
+  - src: mini-card-healthy.png
+    caption: "All is well"
+    group: Mini card
+  - src: mini-card-zoom.png
+    caption: "Unfolded"
+    group: Mini card
+  animations:
+  - src: banner.gif
+    caption: "All is well"
+  - src: banner-failing.gif
+    caption: "Pods fail"
+- slug: ha-intrusion-card
+  title: Intrusion Card
+  kind: card
+  category: security
+  icon: mdiShieldLockOutline
+  accent: "#c2382b"
+  tagline: "The addresses banned by CrowdSec and Fail2ban: how many, when, what they were after and where they come from."
+  summary: "Who knocks at the door of your server, from CrowdSec, Fail2ban or both: the bans hour by hour over the last 24 hours, the last addresses with what they were after in plain words, their country and the time left when the source gives them. An attack stands out, and the card stays quiet otherwise."
+  highlights:
+  - "New bans in the last hour, and those in force for each source"
+  - "Bans per hour over the last 24 hours, one colour per source"
+  - "The last addresses banned, what they were after in plain words, their country and the time left"
+  - "What they look for and where they come from, in two folded sections"
+  - "An attack told from five bans in an hour, or your own limit"
+  - "Read only: the card bans nobody and unbans nobody"
+  - "Illustrated header: a castle whose shield turns red while robots try the gate"
+  - "Mini card with one line during an attack, zooming to the full card"
+  - "Visual editor, 22 languages"
+  homeassistant: 2026.11.0
+  keywords: "crowdsec fail2ban intrusion ban banni ip adresse address attaque attack ssh brute force pare-feu firewall sécurité security jail scenario serveur server homelab"
+  worksWith:
+  - slug: ha-security-panel
+    why: "The rest of the home's security on one page"
+  - slug: ha-reverse-proxy
+    why: "The hosts exposed on the Internet"
+  - slug: ha-certificate-card
+    why: "The certificates of those hosts"
+  cardTypes:
+  - intrusion-card
+  - intrusion-mini-card
+  hero:
+    src: card.png
+    caption: "An attack under way"
+    group: Card
+  screenshots:
+  - src: card-calm.png
+    caption: "A calm day"
+    group: Card
+  - src: card-targets.png
+    caption: "What they look for"
+    group: Card
+  - src: card-countries.png
+    caption: "Where they come from"
+    group: Card
+  - src: card-classic.png
+    caption: "Classic header"
+    group: Card
+  - src: mini-card.png
+    caption: "An attack"
+    group: Mini card
+  - src: mini-card-calm.png
+    caption: "Calm"
+    group: Mini card
+  - src: mini-card-zoom.png
+    caption: "Unfolded"
+    group: Mini card
+  animations:
+  - src: banner.gif
+    caption: "Calm"
+  - src: banner-attack.gif
+    caption: "An attack"
+- slug: ha-risques-france
+  title: Risques France
+  kind: integration
+  withCard: 1
+  category: climate
+  icon: mdiHomeAlertOutline
+  accent: "#c46a00"
+  tagline: "The natural and industrial risks of a home in France, and a warning when a disaster order leaves you 30 days to declare damage."
+  summary: "Reads the public data of Géorisques for a place in France: clay soils, floods, radon, earthquakes, the industrial sites around and the natural disaster orders of the municipality. When a new order is published, a sensor turns on with the days left to declare damage to the insurer. It repeats public data and does not replace the official report nor your insurance contract."
+  highlights:
+  - "New natural disaster order told, with the days left to declare damage to the insurer"
+  - "Clay, floods, radon and earthquakes, each on its own scale"
+  - "The other risks of the official report: groundwater, forest fire, polluted ground, pipelines, dams, old mines"
+  - "Industrial sites within the distance you choose, the nearest first, Seveso ones marked"
+  - "Past orders on a line of years"
+  - "Two views: tiles, or the house over its ground cut open"
+  - "A sensor per risk for your automations"
+  - "No account and no key, several places, 22 languages"
+  homeassistant: 2025.8.0
+  keywords: "risques géorisques georisques catastrophe naturelle catnat cat nat arrêté inondation flood argile sécheresse retrait-gonflement radon séisme earthquake seveso icpe pollution assurance insurance errial erp commune france"
+  worksWith:
+  - slug: ha-weather-card
+    why: "The weather warnings of the day"
+  - slug: ha-hubeau
+    why: "The level of the rivers and of the groundwater"
+  cardTypes:
+  - risques-card
+  - risques-mini-card
+  hero:
+    src: card.png
+    caption: "The risks of a home"
+    group: Card
+  screenshots:
+  - src: card-order.png
+    caption: "An order to declare"
+    group: Card
+  - src: card-orders.png
+    caption: "The past orders"
+    group: Card
+  - src: card-house.png
+    caption: "The house over its ground"
+    group: Card
+  - src: card-classic.png
+    caption: "Classic header"
+    group: Card
+  - src: mini-card.png
+    caption: "Default view"
+    group: Mini card
+  - src: mini-card-order.png
+    caption: "An order to declare"
+    group: Mini card
+  - src: mini-card-zoom.png
+    caption: "Unfolded"
+    group: Mini card
+  animations:
+  - src: banner.gif
+    caption: "The village"
+  - src: banner-order.gif
+    caption: "A new order"
+- slug: ha-sms
+  title: SMS
+  kind: integration
+  withCard: 1
+  category: network
+  icon: mdiMessageTextOutline
+  accent: "#2e8b46"
+  tagline: "Text messages through a 4G modem: alerts that still go out when the Internet is down, and commands from the numbers you allow."
+  summary: "Sends and receives text messages through a 4G modem or USB stick and its SIM card, without any service or account. Alerts go to everyone or to one person, a notify entity only speaks while the Internet is down, and a word sent by an allowed number runs a script and gets an answer. Ships a card with the conversations, kept to the users you choose."
+  highlights:
+  - "Alerts by SMS: a notify entity for everyone and one per person"
+  - "A way out when the Internet is down, silent and free the rest of the time"
+  - "Commands: a word runs a script, a scene or a button and answers with a template"
+  - "Only the numbers you allow are obeyed, the others never get an answer"
+  - "A confirmation code for what opens or disarms"
+  - "A monthly limit and 20 answers an hour per person, so that a loop does not empty your plan"
+  - "Delivery reports: sending, sent, delivered or not sent"
+  - "Messages kept to the administrators, or to the users you choose"
+  - "Modem on a serial port or on the network, any alphabet and emoji"
+  - "Card and mini card included, visual editor, 22 languages"
+  homeassistant: 2025.8.0
+  keywords: "sms texto message modem 4g lte gsm usb clé dongle sim simcom quectel at commands notification alerte alert panne internet backup secours hors ligne offline télécommande commande command"
+  worksWith:
+  - slug: ha-notify-hub
+    why: "Every other notification, with its rules and its people"
+  - slug: ha-internet-box-card
+    why: "The Internet connection it takes over from"
+  - slug: ha-alarm-card
+    why: "The alarm it can tell about"
+  cardTypes:
+  - sms-card
+  - sms-mini-card
+  hero:
+    src: card.png
+    caption: "A conversation"
+    group: Card
+  screenshots:
+  - src: card-backup.png
+    caption: "The Internet is down"
+    group: Card
+  - src: card-commands.png
+    caption: "The commands"
+    group: Card
+  - src: card-classic.png
+    caption: "Classic header"
+    group: Card
+  - src: mini-card.png
+    caption: "Default view"
+    group: Mini card
+  - src: mini-card-backup.png
+    caption: "The Internet is down"
+    group: Mini card
+  - src: mini-card-zoom.png
+    caption: "Unfolded"
+    group: Mini card
+  animations:
+  - src: banner.gif
+    caption: "The mast and the house"
+  - src: banner-backup.gif
+    caption: "The Internet is down"
+- slug: ha-rental-panel
+  title: Rental Panel
+  kind: integration
+  withCard: 0
+  category: home
+  icon: mdiHomeCityOutline
+  accent: "#308992"
+  tagline: "A holiday let from the booking to the cleaning: a lock code per stay, the message for the guests, the cleaning and the heating."
+  summary: "A Rental panel in the sidebar for one or several holiday lets. The stays come from the calendars of the booking sites; each one gets a code written in the lock before the arrival and taken back at the departure. The person who cleans is told when the guests leave, and the heating follows the stays. Nothing is done by itself until you switch it on."
+  highlights:
+  - "Bookings read from the calendars of the booking sites, with two bookings for the same nights reported"
+  - "A lock code per stay, written shortly before the arrival and taken back at the departure"
+  - "Z-Wave, ZHA, Matter, Schlage and Zigbee2MQTT locks, or any other through your own script"
+  - "The message for the guests, ready to copy"
+  - "The person who cleans told when the guests leave, with a list of tasks to tick from a phone and the supplies that run low"
+  - "Heating during a stay, between two stays and against frost, warm when the guests arrive"
+  - "After a departure: lights off, water closed, a warning for an open window"
+  - "Several properties together: the status of each and its next two weeks"
+  - "Every automatic action off until you switch it on"
+  - "No name nor code in the sensors, the log or the diagnostics"
+  - "An illustrated header per tab, day and night, 22 languages"
+  homeassistant: 2025.8.0
+  keywords: "location saisonnière gîte airbnb booking abritel vrbo ical holiday let vacation rental locataire guest serrure lock code clavier keypad ménage cleaning arrivée check-in départ check-out réservation chambre d'hôtes chauffage"
+  worksWith:
+  - slug: ha-second-home
+    why: "The same house when you stay there yourself"
+  - slug: ha-smartlock-card
+    why: "The lock on a dashboard"
+  - slug: ha-guest-card
+    why: "The welcome page of the guests: Wi-Fi and house rules"
+  hero:
+    src: panel-today.png
+    caption: "Today tab"
+    group: Panel
+  screenshots:
+  - src: panel-properties.png
+    caption: "All the properties"
+    group: Panel
+  - src: panel-bookings.png
+    caption: "Bookings tab"
+    group: Panel
+  - src: panel-codes.png
+    caption: "Codes tab"
+    group: Panel
+  - src: panel-cleaning.png
+    caption: "Cleaning tab"
+    group: Panel
+  - src: panel-heating.png
+    caption: "Heating tab"
+    group: Panel
+  - src: panel-settings.png
+    caption: "Settings tab"
+    group: Panel
+  - src: panel-phone.png
+    caption: "The cleaning on a phone"
+    group: Phone
+  - src: panel-phone-normal.png
+    caption: "The codes on a phone"
+    group: Phone
+  animations:
+  - src: header-properties.gif
+    caption: "All the properties"
+  - src: header-today.gif
+    caption: "Today"
+  - src: header-bookings.gif
+    caption: "Bookings"
+  - src: header-codes.gif
+    caption: "Codes"
+  - src: header-cleaning.gif
+    caption: "Cleaning"
+  - src: header-heating.gif
+    caption: "Heating"
+  - src: header-settings.gif
+    caption: "Settings"
+- slug: ha-epaper
+  title: E-paper
+  kind: integration
+  withCard: 0
+  category: themes
+  icon: mdiNewspaperVariantOutline
+  accent: "#424b59"
+  tagline: "Ready-made screens for e-paper displays: the day, the weather, the bins, the week and the house, drawn by Home Assistant itself."
+  summary: "Draws five screens for your e-paper displays, in three styles made for their few inks, and changes the picture only when it has something new to tell. TRMNL displays are served by Home Assistant without their cloud, and the others get the picture through their own integration or read it from an address."
+  highlights:
+  - "Five screens: the day, the weather, the bins to put out, the week and the house, chosen by the display itself if you like"
+  - "Three styles: a landscape that follows the weather and the night, a poster and a newspaper"
+  - "One sentence first: what is open or leaking, then the bins, the rain or the next event"
+  - "Black and white, red, yellow, 6 or 7 colours, 4 or 16 greys, with flat inks and sharp letters"
+  - "From the 2.1\" label to 13.3\", across or upright"
+  - "TRMNL and TRMNL X served by Home Assistant, or through the TRMNL cloud"
+  - "OpenDisplay, OpenEPaperLink, Gicisky and Fraimic, an address for ESPHome, Inkplate and Kindle, a script for the others"
+  - "A picture changes only when what it tells changes, to spare the battery"
+  - "No cloud and no browser, 22 languages"
+  homeassistant: 2025.8.0
+  keywords: "e-paper epaper e-ink eink encre électronique papier électronique écran display trmnl opendisplay openepaperlink gicisky fraimic inkplate waveshare reterminal seeed xiao kindle esphome étiquette label poubelles bins agenda calendar météo weather"
+  worksWith:
+  - slug: ha-waste-card
+    why: "The bin collections on a dashboard"
+  - slug: ha-weather-card
+    why: "The weather in every detail"
+  - slug: ha-calendar-card
+    why: "The family's calendars on a dashboard"
+  - slug: ha-wall-panel
+    why: "The small wall displays with a touch screen"
+  hero:
+    src: landscape-day.png
+    caption: "The day"
+    group: Landscape
+  screenshots:
+  - src: landscape-weather.png
+    caption: "The weather"
+    group: Landscape
+  - src: landscape-bins.png
+    caption: "The bins"
+    group: Landscape
+  - src: landscape-week.png
+    caption: "The week"
+    group: Landscape
+  - src: landscape-home.png
+    caption: "The house"
+    group: Landscape
+  - src: poster-day.png
+    caption: "The day"
+    group: Poster
+  - src: poster-weather.png
+    caption: "The weather"
+    group: Poster
+  - src: poster-bins.png
+    caption: "The bins"
+    group: Poster
+  - src: poster-week.png
+    caption: "The week"
+    group: Poster
+  - src: poster-home.png
+    caption: "The house"
+    group: Poster
+  - src: gazette-day.png
+    caption: "The day"
+    group: Newspaper
+  - src: gazette-weather.png
+    caption: "The weather"
+    group: Newspaper
+  - src: gazette-bins.png
+    caption: "The bins"
+    group: Newspaper
+  - src: gazette-week.png
+    caption: "The week"
+    group: Newspaper
+  - src: gazette-home.png
+    caption: "The house"
+    group: Newspaper
+  - src: trmnl-day.png
+    caption: "TRMNL, landscape"
+    group: TRMNL
+  - src: trmnl-poster.png
+    caption: "TRMNL, poster"
+    group: TRMNL
+  - src: trmnl-gazette.png
+    caption: "TRMNL, newspaper"
+    group: TRMNL
+  - src: trmnl-x-day.png
+    caption: "TRMNL X, 16 greys"
+    group: TRMNL
+  - src: portrait-landscape.png
+    caption: "Landscape"
+    group: Upright
+  - src: portrait-poster.png
+    caption: "Poster"
+    group: Upright
+  - src: portrait-gazette.png
+    caption: "Newspaper"
+    group: Upright
+  - src: label-42.png
+    caption: "4.2 inches, black, white and red"
+    group: Labels
+  - src: label-bins.png
+    caption: "2.9 inches, the bins"
+    group: Labels
+  - src: label-weather.png
+    caption: "2.9 inches, the weather"
+    group: Labels
+  - src: label-home.png
+    caption: "2.9 inches, a room"
+    group: Labels

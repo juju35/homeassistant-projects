@@ -4,47 +4,4 @@
 # - category: one of the categories of projects.yaml
 # - status: priority | planned | validation | in-progress (remove the entry once it ships: the project page or its changelog takes over)
 # ROADMAP.md is generated from this file: `node scripts/roadmap.mjs` (a unit test checks it is in sync).
-items:
-  # New projects
-  - id: ha-radar-card
-    type: new
-    title: Presence radar card
-    category: security
-    status: in-progress
-    summary: "mmWave radars such as the LD2450: the room seen from above, the people in it live, and detection zones drawn on the plan with a finger or the mouse"
-  - id: ha-sms
-    type: new
-    title: SMS integration and card
-    category: network
-    status: in-progress
-    summary: "Send and receive text messages through a 4G modem or USB stick: commands from allowed numbers only, and a fallback for Notify Hub when the Internet is down"
-  - id: ha-risques-france
-    type: new
-    title: Natural and industrial risks of your town (France)
-    category: climate
-    status: in-progress
-    summary: "French open data from Géorisques, with a card: earthquakes, clay soils, radon, industrial sites and the natural disaster orders of your town"
-  - id: ha-kubernetes-card
-    type: new
-    title: Kubernetes card
-    category: servers
-    status: in-progress
-    summary: "Clusters at a glance, what is wrong first: node health and pressure, failing pods with the reason, restarts, stalled deployments and failed jobs"
-  - id: ha-intrusion-card
-    type: new
-    title: Intrusion card
-    category: security
-    status: in-progress
-    summary: "Banned addresses from CrowdSec and Fail2ban in one card: by scenario or jail, with the country and the time left when the source gives them"
-  - id: ha-rental-panel
-    type: new
-    title: Holiday rental panel
-    category: home
-    status: in-progress
-    summary: "A holiday let in one sidebar panel: arrivals and departures from the booking calendars, temporary lock codes, cleaning and heating between two stays"
-  - id: ha-epaper
-    type: new
-    title: E-paper displays
-    category: home
-    status: in-progress
-    summary: "An integration that draws ready-made screens for e-paper displays as images: bins, school, weather and calendar in few colours, refreshed only when something changes"
+items: []

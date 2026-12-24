@@ -38,8 +38,8 @@ categories:
     label: Maintenance
     sub: System hub, GitHub, upkeep, backups and devices
   themes:
-    label: Themes & dashboards
-    sub: Liquid Glass, Neutral, illustrated headers and wall panels
+    label: Themes & displays
+    sub: Liquid Glass, Neutral, illustrated headers, wall panels and e-paper
 domains:
 - Lights
 - Covers, blinds, gates
