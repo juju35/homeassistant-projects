@@ -72,19 +72,3 @@ items:
     category: family
     status: planned
     summary: "Feeds, diapers, naps and growth from Baby Buddy, with the time since the last one and one-tap logging"
-
-  # Improvements of existing projects
-  - id: transport-bike-share
-    type: improvement
-    project: ha-public-transport
-    title: Bike share stations
-    category: car
-    status: planned
-    summary: "Bikes and free docks at your bike share stations, next to the departures"
-  - id: transport-park-and-ride
-    type: improvement
-    project: ha-public-transport
-    title: Park and ride spaces
-    category: car
-    status: planned
-    summary: "Free spaces in the park and ride car parks of the network, also useful to Commute Card"

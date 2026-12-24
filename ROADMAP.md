@@ -52,12 +52,3 @@ the project concerned.
 |---|---|---|
 | **Documents card** `ha-documents-card` | Paperless-ngx: the inbox to sort, the latest scans, a search and the documents with a deadline | Planned |
 | **Household budget card** `ha-budget-card` | The month's envelopes and what is left to spend, from Firefly III or Actual Budget, with the amounts hidden until tapped | Planned |
-
-## Improvements of existing projects
-
-### Car & travel
-
-| Idea | What | Status |
-|---|---|---|
-| **Bike share stations** — [ha-public-transport](https://github.com/juju35/ha-public-transport) | Bikes and free docks at your bike share stations, next to the departures | Planned |
-| **Park and ride spaces** — [ha-public-transport](https://github.com/juju35/ha-public-transport) | Free spaces in the park and ride car parks of the network, also useful to Commute Card | Planned |

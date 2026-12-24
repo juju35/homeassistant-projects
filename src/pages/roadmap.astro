@@ -26,15 +26,16 @@ const groups = categories
   }))
   .filter((g) => g.items.length);
 const plural = (n: number, w: string) => `${n} ${w}${n > 1 ? "s" : ""}`;
+const counts = [news && plural(news, "new project"), improvements && plural(improvements, "improvement")].filter(Boolean);
 const next = items.length
-  ? `What comes next: ${plural(news, "new project")} and ${plural(improvements, "improvement")}`
+  ? `What comes next: ${counts.join(" and ")}`
   : "Every idea planned so far is built";
 ---
 
-<Base navInBanner title="Roadmap" description={items.length ? `${next} of the Home Assistant projects.` : `${next}. Suggest the next one for the Home Assistant projects.`}>
+<Base navInBanner title="Roadmap" description={items.length ? `${next}${improvements ? " of" : " for"} the Home Assistant projects.` : `${next}. Suggest the next one for the Home Assistant projects.`}>
   <section class="wrap head">
     <PageHead icon="mdiMapMarkerPath" title="Roadmap">
-      <p class="muted lead">{next}{items.length ? " of existing ones, not built yet" : ""}. Have an idea? Share it in the <a href={categoryUrl("ideas")} target="_blank" rel="noopener">discussions</a>.</p>
+      <p class="muted lead">{next}{items.length ? `${improvements ? " of existing ones" : ""}, not built yet` : ""}. Have an idea? Share it in the <a href={categoryUrl("ideas")} target="_blank" rel="noopener">discussions</a>.</p>
       {groups.length > 0 && (
         <nav class="jump" aria-label="Categories">
           {groups.map((g) => <a class="chip neutral" href={`#${g.id}`}><Icon name={g.icon} />{g.label}</a>)}
