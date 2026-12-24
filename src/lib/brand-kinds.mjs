@@ -4,14 +4,14 @@
 // a brand: a new logo in a README shows as a brand until its id is added here.
 // Plain module, unit-tested in test/brand-kinds.test.mjs.
 export const INTEGRATIONS = new Set([
-  "adguard-home", "alarmo", "alexa-devices", "alexa-media-player", "android-tv", "anniversaries", "anylist",
+  "actual-budget", "adguard-home", "alarmo", "alexa-devices", "alexa-media-player", "android-tv", "anniversaries", "anylist",
   "apc-ups-daemon", "apcupsd", "apex-fusion-local", "apple-find-my", "apsystems-ecu-reader", "arcane",
   "atlantic-cozytouch", "authelia", "authentik", "auto-backup", "baby-buddy", "backrest", "beach-weather", "bermuda-ble", "blitzortung",
   "bonap", "bosch-indego", "bring", "cable-modem", "caldav", "carbon-intensity-uk", "certificate-expiry", "chirpstack", "cookidoo",
   "counter", "crueveille", "daikin-onecta", "deconz", "deluge", "dns-ip", "docker", "dockhand", "donetick", "duplicati",
   "duplicati-monitor", "dwd-weather-warnings", "ebusd", "eclipse-mosquitto", "edf-tempo", "electricity-maps", "emby",
   "enphase-envoy", "epg-open-epg-com", "esphome", "esphome-toug", "family-link", "fast-com", "ffmpeg",
-  "filament-manager", "flightradar24", "forecast-solar", "fox-ess-modbus", "freebox-player", "freeview-epg-splitter",
+  "filament-manager", "firefly-iii", "flightradar24", "forecast-solar", "fox-ess-modbus", "freebox-player", "freeview-epg-splitter",
   "frigate", "gardena-bluetooth", "garmin-connect", "gazpar", "glances", "google-air-quality", "google-calendar", "google-cast",
   "google-family-link", "google-find-my-device", "google-generative-ai", "google-health", "google-tasks", "grocy", "ha-linky",
   "ha-chauffage", "habitica", "hass-agent", "headscale", "healthchecks-io", "healthsync", "heos", "holiday", "home-assistant",
@@ -26,7 +26,7 @@ export const INTEGRATIONS = new Set([
   "norwegian-tide", "nws-alerts", "octoprint", "ollama", "onedrive-backup", "ookla-speedtest",
   "open-charge-alliance-ocpp", "open-meteo-solar-forecast", "openmediavault", "opentherm-gateway", "openuv",
   "openweathermap", "openwrt", "opnsense", "orbitarium", "ourgroceries", "overkiz", "owntracks", "panasonic-aquarea",
-  "pentair-intellicenter", "pentair-screenlogic", "pfsense", "philips-tv", "pi-hole", "ping", "plex", "portainer",
+  "paperless-ngx", "pentair-intellicenter", "pentair-screenlogic", "pfsense", "philips-tv", "pi-hole", "ping", "plex", "portainer",
   "programme-tnt-fr", "proxmox", "proxmox-ve", "prusalink", "public-transport", "pyroveille", "qbittorrent", "radarr", "reef-pi",
   "remember-the-milk", "remote-calendar", "rika-firenet", "rte-ecowatt", "rte-tempo", "saint-of-the-day",
   "samba-backup", "samsung-tv", "satellite-tracker-n2yo", "schedule-creator", "scheduler-component", "season", "see-a-satellite-tonight", "seerr", "skolengo-integration", "smart-comfort",
