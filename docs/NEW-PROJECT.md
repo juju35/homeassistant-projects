@@ -427,6 +427,10 @@ only new dead code fails).
 only one that can write, runs nothing from the repo: `release` (`contents: write`) publishes, `commit` creates the App
 token (`permission-contents: write`) and pushes the captures. Model: `ha-weather-card`.
 
+**First release of a card**: `dist/` is not committed, so before the first release HACS finds no card and fails, and
+`release.yml`, which waits for `hacs.yml`, could never publish it. In a card repo, `hacs.yml` first counts the releases
+and skips the validation, with a notice, while there is none. Model: `ha-budget-card`.
+
 Jobs needing apt run in a Debian 12 container. `dependabot.yml`: github-actions and pre-commit, monthly, grouped.
 
 ## 14. Versions and releases
@@ -450,7 +454,8 @@ Jobs needing apt run in a Debian 12 container. `dependabot.yml`: github-actions 
 - **Commits / PR titles**: English, Conventional Commits, imperative, lower case, ≤ 72 chars; a bumping PR carries the
   version in parentheses: `fix: keep the popup at the top of the card (1.13.1) (#55)`.
 - **No merge publishes a release**, a `feat` or a `fix` included: `release.yml` has no `push` trigger, and the owner starts
-  it by hand (`gh workflow run release.yml -R juju35/<repo>`). It publishes the version of `main` when it has no tag yet;
+  it by hand (`gh workflow run release.yml -R juju35/<repo>`). It publishes the version of `main` when it has no tag yet
+  (`build` has `if: github.ref == 'refs/heads/main'`, so that a run on another branch publishes nothing);
   what is still under `## Unreleased` needs its bump first. Notes gather the CHANGELOG sections since the previous tag
   (`release-notes.sh VERSION PREVIOUS`). **Never create a tag by hand, nor start a release he did not ask for.**
 - Card releases attach the bundle (`<repo>.js` + language files); integration releases a zip (`zip_release`).
