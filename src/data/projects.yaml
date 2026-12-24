@@ -3541,8 +3541,6 @@ projects:
     why: "Every other camera of the house, on the Cameras panel"
   - slug: ha-family-panel
     why: "The rest of the family on one page"
-  - slug: ha-baby-care-card
-    why: "Feedings, changes and naps, written in one tap"
   cardTypes:
   - baby-monitor-card
   - baby-monitor-mini-card
@@ -7730,8 +7728,6 @@ projects:
     why: "The Z-Wave network on a dashboard"
   - slug: ha-bluetooth-card
     why: "The Bluetooth scanners and devices on a dashboard"
-  - slug: ha-esphome-card
-    why: "The ESPHome devices: offline, weak Wi-Fi, updates"
   cardTypes:
   - system-hub-card
   - system-hub-mini-card
@@ -8659,8 +8655,6 @@ projects:
     why: "The descaling and the filter of the shower toilet"
   - slug: ha-product-recalls
     why: "Know when one of them is recalled"
-  - slug: ha-documents
-    why: "The invoices and manuals kept in Paperless-ngx"
   cardTypes:
   - maintenance-card
   hero:
@@ -12938,8 +12932,6 @@ projects:
     why: "Timetable, homework and grades from EcoleDirecte"
   - slug: ha-breach-card
     why: "The data breaches of the family's addresses"
-  - slug: ha-baby-care-card
-    why: "The day of the baby: feedings, changes and naps"
   hero:
     src: panel-today.png
     caption: "Today tab"
@@ -14642,8 +14634,6 @@ projects:
     why: "The month's other budget"
   - slug: ha-cloud-bill-card
     why: "The cloud bills, which change every month"
-  - slug: ha-budget-card
-    why: "The whole budget of the month"
   cardTypes:
   - subscriptions-card
   - subscriptions-mini-card
@@ -15913,8 +15903,6 @@ projects:
     why: "The Zigbee network behind Zigbee2MQTT"
   - slug: ha-network-panel
     why: "The rest of the network on one page"
-  - slug: ha-esphome-card
-    why: "The ESPHome devices, their signal and their updates"
   cardTypes:
   - mqtt-card
   - mqtt-mini-card
@@ -16468,245 +16456,3 @@ projects:
   animations:
   - src: wag.gif
     caption: "Everything is up to date"
-- slug: ha-esphome-card
-  title: ESPHome Card
-  kind: card
-  category: network
-  icon: mdiChip
-  accent: "#14794f"
-  tagline: "Your ESPHome devices, what is wrong first: offline, weak Wi-Fi, updates to install, under an illustrated workbench."
-  summary: "Every ESPHome device found by itself: those offline and since when, with their last 24 hours, those whose Wi-Fi gets weak, with the curve of the signal, and the updates to install one by one or all together. When all is well, the card says so and stays small."
-  highlights:
-  - "Offline devices first, with how long they have been gone and their last 24 hours by half-hours"
-  - "Weak Wi-Fi in dBm with its curve over 24 hours and your own limit"
-  - "Updates with both versions, one by one or all together after a confirmation, and their progress"
-  - "Deep sleep devices told apart, and reported when they stay silent too long"
-  - "Detail of a device: signal, board, version, uptime, address, restart and web page"
-  - "A picture for each device from what it measures or drives, or your own"
-  - "Sub-devices counted with their board, no configuration needed"
-  - "Mini card with one line when something needs a look, zoom to the full card"
-  - "Visual editor, 22 languages"
-  homeassistant: 2026.11.0
-  keywords: "esphome esp32 esp8266 esp firmware ota mise à jour update wifi signal rssi offline hors ligne deep sleep bluetooth proxy capteur diy maker microcontrôleur redémarrer restart"
-  worksWith:
-  - slug: ha-system-hub
-    why: "The health of Home Assistant itself, updates included"
-  - slug: ha-mqtt-card
-    why: "The devices that speak MQTT, Tasmota and others"
-  cardTypes:
-  - esphome-card
-  - esphome-mini-card
-  hero:
-    src: card.png
-    caption: "A device offline, a weak signal and updates"
-    group: Card
-  screenshots:
-  - src: card-updating.png
-    caption: "The updates being installed"
-    group: Card
-  - src: card-healthy.png
-    caption: "All is well, the devices unfolded"
-    group: Card
-  - src: card-detail.png
-    caption: "The detail of a device"
-    group: Card
-  - src: card-install.png
-    caption: "Before installing every update"
-    group: Card
-  - src: card-classic.png
-    caption: "Classic header"
-    group: Card
-  - src: mini-card.png
-    caption: "A device offline"
-    group: Mini card
-  - src: mini-card-updating.png
-    caption: "Updates being installed"
-    group: Mini card
-  - src: mini-card-healthy.png
-    caption: "All is well"
-    group: Mini card
-  - src: mini-card-zoom.png
-    caption: "Unfolded"
-    group: Mini card
-  animations:
-  - src: banner.gif
-    caption: "Every device online"
-  - src: banner-offline.gif
-    caption: "A device offline"
-  - src: banner-updating.gif
-    caption: "An update being sent"
-- slug: ha-baby-care-card
-  title: Baby Care Card
-  kind: card
-  category: family
-  icon: mdiBabyFaceOutline
-  accent: "#8e44ad"
-  tagline: "A baby's day from Baby Buddy: the time since the last feeding, change and sleep beside the baby's own rhythm, and the next one in a tap."
-  summary: "Three dials with the time since the last feeding, change and sleep, filling up to the baby's usual interval, and the buttons to add the next one. A nap starts and ends in one tap, the feeding form is filled in from the last one, and the last 24 hours show as a ribbon. The entries go to Baby Buddy."
-  highlights:
-  - "Time since the last feeding, change and sleep, with the probable time of the next one"
-  - "The usual rhythm learnt from the baby's own last three days"
-  - "A nap started and ended in one tap"
-  - "Feeding form filled in from the last one: bottle, breast or solid food, now or up to an hour ago"
-  - "Any entry undone for five minutes, and a warning when Baby Buddy does not confirm it"
-  - "The last 24 hours as a ribbon: sleep, feedings and changes with their totals"
-  - "Growth: weight and height since the birth"
-  - "Several children, a tab each"
-  - "Mini card with the three times as buttons"
-  - "Visual editor, 22 languages"
-  homeassistant: 2026.11.0
-  keywords: "bébé baby buddy nourrisson newborn tétée biberon bottle feeding allaitement breastfeeding couche diaper change sommeil sieste nap sleep croissance growth poids weight taille height parent"
-  worksWith:
-  - slug: ha-baby-monitor-card
-    why: "The nursery: the live video, crying and the room's climate"
-  - slug: ha-family-panel
-    why: "The rest of the family on one page"
-  cardTypes:
-  - baby-care-card
-  - baby-care-mini-card
-  hero:
-    src: card.png
-    caption: "The day of a baby"
-    group: Card
-  screenshots:
-  - src: card-nap.png
-    caption: "A nap running"
-    group: Card
-  - src: card-feeding.png
-    caption: "Adding a feeding"
-    group: Card
-  - src: card-growth.png
-    caption: "The growth"
-    group: Card
-  - src: card-classic.png
-    caption: "Classic header"
-    group: Card
-  - src: mini-card.png
-    caption: "The three times"
-    group: Mini card
-  - src: mini-card-nap.png
-    caption: "A nap running"
-    group: Mini card
-  - src: mini-card-zoom.png
-    caption: "Unfolded"
-    group: Mini card
-  animations:
-  - src: banner.gif
-    caption: "Awake"
-  - src: banner-nap.gif
-    caption: "A nap running"
-- slug: ha-budget-card
-  title: Budget Card
-  kind: card
-  category: everyday
-  icon: mdiEmailOutline
-  accent: "#2e7d46"
-  tagline: "The month's budget as envelopes: what is left to spend and per day, with the amounts hidden until you tap the eye."
-  summary: "What is left to spend this month and how much that makes a day, the spending beside a steady pace, an envelope per category that empties as you spend, and your accounts. From Actual Budget, Firefly III or any sensor. The amounts stay hidden until they are asked for."
-  highlights:
-  - "Left to spend this month, and per day until its end"
-  - "The spending day after day beside a steady pace, told when it runs ahead"
-  - "An envelope per category that empties as you spend, those overspent first"
-  - "Account balances"
-  - "Amounts hidden at first, shown with the eye"
-  - "Actual Budget, Firefly III, or any sensor that says what was spent"
-  - "A picture for each category from its name, or your own"
-  - "Mini card with what is left on one line"
-  - "Visual editor, 22 languages"
-  homeassistant: 2026.11.0
-  keywords: "budget argent money dépenses spending enveloppes envelopes compte account banque bank épargne savings actual budget firefly iii finances mois month reste à dépenser"
-  worksWith:
-  - slug: ha-subscriptions-card
-    why: "The subscriptions that come back every month"
-  - slug: ha-documents
-    why: "The bills to pay and their deadlines"
-  cardTypes:
-  - budget-card
-  - budget-mini-card
-  hero:
-    src: card.png
-    caption: "The month, an envelope overspent"
-    group: Card
-  screenshots:
-  - src: card-hidden.png
-    caption: "As it opens, the amounts hidden"
-    group: Card
-  - src: card-ok.png
-    caption: "Every envelope within its limit"
-    group: Card
-  - src: card-classic.png
-    caption: "Classic header"
-    group: Card
-  - src: mini-card.png
-    caption: "What is left"
-    group: Mini card
-  - src: mini-card-hidden.png
-    caption: "The amounts hidden"
-    group: Mini card
-  - src: mini-card-zoom.png
-    caption: "Unfolded"
-    group: Mini card
-  animations:
-  - src: banner.gif
-    caption: "Within the budget"
-  - src: banner-over.gif
-    caption: "An envelope overspent"
-- slug: ha-documents
-  title: Documents
-  kind: integration
-  withCard: true
-  category: everyday
-  icon: mdiFileDocumentOutline
-  accent: "#1e6fb8"
-  tagline: "The papers of the house from Paperless-ngx: the documents to sort with their first page, the deadlines to come and a search in all of them."
-  summary: "Brings Paperless-ngx to your dashboards, for the users you choose. The document to sort shows with its first page: file it, correct it or open it. The deadlines of the next 60 days are on a line, one that is near goes first with its Paid button, and the search looks in the text of every document. Ships its cards and three sensors."
-  highlights:
-  - "The document to sort with its first page, filed in one tap and undone for five minutes"
-  - "Title, correspondent, type, tags, deadline and amount corrected from the dashboard"
-  - "Deadlines of the next 60 days from a custom field, with a Paid button"
-  - "Search in the text of every document, with the passage found and filters by tag"
-  - "Documents opened through Home Assistant, without exposing Paperless-ngx"
-  - "Seen by the administrators only, or by the users you choose"
-  - "Sensors for your automations, without any title"
-  - "Card and mini card included, visual editor, 22 languages"
-  homeassistant: 2025.8.0
-  keywords: "paperless ngx paperless-ngx documents papiers factures bills invoices courrier mail scan scanner archive échéance deadline à payer due ged dms recherche search ocr étiquettes tags"
-  worksWith:
-  - slug: ha-budget-card
-    why: "What is left to spend once the bills are paid"
-  - slug: ha-maintenance
-    why: "The upkeep of the house and its appliances"
-  cardTypes:
-  - documents-card
-  - documents-mini-card
-  hero:
-    src: card.png
-    caption: "Documents to sort"
-    group: Card
-  screenshots:
-  - src: card-deadline.png
-    caption: "A deadline within the week"
-    group: Card
-  - src: card-search.png
-    caption: "The search"
-    group: Card
-  - src: card-correct.png
-    caption: "Correcting a document"
-    group: Card
-  - src: card-classic.png
-    caption: "Classic header"
-    group: Card
-  - src: mini-card.png
-    caption: "A document to sort"
-    group: Mini card
-  - src: mini-card-deadline.png
-    caption: "A deadline near"
-    group: Mini card
-  - src: mini-card-zoom.png
-    caption: "Unfolded"
-    group: Mini card
-  animations:
-  - src: banner.gif
-    caption: "Documents to sort"
-  - src: banner-deadline.gif
-    caption: "A deadline near"

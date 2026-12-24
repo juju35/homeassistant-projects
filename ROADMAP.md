@@ -32,9 +32,23 @@ the project concerned.
 | Idea | What | Status |
 |---|---|---|
 | **SMS integration and card** `ha-sms` | Send and receive text messages through a 4G modem or USB stick: commands from allowed numbers only, and a fallback for Notify Hub when the Internet is down | In progress |
+| **ESPHome card** `ha-esphome-card` | Every ESPHome device: online or not, version, Wi-Fi signal, last restart, and the updates to run together | In progress |
 
 ### Servers & homelab
 
 | Idea | What | Status |
 |---|---|---|
 | **Kubernetes card** `ha-kubernetes-card` | Clusters at a glance, what is wrong first: node health and pressure, failing pods with the reason, restarts, stalled deployments and failed jobs | In progress |
+
+### Family & school
+
+| Idea | What | Status |
+|---|---|---|
+| **Baby care card** `ha-baby-care-card` | Feeds, diapers, naps and growth from Baby Buddy, with the time since the last one and one-tap logging | In progress |
+
+### Everyday
+
+| Idea | What | Status |
+|---|---|---|
+| **Documents integration and card** `ha-documents` | Paperless-ngx: the documents to sort with their first page, the deadlines to come and a search in all of them, for the users you choose | In progress |
+| **Household budget card** `ha-budget-card` | The month's envelopes and what is left to spend, from Firefly III or Actual Budget, with the amounts hidden until tapped | In progress |

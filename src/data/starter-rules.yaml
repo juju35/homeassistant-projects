@@ -571,15 +571,3 @@ ha-charging-stations-france:
 ha-pet-health:
   integrations: [petkit, litterrobot, petlibro, tuya_petkit, tractive]
   domain: pet_health
-ha-esphome-card:
-  integrations: [esphome]
-  card: {type: esphome-card, scope: home}
-ha-baby-care-card:
-  integrations: [babybuddy]
-  card: {type: baby-care-card, scope: home}
-ha-budget-card:
-  integrations: [actualbudget, firefly_iii]
-  card: {type: budget-card, scope: home}
-ha-documents:
-  integrations: [paperless_ngx]
-  domain: documents
