@@ -10,65 +10,65 @@ items:
     type: new
     title: Presence radar card
     category: security
-    status: planned
+    status: in-progress
     summary: "mmWave radars such as the LD2450: the room seen from above, the people in it live, and detection zones drawn on the plan with a finger or the mouse"
   - id: ha-documents-card
     type: new
     title: Documents card
     category: everyday
-    status: planned
+    status: in-progress
     summary: "Paperless-ngx: the inbox to sort, the latest scans, a search and the documents with a deadline"
   - id: ha-sms
     type: new
     title: SMS integration and card
     category: network
-    status: planned
+    status: in-progress
     summary: "Send and receive text messages through a 4G modem or USB stick: commands from allowed numbers only, and a fallback for Notify Hub when the Internet is down"
   - id: ha-risques-france
     type: new
     title: Natural and industrial risks of your town (France)
     category: climate
-    status: planned
+    status: in-progress
     summary: "French open data from Géorisques, with a card: earthquakes, clay soils, radon, industrial sites and the natural disaster orders of your town"
   - id: ha-kubernetes-card
     type: new
     title: Kubernetes card
     category: servers
-    status: validation
-    summary: "Nodes, failing pods, deployments and updates of a cluster. Check first what the existing integrations expose."
+    status: in-progress
+    summary: "Clusters at a glance, what is wrong first: node health and pressure, failing pods with the reason, restarts, stalled deployments and failed jobs"
   - id: ha-intrusion-card
     type: new
     title: Intrusion card
     category: security
-    status: validation
-    summary: "Banned addresses and attacks by service and country, from CrowdSec or Fail2ban. Check first how to read the decisions from Home Assistant."
+    status: in-progress
+    summary: "Banned addresses from CrowdSec and Fail2ban in one card: by scenario or jail, with the country and the time left when the source gives them"
   - id: ha-budget-card
     type: new
     title: Household budget card
     category: everyday
-    status: planned
+    status: in-progress
     summary: "The month's envelopes and what is left to spend, from Firefly III or Actual Budget, with the amounts hidden until tapped"
   - id: ha-rental-panel
     type: new
     title: Holiday rental panel
     category: home
-    status: validation
+    status: in-progress
     summary: "A holiday let in one sidebar panel: arrivals and departures from the booking calendars, temporary lock codes, cleaning and heating between two stays"
   - id: ha-epaper
     type: new
     title: E-paper displays
     category: home
-    status: validation
-    summary: "The ha-* cards redrawn for e-paper screens: bins, school, weather and calendar in few colours, refreshed only when something changes"
+    status: in-progress
+    summary: "An integration that draws ready-made screens for e-paper displays as images: bins, school, weather and calendar in few colours, refreshed only when something changes"
   - id: ha-esphome-card
     type: new
     title: ESPHome card
     category: network
-    status: planned
+    status: in-progress
     summary: "Every ESPHome device: online or not, version, Wi-Fi signal, last restart, and the updates to run together"
   - id: ha-baby-care-card
     type: new
     title: Baby care card
     category: family
-    status: planned
+    status: in-progress
     summary: "Feeds, diapers, naps and growth from Baby Buddy, with the time since the last one and one-tap logging"
