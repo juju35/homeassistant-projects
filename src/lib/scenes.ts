@@ -23,7 +23,7 @@ export const PLACES: Record<string, Place> = {
   family: { outdoor: true, ground: "road", focus: 797 },
   everyday: { outdoor: true, ground: "road", focus: 770 },
   maintenance: { outdoor: false, ground: "wood", focus: 780 },
-  themes: { outdoor: false, ground: "wood", focus: 759 },
+  themes: { outdoor: false, ground: "wood", focus: 950 },
   // The 404 page
   lost: { outdoor: true, ground: "grass", focus: 922 },
 };
