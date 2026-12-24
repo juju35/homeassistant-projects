@@ -75,6 +75,7 @@ ha-cover-card:
   card: {type: cover-card, scope: area, key: area}
 ha-remote-card:
   entities: [remote]
+  integrations: [denonavr, yamaha]
   card: {type: remote-card, scope: entity, key: entity}
 ha-assist-card:
   entities: [conversation]
@@ -240,7 +241,7 @@ ha-vacuum-card:
   entities: [vacuum]
   card: {type: vacuum-card, scope: home}
 ha-vacuum-map:
-  integrations: [roborock, dreame_vacuum, roomba]
+  integrations: [roborock, dreame_vacuum, roomba, robovac_mqtt, narwal, ecovacs]
   domain: vacuum_map
 ha-printer-scanner-card:
   integrations: [hp_printer, brother, ipp, hp]
@@ -280,7 +281,7 @@ ha-immich-card:
   integrations: [immich]
   card: {type: immich-card, scope: home}
 ha-internet-box-card:
-  integrations: [freebox, livebox, sfr_box, bbox, fritz, vodafone_station, starlink, huawei_lte, netgear_lte, sagemcom_fast]
+  integrations: [freebox, livebox, sfr_box, bbox, fritz, vodafone_station, starlink, huawei_lte, netgear_lte, sagemcom_fast, gigahub]
   card: {type: internet-box-card, scope: home}
 ha-speedtest-card:
   integrations: [speedtestdotnet, fastdotcom, speedtest_tracker, iperf3]
@@ -585,6 +586,7 @@ ha-documents:
   domain: documents
 ha-radar-card:
   entity_ids: ['^sensor\..*_target_1_x$']
+  card: {type: radar-card, scope: home}
 ha-kubernetes-card:
   integrations: [kubernetes]
   card: {type: kubernetes-card, scope: home}
