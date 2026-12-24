@@ -84,6 +84,10 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
   to suggest in Ideas, how to share in Show and tell). Edit the YAML and run the workflow by hand
   (`gh workflow run seed-discussions.yml`): titles already posted in their category are skipped. Polls can't be
   created through the API.
+- `scripts/presentation/build.py` → `public/presentation/{overview,integrations,cards}.png` — three pictures in the site's look
+  for forum posts (counts per category, the flagship integrations, a few cards), served at
+  `https://juju35.github.io/homeassistant-projects/presentation/<name>.png`. Run it again when the counts move
+  (`python3 scripts/presentation/build.py [chromium-path]`, after `npm ci`); never edit the PNGs by hand.
 - `astro.config.mjs` — `renamed`: add `"old-name": "new-name"` when a repo is renamed (old page redirects).
 
 ## Editorial rules (decided by the owner — keep them)
