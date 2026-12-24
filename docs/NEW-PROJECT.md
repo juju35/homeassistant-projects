@@ -211,6 +211,45 @@ Every card has an illustrated header (style « flight / train board »):
 - Status pill everywhere (full and mini, flight/train included); the fold button of minis in the same top-right spot.
 - When no illustration exists yet: icon pastille + project accent instead.
 
+### Level of detail
+
+The header is what people see first: a flat, sketchy scene is sent back. For **every card header and every tab of a
+panel**, from the first rendering proposal on:
+
+- **One large subject**, readable at real size (520 × 90 px): it takes most of the scene's height, with two to four
+  things around it, not ten small ones. A text drawn in the scene is ≥ 8 px high when it must be read; smaller only as
+  a detail (the pins of a board, the days of a calendar).
+- **Real materials**, never a single flat fill: roof tiles row by row, stones and quoins, planks with their grain,
+  shutters, glazing bars, pleated curtains, tufted cushions, ribs and rivets on metal; a gradient for the volume, a
+  light edge above, a contact shadow below.
+- **A complete setting**: sky, distance, middle ground and foreground outside (hills, woods, a village, the sea);
+  wall, wainscot, furniture and a patterned floor inside. The **ground bar** has its own texture (parquet, tiles, grass
+  with flowers, water, stone).
+- **Trees, clouds and plants are drawn**: a trunk with branches and leaves in several greens, clouds with a grey
+  underside; no round lollipop.
+- **Live data in the scene** when the card has it (the distance above the person, the load of each node, the day of the
+  deadline), limited to what the integration really provides. A hidden value stays hidden in the scene too.
+- **Calm behind the title and the subtitle**: the background goes on over the whole width, but nothing detailed passes
+  under the text.
+- **Night** is a second lighting, not a grey veil: dark sky or wall, objects still readable, lit windows and lamps.
+  **No round halo** around a lamp, a window, the sun or the moon.
+- Scenes differ from one card, or one tab, to the next: another place, another colour, another ground.
+- Weight: repeat a tile or a stone with a pattern or a short loop rather than hundreds of paths, and draw the scene
+  once per state (cached); check that the card stays quick to open.
+
+### People, animals and robots
+
+- **Shoulders**: the neck runs down into sloping shoulders; the arm leaves from the ball of the shoulder, behind or
+  within the garment's outline. Never a sleeve laid flat on the chest.
+- **Arms** taper from the shoulder to the wrist and **bend at a rounded elbow**; the hand has the right size, with its
+  thumb on the right side, and really holds what it holds.
+- **Legs** start at the hip, with a rounded knee and a calf; the feet point where the person goes. Walking, an arm swings
+  with the opposite leg.
+- **Animals** have a haunch and a shoulder drawn on the body, legs that taper, and their own feet (hooves, trotters,
+  paws). **Robots** have joints too: shoulder, elbow, knee, foot.
+- A baby has a baby's proportions: large head, round belly, plump limbs with their creases.
+- Check every figure **enlarged 6 to 10 times**, by day and by night, before showing it.
+
 ## 7. Integrations
 
 - Python ≥ 3.12 target (`ruff` `target-version = "py312"`, line length 120), `config_flow`, a coordinator, `diagnostics.py`
@@ -282,6 +321,11 @@ Sidebar panels of integrations (`async_register_built_in_panel`, `require_admin`
 - **Layout** of the `ha-ent-one` panel: a **full-width illustrated header** as the top bar (title, status pill, round
   buttons), **text tabs under it**, active tab underlined, the tab in the URL, **Settings tab last**. Group tabs open
   their first sub-tab; inputs, sorting and searches reset on tab change.
+- **One illustrated header per tab**: each tab has its own place, ground and colour, drawn to the level of detail of
+  [§6](#level-of-detail); its title is the name of the tab, its icon and its pill are those of the tab. Settings
+  included.
+- **Header on phones** setting: normal (90 px, one object of the scene beside the title) or tall (118 px, the whole
+  scene under the title); no object is cut in half.
 - **Folding on scroll and on a compact screen** — see [Folding banners](#folding-banners-scroll-and-compact-screens).
 - The panel **draws its own content** (it does not embed the Lovelace cards), optimised for speed and layout.
 - **Contrast** « Scène vivante »: deeper soft shadow in light mode, raised cards with an edge in dark mode, tinted lines.
@@ -427,6 +471,10 @@ only new dead code fails).
 only one that can write, runs nothing from the repo: `release` (`contents: write`) publishes, `commit` creates the App
 token (`permission-contents: write`) and pushes the captures. Model: `ha-weather-card`.
 
+**First release of a card**: `dist/` is not committed, so before the first release HACS finds no card and fails, and
+`release.yml`, which waits for `hacs.yml`, could never publish it. In a card repo, `hacs.yml` first counts the releases
+and skips the validation, with a notice, while there is none. Model: `ha-budget-card`.
+
 Jobs needing apt run in a Debian 12 container. `dependabot.yml`: github-actions and pre-commit, monthly, grouped.
 
 ## 14. Versions and releases
@@ -450,7 +498,8 @@ Jobs needing apt run in a Debian 12 container. `dependabot.yml`: github-actions 
 - **Commits / PR titles**: English, Conventional Commits, imperative, lower case, ≤ 72 chars; a bumping PR carries the
   version in parentheses: `fix: keep the popup at the top of the card (1.13.1) (#55)`.
 - **No merge publishes a release**, a `feat` or a `fix` included: `release.yml` has no `push` trigger, and the owner starts
-  it by hand (`gh workflow run release.yml -R juju35/<repo>`). It publishes the version of `main` when it has no tag yet;
+  it by hand (`gh workflow run release.yml -R juju35/<repo>`). It publishes the version of `main` when it has no tag yet
+  (`build` has `if: github.ref == 'refs/heads/main'`, so that a run on another branch publishes nothing);
   what is still under `## Unreleased` needs its bump first. Notes gather the CHANGELOG sections since the previous tag
   (`release-notes.sh VERSION PREVIOUS`). **Never create a tag by hand, nor start a release he did not ask for.**
 - Card releases attach the bundle (`<repo>.js` + language files); integration releases a zip (`zip_release`).
@@ -690,6 +739,8 @@ titles verbatim (this site and the Marketplace read them).
 - [ ] Layout of §3; MIT licence holder `juju35`; no `dist/` committed
 - [ ] Charter: tiles 10 px, 40 px pastille, status pill, no filled button, 90 px illustrated header with ground bar,
       day/night from the theme, light + dark, checked in WebKit
+- [ ] Headers: detailed scene for each state (and each tab of a panel), day and night, looked at in real size; people and
+      animals checked enlarged (shoulders, elbows, knees, hands, feet)
 - [ ] Mini card + detail button, visual editor (« both » / « YAML only »), `pickerDefine()` previews
 - [ ] Integration: manifest `categories` from HA's list, `VERSION` in `const.py`, brand icon in the common style, min HA
       and latest HA tested, no deprecated registry calls, restart-proof state

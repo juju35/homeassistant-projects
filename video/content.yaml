@@ -95,8 +95,8 @@ categories:
   themes:
   - slug: ha-liquid-glass
     shot: hero
-  - slug: ha-seasons
-    anim: halloween-light.gif
+  - slug: ha-epaper
+    shot: hero
   - slug: ha-dashboard-header
     shot: hero
 focus:
@@ -270,6 +270,8 @@ panels:
   shot: panel-today.png
 - slug: ha-second-home
   shot: panel-overview.png
+- slug: ha-rental-panel
+  shot: panel-today.png
 - slug: ha-workshop-panel
   shot: workshop.png
 - slug: ha-starter
