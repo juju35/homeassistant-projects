@@ -96,3 +96,10 @@ items:
     category: energy
     status: in-progress
     summary: "Energy Hub 3.0: sensors for the price, cost of the day, forecast of the month, standby use, off-peak hours, solar surplus and each meter, and a panel cleaning log that measures the gain"
+  - id: energy-hub-usage-detection
+    type: improvement
+    project: ha-energy-hub
+    title: "What the energy was used for"
+    category: energy
+    status: planned
+    summary: "Energy Hub 3.0: a meal being cooked, a shower or a bath, an appliance cycle, recognised from the electricity, water and gas meters cross-checked with humidity and appliance states, in a journal with the duration, litres, kWh and cost of each, that learns from your corrections"

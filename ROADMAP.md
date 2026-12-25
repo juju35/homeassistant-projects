@@ -32,6 +32,7 @@ the project concerned.
 | **One budget for every energy** — [ha-energy-hub](https://github.com/juju35/ha-energy-hub) | Energy Hub 3.0: electricity, water and gas in one monthly budget with its forecast, set in the panel, compared with last year, with a monthly report and a CSV export | In progress |
 | **Plan ahead** — [ha-energy-hub](https://github.com/juju35/ha-energy-hub) | Energy Hub 3.0: the best time to run an appliance from the price, EcoWatt and the solar forecast, tomorrow's production, hourly prices, and a simulator for a battery, more panels or another contract | In progress |
 | **Ready for automations** — [ha-energy-hub](https://github.com/juju35/ha-energy-hub) | Energy Hub 3.0: sensors for the price, cost of the day, forecast of the month, standby use, off-peak hours, solar surplus and each meter, and a panel cleaning log that measures the gain | In progress |
+| **What the energy was used for** — [ha-energy-hub](https://github.com/juju35/ha-energy-hub) | Energy Hub 3.0: a meal being cooked, a shower or a bath, an appliance cycle, recognised from the electricity, water and gas meters cross-checked with humidity and appliance states, in a journal with the duration, litres, kWh and cost of each, that learns from your corrections | Planned |
 
 ### Home control
 
