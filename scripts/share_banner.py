@@ -1,14 +1,12 @@
 #!/usr/bin/env python3
-"""Recompose the juju35/juju35 banner (2172×510) into the backdrops of the site's thumbnails.
+"""Recompose the juju35/juju35 banner (2172×510) into the backdrop of the video's intro, and trace its lettering.
 
 Same drawing, squarer: the house and the living room side by side on the shelf, more sky above and the banner's cream
-strip below, where src/lib/og.ts (share pictures) and video/scene.html (intro and poster) write their live figures.
-Run it again when the banner changes: python3 scripts/share_banner.py [banner-light.png]
-- src/assets/share-banner.png: the home page
-- src/assets/share-room.png, share-sky.png: the projects, without the sun (the title takes its place); the capture stands
-  in front of the bare sky, the living room is kept for a project without a capture
+strip below, where video/scene.html (intro and poster) writes its live figures. Run it again when the banner changes:
+python3 scripts/share_banner.py [banner-light.png]
 - src/assets/banner-name.svg, banner-line.svg: « juju35 » and « Home Assistant projects », traced to stay sharp when
-  enlarged (banner-logo.svg, beside them, is the official Home Assistant logo, not made here)
+  enlarged (banner-logo.svg, beside them, is the official Home Assistant logo, not made here); « juju35 » is also on the
+  share pictures (src/lib/og.ts)
 - video/assets/intro.jpg: the video's intro
 """
 import io, sys, urllib.request
@@ -76,17 +74,8 @@ def backdrop(art, left, join, size, shelf, scale=1.0):
 sky = src.copy()
 wipe(sky, 1310, 272, 1350, 324)  # the end of the subtitle, where the cross-fade would show it
 wipe(sky, 655, 90, 875, 142)     # the cloud that the cross-fade would cut
-home = backdrop(sky, 36, 722, (1200, 630), 500)
-
-no_sun = sky.copy()
-wipe(no_sun, 262, 20, 402, 142, across=True)
-bare = no_sun.copy()
-wipe(bare, 780, 0, ROOM, ROW - 14, across=True)
 
 (ROOT / "video/assets").mkdir(exist_ok=True)
-home.convert("RGB").save(ROOT / "src/assets/share-banner.png")
-backdrop(no_sun, 36, 722, (1200, 630), 520).convert("RGB").save(ROOT / "src/assets/share-room.png")
-backdrop(bare, 36, 1300, (1200, 630), 520).convert("RGB").save(ROOT / "src/assets/share-sky.png")
 backdrop(sky, 44, 692, (1920, 1080), 830, 1.3).convert("RGB").save(ROOT / "video/assets/intro.jpg", quality=92)
 trace((890, 160, 1290, 272), ROOT / "src/assets/banner-name.svg")
 trace((800, 274, 1352, 320), ROOT / "src/assets/banner-line.svg")
