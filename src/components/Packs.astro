@@ -58,15 +58,22 @@ const boxes = (packs ?? []).map((k) => ({ ...k, items: k.projects.map((slug) => 
 
 <script>
   const buttons = [...document.querySelectorAll<HTMLButtonElement>(".packs .box button")];
-  for (const b of buttons)
-    b.addEventListener("click", () => {
-      const open = b.getAttribute("aria-expanded") !== "true";
-      for (const x of buttons) {
-        const on = x === b && open;
-        x.setAttribute("aria-expanded", String(on));
-        document.getElementById(x.getAttribute("aria-controls")!)!.hidden = !on;
-      }
-    });
+  const open = (b?: HTMLButtonElement) => {
+    for (const x of buttons) {
+      x.setAttribute("aria-expanded", String(x === b));
+      document.getElementById(x.getAttribute("aria-controls")!)!.hidden = x !== b;
+    }
+  };
+  for (const b of buttons) b.addEventListener("click", () => open(b.getAttribute("aria-expanded") === "true" ? undefined : b));
+  // A click elsewhere or Escape closes the box; so does coming back to the page (kept as it was left by the browser)
+  addEventListener("click", (e) => { if (!(e.target as Element).closest?.(".packs .box button, .packs .tray, a[href='#packs']")) open(); });
+  addEventListener("keydown", (e) => {
+    const b = e.key === "Escape" && buttons.find((x) => x.getAttribute("aria-expanded") === "true");
+    if (!b) return;
+    if (document.getElementById(b.getAttribute("aria-controls")!)!.contains(document.activeElement)) b.focus();
+    open();
+  });
+  addEventListener("pageshow", (e) => { if (e.persisted) open(); });
 </script>
 
 <style>
