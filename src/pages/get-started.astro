@@ -6,6 +6,7 @@ import Icon from "../components/Icon.astro";
 import PageHead from "../components/PageHead.astro";
 import StarterPromo from "../components/StarterPromo.astro";
 import Packs from "../components/Packs.astro";
+import ManualShelf from "../components/ManualShelf.astro";
 import AskAI from "../components/AskAI.astro";
 import { LAND, scene } from "../lib/street";
 import { packs, projects } from "../lib/projects";
@@ -114,6 +115,7 @@ const ways = [
   <div id="starter" class="way"><StarterPromo /></div>
   <div class="wrap way"><div class="shelf"><Packs open /></div></div>
   <div class="wrap way"><AskAI /></div>
+  <div class="wrap way"><ManualShelf /></div>
   <p class="wrap else">Prefer to look around? <a href={`${base}catalog/`}>Browse all {projects.length} projects</a> or <a href={`${base}brands/`}>find your brands</a>.</p>
 </Base>
 

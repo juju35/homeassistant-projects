@@ -20,7 +20,7 @@ The site is a static [Astro](https://astro.build) site. Every project is an entr
 - `tagline`, `summary`, `highlights`: the descriptive text
 - `homeassistant`: the minimum Home Assistant version
 - `cardTypes`: the Lovelace card types the project provides
-- `manual`: the address of the project's user manual, when it has one (a « User manual » button in the page header and a card above its documentation)
+- `manual`: the address of the project's user manual, when it has one (a « User manual » button in the page header, its chapters in an open book on the page, read from the `docs/content/` of the repository, and its cover on Get started)
 - `hero`, `screenshots`, `animations`: images given as `{ src, dark, caption, group }`, where `src` and `dark` are file names inside the `screenshots/` folder of the repository's `main` branch, and `group` is the gallery tab the image is shown under (one card or variant per tab, e.g. `Card`, `Mini card`, `Map card`). Animations go under an `Animations` tab, or under the tabs their `group` names when a project has many of them (e.g. `Aquariums`, `Terrariums`).
 
 Besides the projects, the file holds the `categories` (one card per category in the catalog), the `packs` (a few

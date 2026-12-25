@@ -4,6 +4,8 @@ import Icon from "../../components/Icon.astro";
 import ProjectLogo from "../../components/ProjectLogo.astro";
 import ProjectRoom from "../../components/ProjectRoom.astro";
 import BrandShelf from "../../components/BrandShelf.astro";
+import ManualBook from "../../components/ManualBook.astro";
+import { getManual } from "../../lib/manual";
 import Docs from "../../components/Docs.astro";
 import Gallery from "../../components/Gallery.astro";
 import Networks from "../../components/Networks.astro";
@@ -56,6 +58,7 @@ const shotCount = countShots(project);
 // The gallery is left out when its only capture is the hero
 const hasGallery = showsGallery(project);
 const release = await latestRelease(project);
+const manual = await getManual(project);
 const changelog = await getChangelog(project);
 // Brands and integrations the project supports: the logos at the top of its README
 const { brands } = await getLogos(project);
@@ -110,6 +113,7 @@ const aiNoun = isCard ? "cards" : isTheme ? "theme" : "integration";
         <a href="#overview" class="sn-link active" data-spy="overview">Overview</a>
         {hasGallery && <a href="#gallery" class="sn-link" data-spy="gallery">Gallery <span class="n">{shotCount}</span></a>}
         <a href="#install" class="sn-link" data-spy="install">Install</a>
+        {manual && <a href="#manual" class="sn-link" data-spy="manual">Manual</a>}
         {aiPrompt && <a href="#ask-ai" class="sn-link" data-spy="ask-ai">Ask AI</a>}
         {hasNetworks && <a href="#cities" class="sn-link" data-spy="cities">Cities</a>}
         <a href="#documentation" class="sn-link" data-spy="documentation">Documentation</a>
@@ -191,6 +195,8 @@ const aiNoun = isCard ? "cards" : isTheme ? "theme" : "integration";
         </div>
       )}
     </section>
+
+    {manual && <ManualBook project={project} manual={manual} />}
 
     {
       aiPrompt && (
@@ -335,7 +341,7 @@ const aiNoun = isCard ? "cards" : isTheme ? "theme" : "integration";
   .crumbs svg { width: 18px; height: 18px; color: var(--secondary-text-color); } .crumbs a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
   /* Section navigation */
-  #install { scroll-margin-top: 140px; }
+  #install, .page :global(#manual) { scroll-margin-top: 140px; }
   .subnav {
     position: sticky; top: 68px; z-index: 5;
     display: flex; align-items: center; gap: 10px;

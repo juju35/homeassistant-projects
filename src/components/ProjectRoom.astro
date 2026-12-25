@@ -44,7 +44,7 @@ const art = import.meta.glob<string>("../assets/house/*.svg", { query: "?raw", i
     {project.wip && <WipBanner project={project} />}
     <div class="actions">
       <MarketplaceBadge project={project} height={42} class="head-cta" />
-      {project.manual && <a class="act" href={project.manual} target="_blank" rel="noopener"><Icon name="mdiBookOpenVariant" /> User manual</a>}
+      {project.manual && <a class="act" href="#manual"><Icon name="mdiBookOpenVariant" /> User manual</a>}
       <a class="act" href={repoUrl(project)} target="_blank" rel="noopener"><Icon name="mdiGithub" /> GitHub</a>
       <button class="act share" type="button" data-title={project.title}><Icon name="mdiShareVariantOutline" /> <span class="share-l">Share</span></button>
     </div>
