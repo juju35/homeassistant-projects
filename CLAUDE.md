@@ -38,7 +38,7 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
   `src/components/House.astro`: a house cut in half, one floor per theme with two real animated cards each (chosen in its
   `floors` list), the ground explaining cards / integrations / themes, the workshop (`MadeIn.astro`, « behind the projects ») and the doors to the catalog's categories. The rooms
   are drawn by `scripts/house.py` → `src/assets/house/*.svg` (edit the room's function and run it, never the SVG by hand).
-  The sun beside its roof (the moon at night) is the theme switch. The rocket beside it
+  The sun beside its roof (the moon at night), those of the banner, is the theme switch. The rocket beside it
   leads to Get started (`StarterLink.astro`), the airship's screen and the living room's TV to the video tour (`TourLink.astro`).
 - `scripts/banner.py` → `public/banner/{site,readme,phone}-{light,dark}.svg` — **the banner**: the home page's house, cut in half, beside
   the name, with the ground bar of the illustrated headers. `Banner.astro` shows it at the top of **every page** (menu under it), and the README of

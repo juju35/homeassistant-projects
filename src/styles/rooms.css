@@ -49,4 +49,4 @@
 @keyframes h-shutter { 0%, 25%, 100% { transform: none; } 50%, 75% { transform: translateY(-82px); } }
 @keyframes h-head { to { transform: translateX(14px); } }
 @keyframes h-smoke { 0% { transform: translateY(16px); opacity: 0; } 30% { opacity: .55; } 100% { transform: translateY(-22px); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { :is(.h-heat, .h-led, .h-spin, .h-robot, .h-shutter, .h-head, .h-smoke circle, .h-rays) { animation: none; } }
+@media (prefers-reduced-motion: reduce) { :is(.h-heat, .h-led, .h-spin, .h-robot, .h-shutter, .h-head, .h-smoke circle) { animation: none; } }
