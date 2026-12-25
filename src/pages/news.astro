@@ -9,13 +9,16 @@ import Scene from "../components/Scene.astro";
 import Shot from "../components/Shot.astro";
 import { categoryUrl } from "../lib/community";
 import { formatDate } from "../lib/releases";
-import { newProjects, newsDays } from "../lib/whats-new";
+import { weekProjects } from "../lib/repo";
+import { newsDays } from "../lib/whats-new";
 
 const base = import.meta.env.BASE_URL;
 /** Days listed, and projects shown for each before « Show more ». */
 const DAYS = 14;
 const SHOWN = 6;
-const [arrivals, days] = await Promise.all([newProjects(), newsDays(DAYS)]);
+/** New projects shown before « Show more ». */
+const ARRIVED = 9;
+const [arrivals, days] = await Promise.all([weekProjects(), newsDays(DAYS)]);
 const dayName = (d: string) =>
   new Date(`${d}T00:00:00Z`).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: "UTC" });
 const parts = (items: (typeof days)[number]["items"]) => [items.slice(0, SHOWN), items.slice(SHOWN)];
@@ -43,21 +46,31 @@ const parts = (items: (typeof days)[number]["items"]) => [items.slice(0, SHOWN),
           <span class="logo"><Icon name="mdiMailboxOpenUpOutline" /></span>
           <h2 class="card-h" id="arrivals">Just arrived<span>{arrivals.length} new {arrivals.length === 1 ? "project" : "projects"} this week</span></h2>
         </Scene>
-        <ul class="arrivals">
-          {arrivals.map(({ project: p, created }) => (
-            <li class="tile arrival" style={`--c:${p.accent}`}>
-              {p.hero && <div class="pic" aria-hidden="true"><Shot project={p} shot={p.hero} /></div>}
-              <div class="arrival-text">
-                <ProjectLogo project={p} size="sm" />
-                <div>
-                  <a class="over" href={`${base}projects/${p.slug}/`}>{p.title}</a>
-                  <p class="muted when">{formatDate(created)}</p>
-                </div>
-              </div>
-              <p class="tagline">{p.tagline}</p>
-            </li>
-          ))}
-        </ul>
+        {[arrivals.slice(0, ARRIVED), arrivals.slice(ARRIVED)].filter((l) => l.length > 0).map((list, i) => {
+          const tiles = (
+            <ul class="arrivals">
+              {list.map(({ project: p, created }) => (
+                <li class="tile arrival" style={`--c:${p.accent}`}>
+                  {p.hero && <div class="pic" aria-hidden="true"><Shot project={p} shot={p.hero} /></div>}
+                  <div class="arrival-text">
+                    <ProjectLogo project={p} size="sm" />
+                    <div>
+                      <a class="over" href={`${base}projects/${p.slug}/`}>{p.title}</a>
+                      <p class="muted when">{formatDate(created)}</p>
+                    </div>
+                  </div>
+                  <p class="tagline">{p.tagline}</p>
+                </li>
+              ))}
+            </ul>
+          );
+          return i === 0 ? tiles : (
+            <details class="rest">
+              <summary><Icon name="mdiChevronRight" />Show {list.length} more</summary>
+              {tiles}
+            </details>
+          );
+        })}
       </section>
     )}
 
@@ -109,6 +122,9 @@ const parts = (items: (typeof days)[number]["items"]) => [items.slice(0, SHOWN),
   .over::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
   .tile:has(.over:focus-visible) { outline: 2px solid var(--focus-color); outline-offset: 2px; }
   .news .arrivals { padding: 16px; }
+  .rest { padding: 0 16px 16px; }
+  .rest summary { margin-top: 0; }
+  .news .rest .arrivals { padding: 0; }
   .arrival { overflow: hidden; }
   .pic { height: 190px; overflow: hidden; background: color-mix(in srgb, var(--c) 14%, var(--card-background-color)); }
   .pic :global(.shot), .pic :global(picture) { display: contents; }

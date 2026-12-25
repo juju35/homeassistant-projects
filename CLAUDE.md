@@ -38,12 +38,19 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
   `src/components/House.astro`: a house cut in half, one floor per theme with two real animated cards each (chosen in its
   `floors` list), the ground explaining cards / integrations / themes, the workshop (`MadeIn.astro`, « behind the projects ») and the doors to the catalog's categories. The rooms
   are drawn by `scripts/house.py` → `src/assets/house/*.svg` (edit the room's function and run it, never the SVG by hand).
-  The sun beside its roof (the moon at night) is the theme switch.
+  The sun beside its roof (the moon at night) is the theme switch. The rocket beside it
+  leads to Get started (`StarterLink.astro`), the airship's screen and the living room's TV to the video tour (`TourLink.astro`).
 - `src/pages/catalog.astro` — **every project**, by category, with search, filters and sort. Old home page addresses
   (`/?q=`, `/?kind=`, `/#energy`) are sent there by the home page.
+- `src/pages/get-started.astro` — **Get started**, the three ways in, on a lawn: Starter (`StarterPromo.astro`), the packs
+  (`Packs.astro`, cardboard boxes, also on the catalog, hidden while searching or filtering) and the AI assistant (`AskAI.astro`). The home page only links
+  to it (rocket, « Where to start? »); the languages are the flags hung in the house's attic (`Flags.astro`).
 - `src/pages/news.astro` — **the news** (menu entry « News »): the projects created this week with their capture (« Just arrived »),
   then the feature releases of the last 14 days, one line per project and day. Built from the changelogs, nothing to edit.
-- `src/pages/contributing.astro` — how to help and who already did (`contributors` of `projects.yaml`).
+- `src/pages/contributing.astro` — how to help and who already did (`contributors` of `projects.yaml`): the ways to help are
+  notes on a board, the coffee is served at a kiosk, each contributor has a house in the street (`src/lib/street.ts`: which one, taller
+  with the projects helped). Everything is drawn by `scripts/street.py` → `public/scenes/street/*.svg` from the drawings of `ha-seasons`
+  (`python3 scripts/street.py <clone of ha-seasons>`), never edit the SVG by hand.
 - `src/data/projects.yaml` — **the content**: `categories`, `contributors`, `projects` (one entry per repo,
   fields documented at the top of `README.md`). Almost every update is an edit of this file only.
 - `src/lib/docs.ts`, `changelog.ts`, `releases.ts` — documentation, changelog and version read from each
@@ -58,6 +65,12 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
   and the category scenes of the presentation video. Edit the place's function and run `python3 scripts/scenes.py`, never the SVG by hand. A new
   category needs its place there and its entry in `src/lib/scenes.ts` (sky or room, ground bar, subject shown on a phone);
   `test/projects-data.test.mjs` checks both.
+- `src/pages/projects/[slug].astro` — **a project's page**: it opens in the room of the house where its category lives (`src/lib/rooms.ts`,
+  `ProjectRoom.astro`), the hero capture hung in a tablet; then what it does, the gallery on the same wallpaper, the installation as an assembly
+  leaflet, the brands on a shelf (`BrandShelf.astro`, also on the home page), the README and changelog, and the two doors to the next projects.
+  The rooms' colours and animations are in `src/styles/rooms.css`, shared with the house. A new category needs its room in `rooms.ts`.
+- `src/pages/stats.astro` — the **stats page**, as a library: a tower of wooden blocks drawn to scale beside a door
+  (one per 25,000 lines, two to a row of 5 cm; no paper, the owner found it wasteful), every project a book as wide as its code, then the table. All computed from:
 - `src/data/code-stats.json` — line counts of the stats page (`/stats/`, linked from the top bar and the catalog's
   category bar), written by `scripts/code-stats.mjs` (git + cloc); `deploy.yml` recounts before each build and falls
   back to the committed snapshot. See « Keeping the stats current » below.

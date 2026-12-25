@@ -3,7 +3,7 @@ import { projects, type Project } from "./projects";
 import { getChangelog } from "./changelog";
 import { byDay, newest } from "./news.mjs";
 import { latestRelease } from "./releases";
-import { newSlugs, repoInfo } from "./repo";
+import { weekProjects } from "./repo";
 
 export interface NewsItem {
   project: Project;
@@ -29,18 +29,9 @@ export async function news(n: number, perProject = 1): Promise<NewsItem[]> {
   return newest(all.flat(), n);
 }
 
-/** The projects created this week (the ones with the New badge), newest first. */
-export async function newProjects(): Promise<{ project: Project; created: string }[]> {
-  const fresh = await newSlugs();
-  const all = await Promise.all(
-    projects.filter((p) => fresh.has(p.slug)).map(async (project) => ({ project, created: (await repoInfo(project))!.created })),
-  );
-  return all.sort((a, b) => b.created.localeCompare(a.created));
-}
-
-/** The News page's feature releases, day by day; the first version of a new project is left to `newProjects`. */
+/** The News page's feature releases, day by day; the first version of a new project is left to its « Just arrived » part. */
 export async function newsDays(days: number) {
-  const fresh = await newSlugs();
+  const fresh = new Set((await weekProjects()).map(({ project }) => project.slug));
   const all = await Promise.all(
     projects.map(async (project) => {
       const log = await getChangelog(project);
