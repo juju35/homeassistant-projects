@@ -3,16 +3,19 @@ import Icon from "./Icon.astro";
 import ProjectLogo from "./ProjectLogo.astro";
 import Shot from "./Shot.astro";
 import MarketplaceBadge from "./MarketplaceBadge.astro";
-import { kindClass, kindLabel, projects, type Project } from "../lib/projects";
-import { formatDate, latestRelease } from "../lib/releases";
+import { kindClass, kindLabel, type Project } from "../lib/projects";
 import { compact, newSlugs, repoInfo } from "../lib/repo";
 import { getDocs } from "../lib/docs";
 import { getLogos } from "../lib/logos";
 
 interface Props {
   project: Project;
+  /** The drawers of the catalog it is filed in: its category, and "popular" or "new". */
+  drawers: string[];
+  /** Filed in a drawer that is closed when the page opens. */
+  filed?: boolean;
 }
-const { project: p } = Astro.props;
+const { project: p, drawers, filed = false } = Astro.props;
 const base = import.meta.env.BASE_URL;
 // Words the home search matches every word of the query against: name, description, highlights, card types, the
 // brands of its README header and the headings of its documentation. Lower-case, accent-free, each word once.
@@ -33,80 +36,43 @@ const search = [
       .filter((w) => w.length > 1),
   ),
 ].join(" ");
-// Projects it works with, declared on either side
-const related = projects.filter(
-  (o) => o.slug !== p.slug && (p.worksWith?.some((w) => w.slug === o.slug) || o.worksWith?.some((w) => w.slug === p.slug)),
-);
-const shots = (p.screenshots?.length ?? 0) + (p.hero ? 1 : 0);
 const anims = p.animations?.length ?? 0;
-const release = await latestRelease(p);
 const fresh = (await newSlugs()).has(p.slug);
 const repo = await repoInfo(p);
-// "Nov 22" this year, "Nov 22, 2025" before
-const short = (iso: string) => {
-  const d = formatDate(iso);
-  return iso.slice(0, 4) === String(new Date().getUTCFullYear()) ? d.replace(/, \d{4}$/, "") : d;
-};
 ---
 
-<!-- A calm tile of its category card: the whole tile opens the project (its title link covers it), the Add to
-     Marketplace badge sits on top -->
+<!-- An index card of the catalog's drawers, under its tab: the whole card opens the project (its title link covers it), the
+     Add to Marketplace badge sits on top -->
 <article
   class:list={["project", { wip: p.wip }]}
   style={`--c:${p.accent}`}
+  hidden={filed}
   data-kind={p.kind}
+  data-in={drawers.join(" ")}
   data-search={search}
   data-dl={repo?.downloads ?? 0}
   data-stars={repo?.stars ?? 0}
   data-created={repo ? Date.parse(repo.created) : 0}
 >
-  <div class="header">
-    <ProjectLogo project={p} />
-    <div class="titles">
-      <h3 class="name">
-        <a class="open" href={`${base}projects/${p.slug}/`}>{p.title}</a>
-        <span class="status-dot" title="Maintained"></span>
-      </h3>
-      <div class:list={["sub", "kind-line", kindClass(p)]}>{kindLabel(p)}</div>
+  <div class:list={["tab", kindClass(p)]}><Icon name={p.icon} />{kindLabel(p)}</div>
+  <div class="paper">
+    <div class:list={["preview", { compact: !p.hero }]}>
+      {p.hero ? <Shot project={p} shot={p.hero} /> : <><ProjectLogo project={p} size="lg" /><span class="sub">Runs in the background, no dashboard of its own</span></>}
+      {p.wip && <div class="wip-ribbon" aria-hidden="true"><span><Icon name="mdiHardHat" />Work in progress</span></div>}
     </div>
-    <MarketplaceBadge project={p} height={28} class="card-cta" />
-  </div>
-
-  {p.hero ? (
-    <div class="preview">
-      <Shot project={p} shot={p.hero} />
-      {p.wip && (
-        <div class="wip-ribbon" aria-hidden="true"><span><Icon name="mdiHardHat" />Work in progress</span></div>
-      )}
+    <h3 class="name"><a class="open" href={`${base}projects/${p.slug}/`}>{p.title}</a>
+      {fresh && <span class="chip new-chip" title="Published this week">New</span>}
+      {p.wip && <span class="chip wip-chip" title="Still being built: works, but changes from one release to the next">Beta</span>}
+    </h3>
+    <p class="tagline">{p.tagline}</p>
+    <div class="foot">
+      <span class="facts">
+        {anims > 0 && <span title={`${anims} animation${anims > 1 ? "s" : ""} to watch on its page`}><Icon name="mdiAnimationPlay" />{anims}<span class="sr-only"> animations</span></span>}
+        {repo && repo.downloads > 0 && <span title={`${repo.downloads.toLocaleString("en-US")} downloads of its releases`}><Icon name="mdiDownload" />{compact(repo.downloads)}<span class="sr-only"> downloads</span></span>}
+        {repo && repo.stars > 0 && <span title={`${repo.stars} star${repo.stars > 1 ? "s" : ""} on GitHub`}><Icon name="mdiStarOutline" />{repo.stars}<span class="sr-only"> stars</span></span>}
+      </span>
+      <MarketplaceBadge project={p} height={28} class="card-cta" />
     </div>
-  ) : (
-    <div class="preview compact">
-      <ProjectLogo project={p} size="lg" />
-      <span class="sub">Runs in the background, no dashboard of its own</span>
-      {p.wip && (
-        <div class="wip-ribbon" aria-hidden="true"><span><Icon name="mdiHardHat" />Work in progress</span></div>
-      )}
-    </div>
-  )}
-
-  <p class="tagline">{p.tagline}</p>
-
-  {related.length > 0 && (
-    <div class="works">
-      <Icon name="mdiPuzzleOutline" />
-      <span>Works with {related.map((o) => o.title).join(", ")}</span>
-    </div>
-  )}
-
-  <div class="meta">
-    {fresh && <span class="chip new-chip" title="Published this week">New</span>}
-    {p.wip && <span class="chip wip-chip" title="Still being built: works, but changes from one release to the next"><Icon name="mdiHardHat" />Beta</span>}
-    {anims > 0 && <span class="chip" style={`--c:${p.accent}`}><Icon name="mdiAnimationPlay" />{anims} animation{anims > 1 ? "s" : ""}</span>}
-    {shots > 0 && <span class="chip neutral"><Icon name="mdiImageMultiple" />{shots}</span>}
-    {repo && repo.downloads > 0 && <span class="chip neutral" title={`${repo.downloads.toLocaleString("en-US")} downloads of its releases`}><Icon name="mdiDownload" />{compact(repo.downloads)}</span>}
-    {repo && repo.stars > 0 && <span class="chip neutral" title={`${repo.stars} star${repo.stars > 1 ? "s" : ""} on GitHub`}><Icon name="mdiStarOutline" />{repo.stars}</span>}
-    {release && <span class="chip neutral" title={`Latest release, ${formatDate(release.date)}`}>{release.tag} · {short(release.date)}</span>}
-    <span class="chip neutral">HA {p.homeassistant}+</span>
   </div>
 </article>
 
@@ -128,35 +94,35 @@ const short = (iso: string) => {
   @keyframes wip-tape { to { background-position: 25.5px 0; } }
   @media (prefers-reduced-motion: reduce) { .wip-ribbon { animation: none; } }
   .wip-chip { --c: #BA7517; }
-  .project {
-    display: flex; flex-direction: column; gap: 12px;
-    padding: 12px;
-    break-inside: avoid;
-    /* Calm tile (the cards' look): neutral background, no border or shadow */
-    background: var(--secondary-background-color);
-    border-radius: var(--radius);
-    transition: background-color 0.3s ease, transform 0.25s ease;
+  .project { position: relative; display: flex; flex-direction: column; min-width: 0; cursor: pointer; transition: transform .25s ease; }
+  .project[hidden] { display: none; }
+  .project:hover { transform: translateY(-4px); }
+  .tab {
+    align-self: flex-start; display: flex; align-items: center; gap: 7px; height: 32px; padding: 0 14px 0 12px; border-radius: 9px 9px 0 0;
+    font-size: 13px; font-weight: 700; color: light-dark(#10213f, #fff); background: color-mix(in srgb, var(--c) 34%, light-dark(#fff, #1c2a52));
   }
-  .project:hover { transform: translateY(-2px); background: color-mix(in srgb, var(--c) 7%, var(--secondary-background-color)); }
-  .project { position: relative; cursor: pointer; }
-  .name { margin: 0; font-size: 16px; font-weight: 500; line-height: 1.25; display: flex; align-items: center; gap: 8px; }
-  .name .status-dot { width: 8px; height: 8px; }
+  .tab :global(svg) { width: 19px; height: 19px; }
+  .paper {
+    flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 12px 14px 12px; border-radius: 0 10px 10px 10px;
+    color: light-dark(#1d2330, #f2f5fc); background: light-dark(#fffdf7, #22315f); box-shadow: 0 5px 12px -3px rgb(20 10 0 / .4);
+  }
+  .name { margin: 4px 0 0; font-size: 18px; font-weight: 700; line-height: 1.25; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
   .open { color: inherit; outline: none; }
   .new-chip {
     font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
     color: var(--card-background-color); background: var(--success-color);
   }
   /* The title link covers the whole card */
-  .open::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: var(--radius); }
+  .open::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 10px; }
   .project:has(.open:focus-visible) { outline: 2px solid var(--focus-color); outline-offset: 2px; }
   /* The badge stays clickable above it */
   .project :global(.card-cta) { position: relative; z-index: 2; }
 
   .preview {
     position: relative;
-    height: 240px;
-    border-radius: calc(var(--radius) - 4px);
-    background: var(--primary-background-color);
+    height: 200px;
+    border-radius: 6px;
+    background: light-dark(#e9ecf1, #16224a);
     overflow: hidden;
     display: grid; place-items: center;
   }
@@ -169,17 +135,17 @@ const short = (iso: string) => {
   .preview :global(img[data-tall]) { object-fit: cover; object-position: top center; }
   .preview:has(:global(img[data-tall]))::after {
     content: ""; position: absolute; inset: auto 0 0; height: 35%;
-    background: linear-gradient(to bottom, transparent, var(--primary-background-color));
+    background: linear-gradient(to bottom, transparent, light-dark(#e9ecf1, #16224a));
     pointer-events: none;
   }
   .project:hover .preview :global(img) { transform: scale(1.02); }
   .preview.compact {
-    height: 120px; display: flex; flex-direction: column; justify-content: center; gap: 8px;
+    display: flex; flex-direction: column; justify-content: center; gap: 8px;
     background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--c) 14%, transparent), transparent 70%), var(--primary-background-color);
   }
-  .works { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--secondary-text-color); margin-top: -4px; }
-  .works :global(svg) { width: 16px; height: 16px; flex: none; color: var(--c); }
-
-  .tagline { margin: 0; font-size: 14px; line-height: 1.45; color: var(--secondary-text-color); flex: 1; }
-  .meta { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tagline { margin: 0; font-size: 15px; line-height: 1.45; color: light-dark(#49505e, #ccd6ee); flex: 1; }
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 4px; }
+  .facts { display: flex; gap: 9px; white-space: nowrap; font-size: 13px; color: light-dark(#49505e, #ccd6ee); }
+  .facts > span { display: inline-flex; align-items: center; gap: 3px; }
+  .facts :global(svg) { width: 16px; height: 16px; }
 </style>

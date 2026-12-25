@@ -1,456 +1,352 @@
 ---
-// Every project, one card per category: search, filters and sort. The home page's search field opens it with ?q=.
+// Every project, filed in a card cabinet: one drawer per category, plus the most popular and the latest ones. One drawer is
+// open at a time (#energy opens it), its projects laid out below. A search (?q=, also from the home page) looks in all of them.
+import Banner from "../components/Banner.astro";
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
-import PageHead from "../components/PageHead.astro";
-import ProjectCard from "../components/ProjectCard.astro";
 import Packs from "../components/Packs.astro";
-import Scene from "../components/Scene.astro";
-import { categories, projects } from "../lib/projects";
+import ProjectCard from "../components/ProjectCard.astro";
+import { categories, projects, type Project } from "../lib/projects";
 import { kindCounts } from "../lib/kinds";
+import { repoInfo } from "../lib/repo";
+import { PLACES } from "../lib/scenes";
 import { SEARCH_EXAMPLES } from "../lib/search-examples";
 
-const counts = kindCounts(projects);
-const cards = counts.card;
-const integrations = counts.integration;
-const themes = counts.theme;
 const base = import.meta.env.BASE_URL;
-// Within a category, projects in alphabetical order of their name
-const byTitle = (a: { title: string }, b: { title: string }) =>
-  a.title.localeCompare(b.title, "en", { sensitivity: "base", numeric: true });
-const groups = categories
-  .map((c) => ({ ...c, items: projects.filter((p) => p.category === c.id).sort(byTitle) }))
-  .filter((g) => g.items.length);
+const counts = kindCounts(projects);
+const byTitle = (a: Project, b: Project) => a.title.localeCompare(b.title, "en", { sensitivity: "base", numeric: true });
+const all = [...projects].sort(byTitle);
+const info = new Map(await Promise.all(all.map(async (p) => [p.slug, await repoInfo(p)] as const)));
+const top = (n: number, of: (p: Project) => number) => new Set([...all].sort((a, b) => of(b) - of(a)).slice(0, n).map((p) => p.slug));
+const popular = top(12, (p) => (info.get(p.slug)?.downloads ?? 0) * 1000 + (info.get(p.slug)?.stars ?? 0));
+const latest = top(12, (p) => Date.parse(info.get(p.slug)?.created ?? "") || 0);
+const drawersOf = (p: Project) => [p.category, popular.has(p.slug) && "popular", latest.has(p.slug) && "new"].filter(Boolean) as string[];
+const drawers = [
+  { id: "popular", label: "Most popular", accent: "#d99a00", place: "", items: all.filter((p) => popular.has(p.slug)) },
+  { id: "new", label: "Just added", accent: "#1d6fe0", place: "post", items: all.filter((p) => latest.has(p.slug)) },
+  ...categories.map((c) => ({ id: c.id, label: c.label, accent: c.accent, place: c.id, items: all.filter((p) => p.category === c.id) })).filter((d) => d.items.length),
+];
+const art = (place: string) => {
+  const p = PLACES[place];
+  return p ? `--l:url(${base}scenes/${place}-light.svg);--d:url(${base}scenes/${place}-dark.svg);--x:${(584 - p.focus) * 0.8}px` : "";
+};
+const kinds = [
+  { id: "all", label: "All", n: counts.all, says: "" },
+  { id: "card", label: "Cards", n: counts.card, says: "Lovelace card: a tile you add to a dashboard." },
+  { id: "integration", label: "Integrations", n: counts.integration, says: "Integration: brings devices and data into Home Assistant, often with its own card." },
+  { id: "theme", label: "Themes", n: counts.theme, says: "Theme: changes the look of Home Assistant." },
+];
 ---
 
 <Base
   navInBanner
   title="Catalog"
-  description={`Every Home Assistant project by category: ${cards} Lovelace cards, ${integrations} integrations and ${themes} ${themes === 1 ? "theme" : "themes"}, with search and filters.`}
+  description={`Every Home Assistant project by category: ${counts.card} Lovelace cards, ${counts.integration} integrations and ${counts.theme} ${counts.theme === 1 ? "theme" : "themes"}, with search and filters.`}
 >
-  <section class="wrap head">
-    <PageHead icon="mdiViewGridOutline" title="Catalog">
-      <p class="muted lead">{projects.length} projects for Home Assistant, by category.</p>
-      <div class="hero-search" role="search">
-        {/* The page's only search field: it moves to #q-dock, in the filters, once this place is scrolled away */}
-        <div class="q-home" id="q-home"><label class="search">
-          <Icon name="mdiMagnify" />
-          <input type="search" id="q" placeholder="Search projects, brands, features" autocomplete="off" enterkeyhint="search" aria-label="Search a card, an integration or a theme" />
-          <kbd class="kbd" aria-hidden="true">/</kbd>
-          <button class="search-clear" type="button" id="q-clear" aria-label="Clear the search" title="Clear the search" hidden><Icon name="mdiClose" /></button>
-        </label></div>
-        <div class="examples" role="group" aria-label="Search examples">
-          <span class="muted">Try</span>
-          {SEARCH_EXAMPLES.map((e) => <button class="chip example" type="button" data-example={e} aria-pressed="false">{e}</button>)}
-        </div>
-      </div>
-    </PageHead>
-  </section>
+  <noscript><style is:inline>.project[hidden] { display: flex !important; } .tools { display: none !important; }</style></noscript>
+  <div class="wrap cat">
+    <div class="ha-card banner-card"><Banner /></div>
 
-  <div class="sticky">
-  <section class="wrap toolbar" aria-label="Filter projects">
-    <div class="segmented" role="group" aria-label="Type">
-      <button class="seg active" type="button" data-filter="all" aria-pressed="true"><Icon name="mdiViewGridOutline" class="seg-i" /><span class="seg-l">All</span> <span class="n">{projects.length}</span></button>
-      <button class="seg" type="button" data-filter="card" aria-pressed="false"><Icon name="mdiViewDashboardVariant" class="seg-i" /><span class="seg-l">Cards</span> <span class="n">{cards}</span></button>
-      <button class="seg" type="button" data-filter="integration" aria-pressed="false"><Icon name="mdiPuzzle" class="seg-i" /><span class="seg-l">Integrations</span> <span class="n">{integrations}</span></button>
-      <button class="seg" type="button" data-filter="theme" aria-pressed="false"><Icon name="mdiThemeLightDark" class="seg-i" /><span class="seg-l">Themes</span> <span class="n">{themes}</span></button>
-    </div>
-    <button class="sort-btn" type="button" id="sort" data-sort="az" aria-pressed="false" title="Sort by popularity (downloads, then stars)">
-      <Icon name="mdiSortAlphabeticalAscending" class="sort-az" /><Icon name="mdiFire" class="sort-pop" /><Icon name="mdiSortCalendarDescending" class="sort-new" /><span class="sort-l">A–Z</span>
-    </button>
-    <div class="q-dock" id="q-dock"></div>
-  </section>
-  <p class="sr-only" id="results" role="status" aria-live="polite"></p>
-
-  <nav class="wrap jump" aria-label="Categories">
-    {groups.map((g) => (
-      <a class="chip neutral" href={`#${g.id}`}><Icon name={g.icon} />{g.label}</a>
-    ))}
-    <a class="chip neutral to-brands" href={`${base}brands/`}><Icon name="mdiTagMultipleOutline" />Brands</a>
-    <a class="chip neutral to-stats" href={`${base}stats/`}><Icon name="mdiChartBar" />Stats</a>
-    <a class="chip neutral to-roadmap" href={`${base}roadmap/`}><Icon name="mdiMapMarkerPath" />Roadmap</a>
-  </nav>
-  </div>
-  <nav class="wrap jump below" aria-label="Categories">
-    {groups.map((g) => (
-      <a class="chip neutral" href={`#${g.id}`}><Icon name={g.icon} />{g.label}</a>
-    ))}
-    <a class="chip neutral to-brands" href={`${base}brands/`}><Icon name="mdiTagMultipleOutline" />Brands</a>
-    <a class="chip neutral to-stats" href={`${base}stats/`}><Icon name="mdiChartBar" />Stats</a>
-    <a class="chip neutral to-roadmap" href={`${base}roadmap/`}><Icon name="mdiMapMarkerPath" />Roadmap</a>
-  </nav>
-  <p class="wrap legend muted">
-    <span><b class="kind-line kind-card">Lovelace card</b> a tile you add to a dashboard</span>
-    <span><b class="kind-line kind-integration">Integration</b> brings devices and data into Home Assistant</span>
-    <span><b class="kind-line kind-withcard">Integration + card</b> both, the card ships with it</span>
-    <span><b class="kind-line kind-theme">Theme</b> changes the look of Home Assistant</span>
-  </p>
-
-  <div class="wrap packs-slot" id="packs-slot"><Packs /></div>
-
-  <div class="wrap">
-    <!-- One card per category: its illustrated header folds and unfolds it (chevron right folded, down unfolded) -->
-    {groups.map((g) => (
-      <section class="ha-card group" id={g.id} data-group style={`--c:${g.accent}`}>
-        <h2 class="group-h">
-          <button class="group-toggle" type="button" aria-expanded="true" aria-controls={`${g.id}-items`}>
-            <Scene place={g.id}>
-              <span class="logo"><Icon name={g.icon} /></span>
-              <span class="titles">
-                <span class="group-name">{g.label}<span class="status-dot"></span></span>
-                <span class="sub kind-line" style={`--k:${g.accent}`}><span class="count">{g.items.length}</span> projects</span>
-              </span>
-              <span class="fold-btn" aria-hidden="true"><Icon name="mdiChevronRight" /></span>
-            </Scene>
-          </button>
-        </h2>
-        <div class="group-body" id={`${g.id}-items`}>
-          <div class="grid">
-            {g.items.map((p) => <ProjectCard project={p} />)}
+    <section class="room" aria-labelledby="title">
+      <header>
+        <h1 id="title">Catalog</h1>
+        <p id="lead">{projects.length} projects for Home Assistant, filed by drawer.</p>
+        <p id="found" hidden><b id="found-n"></b> <button type="button" id="see">See them</button></p>
+        <div role="search">
+          {/* The page's only search field: it moves to #q-dock, over the open drawer, once this place is scrolled away */}
+          <div class="q-home" id="q-home"><label class="search">
+            <Icon name="mdiMagnify" />
+            <input type="search" id="q" placeholder="Search in every drawer" autocomplete="off" enterkeyhint="search" aria-label="Search a card, an integration or a theme" />
+            <kbd class="kbd" aria-hidden="true">/</kbd>
+            <button class="search-clear" type="button" id="q-clear" aria-label="Clear the search" title="Clear the search" hidden><Icon name="mdiClose" /></button>
+          </label></div>
+          <div class="examples" role="group" aria-label="Search examples">
+            <span>Try</span>
+            {SEARCH_EXAMPLES.map((e) => <button type="button" data-example={e} aria-pressed="false">{e}</button>)}
           </div>
         </div>
-      </section>
-    ))}
-    <div class="empty" id="empty" hidden>
-      <span class="logo lg"><Icon name="mdiMagnifyClose" /></span>
-      <p class="muted" id="empty-text">No project matches this search.</p>
-      <button class="btn ghost" type="button" id="clear"><Icon name="mdiFilterRemoveOutline" /> Clear filters</button>
-    </div>
+      </header>
 
+      <div class="cabinet">
+        <ul>
+          {drawers.map((d, i) => (
+            <li class:list={["drawer", { open: !i }]} style={`--c:${d.accent}`}>
+              <span class="inside" aria-hidden="true">{d.items.slice(0, 7).map((p) => <i style={`--k:${p.accent}`}></i>)}</span>
+              <button type="button" data-drawer={d.id} aria-pressed={String(!i)} aria-controls="tray">
+                <span class:list={["pic", d.place && (PLACES[d.place].outdoor ? "out" : "in")]} style={art(d.place)} aria-hidden="true">
+                  {!d.place && <svg viewBox="0 0 200 72"><path d="M0 60h200v12H0z" fill="#8a5a2c" /><path d="M0 60h200v3H0z" fill="#c08a4e" />
+                    <path d="M82 12h36v14q0 18 -18 20q-18 -2 -18 -20z" fill="#f4b91f" /><path d="M82 12h10v14q0 14 12 19q-22 1 -22 -19z" fill="#ffdc70" /><path d="M82 16h-11q0 16 14 18M118 16h11q0 16 -14 18" fill="none" stroke="#d99a00" stroke-width="4" /><path d="M96 45h8v7h-8z" fill="#d99a00" /><path d="M86 52h28v8H86z" fill="#5a3a1c" /><path d="M100 18l2.6 5.4l5.9 .8l-4.3 4.1l1 5.9l-5.2 -2.8l-5.2 2.8l1 -5.9l-4.3 -4.1l5.9 -.8z" fill="#fff" />
+                    {[38, 162].map((x) => <g transform={`translate(${x} 0)`}><path d="M-8 34l-6 24l8 -4l5 6l3 -20zM8 34l6 24l-8 -4l-5 6l-3 -20z" fill="#c2321f" /><circle cy="28" r="15" fill="#e5533d" /><circle cy="28" r="10" fill="#fff4dc" /><path d="M0 21l2.1 4.4l4.8 .6l-3.5 3.3l.9 4.7l-4.3 -2.3l-4.3 2.3l.9 -4.7l-3.5 -3.3l4.8 -.6z" fill="#f4b91f" /></g>)}</svg>}
+                </span>
+                <span class="label"><b>{d.label}</b><span class="n" data-n>{d.items.length}</span></span>
+                <span class="pull" aria-hidden="true"></span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="floor" aria-hidden="true"></div>
+    </section>
+
+    <section class="tray" id="tray" aria-labelledby="tray-title">
+      {/* catalog/#energy lands here, on the open drawer */}
+      {[...drawers.map((d) => d.id), "all"].map((id) => <span class="at" id={id}></span>)}
+      <div class="tools" id="tools">
+        <div class="pick">
+          <button type="button" class="step" data-step="-1" aria-label="Previous drawer" title="Previous drawer"><Icon name="mdiChevronLeft" /></button>
+          <select id="pick" aria-label="Open drawer">
+            {drawers.map((d) => <option value={d.id}>{d.label}</option>)}
+            <option value="all">Every drawer</option>
+          </select>
+          <button type="button" class="step" data-step="1" aria-label="Next drawer" title="Next drawer"><Icon name="mdiChevronRight" /></button>
+        </div>
+        <div class="q-dock" id="q-dock"></div>
+      </div>
+      <div class="tray-head">
+        <h2 id="tray-title" tabindex="-1">{drawers[0].label}</h2>
+        <p class="sr-only" id="results" role="status" aria-live="polite"></p>
+        <div class="kinds" role="group" aria-label="Type">
+          {kinds.map((k, i) => <button type="button" data-filter={k.id} data-says={k.says} aria-pressed={String(!i)}>{k.label} <span class="n">{drawers[0].items.filter((p) => k.id === "all" || p.kind === k.id).length}</span></button>)}
+        </div>
+        <label class="sort">Sort <select id="sort"><option value="popular">Popular</option><option value="newest">Newest</option><option value="az">A to Z</option></select></label>
+      </div>
+      <p class="says" id="says" hidden></p>
+      <div class="grid" id="grid">
+        {all.map((p) => <ProjectCard project={p} drawers={drawersOf(p)} filed={!popular.has(p.slug)} />)}
+      </div>
+      <div class="empty" id="empty" hidden>
+        <p id="empty-text">Nothing here.</p>
+        <button class="btn" type="button" id="clear">Look in every drawer</button>
+      </div>
+      <button class="next" type="button" id="next">Next drawer: <b id="next-label">{drawers[1].label}</b><Icon name="mdiChevronRight" /></button>
+    </section>
+
+    <div class="packs-slot" id="packs-slot"><Packs /></div>
   </div>
 </Base>
 
 <script>
   import { inFilter } from "../lib/kinds";
-  {
-    let kind = "all";
-    const q = document.getElementById("q") as HTMLInputElement;
-    const clearQ = document.getElementById("q-clear") as HTMLButtonElement;
-    const examples = [...document.querySelectorAll<HTMLButtonElement>("[data-example]")];
-    const bar = document.querySelector<HTMLElement>(".sticky")!;
-    const cards = [...document.querySelectorAll<HTMLElement>(".project")];
-    const groups = [...document.querySelectorAll<HTMLElement>("[data-group]")];
-    const jumps = [...document.querySelectorAll<HTMLAnchorElement>(".jump a")];
-    const segs = [...document.querySelectorAll<HTMLButtonElement>(".seg")];
-    // Category cards fold from their illustrated header
-    const setOpen = (g: HTMLElement, open: boolean) => {
-      g.querySelector(".group-toggle")?.setAttribute("aria-expanded", String(open));
-      const body = g.querySelector<HTMLElement>(".group-body");
-      if (body) body.hidden = !open;
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const q = $<HTMLInputElement>("q"), clearQ = $("q-clear"), tray = $("tray"), grid = $("grid"), pick = $<HTMLSelectElement>("pick"), sort = $<HTMLSelectElement>("sort");
+  const cards = [...document.querySelectorAll<HTMLElement>(".project")];
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>("[data-drawer]")];
+  const kindButtons = [...document.querySelectorAll<HTMLButtonElement>("[data-filter]")];
+  const examples = [...document.querySelectorAll<HTMLButtonElement>("[data-example]")];
+  const ids = buttons.map((b) => b.dataset.drawer!);
+  const labels = new Map([...pick.options].map((o) => [o.value, o.text]));
+  const own = (id: string) => (id === "popular" ? "popular" : id === "new" ? "newest" : "az");
+  let drawer = "popular", before = "popular", kind = "all", term = "";
+
+  const num = (c: HTMLElement, k: string) => Number(c.dataset[k] ?? 0);
+  const order = () => {
+    const cmp: Record<string, (a: HTMLElement, b: HTMLElement) => number> = {
+      az: () => 0,
+      popular: (a, b) => num(b, "dl") - num(a, "dl") || num(b, "stars") - num(a, "stars"),
+      newest: (a, b) => num(b, "created") - num(a, "created"),
     };
-    for (const g of groups) {
-      g.querySelector(".group-toggle")?.addEventListener("click", (e) =>
-        setOpen(g, (e.currentTarget as HTMLElement).getAttribute("aria-expanded") !== "true"),
-      );
+    // `cards` is A to Z and the sort is stable
+    grid.append(...[...cards].sort(cmp[sort.value]));
+  };
+  const apply = () => {
+    term = q.value.trim().toLowerCase();
+    // Every word must match the start of a word somewhere (name, description, brands, doc headings…), accents ignored
+    const words = term.normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/\s+/).filter(Boolean);
+    const found = cards.filter((c) => words.every((w) => (" " + c.dataset.search!).includes(" " + w)));
+    const filed = (c: HTMLElement, d: string) => d === "all" || c.dataset.in!.split(" ").includes(d);
+    const here = found.filter((c) => filed(c, drawer));
+    const shown = new Set(here.filter((c) => inFilter(c.dataset.kind!, kind)));
+    for (const c of cards) c.hidden = !shown.has(c);
+    for (const b of buttons) {
+      const n = found.filter((c) => filed(c, b.dataset.drawer!) && inFilter(c.dataset.kind!, kind)).length;
+      const on = b.dataset.drawer === drawer;
+      b.querySelector("[data-n]")!.textContent = String(n);
+      b.setAttribute("aria-pressed", String(on));
+      b.parentElement!.classList.toggle("open", on);
+      b.parentElement!.classList.toggle("none", !n);
+      b.parentElement!.classList.toggle("ajar", !!term && drawer === "all" && !!n);
     }
-    // A category chip or a #category link unfolds its card
-    const openFromHash = (hash: string) => {
-      const g = groups.find((x) => `#${x.id}` === hash);
-      if (g) setOpen(g, true);
-    };
-    for (const a of jumps) a.addEventListener("click", () => openFromHash(a.getAttribute("href")!));
-    addEventListener("hashchange", () => openFromHash(location.hash));
-    openFromHash(location.hash);
-    const apply = () => {
-      const term = q.value.trim().toLowerCase();
-      // Every word must match the start of a word somewhere (name, description, brands, doc headings…), accents ignored
-      const words = term.normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/\s+/).filter(Boolean);
-      const matches = (c: HTMLElement) => words.every((w) => (" " + c.dataset.search!).includes(" " + w));
-      const isKind = (c: HTMLElement, k: string) => inFilter(c.dataset.kind!, k);
-      for (const c of cards) c.hidden = !(isKind(c, kind) && matches(c));
-      // Counts on the type buttons follow the search
-      for (const b of segs) b.querySelector(".n")!.textContent = String(cards.filter((c) => isKind(c, b.dataset.filter!) && matches(c)).length);
-      const shownTotal = cards.filter((c) => !c.hidden).length;
-      document.getElementById("results")!.textContent = `${shownTotal} project${shownTotal === 1 ? "" : "s"}`;
-      let any = false;
-      groups.forEach((g) => {
-        const shown = g.querySelectorAll(".project:not([hidden])").length;
-        g.hidden = !shown;
-        // A search or a type filter unfolds the cards it finds something in
-        if (shown && (term || kind !== "all")) setOpen(g, true);
-        for (const a of jumps) if (a.getAttribute("href") === `#${g.id}`) a.hidden = !shown;
-        g.querySelector(".count")!.textContent = String(shown);
-        any ||= !!shown;
-      });
-      document.getElementById("empty")!.hidden = any;
-      // A search hides the legend, so the results come right under the filters
-      document.body.classList.toggle("searching", !!term);
-      document.getElementById("packs-slot")!.hidden = !!term || kind !== "all";
-      clearQ.hidden = !term;
-      for (const b of examples) b.setAttribute("aria-pressed", String(b.dataset.example!.toLowerCase() === term));
-      // Shareable: ?kind=card&q=nas (replaceState, so typing doesn't flood the history)
-      const url = new URL(location.href);
-      kind === "all" ? url.searchParams.delete("kind") : url.searchParams.set("kind", kind);
-      term ? url.searchParams.set("q", q.value.trim()) : url.searchParams.delete("q");
-      history.replaceState(null, "", url);
-      const label = ({ card: "cards", integration: "integrations", theme: "themes" } as Record<string, string>)[kind];
-      document.getElementById("empty-text")!.textContent =
-        `No ${label ?? "project"} ${term ? `matches “${q.value.trim()}”` : "here"}.`;
-    };
-    const setQuery = (v: string) => { q.value = v; apply(); };
-    document.getElementById("clear")!.addEventListener("click", () => {
-      q.value = "";
-      document.querySelector<HTMLButtonElement>('.seg[data-filter="all"]')!.click();
-    });
-    segs.forEach((b) =>
-      b.addEventListener("click", () => {
-        segs.forEach((x) => {
-          x.classList.toggle("active", x === b);
-          x.setAttribute("aria-pressed", String(x === b));
-        });
-        kind = b.dataset.filter!;
-        apply();
-      }),
-    );
-    q.addEventListener("input", () => {
-      apply();
-      // Typed from further down the page: back to the first results, right under the filters
-      const first = groups.find((g) => !g.hidden) ?? document.getElementById("empty")!;
-      const top = first.getBoundingClientRect().top + scrollY - bar.offsetHeight - 61 - 12;
-      if (q.value.trim() && scrollY > top) scrollTo({ top, behavior: "instant" });
-    });
-    clearQ.addEventListener("click", () => { setQuery(""); q.focus(); });
-    for (const b of examples)
-      b.addEventListener("click", () => setQuery(b.getAttribute("aria-pressed") === "true" ? "" : b.dataset.example!));
-    // Sort, one click to the next: A–Z (the order of the page), popular (release downloads, then GitHub stars),
-    // newest (repository creation date, newest first)
-    const sortBtn = document.getElementById("sort") as HTMLButtonElement;
-    const grids = [...document.querySelectorAll<HTMLElement>(".grid")];
-    grids.forEach((g) => [...g.children].forEach((c, i) => ((c as HTMLElement).dataset.i = String(i))));
-    const num = (c: Element, k: string) => Number((c as HTMLElement).dataset[k] ?? 0);
-    type Sort = "az" | "popular" | "newest";
-    const SORTS: Record<Sort, { label: string; title: string; next: Sort; cmp: (a: Element, b: Element) => number }> = {
-      az: { label: "A–Z", title: "Sorted A–Z: sort by popularity", next: "popular", cmp: () => 0 },
-      popular: {
-        label: "Popular",
-        title: "Sorted by popularity: sort by creation date",
-        next: "newest",
-        cmp: (a, b) => num(b, "dl") - num(a, "dl") || num(b, "stars") - num(a, "stars"),
-      },
-      newest: { label: "Newest", title: "Sorted by creation date, newest first: sort A–Z", next: "az", cmp: (a, b) => num(b, "created") - num(a, "created") },
-    };
-    const setSort = (s: Sort) => {
-      const o = SORTS[s];
-      sortBtn.dataset.sort = s;
-      sortBtn.setAttribute("aria-pressed", String(s !== "az"));
-      sortBtn.title = o.title;
-      sortBtn.querySelector(".sort-l")!.textContent = o.label;
-      for (const g of grids) g.append(...[...g.children].sort((a, b) => o.cmp(a, b) || num(a, "i") - num(b, "i")));
-      const url = new URL(location.href);
-      s === "az" ? url.searchParams.delete("sort") : url.searchParams.set("sort", s);
-      history.replaceState(null, "", url);
-    };
-    sortBtn.addEventListener("click", () => setSort(SORTS[(sortBtn.dataset.sort as Sort) ?? "az"].next));
-    const initial = new URLSearchParams(location.search).get("sort");
-    if (initial === "popular" || initial === "newest") setSort(initial);
-    // Restore the filters from the URL
-    const params = new URLSearchParams(location.search);
-    const k = params.get("kind");
-    if (params.get("q")) q.value = params.get("q")!;
-    if (k === "card" || k === "integration" || k === "theme") document.querySelector<HTMLButtonElement>(`.seg[data-filter="${k}"]`)!.click();
-    else if (q.value) apply();
-    // "/" focuses the search, Escape clears it
-    addEventListener("keydown", (e) => {
-      if (e.key === "/" && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName ?? "")) {
-        e.preventDefault();
-        q.focus();
-      }
-    });
-    q.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && q.value) setQuery("");
-      // Enter: the results are already there, only the phone's keyboard is in the way
-      if (e.key === "Enter" && touch.matches) q.blur();
-    });
-    // The search field lives under the banner, and in the filters while that place is out of sight
-    const touch = matchMedia("(hover: none)");
-    const home = document.getElementById("q-home")!;
-    const dock = document.getElementById("q-dock")!;
-    const field = q.closest<HTMLElement>(".search")!;
-    let homeSeen = true;
-    const place = () => {
-      const to = homeSeen ? home : dock;
-      const typing = document.activeElement === q;
-      // Moving the field drops its focus: on a phone it stays in the filters until the typing ends
-      if (field.parentElement === to || (typing && homeSeen && touch.matches)) return;
-      to.append(field);
-      if (typing && !touch.matches) q.focus({ preventScroll: true });
-    };
-    new IntersectionObserver(([e]) => { homeSeen = e.isIntersecting; place(); }, { rootMargin: "-61px 0px 0px" }).observe(home);
-    q.addEventListener("blur", () => setTimeout(place));
-    // Divider under the filters once they stick under the top bar
-    const onScroll = () => bar.classList.toggle("stuck", bar.getBoundingClientRect().top <= 62);
-    addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-  }
+    for (const b of kindButtons) {
+      const n = here.filter((c) => inFilter(c.dataset.kind!, b.dataset.filter!)).length;
+      b.querySelector(".n")!.textContent = String(n);
+      // A type this drawer has none of is not offered
+      b.hidden = !n && b.dataset.filter !== "all" && b.dataset.filter !== kind;
+      b.setAttribute("aria-pressed", String(b.dataset.filter === kind));
+    }
+    const says = kindButtons.find((b) => b.dataset.filter === kind)!.dataset.says!;
+    $("says").textContent = says;
+    $("says").hidden = !says;
+    pick.value = drawer;
+    const name = labels.get(drawer)!;
+    $("tray-title").textContent = !term ? name : drawer === "all" ? `“${q.value.trim()}”` : `“${q.value.trim()}” in ${name}`;
+    $("results").textContent = `${shown.size} project${shown.size === 1 ? "" : "s"}`;
+    $("lead").hidden = !!term;
+    $("found").hidden = !term;
+    $("found-n").textContent = shown.size ? `${shown.size} project${shown.size === 1 ? "" : "s"} found.` : "Nothing found.";
+    $("see").hidden = !shown.size;
+    $("empty").hidden = !!shown.size;
+    $("empty-text").textContent = term && drawer === "all" && kind === "all" ? `Nothing matches “${q.value.trim()}”.` : "Nothing like that in this drawer.";
+    $("clear").textContent = term && drawer === "all" && kind === "all" ? "Clear the search" : "Look in every drawer";
+    const next = ids[(ids.indexOf(drawer) + 1) % ids.length];
+    $("next").hidden = !!term || drawer === "all";
+    $("next-label").textContent = labels.get(next)!;
+    $("packs-slot").hidden = !!term;
+    clearQ.hidden = !term;
+    for (const b of examples) b.setAttribute("aria-pressed", String(b.dataset.example!.toLowerCase() === term));
+    // Shareable, and found again on the way back: /catalog/?q=nas&kind=card#energy (replaceState: the history stays clean)
+    const url = new URL(location.href);
+    const set = (k: string, v: string, none: boolean) => (none ? url.searchParams.delete(k) : url.searchParams.set(k, v));
+    set("q", q.value.trim(), !term);
+    set("kind", kind, kind === "all");
+    set("sort", sort.value, sort.value === own(drawer));
+    url.hash = drawer === (term || kind !== "all" ? "all" : "popular") ? "" : drawer;
+    history.replaceState(history.state, "", url);
+  };
+  const toTray = () => tray.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
+  const open = (id: string, go = true) => {
+    drawer = id;
+    sort.value = own(id);
+    order();
+    apply();
+    if (go) toTray();
+  };
+  for (const b of buttons) b.addEventListener("click", () => open(term && b.dataset.drawer === drawer ? "all" : b.dataset.drawer!));
+  for (const b of document.querySelectorAll<HTMLElement>("[data-step]"))
+    b.addEventListener("click", () => open(ids[(ids.indexOf(drawer) + Number(b.dataset.step) + ids.length) % ids.length] ?? ids[0]));
+  $("see").addEventListener("click", toTray);
+  pick.addEventListener("change", () => open(pick.value));
+  $("next").addEventListener("click", () => { open(ids[(ids.indexOf(drawer) + 1) % ids.length]); $("tray-title").focus({ preventScroll: true }); });
+  for (const b of kindButtons) b.addEventListener("click", () => { kind = b.dataset.filter!; apply(); });
+  sort.addEventListener("change", () => { order(); apply(); });
+  // A search starts in every drawer; once cleared, the one that was open opens again
+  const setQuery = (v: string) => { q.value = v; search(); };
+  const search = () => {
+    const had = !!term, has = !!q.value.trim();
+    if (has && !had) { before = drawer; drawer = "all"; }
+    if (!has && had) { drawer = before; sort.value = own(drawer); order(); }
+    apply();
+    if (has && tray.getBoundingClientRect().top < 0) tray.scrollIntoView({ behavior: "instant", block: "start" });
+  };
+  q.addEventListener("input", search);
+  clearQ.addEventListener("click", () => { setQuery(""); q.focus(); });
+  for (const b of examples) b.addEventListener("click", () => { const off = b.getAttribute("aria-pressed") === "true"; setQuery(off ? "" : b.dataset.example!); if (!off) toTray(); });
+  $("clear").addEventListener("click", () => {
+    if (drawer === "all" && kind === "all") return setQuery("");
+    kind = "all";
+    open("all", false);
+  });
+  const known = (h: string) => (h === "all" || ids.includes(h) ? h : "");
+  addEventListener("hashchange", () => { const d = known(location.hash.slice(1)); if (d && d !== drawer) open(d); });
+
+  // What the address asks for
+  const params = new URLSearchParams(location.search), asked = known(location.hash.slice(1));
+  if (kindButtons.some((b) => b.dataset.filter === params.get("kind"))) kind = params.get("kind")!;
+  q.value = params.get("q") ?? "";
+  drawer = asked || (q.value || kind !== "all" ? "all" : "popular");
+  sort.value = ["az", "popular", "newest"].includes(params.get("sort") ?? "") ? params.get("sort")! : own(drawer);
+  order();
+  apply();
+  if (asked || term) tray.scrollIntoView({ behavior: "instant", block: "start" });
+
+  // "/" focuses the search, Escape clears it, Enter puts the phone's keyboard away
+  const touch = matchMedia("(hover: none)");
+  addEventListener("keydown", (e) => {
+    if (e.key === "/" && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName ?? "")) { e.preventDefault(); q.focus(); }
+  });
+  q.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && q.value) setQuery("");
+    if (e.key === "Enter") { if (touch.matches) q.blur(); if (term) toTray(); }
+  });
+  // The field lives on the wall, and over the open drawer while that place is out of sight. Moving it drops its focus: on a
+  // phone it stays where it is until the typing ends
+  const field = q.closest<HTMLElement>(".search")!;
+  let homeSeen = true;
+  const place = () => {
+    const to = homeSeen ? $("q-home") : $("q-dock");
+    const typing = document.activeElement === q;
+    if (field.parentElement === to || (typing && homeSeen && touch.matches)) return;
+    to.append(field);
+    if (typing) q.focus({ preventScroll: true });
+  };
+  new IntersectionObserver(([e]) => { homeSeen = e.isIntersecting; place(); }, { rootMargin: "-61px 0px 0px" }).observe($("q-home"));
+  q.addEventListener("blur", () => setTimeout(place));
 </script>
 
 <style>
-  /* Filters stay under the top bar while scrolling */
-  /* Kinds of projects, explained once under the filters */
-  .packs-slot { margin-block: 24px 20px; }
-  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: 13px; }
-  .legend b { font-weight: 500; margin-right: 4px; }
-  .sticky {
-    position: sticky; top: 61px; z-index: 5; margin-top: 16px; padding: 10px 0 12px;
-    background: color-mix(in srgb, var(--primary-background-color) 92%, transparent);
-    backdrop-filter: saturate(1.4) blur(14px);
-    border-bottom: 1px solid transparent; transition: border-color .2s ease;
+  .cat {
+    padding-top: 16px; --wood: light-dark(#b9773a, #6a4629); --wood-hi: light-dark(#d29453, #835a36); --wood-lo: light-dark(#8f5626, #4a2f1b); --brass: light-dark(#d9a93a, #b48a35);
+    --words: light-dark(#1d2330, #f2f5fc); --paper: light-dark(#fffaf0, #22315f); --grain: repeating-linear-gradient(91deg, rgb(60 25 0 / .07) 0 1px, transparent 1px 9px, rgb(255 230 190 / .05) 9px 11px, transparent 11px 23px);
   }
-  .sticky.stuck { border-bottom-color: var(--divider-color); }
-  .toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-  .segmented {
-    display: inline-flex; gap: 4px; padding: 4px;
-    background: var(--card-background-color);
-    border: 1px solid var(--divider-color);
-    border-radius: 22px;
-  }
-  .seg {
-    all: unset; cursor: pointer;
-    padding: 6px 14px; border-radius: 18px;
-    font-size: 14px; font-weight: 500; color: var(--secondary-text-color);
-    transition: background-color .2s ease, color .2s ease;
-  }
-  .seg { display: inline-flex; align-items: center; gap: 4px; }
-  .seg .n { font-weight: 400; }
-  .seg-i { width: 16px; height: 16px; display: none; }
-  .seg:hover { color: var(--primary-text-color); }
-  .seg.active { color: color-mix(in srgb, var(--primary-color), var(--ink) var(--ink-amt)); background: color-mix(in srgb, var(--primary-color) 14%, transparent); }
-  .seg:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 1px; }
-  .sort-btn {
-    all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px;
-    border-radius: 20px; font-size: 14px; font-weight: 500; color: var(--secondary-text-color);
-    background: var(--card-background-color); border: 1px solid var(--divider-color); box-sizing: border-box;
-    transition: color .2s ease, background-color .2s ease;
-  }
-  .sort-btn :global(svg) { width: 18px; height: 18px; }
-  .sort-btn:hover { color: var(--primary-text-color); }
-  .sort-btn:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 1px; }
-  .sort-btn :global(.sort-pop), .sort-btn :global(.sort-new), .sort-btn:not([data-sort="az"]) :global(.sort-az) { display: none; }
-  .sort-btn[data-sort="popular"] :global(.sort-pop) { display: block; color: #f4511e; }
-  .sort-btn[data-sort="popular"] { color: var(--primary-text-color); background: color-mix(in srgb, #f4511e 12%, var(--card-background-color)); }
-  .sort-btn[data-sort="newest"] :global(.sort-new) { display: block; color: var(--primary-color); }
-  .sort-btn[data-sort="newest"] { color: var(--primary-text-color); background: color-mix(in srgb, var(--primary-color) 12%, var(--card-background-color)); }
-  .q-dock { flex: 1; min-width: 220px; max-width: 420px; margin-left: auto; }
-  .q-dock:empty { display: none; }
-  .search {
-    display: flex; align-items: center; gap: 8px;
-    height: 40px; padding: 0 14px; border-radius: 20px;
-    background: var(--card-background-color); border: 1px solid var(--divider-color);
-    color: var(--secondary-text-color);
-  }
-  .search :global(svg) { width: 20px; height: 20px; flex: none; color: var(--primary-color); }
-  .search input { all: unset; flex: 1; min-width: 0; font-size: 14px; color: var(--primary-text-color); text-overflow: ellipsis; }
-  .search input::placeholder { color: var(--secondary-text-color); opacity: 1; }
-  .search input::-webkit-search-cancel-button { display: none; }
-  .q-dock .search { border-color: color-mix(in srgb, var(--primary-color) 55%, var(--divider-color)); }
-  /* Under the banner: the first thing to use on the page (its height is kept while the field is in the filters) */
-  .q-home { height: 54px; }
-  .head { padding-top: 16px; }
-  .hero-search { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
-  .q-home .search {
-    height: 54px; box-sizing: border-box; padding: 0 18px; gap: 12px; border-radius: 27px;
-    border: 2px solid var(--primary-color); cursor: text;
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary-color) 12%, transparent);
-  }
-  .q-home .search > :global(svg) { width: 24px; height: 24px; }
-  .q-home input { font-size: 17px; }
-  .search-clear {
-    all: unset; cursor: pointer; flex: none; width: 36px; height: 36px; margin-right: -8px; border-radius: 50%;
-    display: grid; place-items: center;
-  }
-  .search-clear[hidden] { display: none; }
-  .search-clear :global(svg) { width: 20px; height: 20px; color: var(--secondary-text-color); }
-  .search-clear:hover { background: var(--secondary-background-color); }
-  .search-clear:focus-visible, .example:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 1px; }
-  .examples { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; }
-  .example {
-    border: 0; cursor: pointer; font: 500 13px/1.4 var(--font); padding: 5px 12px;
-    color: color-mix(in srgb, var(--primary-color), var(--ink) var(--ink-amt));
-    background: color-mix(in srgb, var(--primary-color) 12%, transparent);
-  }
-  .example:hover { background: color-mix(in srgb, var(--primary-color) 20%, transparent); }
-  .example[aria-pressed="true"] { color: var(--card-background-color); background: var(--primary-color); }
-  :global(body.searching) .legend { display: none; }
-  /* Focus ring of the search field (the input itself draws none) */
+  h1, h2 { margin: 0; line-height: 1.2; }
+  .cat :is(button, select):focus-visible { outline: 3px solid var(--focus-color); outline-offset: 2px; }
+
+  /* The room */
+  .room { position: relative; margin-top: 16px; padding: 28px 28px 0; border-radius: 12px 12px 0 0; overflow: hidden; background: repeating-linear-gradient(90deg, light-dark(rgb(255 255 255 / .38), rgb(255 255 255 / .03)) 0 26px, transparent 26px 52px) light-dark(#cfe0ee, #1d2c5c); }
+  .room header { max-width: 720px; margin: 0 auto 26px; text-align: center; color: light-dark(#10234f, #fff); }
+  .at { position: absolute; top: 0; scroll-margin-top: 61px; }
+  #see { all: unset; cursor: pointer; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; } #see[hidden] { display: none; } #see:focus-visible { outline: 3px solid var(--focus-color); outline-offset: 2px; }
+  .room h1 { font-size: 38px; font-weight: 700; } .room header p { margin: 4px 0 16px; font-size: 18px; }
+  .search { display: flex; align-items: center; gap: 10px; height: 44px; box-sizing: border-box; padding: 0 16px; border-radius: 27px; color: var(--secondary-text-color); background: var(--card-background-color); border: 2px solid var(--primary-color); cursor: text; }
+  .search :global(svg) { width: 22px; height: 22px; flex: none; color: var(--primary-color); }
+  .search input { all: unset; flex: 1; min-width: 0; font-size: 16px; text-align: left; color: var(--primary-text-color); text-overflow: ellipsis; } .search input::placeholder { color: var(--secondary-text-color); opacity: 1; } .search input::-webkit-search-cancel-button { display: none; }
   .search:focus-within { border-color: var(--focus-color); outline: 2px solid var(--focus-color); outline-offset: 1px; }
-  .kbd {
-    flex: none; font: 500 11px/1 var(--font); padding: 3px 7px; border-radius: 6px;
-    color: var(--secondary-text-color); border: 1px solid var(--divider-color);
-  }
-  .search:focus-within .kbd { display: none; }
-  @media (hover: none) { .kbd { display: none; } }
+  .q-home { height: 54px; } .q-home .search { height: 54px; box-shadow: 0 6px 16px rgb(10 30 70 / .18); } .q-home input { font-size: 17px; }
+  .search-clear { all: unset; cursor: pointer; flex: none; width: 36px; height: 36px; margin-right: -8px; border-radius: 50%; display: grid; place-items: center; } .search-clear[hidden] { display: none; } .search-clear:hover { background: var(--secondary-background-color); }
+  .kbd { flex: none; font: 500 12px/1 var(--font); padding: 4px 8px; border-radius: 6px; border: 1px solid var(--divider-color); } .search:focus-within .kbd { display: none; } @media (hover: none) { .kbd { display: none; } }
+  .examples { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin-top: 14px; font-size: 15px; }
+  .examples button { border: 0; cursor: pointer; font: 500 15px/1.4 var(--font); padding: 6px 14px; border-radius: 16px; color: light-dark(#10234f, #fff); background: light-dark(#fff, #2f4583); } .examples button:hover { background: light-dark(#eaf3ff, #3b549a); } .examples button[aria-pressed="true"] { color: #fff; background: #1d4fa8; }
 
-  .jump { display: flex; gap: 8px; margin-top: 12px; overflow-x: auto; scrollbar-width: none; }
-  .jump::-webkit-scrollbar { display: none; }
-  .jump .chip { flex: none; }
-  .jump.below { display: none; }
-  .jump .chip { padding: 4px 12px; font-size: 13px; transition: background-color .2s ease; }
-  .jump .chip:hover { background: color-mix(in srgb, var(--secondary-text-color) 22%, transparent); }
+  /* The cabinet */
+  .cabinet { position: relative; z-index: 1; padding: 22px 20px 24px; border-radius: 6px 6px 0 0; background: var(--grain), linear-gradient(var(--wood-hi), var(--wood)); box-shadow: 0 0 0 1px var(--wood-lo), 0 18px 30px -8px rgb(20 10 0 / .5); }
+  .cabinet::before { content: ""; position: absolute; inset: -9px -10px auto; height: 18px; border-radius: 5px; background: var(--grain), linear-gradient(light-dark(#e2ab6c, #966a42), var(--wood)); box-shadow: 0 4px 6px rgb(20 10 0 / .35); }
+  .cabinet::after { content: ""; position: absolute; inset: auto 0 -20px; height: 20px; background: linear-gradient(90deg, var(--wood-lo) 34px, transparent 34px calc(100% - 34px), var(--wood-lo) calc(100% - 34px)); }
+  .cabinet ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+  .floor { height: 58px; margin: 0 -28px; border-top: 12px solid light-dark(#fff, #33467f); background: repeating-linear-gradient(90deg, rgb(0 0 0 / .16) 0 2px, transparent 2px 170px), light-dark(#c9a071, #4b3a30); box-shadow: inset 0 14px 16px -8px rgb(20 10 0 / .4); }
+  .drawer { position: relative; display: flex; border-radius: 5px; background: #2b1809; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .4), inset 0 10px 14px rgb(0 0 0 / .6); }
+  .drawer button { all: unset; box-sizing: border-box; position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 9px 9px 0; border-radius: 5px; cursor: pointer; background: var(--grain), linear-gradient(var(--wood-hi), var(--wood) 70%, var(--wood-lo)); box-shadow: inset 0 0 0 1px rgb(255 225 180 / .28), 0 2px 3px rgb(0 0 0 / .4); transition: transform .28s cubic-bezier(.2, .8, .3, 1), box-shadow .28s; }
+  .drawer button:hover { transform: translateY(4px); }
+  .drawer.ajar button { transform: translateY(8px); }
+  .drawer.open { z-index: 2; } .drawer.open button { transform: translateY(19px) scale(1.035); box-shadow: inset 0 0 0 1px rgb(255 225 180 / .4), 0 14px 20px rgb(0 0 0 / .5); }
+  .drawer.none { opacity: .5; }
+  /* The cards inside, seen once the drawer is pulled */
+  .inside { position: absolute; inset: 5px 12px auto; height: 40px; display: flex; gap: 2px; } .inside i { flex: 1; border-radius: 4px 4px 0 0; background: linear-gradient(var(--k) 7px, light-dark(#fff8ea, #cbd5ee) 7px); } .inside i:nth-child(even) { margin-top: 4px; }
+  .pic { display: block; height: 72px; overflow: hidden; border-radius: 4px 4px 0 0; box-shadow: 0 0 0 3px var(--brass); }
+  .pic.out { background: var(--art) calc(50% + var(--x)) 0 / 934px 72px no-repeat, linear-gradient(light-dark(#8fcbfb, #14224a), light-dark(#d8efff, #2a3d78)); } .pic.in { background: var(--art) calc(50% + var(--x)) 0 / 934px 72px no-repeat, color-mix(in srgb, var(--c) 24%, light-dark(#fff, #17244c)); }
+  .pic { --art: var(--l); background: light-dark(#ffe9b8, #3a3358); } .pic svg { display: block; width: 100%; height: 100%; }
+  :global(:root[data-theme="dark"]) .pic { --art: var(--d); }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .pic { --art: var(--d); } }
+  .label { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 44px; padding: 4px 9px; font-size: 15px; line-height: 1.2; color: var(--words); background: var(--paper); border-radius: 0 0 4px 4px; box-shadow: 0 0 0 3px var(--brass); }
+  .label b { font-weight: 700; } .label .n { font-variant-numeric: tabular-nums; }
+  .open .label { color: #fff; background: #1d4fa8; }
+  .pull { align-self: center; width: 52px; height: 15px; margin: 11px 0 9px; border-radius: 4px 4px 26px 26px; background: linear-gradient(light-dark(#ffe08a, #dcb35a), var(--brass) 45%, light-dark(#9a701a, #6d5220)); box-shadow: 0 3px 3px rgb(20 10 0 / .45); }
 
-  /* Category cards: the illustrated header is the fold button */
-  .group { margin-top: 16px; scroll-margin-top: 190px; overflow: hidden; }
-  /* The browser lays out and paints a category card only as it nears the screen (about 1,000 tiles' worth of
-     markup otherwise drawn at load); the placeholder height keeps the scrollbar and #category jumps right */
-  .group { content-visibility: auto; contain-intrinsic-size: auto 1600px; }
-  .group-h { margin: 0; font: inherit; }
-  .group-toggle {
-    all: unset; display: block; width: 100%; cursor: pointer; text-align: left;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .group-toggle:focus-visible { outline: 2px solid var(--focus-color); outline-offset: -2px; border-radius: var(--radius); }
-  .group-name { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 500; line-height: 1.25; }
-  .group-toggle .sub { font-size: 13px; }
-  .fold-btn {
-    width: 40px; height: 40px; flex: none; border-radius: 50%; display: grid; place-items: center;
-    color: var(--primary-text-color);
-    background: color-mix(in srgb, var(--card-background-color) 70%, transparent);
-    transition: background-color .2s ease;
-  }
-  .fold-btn :global(svg) { width: 22px; height: 22px; transition: transform .2s ease; }
-  .group-toggle[aria-expanded="true"] .fold-btn :global(svg) { transform: rotate(90deg); }
-  .group-toggle:hover .fold-btn { background: var(--card-background-color); }
-  .group-body { padding: 16px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
-  .empty { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 56px 0; text-align: center; }
-  .empty p { margin: 0; }
-  .empty .logo { --c: var(--secondary-text-color); }
+  /* The open drawer, seen from above */
+  .tray { position: relative; padding: 0 22px 26px; scroll-margin-top: 61px; border: solid var(--wood); border-width: 0 14px 16px; border-radius: 0 0 12px 12px; background: light-dark(#ead9bf, #18203f); box-shadow: inset 0 16px 18px -10px rgb(20 10 0 / .35); }
+  .tools { position: sticky; top: 61px; z-index: 5; display: flex; justify-content: space-between; gap: 14px; margin: 0 -22px; padding: 10px 22px; background: var(--grain), linear-gradient(var(--wood-hi), var(--wood)); box-shadow: 0 5px 9px -2px rgb(20 10 0 / .4); }
+  .pick { display: flex; align-items: center; gap: 6px; } .cat select { height: 44px; padding: 0 12px; border: 0; border-radius: 8px; font: 700 16px var(--font); color: var(--words); background: var(--paper); cursor: pointer; }
+  .step { all: unset; box-sizing: border-box; cursor: pointer; width: 44px; height: 44px; border-radius: 8px; display: grid; place-items: center; color: var(--words); background: var(--paper); } .step:hover { background: light-dark(#fff, #30437c); } .step :global(svg) { width: 26px; height: 26px; }
+  .q-dock { flex: 1; max-width: 420px; }
+  .tray-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 20px 0 16px; color: var(--words); }
+  .tray h2 { flex: 1 1 260px; font-size: 27px; font-weight: 700; outline: none; overflow-wrap: anywhere; }
+  .kinds { display: flex; flex-wrap: wrap; gap: 6px; } .kinds button { all: unset; box-sizing: border-box; cursor: pointer; min-height: 40px; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; border-radius: 20px; font-size: 15px; font-weight: 500; } .kinds button[hidden] { display: none; } .kinds button:hover { background: light-dark(rgb(255 255 255 / .6), rgb(255 255 255 / .1)); } .kinds button[aria-pressed="true"] { color: #fff; background: #1d4fa8; }
+  .sort { display: flex; align-items: center; gap: 8px; font-size: 15px; } .cat .sort select { height: 40px; font-size: 15px; font-weight: 500; }
+  .says { margin: -6px 0 16px; font-size: 15px; color: var(--words); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 22px 18px; }
+  .empty { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 44px 0; text-align: center; font-size: 18px; color: var(--words); } .empty[hidden] { display: none; } .empty p { margin: 0; }
+  .next { all: unset; box-sizing: border-box; cursor: pointer; display: flex; width: fit-content; min-height: 48px; margin: 26px auto 0; align-items: center; gap: 6px; padding: 0 16px 0 22px; border-radius: 8px; font-size: 16px; color: var(--words); background: var(--paper); box-shadow: 0 0 0 3px var(--brass), 0 5px 10px rgb(20 10 0 / .3); } .next[hidden] { display: none; } .next:hover { background: light-dark(#fff, #30437c); } .next :global(svg) { width: 24px; height: 24px; }
+  .packs-slot { margin-block: 34px 20px; }
 
+  @media (max-width: 1000px) { .cabinet ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 760px) {
-    .q-dock { max-width: none; margin-left: 0; }
+    .room { padding: 22px 12px 0; } .room h1 { font-size: 30px; } .room header p { font-size: 16px; } .floor { margin: 0 -12px; height: 44px; }
+    .cabinet { padding: 18px 10px 18px; } .cabinet ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; } .drawer:first-child { grid-column: 1 / -1; } .cabinet::before { inset-inline: -5px; }
+    .drawer button { padding: 7px 7px 0; } .pic { height: 48px; } .pic.out, .pic.in { background-size: 623px 48px, auto; background-position: calc(50% + var(--x) * .667) 0, 0 0; } .label { font-size: 14px; min-height: 42px; padding: 3px 8px; } .pull { width: 40px; height: 9px; margin: 7px 0 6px; } .drawer.open button { transform: translateY(13px) scale(1.02); }
+    .tray { padding: 0 10px 20px; border-width: 0 6px 10px; } .tools { margin: 0 -10px; padding: 8px 10px; gap: 8px; } .step { display: none; } .pick, .q-dock { flex: 1 1 0; min-width: 0; } .pick select { width: 100%; } .tools:has(.q-dock :focus) .pick { display: none; } .q-dock .search { padding: 0 12px; } .q-dock:empty { display: none; }
+    .tray h2 { flex-basis: 100%; font-size: 23px; } .tray-head { gap: 10px; padding-top: 16px; } .kinds { gap: 2px; } .kinds button { padding: 0 10px; } .sort { width: 100%; }
+    .grid { gap: 18px; }
   }
   /* minmax(0, 1fr), not 1fr (= minmax(auto, 1fr)): the column must not grow to a card's min-content width (316px at 320px) */
   @media (max-width: 380px) { .grid { grid-template-columns: minmax(0, 1fr); } }
-  /* Phones: the filters scroll with the page instead of taking a quarter of the screen,
-     bigger touch targets, and a fade hinting that the category row scrolls */
-  /* Phones: a short header, and only one compact row (type icons + search) stays under the top bar */
-  @media (max-width: 600px) {
-    .sticky { padding: 8px 0; }
-    .toolbar { flex-wrap: nowrap; gap: 8px; }
-    .segmented { flex: none; }
-    .seg { padding: 8px 10px; }
-    /* Icons only, the label stays the button's accessible name */
-    .seg-l { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    .seg-i { display: block; }
-    .seg .n { display: none; }
-    .q-dock { min-width: 0; }
-    /* The whole row for the field while it is being typed in */
-    .toolbar:has(.q-dock :focus) :is(.segmented, .sort-btn) { display: none; }
-    .q-home, .q-home .search { height: 50px; }
-    .q-home .search { padding: 0 14px; gap: 10px; }
-    .q-home input { font-size: 16px; }
-    .examples { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px; }
-    .examples::-webkit-scrollbar { display: none; }
-    .examples > * { flex: none; }
-    .example { min-height: 34px; }
-    .sort-btn { flex: none; width: 40px; padding: 0; justify-content: center; }
-    .sort-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-    .sticky .jump { display: none; }
-    .jump.below { display: flex; }
-    .group { scroll-margin-top: 130px; }
-    .group-body { padding: 12px; }
-    .seg { padding: 9px 11px; }
-    .kbd { display: none; }
-    .jump .chip { min-height: 36px; padding-block: 6px; }
-    .jump { mask-image: linear-gradient(90deg, #000 85%, transparent); padding-right: 24px; }
-  }
+  @media (max-width: 760px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (prefers-reduced-motion: reduce) { .drawer button { transition: none; } }
 </style>

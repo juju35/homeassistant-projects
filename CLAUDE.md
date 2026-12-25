@@ -46,7 +46,9 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
 - `src/lib/garden.mjs` + `src/pages/garden/[name].svg.ts` → `garden/{wide,phone}-{light,dark}.svg` — **the garden** at the end of that README: a
   flower per week (merged pull requests), the stars added up, the counters. Redrawn at each deployment from `src/data/garden.json`, refreshed by
   `scripts/garden-data.mjs` (GraphQL; on failure the committed snapshot is used). Never rename these pictures: the README links them.
-- `src/pages/catalog.astro` — **every project**, by category, with search, filters and sort. Old home page addresses
+- `src/pages/catalog.astro` — **every project**, in a card cabinet: a drawer per category (its front shows the category's scene), plus
+  « Most popular » (downloads, then stars; open on arrival) and « Just added », both worked out at build time. One drawer is open at a
+  time (`catalog/#energy` opens it), its projects are index cards (`ProjectCard.astro`); a search looks in every drawer. Old home page addresses
   (`/?q=`, `/?kind=`, `/#energy`) are sent there by the home page.
 - `src/pages/get-started.astro` — **Get started**, the three ways in, on a lawn: Starter (`StarterPromo.astro`), the packs
   (`Packs.astro`, cardboard boxes, also on the catalog, hidden while searching or filtering) and the AI assistant (`AskAI.astro`). The home page only links
@@ -74,7 +76,7 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
 - `src/lib/projects.ts` — `CUSTOM_ICONS` for icons MDI lacks (e.g. `matterLogo`); check an MDI name exists
   in `node_modules/@mdi/js/mdi.js` before using it.
 - `scripts/scenes.py` → `public/scenes/<place>-{light,dark}.svg` — the **illustrated headers**, one place per category
-  (weather station, solar house, server room, school…), by day and by night: catalog, project pages, 404 (`lost`)
+  (weather station, solar house, server room, school…), by day and by night: the drawers of the catalog, project pages, 404 (`lost`)
   and the category scenes of the presentation video. Edit the place's function and run `python3 scripts/scenes.py`, never the SVG by hand. A new
   category needs its place there and its entry in `src/lib/scenes.ts` (sky or room, ground bar, subject shown on a phone);
   `test/projects-data.test.mjs` checks both.
@@ -84,8 +86,8 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
   The rooms' colours and animations are in `src/styles/rooms.css`, shared with the house. A new category needs its room in `rooms.ts`.
 - `src/pages/stats.astro` — the **stats page**, as a library: a tower of wooden blocks drawn to scale beside a door
   (one per 25,000 lines, two to a row of 5 cm; no paper, the owner found it wasteful), every project a book as wide as its code, then the table. All computed from:
-- `src/data/code-stats.json` — line counts of the stats page (`/stats/`, linked from the top bar and the catalog's
-  category bar), written by `scripts/code-stats.mjs` (git + cloc); `deploy.yml` recounts before each build and falls
+- `src/data/code-stats.json` — line counts of the stats page (`/stats/`, linked from the top bar),
+  written by `scripts/code-stats.mjs` (git + cloc); `deploy.yml` recounts before each build and falls
   back to the committed snapshot. See « Keeping the stats current » below.
 - `src/pages/roadmap.astro` — **the roadmap**, as the building site of the house: the `status` of an idea places it (`place()` in
   `src/lib/roadmap.mjs`): `in-progress` on the building (`BuildingSite.astro` draws its roof and the crane), `priority` and `planned`
@@ -138,7 +140,7 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
   README; dark twins (`X-dark.png`) are found automatically, set `dark` only when the name differs.
   One tab (`group`) per card/variant; animations under `animations`. Check every new file answers 200:
   `curl -sI https://raw.githubusercontent.com/juju35/<repo>/main/screenshots/<file>`.
-- Icons: catalog tiles all use the site pastille (`icon` + `accent`); a card's page uses its card icon, an
+- Icons: catalog cards all use the site's icon on their tab (`icon` + `accent`); a card's page uses its card icon, an
   integration's page its own README icon, shown whole (never cropped to a circle). For a new project, take
   `icon`/`accent` from its brand icon (integrations) or card pastille.
 - **Archived repositories are ignored**: never add an archived or deprecated repo to the site, nor its news, captures
