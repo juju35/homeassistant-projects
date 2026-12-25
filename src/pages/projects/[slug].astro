@@ -1,4 +1,5 @@
 ---
+import Banner from "../../components/Banner.astro";
 import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
 import ProjectLogo from "../../components/ProjectLogo.astro";
@@ -99,8 +100,9 @@ const jsonLd = {
 const aiNoun = isCard ? "cards" : isTheme ? "theme" : "integration";
 ---
 
-<Base title={project.title} description={project.tagline} image={`og/${project.slug}.png`} jsonLd={jsonLd}>
+<Base navInBanner title={project.title} description={project.tagline} image={`og/${project.slug}.png`} jsonLd={jsonLd}>
   <div class="wrap page" style={accent}>
+    <div class="ha-card banner-card"><Banner /></div>
     <nav class="crumbs" aria-label="Breadcrumb"><a href={`${base}catalog/`}>Catalog</a><Icon name="mdiChevronRight" /><a href={`${base}catalog/#${category.id}`}>{category.label}</a></nav>
 
     <ProjectRoom project={project} />
@@ -335,7 +337,7 @@ const aiNoun = isCard ? "cards" : isTheme ? "theme" : "integration";
 </script>
 
 <style>
-  .page { display: flex; flex-direction: column; gap: 24px; padding-top: 20px; padding-bottom: 8px; }
+  .page { display: flex; flex-direction: column; gap: 24px; padding-top: 16px; padding-bottom: 8px; }
 
   .crumbs { display: flex; align-items: center; gap: 4px; margin-bottom: -10px; font-size: 15px; font-weight: 500; }
   .crumbs svg { width: 18px; height: 18px; color: var(--secondary-text-color); } .crumbs a:hover { text-decoration: underline; text-underline-offset: 3px; }

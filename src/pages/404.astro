@@ -2,6 +2,7 @@
 // Served by GitHub Pages for any address of the site that doesn't exist. Drawn like the catalog's category cards
 // (ha-* card charter): a 90 px illustrated header with its pastille, title and status, then calm tiles, one per
 // category, leading to the catalog.
+import Banner from "../components/Banner.astro";
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import Scene from "../components/Scene.astro";
@@ -12,8 +13,9 @@ const groups = categories
   .filter((g) => g.count);
 ---
 
-<Base noindex title="Page not found" description="This page doesn't exist: every card and integration is listed in the catalog.">
+<Base navInBanner noindex title="Page not found" description="This page doesn't exist: every card and integration is listed in the catalog.">
   <section class="wrap nf">
+    <div class="ha-card banner-card"><Banner /></div>
     <div class="ha-card nf-card" style="--c:#d97706">
       <Scene place="lost">
         <span class="logo"><Icon name="mdiMapMarkerQuestionOutline" /></span>
@@ -43,7 +45,7 @@ const groups = categories
 </Base>
 
 <style>
-  .nf { padding-top: 24px; }
+  .nf { padding-top: 16px; }
   .nf-card { overflow: hidden; }
   h1 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 18px; font-weight: 500; line-height: 1.25; }
   .status-dot { --s: #d97706; }

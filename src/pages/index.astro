@@ -43,7 +43,7 @@ const topBrands = [...allBrands].sort((a, b) => b.projects.length - a.projects.l
   </script>
 
   <House>
-    <div class="ha-card hero-card"><Banner /></div>
+    <div class="ha-card banner-card"><Banner /></div>
     <form class="find" role="search" action={`${base}catalog/`}>
       <div class="find-row">
       <label class="search">
@@ -99,7 +99,6 @@ const topBrands = [...allBrands].sort((a, b) => b.projects.length - a.projects.l
 </script>
 
 <style>
-  .hero-card { overflow: hidden; }
   /* Search, under the banner: it opens the catalog on the results */
   .find-row { display: flex; gap: 12px; }
   .find-row .search { flex: 1; min-width: 0; }

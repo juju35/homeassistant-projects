@@ -40,6 +40,12 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
   are drawn by `scripts/house.py` → `src/assets/house/*.svg` (edit the room's function and run it, never the SVG by hand).
   The sun beside its roof (the moon at night) is the theme switch. The rocket beside it
   leads to Get started (`StarterLink.astro`), the airship's screen and the living room's TV to the video tour (`TourLink.astro`).
+- `scripts/banner.py` → `public/banner/{site,readme,phone}-{light,dark}.svg` — **the banner**: the home page's house, cut in half, beside
+  the name, with the ground bar of the illustrated headers. `Banner.astro` shows it at the top of **every page** (menu under it), and the README of
+  `juju35/juju35` shows it from the site's address: change the script and run it, never the SVGs, and both follow.
+- `src/lib/garden.mjs` + `src/pages/garden/[name].svg.ts` → `garden/{wide,phone}-{light,dark}.svg` — **the garden** at the end of that README: a
+  flower per week (merged pull requests), the stars added up, the counters. Redrawn at each deployment from `src/data/garden.json`, refreshed by
+  `scripts/garden-data.mjs` (GraphQL; on failure the committed snapshot is used). Never rename these pictures: the README links them.
 - `src/pages/catalog.astro` — **every project**, by category, with search, filters and sort. Old home page addresses
   (`/?q=`, `/?kind=`, `/#energy`) are sent there by the home page.
 - `src/pages/get-started.astro` — **Get started**, the three ways in, on a lawn: Starter (`StarterPromo.astro`), the packs
