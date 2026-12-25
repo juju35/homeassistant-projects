@@ -115,11 +115,12 @@ const ROOF = 338;
 const roof = () => {
   const panels = [0, 62, 124, 186].map((x) => `<g transform="translate(${x} 0)"><rect width="57" height="40" rx="3" fill="#163a86" stroke="#c3ccd6" stroke-width="2"/><path d="M14.5 2v36M28.5 2v36M42.5 2v36M2 13.5h53M2 26.5h53" stroke="#7fa8f0" stroke-width="1.2"/></g>`).join("");
   const side = `<g transform="translate(96 253) rotate(-26.5)">${panels}</g>`;
-  const rays = Array.from({ length: 12 }, (_, i) => `<rect x="-5" y="-78" width="10" height="${i % 2 ? 16 : 24}" rx="5" fill="#ffbf1f" transform="rotate(${i * 30})"/>`).join("");
   return svg(OG.width, ROOF, `<defs><linearGradient id="b" x1="0" x2="1"><stop offset="0" stop-color="#c8674a"/><stop offset="1" stop-color="#8f3d27"/></linearGradient>
     <pattern id="t" width="34" height="26" patternUnits="userSpaceOnUse"><path d="M0 0v7a17 15 0 0 0 34 0V0M-17 13v7a17 15 0 0 0 34 0v-7M17 13v7a17 15 0 0 0 34 0v-7" fill="none" stroke="#000" stroke-opacity=".13" stroke-width="2"/></pattern>
     <pattern id="k" width="26" height="20" patternUnits="userSpaceOnUse"><path d="M0 0h26M0 10h26M8 0v10M21 10v10" stroke="#fff" stroke-opacity=".22" stroke-width="1.5"/></pattern></defs>
-    <g transform="translate(118 96)">${rays}<circle r="44" fill="#ffc92e"/></g>
+    <radialGradient id="g"><stop stop-color="#fff3c0" stop-opacity=".95"/><stop offset=".3" stop-color="#ffe28a" stop-opacity=".6"/><stop offset=".6" stop-color="#ffe9b0" stop-opacity=".25"/><stop offset="1" stop-color="#fff3d0" stop-opacity="0"/></radialGradient>
+    <radialGradient id="s" cx=".38" cy=".35"><stop stop-color="#fffbe0"/><stop offset="1" stop-color="#ffc83c"/></radialGradient>
+    <g transform="translate(118 100)"><circle r="135" fill="url(#g)"/><circle r="50" fill="url(#s)"/></g>
     <path d="M600 -34L1346 ${ROOF}H-146z" fill="#f0531f"/><path d="M600 -34L1346 ${ROOF}H-146z" fill="url(#t)"/><path d="M600 6L1266 ${ROOF}H-66z" fill="#c93a10"/>
     <path d="M880 40h84v124l-84 -42z" fill="url(#b)"/><path d="M880 40h84v124l-84 -42z" fill="url(#k)"/><rect x="869" y="28" width="106" height="19" rx="4" fill="#9aa6b2"/><path d="M886 28l4 -18h24l4 18zM926 28l4 -18h24l4 18z" fill="#c8674a"/>
     ${side}<g transform="translate(1200 0) scale(-1 1)">${side}</g>`);

@@ -4,6 +4,7 @@
 // apart; the brass plate leads to the catalog. The sun (the moon at night) is the site's theme switch: everything follows it.
 // The rooms are drawn by scripts/house.py and inlined, so they follow the theme and move. The slot (banner, search) sits
 // in the sky above the roof; the slot « shelf » (the brands) under the house, before the catalog.
+import moon from "../assets/garden/moon.svg?raw";
 import Icon from "./Icon.astro";
 import HouseFloor, { type Floor } from "./HouseFloor.astro";
 import { categories, projects, type Shot as Capture } from "../lib/projects";
@@ -83,18 +84,15 @@ const panels = [0, 62, 124, 186];
       <div class="h-build">
         {/* The site's theme switch: the sun by day, the moon by night */}
         <button class="h-orb" type="button" id="day-night">
+          {/* Those of the banner, from ha-seasons (scripts/banner.py): a golden disc in its glow, a full moon with its seas */}
           <svg class="h-day" viewBox="0 0 100 100" aria-hidden="true">
-            <defs><radialGradient id="orb-sun" cx=".38" cy=".34"><stop offset="0" stop-color="#ffe27a" /><stop offset="1" stop-color="#ffb300" /></radialGradient></defs>
-            <g class="h-rays">{Array.from({ length: 12 }, (_, i) => <rect x="47" y={i % 2 ? 7 : 2} width="6" height={i % 2 ? 11 : 16} rx="3" fill="#ffbf1f" transform={`rotate(${i * 30} 50 50)`} />)}</g>
-            <circle cx="50" cy="50" r="27" fill="url(#orb-sun)" />
+            <defs>
+              <radialGradient id="orb-glow"><stop stop-color="#fff3c0" stop-opacity=".95" /><stop offset=".3" stop-color="#ffe28a" stop-opacity=".6" /><stop offset=".6" stop-color="#ffe9b0" stop-opacity=".25" /><stop offset="1" stop-color="#fff3d0" stop-opacity="0" /></radialGradient>
+              <radialGradient id="orb-sun" cx=".38" cy=".35"><stop stop-color="#fffbe0" /><stop offset="1" stop-color="#ffc83c" /></radialGradient>
+            </defs>
+            <circle class="h-halo" cx="50" cy="50" r="92" fill="url(#orb-glow)" pointer-events="none" /><circle cx="50" cy="50" r="33" fill="url(#orb-sun)" />
           </svg>
-          <svg class="h-night" viewBox="0 0 100 100" aria-hidden="true">
-            <defs><radialGradient id="orb-moon" cx=".4" cy=".35"><stop offset="0" stop-color="#fffbe6" /><stop offset="1" stop-color="#f1dc9c" /></radialGradient></defs>
-            <circle cx="50" cy="50" r="46" fill="#fff4c9" opacity=".1" /><circle cx="50" cy="50" r="38" fill="#fff4c9" opacity=".12" />
-            <path d="M62 21a31 31 0 1 0 17 44a25 25 0 0 1 -17 -44z" fill="url(#orb-moon)" />
-            <circle cx="38" cy="46" r="3.500" fill="#d9c27e" opacity=".6" /><circle cx="46" cy="64" r="4.500" fill="#d9c27e" opacity=".6" /><circle cx="33" cy="58" r="2" fill="#d9c27e" opacity=".6" />
-            <path d="M80 24l2 5l5 2l-5 2l-2 5l-2 -5l-5 -2l5 -2z" fill="#fff" />
-          </svg>
+          <svg class="h-night" viewBox="-46 -46 92 92" aria-hidden="true" set:html={moon.replace(/^<svg[^>]*>|<\/svg>\s*$/g, "")} />
           <span class="h-orb-label"><span class="h-day">See it at night</span><span class="h-night">See it by day</span></span>
         </button>
         <StarterLink place="sky" />
@@ -261,11 +259,12 @@ const panels = [0, 62, 124, 186];
   .h-orb:hover svg { transform: scale(1.08); }
   .h-orb:focus-visible { outline: 3px solid light-dark(#062464, #fff); outline-offset: 4px; }
   .h-orb-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .h-rays { transform-origin: 50px 50px; animation: h-spin 40s linear infinite; }
+  .h-halo { animation: h-halo 7s ease-in-out infinite; transform-origin: 50px 50px; } @keyframes h-halo { 50% { transform: scale(1.08); } }
+  @media (prefers-reduced-motion: reduce) { .h-halo { animation: none; } }
   @media (min-width: 701px) {
     .h-orb { left: 3%; top: 0; } .h-orb svg { width: 84px; height: 84px; }
     .h-orb-label {
-      position: static; width: auto; height: auto; clip: auto; padding: 5px 12px; border-radius: 14px; font-size: 13px; font-weight: 500;
+      position: relative; width: auto; height: auto; clip: auto; padding: 5px 12px; border-radius: 14px; font-size: 13px; font-weight: 500;
       color: light-dark(#062464, #fff); background: light-dark(rgb(255 255 255 / .7), rgb(255 255 255 / .14));
     }
     .h-orb:hover .h-orb-label { background: light-dark(#fff, rgb(255 255 255 / .24)); }
