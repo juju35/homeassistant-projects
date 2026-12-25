@@ -42,6 +42,8 @@ const ld = jsonLd && !noindex
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* The blank page before the first paint is dark at night too, not white */}
+    <meta name="color-scheme" content="light dark" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <meta property="og:title" content={pageTitle} />
@@ -61,7 +63,7 @@ const ld = jsonLd && !noindex
     <link rel="manifest" href={`${base}manifest.webmanifest`} />
     <meta name="apple-mobile-web-app-title" content="HA projects" />
     <meta name="theme-color" content="#e9ecef" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#111315" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0a1226" media="(prefers-color-scheme: dark)" />
     <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
     <link rel="sitemap" href={`${base}sitemap.xml`} type="application/xml" />
     <link rel="alternate" type="application/atom+xml" title="New versions" href={`${base}releases.xml`} />
@@ -72,8 +74,9 @@ const ld = jsonLd && !noindex
         const t = localStorage.getItem("theme");
         if (t === "light" || t === "dark") {
           document.documentElement.dataset.theme = t;
+          document.querySelector('meta[name="color-scheme"]').content = t;
           // The browser bar follows the chosen theme, not only the system one
-          for (const m of document.querySelectorAll('meta[name="theme-color"]')) m.content = t === "dark" ? "#111315" : "#e9ecef";
+          for (const m of document.querySelectorAll('meta[name="theme-color"]')) m.content = t === "dark" ? "#0a1226" : "#e9ecef";
         }
       } catch {}
     </script>
@@ -117,7 +120,7 @@ const ld = jsonLd && !noindex
     </button>
 
     <footer class="wrap footer muted">
-      <span>Made by <a href={`https://github.com/${OWNER}`}>{OWNER}</a> (<a href={LINKEDIN} rel="me noopener">LinkedIn</a>) · Every project is free and open source · <a href={`${base}news/`}>News</a> · <a href={`${base}contributing/`}>Contributions</a> · <a href={`${base}brands/`}>Brands</a> · <a href={`${base}stats/`}>Code statistics</a> · <a href={`${base}roadmap/`}>Roadmap</a> · <a href={DISCUSSIONS} rel="noopener">Community</a></span>
+      <span>Made by <a href={`https://github.com/${OWNER}`}>{OWNER}</a> (<a href={LINKEDIN} rel="me noopener">LinkedIn</a>) · Every project is free and open source · <a href={`${base}get-started/`}>Get started</a> · <a href={`${base}news/`}>News</a> · <a href={`${base}contributing/`}>Contributions</a> · <a href={`${base}brands/`}>Brands</a> · <a href={`${base}stats/`}>Code statistics</a> · <a href={`${base}roadmap/`}>Roadmap</a> · <a href={DISCUSSIONS} rel="noopener">Community</a></span>
       <span>Not affiliated with Home Assistant or the brands shown</span>
     </footer>
 
@@ -136,7 +139,7 @@ const ld = jsonLd && !noindex
         const setMetas = (mode) => {
           for (const m of metas) {
             const isDark = (m.getAttribute("media") || "").includes("dark");
-            m.content = mode === "dark" || (mode === "auto" && isDark) ? "#111315" : "#e9ecef";
+            m.content = mode === "dark" || (mode === "auto" && isDark) ? "#0a1226" : "#e9ecef";
           }
         };
         const apply = (mode) => {
@@ -148,6 +151,7 @@ const ld = jsonLd && !noindex
             try { localStorage.setItem("theme", mode); } catch {}
           }
           setMetas(mode);
+          document.querySelector('meta[name="color-scheme"]').content = mode === "auto" ? "light dark" : mode;
           toggle.dataset.mode = mode;
           const label = "Theme: " + LABEL[mode];
           toggle.setAttribute("aria-label", label);
@@ -197,19 +201,21 @@ const ld = jsonLd && !noindex
   .brands-btn {
     display: inline-flex; align-items: center; gap: 6px; flex: none; height: 36px; padding: 0 14px 0 11px;
     box-sizing: border-box; border-radius: 18px; font-size: 14px; font-weight: 500; white-space: nowrap;
-    color: var(--primary-text-color); background: var(--card-background-color); border: 1px solid var(--divider-color);
+    color: light-dark(var(--primary-text-color), #e6edfb);
+    /* At night, glass over the banner's navy rather than grey */
+    background: light-dark(#fff, rgb(150 180 255 / .11)); border: 1px solid light-dark(var(--divider-color), rgb(160 190 255 / .2));
     transition: background-color .2s ease;
   }
-  .brands-btn :global(svg) { width: 18px; height: 18px; color: var(--primary-color); }
-  .brands-btn:hover { background: color-mix(in srgb, var(--primary-color) 10%, var(--card-background-color)); }
+  .brands-btn :global(svg) { width: 18px; height: 18px; color: light-dark(var(--primary-color), #8dbbff); }
+  .brands-btn:hover { background: light-dark(color-mix(in srgb, var(--primary-color) 10%, #fff), rgb(150 180 255 / .22)); }
   /* The catalog stands out, on every page but its own */
-  .catalog-btn:not([aria-current]) { background: var(--primary-color); border-color: transparent; color: light-dark(#fff, #0b1a44); }
+  .catalog-btn:not([aria-current]) { background: #2563eb; border-color: transparent; color: #fff; }
   .catalog-btn:not([aria-current]) :global(svg) { color: inherit; }
-  .catalog-btn:not([aria-current]):hover { background: color-mix(in srgb, var(--primary-color) 88%, var(--ink)); }
+  .catalog-btn:not([aria-current]):hover { background: light-dark(#1d54cf, #3b75f5); }
   .brands-btn[aria-current] {
-    color: color-mix(in srgb, var(--primary-color), var(--ink) var(--ink-amt));
-    background: color-mix(in srgb, var(--primary-color) 16%, var(--card-background-color));
-    border-color: color-mix(in srgb, var(--primary-color) 55%, transparent);
+    color: light-dark(color-mix(in srgb, var(--primary-color), var(--ink) var(--ink-amt)), #fff);
+    background: light-dark(color-mix(in srgb, var(--primary-color) 16%, #fff), rgb(120 165 255 / .28));
+    border-color: light-dark(color-mix(in srgb, var(--primary-color) 55%, transparent), #8dbbff);
   }
   .brands-btn:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 2px; }
   /* Icons alone in the top bar, beside the site's name; in the banner the labels have room from 1050 px */
