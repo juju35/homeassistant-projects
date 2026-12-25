@@ -6,6 +6,7 @@
 // - stars: the stars of all his public repositories, week after week. The workflows' token reads the totals of the day but
 //   may be refused the date of each star: the dates are asked once (`dated`), and from then on each run adds the total of
 //   the day to the history the site itself serves (garden/data.json), so nothing is committed.
+//   The past is filled once, on a computer: GITHUB_TOKEN=$(gh auth token) node scripts/garden-data.mjs, then commit garden.json.
 // deploy.yml runs it before each build; if it fails, the committed snapshot is used.
 import { readFile, writeFile } from "node:fs/promises";
 
@@ -51,10 +52,11 @@ for (let after = null, more = true; more; ) {
 const total = repos.reduce((n, r) => n + r.stargazerCount, 0);
 if (!merged || !total) throw new Error("nothing found: the snapshot is kept");
 
-// The history already served by the site, or the snapshot
+// The history already served by the site, or the snapshot: when only one has the real dates, that one
 const known = (d) => Array.isArray(d?.stars) && d.stars.every((x) => /^\d{4}-\d\d-\d\d$/.test(x.date) && Number.isInteger(x.total));
 const served = await fetch(SERVED).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-const past = known(served) ? served : JSON.parse(await readFile("src/data/garden.json", "utf8"));
+const snapshot = JSON.parse(await readFile("src/data/garden.json", "utf8"));
+const past = known(served) && (served.dated || !snapshot.dated) ? served : snapshot;
 let { stars, dated = false } = past;
 
 // Once: the date of every star, when the token may read them
