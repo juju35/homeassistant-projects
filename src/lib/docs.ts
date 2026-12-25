@@ -164,6 +164,13 @@ const SLUGS = new Set(projects.map((p) => p.slug));
 const MANUALS = new Set(projects.filter((p) => p.manual).map((p) => p.slug));
 export const siteLinks = (html: string, self: string) =>
   html
+    // The READMEs link this site by its full address: the page of a project or its manual, in the same tab
+    .replace(/<a\b([^>]*?)\bhref="https:\/\/juju35\.github\.io\/homeassistant-projects\/projects\/([\w-]+)\/(manual\/(?:[\w-]+\/)?)?(?:#[\w-]+)?"([^>]*)>/gi,
+      (m, before: string, slug: string, manual: string | undefined, after: string) => {
+        if (manual ? !MANUALS.has(slug) : !SLUGS.has(slug)) return m;
+        const rest = `${before} ${after}`.replace(/\s(target|rel)="[^"]*"/gi, "").replace(/\s+/g, " ").trim();
+        return `<a href="${import.meta.env.BASE_URL}projects/${slug}/${manual ?? ""}"${rest ? " " + rest : ""}>`;
+      })
     // The user manuals are read on this site (src/pages/projects/[slug]/manual/)
     .replace(/<a\b([^>]*?)\bhref="https:\/\/juju35\.github\.io\/(ha-[\w-]+)\/(?:([\w-]+)\.html)?(?:#[\w-]+)?"([^>]*)>/gi,
       (m, before: string, slug: string, page: string | undefined, after: string) => {
