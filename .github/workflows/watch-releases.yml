@@ -32,11 +32,17 @@ jobs:
           OWNER: ${{ github.repository_owner }}
         run: |
           set -euo pipefail
-          : > releases.txt
-          for slug in $(sed -n 's/^- slug: *//p' src/data/projects.yaml | sort); do
-            tag=$(gh api "repos/$OWNER/$slug/releases/latest" -q .tag_name 2>/dev/null || echo none)
-            echo "$slug $tag" >> releases.txt
-          done
+          export LC_ALL=C # sort and join agree on the order
+          sed -n 's/^- slug: *//p' src/data/projects.yaml | sort > slugs.txt
+          # Every repository in a few requests: the workflows share 1,000 requests an hour with the builds
+          gh api graphql --paginate -f owner="$OWNER" -f query='
+            query($owner: String!, $endCursor: String) { user(login: $owner) {
+              repositories(first: 100, after: $endCursor, ownerAffiliations: OWNER, privacy: PUBLIC) {
+                pageInfo { hasNextPage endCursor } nodes { name latestRelease { tagName } } } } }' \
+            --jq '.data.user.repositories.nodes[] | "\(.name) \(.latestRelease.tagName // "none")"' | sort > all.txt
+          join -a 1 -e none -o 0,2.2 slugs.txt all.txt > releases.txt
+          # Nothing read is not « no release anywhere »
+          grep -qv ' none$' releases.txt
           cat releases.txt
           echo "key=releases-$(sha256sum releases.txt | cut -c1-16)" >> "$GITHUB_OUTPUT"
 

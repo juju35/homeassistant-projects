@@ -1,7 +1,6 @@
-// Repository facts read at build time from the GitHub API: when it was created (the "New" badge) and its stars.
-// Like the releases, an API that can't be reached stops the build unless ALLOW_MISSING_SOURCES is set.
-import { OWNER, projects, type Project } from "./projects";
-import { fetchSource, tolerant } from "./sources";
+// Repository facts read at build time from the GitHub API (github.ts): when it was created (the "New" badge) and its stars.
+import { ownerRepos, releasesOf } from "./github";
+import { projects, type Project } from "./projects";
 
 export interface Repo {
   created: string; // ISO
@@ -18,36 +17,10 @@ export function repoInfo(p: Project): Promise<Repo | null> {
 }
 
 async function load(slug: string): Promise<Repo | null> {
-  const headers: Record<string, string> = { Accept: "application/vnd.github+json", "User-Agent": "homeassistant-projects" };
-  if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
-  const api = process.env.GITHUB_API_URL ?? "https://api.github.com";
-  const res = await fetchSource(`${api}/repos/${OWNER}/${slug}`, {
-    what: `${slug} repository`,
-    optional: true,
-    init: { headers },
-    tolerant: import.meta.env.DEV || tolerant(),
-  });
-  if (!res) return null;
-  const r = (await res.json()) as { created_at?: string; stargazers_count?: number };
-  if (!r.created_at) return null;
-  return { created: r.created_at, stars: r.stargazers_count ?? 0, downloads: await downloads(slug, headers, api) };
-}
-
-async function downloads(slug: string, headers: Record<string, string>, api: string): Promise<number> {
-  let total = 0;
-  for (let page = 1; page <= 5; page++) {
-    const res = await fetchSource(`${api}/repos/${OWNER}/${slug}/releases?per_page=100&page=${page}`, {
-      what: `${slug} releases`,
-      optional: true,
-      init: { headers },
-      tolerant: import.meta.env.DEV || tolerant(),
-    });
-    if (!res) break;
-    const list = (await res.json()) as { assets?: { download_count?: number }[] }[];
-    for (const r of list) for (const a of r.assets ?? []) total += a.download_count ?? 0;
-    if (list.length < 100) break;
-  }
-  return total;
+  const r = (await ownerRepos()).get(slug);
+  if (!r?.created_at) return null;
+  const downloads = (await releasesOf(slug)).flatMap((x) => x.assets ?? []).reduce((n, a) => n + (a.download_count ?? 0), 0);
+  return { created: r.created_at, stars: r.stargazers_count ?? 0, downloads };
 }
 
 // 47170 -> "47k", 1509 -> "1.5k", 860 -> "860"
