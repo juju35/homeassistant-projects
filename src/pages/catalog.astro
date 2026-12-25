@@ -1,0 +1,456 @@
+---
+// Every project, one card per category: search, filters and sort. The home page's search field opens it with ?q=.
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import PageHead from "../components/PageHead.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import Packs from "../components/Packs.astro";
+import Scene from "../components/Scene.astro";
+import { categories, projects } from "../lib/projects";
+import { kindCounts } from "../lib/kinds";
+import { SEARCH_EXAMPLES } from "../lib/search-examples";
+
+const counts = kindCounts(projects);
+const cards = counts.card;
+const integrations = counts.integration;
+const themes = counts.theme;
+const base = import.meta.env.BASE_URL;
+// Within a category, projects in alphabetical order of their name
+const byTitle = (a: { title: string }, b: { title: string }) =>
+  a.title.localeCompare(b.title, "en", { sensitivity: "base", numeric: true });
+const groups = categories
+  .map((c) => ({ ...c, items: projects.filter((p) => p.category === c.id).sort(byTitle) }))
+  .filter((g) => g.items.length);
+---
+
+<Base
+  navInBanner
+  title="Catalog"
+  description={`Every Home Assistant project by category: ${cards} Lovelace cards, ${integrations} integrations and ${themes} ${themes === 1 ? "theme" : "themes"}, with search and filters.`}
+>
+  <section class="wrap head">
+    <PageHead icon="mdiViewGridOutline" title="Catalog">
+      <p class="muted lead">{projects.length} projects for Home Assistant, by category.</p>
+      <div class="hero-search" role="search">
+        {/* The page's only search field: it moves to #q-dock, in the filters, once this place is scrolled away */}
+        <div class="q-home" id="q-home"><label class="search">
+          <Icon name="mdiMagnify" />
+          <input type="search" id="q" placeholder="Search projects, brands, features" autocomplete="off" enterkeyhint="search" aria-label="Search a card, an integration or a theme" />
+          <kbd class="kbd" aria-hidden="true">/</kbd>
+          <button class="search-clear" type="button" id="q-clear" aria-label="Clear the search" title="Clear the search" hidden><Icon name="mdiClose" /></button>
+        </label></div>
+        <div class="examples" role="group" aria-label="Search examples">
+          <span class="muted">Try</span>
+          {SEARCH_EXAMPLES.map((e) => <button class="chip example" type="button" data-example={e} aria-pressed="false">{e}</button>)}
+        </div>
+      </div>
+    </PageHead>
+  </section>
+
+  <div class="sticky">
+  <section class="wrap toolbar" aria-label="Filter projects">
+    <div class="segmented" role="group" aria-label="Type">
+      <button class="seg active" type="button" data-filter="all" aria-pressed="true"><Icon name="mdiViewGridOutline" class="seg-i" /><span class="seg-l">All</span> <span class="n">{projects.length}</span></button>
+      <button class="seg" type="button" data-filter="card" aria-pressed="false"><Icon name="mdiViewDashboardVariant" class="seg-i" /><span class="seg-l">Cards</span> <span class="n">{cards}</span></button>
+      <button class="seg" type="button" data-filter="integration" aria-pressed="false"><Icon name="mdiPuzzle" class="seg-i" /><span class="seg-l">Integrations</span> <span class="n">{integrations}</span></button>
+      <button class="seg" type="button" data-filter="theme" aria-pressed="false"><Icon name="mdiThemeLightDark" class="seg-i" /><span class="seg-l">Themes</span> <span class="n">{themes}</span></button>
+    </div>
+    <button class="sort-btn" type="button" id="sort" data-sort="az" aria-pressed="false" title="Sort by popularity (downloads, then stars)">
+      <Icon name="mdiSortAlphabeticalAscending" class="sort-az" /><Icon name="mdiFire" class="sort-pop" /><Icon name="mdiSortCalendarDescending" class="sort-new" /><span class="sort-l">A–Z</span>
+    </button>
+    <div class="q-dock" id="q-dock"></div>
+  </section>
+  <p class="sr-only" id="results" role="status" aria-live="polite"></p>
+
+  <nav class="wrap jump" aria-label="Categories">
+    {groups.map((g) => (
+      <a class="chip neutral" href={`#${g.id}`}><Icon name={g.icon} />{g.label}</a>
+    ))}
+    <a class="chip neutral to-brands" href={`${base}brands/`}><Icon name="mdiTagMultipleOutline" />Brands</a>
+    <a class="chip neutral to-stats" href={`${base}stats/`}><Icon name="mdiChartBar" />Stats</a>
+    <a class="chip neutral to-roadmap" href={`${base}roadmap/`}><Icon name="mdiMapMarkerPath" />Roadmap</a>
+  </nav>
+  </div>
+  <nav class="wrap jump below" aria-label="Categories">
+    {groups.map((g) => (
+      <a class="chip neutral" href={`#${g.id}`}><Icon name={g.icon} />{g.label}</a>
+    ))}
+    <a class="chip neutral to-brands" href={`${base}brands/`}><Icon name="mdiTagMultipleOutline" />Brands</a>
+    <a class="chip neutral to-stats" href={`${base}stats/`}><Icon name="mdiChartBar" />Stats</a>
+    <a class="chip neutral to-roadmap" href={`${base}roadmap/`}><Icon name="mdiMapMarkerPath" />Roadmap</a>
+  </nav>
+  <p class="wrap legend muted">
+    <span><b class="kind-line kind-card">Lovelace card</b> a tile you add to a dashboard</span>
+    <span><b class="kind-line kind-integration">Integration</b> brings devices and data into Home Assistant</span>
+    <span><b class="kind-line kind-withcard">Integration + card</b> both, the card ships with it</span>
+    <span><b class="kind-line kind-theme">Theme</b> changes the look of Home Assistant</span>
+  </p>
+
+  <div class="wrap packs-slot" id="packs-slot"><Packs /></div>
+
+  <div class="wrap">
+    <!-- One card per category: its illustrated header folds and unfolds it (chevron right folded, down unfolded) -->
+    {groups.map((g) => (
+      <section class="ha-card group" id={g.id} data-group style={`--c:${g.accent}`}>
+        <h2 class="group-h">
+          <button class="group-toggle" type="button" aria-expanded="true" aria-controls={`${g.id}-items`}>
+            <Scene place={g.id}>
+              <span class="logo"><Icon name={g.icon} /></span>
+              <span class="titles">
+                <span class="group-name">{g.label}<span class="status-dot"></span></span>
+                <span class="sub kind-line" style={`--k:${g.accent}`}><span class="count">{g.items.length}</span> projects</span>
+              </span>
+              <span class="fold-btn" aria-hidden="true"><Icon name="mdiChevronRight" /></span>
+            </Scene>
+          </button>
+        </h2>
+        <div class="group-body" id={`${g.id}-items`}>
+          <div class="grid">
+            {g.items.map((p) => <ProjectCard project={p} />)}
+          </div>
+        </div>
+      </section>
+    ))}
+    <div class="empty" id="empty" hidden>
+      <span class="logo lg"><Icon name="mdiMagnifyClose" /></span>
+      <p class="muted" id="empty-text">No project matches this search.</p>
+      <button class="btn ghost" type="button" id="clear"><Icon name="mdiFilterRemoveOutline" /> Clear filters</button>
+    </div>
+
+  </div>
+</Base>
+
+<script>
+  import { inFilter } from "../lib/kinds";
+  {
+    let kind = "all";
+    const q = document.getElementById("q") as HTMLInputElement;
+    const clearQ = document.getElementById("q-clear") as HTMLButtonElement;
+    const examples = [...document.querySelectorAll<HTMLButtonElement>("[data-example]")];
+    const bar = document.querySelector<HTMLElement>(".sticky")!;
+    const cards = [...document.querySelectorAll<HTMLElement>(".project")];
+    const groups = [...document.querySelectorAll<HTMLElement>("[data-group]")];
+    const jumps = [...document.querySelectorAll<HTMLAnchorElement>(".jump a")];
+    const segs = [...document.querySelectorAll<HTMLButtonElement>(".seg")];
+    // Category cards fold from their illustrated header
+    const setOpen = (g: HTMLElement, open: boolean) => {
+      g.querySelector(".group-toggle")?.setAttribute("aria-expanded", String(open));
+      const body = g.querySelector<HTMLElement>(".group-body");
+      if (body) body.hidden = !open;
+    };
+    for (const g of groups) {
+      g.querySelector(".group-toggle")?.addEventListener("click", (e) =>
+        setOpen(g, (e.currentTarget as HTMLElement).getAttribute("aria-expanded") !== "true"),
+      );
+    }
+    // A category chip or a #category link unfolds its card
+    const openFromHash = (hash: string) => {
+      const g = groups.find((x) => `#${x.id}` === hash);
+      if (g) setOpen(g, true);
+    };
+    for (const a of jumps) a.addEventListener("click", () => openFromHash(a.getAttribute("href")!));
+    addEventListener("hashchange", () => openFromHash(location.hash));
+    openFromHash(location.hash);
+    const apply = () => {
+      const term = q.value.trim().toLowerCase();
+      // Every word must match the start of a word somewhere (name, description, brands, doc headings…), accents ignored
+      const words = term.normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/\s+/).filter(Boolean);
+      const matches = (c: HTMLElement) => words.every((w) => (" " + c.dataset.search!).includes(" " + w));
+      const isKind = (c: HTMLElement, k: string) => inFilter(c.dataset.kind!, k);
+      for (const c of cards) c.hidden = !(isKind(c, kind) && matches(c));
+      // Counts on the type buttons follow the search
+      for (const b of segs) b.querySelector(".n")!.textContent = String(cards.filter((c) => isKind(c, b.dataset.filter!) && matches(c)).length);
+      const shownTotal = cards.filter((c) => !c.hidden).length;
+      document.getElementById("results")!.textContent = `${shownTotal} project${shownTotal === 1 ? "" : "s"}`;
+      let any = false;
+      groups.forEach((g) => {
+        const shown = g.querySelectorAll(".project:not([hidden])").length;
+        g.hidden = !shown;
+        // A search or a type filter unfolds the cards it finds something in
+        if (shown && (term || kind !== "all")) setOpen(g, true);
+        for (const a of jumps) if (a.getAttribute("href") === `#${g.id}`) a.hidden = !shown;
+        g.querySelector(".count")!.textContent = String(shown);
+        any ||= !!shown;
+      });
+      document.getElementById("empty")!.hidden = any;
+      // A search hides the legend, so the results come right under the filters
+      document.body.classList.toggle("searching", !!term);
+      document.getElementById("packs-slot")!.hidden = !!term || kind !== "all";
+      clearQ.hidden = !term;
+      for (const b of examples) b.setAttribute("aria-pressed", String(b.dataset.example!.toLowerCase() === term));
+      // Shareable: ?kind=card&q=nas (replaceState, so typing doesn't flood the history)
+      const url = new URL(location.href);
+      kind === "all" ? url.searchParams.delete("kind") : url.searchParams.set("kind", kind);
+      term ? url.searchParams.set("q", q.value.trim()) : url.searchParams.delete("q");
+      history.replaceState(null, "", url);
+      const label = ({ card: "cards", integration: "integrations", theme: "themes" } as Record<string, string>)[kind];
+      document.getElementById("empty-text")!.textContent =
+        `No ${label ?? "project"} ${term ? `matches “${q.value.trim()}”` : "here"}.`;
+    };
+    const setQuery = (v: string) => { q.value = v; apply(); };
+    document.getElementById("clear")!.addEventListener("click", () => {
+      q.value = "";
+      document.querySelector<HTMLButtonElement>('.seg[data-filter="all"]')!.click();
+    });
+    segs.forEach((b) =>
+      b.addEventListener("click", () => {
+        segs.forEach((x) => {
+          x.classList.toggle("active", x === b);
+          x.setAttribute("aria-pressed", String(x === b));
+        });
+        kind = b.dataset.filter!;
+        apply();
+      }),
+    );
+    q.addEventListener("input", () => {
+      apply();
+      // Typed from further down the page: back to the first results, right under the filters
+      const first = groups.find((g) => !g.hidden) ?? document.getElementById("empty")!;
+      const top = first.getBoundingClientRect().top + scrollY - bar.offsetHeight - 61 - 12;
+      if (q.value.trim() && scrollY > top) scrollTo({ top, behavior: "instant" });
+    });
+    clearQ.addEventListener("click", () => { setQuery(""); q.focus(); });
+    for (const b of examples)
+      b.addEventListener("click", () => setQuery(b.getAttribute("aria-pressed") === "true" ? "" : b.dataset.example!));
+    // Sort, one click to the next: A–Z (the order of the page), popular (release downloads, then GitHub stars),
+    // newest (repository creation date, newest first)
+    const sortBtn = document.getElementById("sort") as HTMLButtonElement;
+    const grids = [...document.querySelectorAll<HTMLElement>(".grid")];
+    grids.forEach((g) => [...g.children].forEach((c, i) => ((c as HTMLElement).dataset.i = String(i))));
+    const num = (c: Element, k: string) => Number((c as HTMLElement).dataset[k] ?? 0);
+    type Sort = "az" | "popular" | "newest";
+    const SORTS: Record<Sort, { label: string; title: string; next: Sort; cmp: (a: Element, b: Element) => number }> = {
+      az: { label: "A–Z", title: "Sorted A–Z: sort by popularity", next: "popular", cmp: () => 0 },
+      popular: {
+        label: "Popular",
+        title: "Sorted by popularity: sort by creation date",
+        next: "newest",
+        cmp: (a, b) => num(b, "dl") - num(a, "dl") || num(b, "stars") - num(a, "stars"),
+      },
+      newest: { label: "Newest", title: "Sorted by creation date, newest first: sort A–Z", next: "az", cmp: (a, b) => num(b, "created") - num(a, "created") },
+    };
+    const setSort = (s: Sort) => {
+      const o = SORTS[s];
+      sortBtn.dataset.sort = s;
+      sortBtn.setAttribute("aria-pressed", String(s !== "az"));
+      sortBtn.title = o.title;
+      sortBtn.querySelector(".sort-l")!.textContent = o.label;
+      for (const g of grids) g.append(...[...g.children].sort((a, b) => o.cmp(a, b) || num(a, "i") - num(b, "i")));
+      const url = new URL(location.href);
+      s === "az" ? url.searchParams.delete("sort") : url.searchParams.set("sort", s);
+      history.replaceState(null, "", url);
+    };
+    sortBtn.addEventListener("click", () => setSort(SORTS[(sortBtn.dataset.sort as Sort) ?? "az"].next));
+    const initial = new URLSearchParams(location.search).get("sort");
+    if (initial === "popular" || initial === "newest") setSort(initial);
+    // Restore the filters from the URL
+    const params = new URLSearchParams(location.search);
+    const k = params.get("kind");
+    if (params.get("q")) q.value = params.get("q")!;
+    if (k === "card" || k === "integration" || k === "theme") document.querySelector<HTMLButtonElement>(`.seg[data-filter="${k}"]`)!.click();
+    else if (q.value) apply();
+    // "/" focuses the search, Escape clears it
+    addEventListener("keydown", (e) => {
+      if (e.key === "/" && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName ?? "")) {
+        e.preventDefault();
+        q.focus();
+      }
+    });
+    q.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && q.value) setQuery("");
+      // Enter: the results are already there, only the phone's keyboard is in the way
+      if (e.key === "Enter" && touch.matches) q.blur();
+    });
+    // The search field lives under the banner, and in the filters while that place is out of sight
+    const touch = matchMedia("(hover: none)");
+    const home = document.getElementById("q-home")!;
+    const dock = document.getElementById("q-dock")!;
+    const field = q.closest<HTMLElement>(".search")!;
+    let homeSeen = true;
+    const place = () => {
+      const to = homeSeen ? home : dock;
+      const typing = document.activeElement === q;
+      // Moving the field drops its focus: on a phone it stays in the filters until the typing ends
+      if (field.parentElement === to || (typing && homeSeen && touch.matches)) return;
+      to.append(field);
+      if (typing && !touch.matches) q.focus({ preventScroll: true });
+    };
+    new IntersectionObserver(([e]) => { homeSeen = e.isIntersecting; place(); }, { rootMargin: "-61px 0px 0px" }).observe(home);
+    q.addEventListener("blur", () => setTimeout(place));
+    // Divider under the filters once they stick under the top bar
+    const onScroll = () => bar.classList.toggle("stuck", bar.getBoundingClientRect().top <= 62);
+    addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+</script>
+
+<style>
+  /* Filters stay under the top bar while scrolling */
+  /* Kinds of projects, explained once under the filters */
+  .packs-slot { margin-block: 24px 20px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: 13px; }
+  .legend b { font-weight: 500; margin-right: 4px; }
+  .sticky {
+    position: sticky; top: 61px; z-index: 5; margin-top: 16px; padding: 10px 0 12px;
+    background: color-mix(in srgb, var(--primary-background-color) 92%, transparent);
+    backdrop-filter: saturate(1.4) blur(14px);
+    border-bottom: 1px solid transparent; transition: border-color .2s ease;
+  }
+  .sticky.stuck { border-bottom-color: var(--divider-color); }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .segmented {
+    display: inline-flex; gap: 4px; padding: 4px;
+    background: var(--card-background-color);
+    border: 1px solid var(--divider-color);
+    border-radius: 22px;
+  }
+  .seg {
+    all: unset; cursor: pointer;
+    padding: 6px 14px; border-radius: 18px;
+    font-size: 14px; font-weight: 500; color: var(--secondary-text-color);
+    transition: background-color .2s ease, color .2s ease;
+  }
+  .seg { display: inline-flex; align-items: center; gap: 4px; }
+  .seg .n { font-weight: 400; }
+  .seg-i { width: 16px; height: 16px; display: none; }
+  .seg:hover { color: var(--primary-text-color); }
+  .seg.active { color: color-mix(in srgb, var(--primary-color), var(--ink) var(--ink-amt)); background: color-mix(in srgb, var(--primary-color) 14%, transparent); }
+  .seg:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 1px; }
+  .sort-btn {
+    all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px;
+    border-radius: 20px; font-size: 14px; font-weight: 500; color: var(--secondary-text-color);
+    background: var(--card-background-color); border: 1px solid var(--divider-color); box-sizing: border-box;
+    transition: color .2s ease, background-color .2s ease;
+  }
+  .sort-btn :global(svg) { width: 18px; height: 18px; }
+  .sort-btn:hover { color: var(--primary-text-color); }
+  .sort-btn:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 1px; }
+  .sort-btn :global(.sort-pop), .sort-btn :global(.sort-new), .sort-btn:not([data-sort="az"]) :global(.sort-az) { display: none; }
+  .sort-btn[data-sort="popular"] :global(.sort-pop) { display: block; color: #f4511e; }
+  .sort-btn[data-sort="popular"] { color: var(--primary-text-color); background: color-mix(in srgb, #f4511e 12%, var(--card-background-color)); }
+  .sort-btn[data-sort="newest"] :global(.sort-new) { display: block; color: var(--primary-color); }
+  .sort-btn[data-sort="newest"] { color: var(--primary-text-color); background: color-mix(in srgb, var(--primary-color) 12%, var(--card-background-color)); }
+  .q-dock { flex: 1; min-width: 220px; max-width: 420px; margin-left: auto; }
+  .q-dock:empty { display: none; }
+  .search {
+    display: flex; align-items: center; gap: 8px;
+    height: 40px; padding: 0 14px; border-radius: 20px;
+    background: var(--card-background-color); border: 1px solid var(--divider-color);
+    color: var(--secondary-text-color);
+  }
+  .search :global(svg) { width: 20px; height: 20px; flex: none; color: var(--primary-color); }
+  .search input { all: unset; flex: 1; min-width: 0; font-size: 14px; color: var(--primary-text-color); text-overflow: ellipsis; }
+  .search input::placeholder { color: var(--secondary-text-color); opacity: 1; }
+  .search input::-webkit-search-cancel-button { display: none; }
+  .q-dock .search { border-color: color-mix(in srgb, var(--primary-color) 55%, var(--divider-color)); }
+  /* Under the banner: the first thing to use on the page (its height is kept while the field is in the filters) */
+  .q-home { height: 54px; }
+  .head { padding-top: 16px; }
+  .hero-search { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .q-home .search {
+    height: 54px; box-sizing: border-box; padding: 0 18px; gap: 12px; border-radius: 27px;
+    border: 2px solid var(--primary-color); cursor: text;
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary-color) 12%, transparent);
+  }
+  .q-home .search > :global(svg) { width: 24px; height: 24px; }
+  .q-home input { font-size: 17px; }
+  .search-clear {
+    all: unset; cursor: pointer; flex: none; width: 36px; height: 36px; margin-right: -8px; border-radius: 50%;
+    display: grid; place-items: center;
+  }
+  .search-clear[hidden] { display: none; }
+  .search-clear :global(svg) { width: 20px; height: 20px; color: var(--secondary-text-color); }
+  .search-clear:hover { background: var(--secondary-background-color); }
+  .search-clear:focus-visible, .example:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 1px; }
+  .examples { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; }
+  .example {
+    border: 0; cursor: pointer; font: 500 13px/1.4 var(--font); padding: 5px 12px;
+    color: color-mix(in srgb, var(--primary-color), var(--ink) var(--ink-amt));
+    background: color-mix(in srgb, var(--primary-color) 12%, transparent);
+  }
+  .example:hover { background: color-mix(in srgb, var(--primary-color) 20%, transparent); }
+  .example[aria-pressed="true"] { color: var(--card-background-color); background: var(--primary-color); }
+  :global(body.searching) .legend { display: none; }
+  /* Focus ring of the search field (the input itself draws none) */
+  .search:focus-within { border-color: var(--focus-color); outline: 2px solid var(--focus-color); outline-offset: 1px; }
+  .kbd {
+    flex: none; font: 500 11px/1 var(--font); padding: 3px 7px; border-radius: 6px;
+    color: var(--secondary-text-color); border: 1px solid var(--divider-color);
+  }
+  .search:focus-within .kbd { display: none; }
+  @media (hover: none) { .kbd { display: none; } }
+
+  .jump { display: flex; gap: 8px; margin-top: 12px; overflow-x: auto; scrollbar-width: none; }
+  .jump::-webkit-scrollbar { display: none; }
+  .jump .chip { flex: none; }
+  .jump.below { display: none; }
+  .jump .chip { padding: 4px 12px; font-size: 13px; transition: background-color .2s ease; }
+  .jump .chip:hover { background: color-mix(in srgb, var(--secondary-text-color) 22%, transparent); }
+
+  /* Category cards: the illustrated header is the fold button */
+  .group { margin-top: 16px; scroll-margin-top: 190px; overflow: hidden; }
+  /* The browser lays out and paints a category card only as it nears the screen (about 1,000 tiles' worth of
+     markup otherwise drawn at load); the placeholder height keeps the scrollbar and #category jumps right */
+  .group { content-visibility: auto; contain-intrinsic-size: auto 1600px; }
+  .group-h { margin: 0; font: inherit; }
+  .group-toggle {
+    all: unset; display: block; width: 100%; cursor: pointer; text-align: left;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .group-toggle:focus-visible { outline: 2px solid var(--focus-color); outline-offset: -2px; border-radius: var(--radius); }
+  .group-name { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 500; line-height: 1.25; }
+  .group-toggle .sub { font-size: 13px; }
+  .fold-btn {
+    width: 40px; height: 40px; flex: none; border-radius: 50%; display: grid; place-items: center;
+    color: var(--primary-text-color);
+    background: color-mix(in srgb, var(--card-background-color) 70%, transparent);
+    transition: background-color .2s ease;
+  }
+  .fold-btn :global(svg) { width: 22px; height: 22px; transition: transform .2s ease; }
+  .group-toggle[aria-expanded="true"] .fold-btn :global(svg) { transform: rotate(90deg); }
+  .group-toggle:hover .fold-btn { background: var(--card-background-color); }
+  .group-body { padding: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+  .empty { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 56px 0; text-align: center; }
+  .empty p { margin: 0; }
+  .empty .logo { --c: var(--secondary-text-color); }
+
+  @media (max-width: 760px) {
+    .q-dock { max-width: none; margin-left: 0; }
+  }
+  /* minmax(0, 1fr), not 1fr (= minmax(auto, 1fr)): the column must not grow to a card's min-content width (316px at 320px) */
+  @media (max-width: 380px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  /* Phones: the filters scroll with the page instead of taking a quarter of the screen,
+     bigger touch targets, and a fade hinting that the category row scrolls */
+  /* Phones: a short header, and only one compact row (type icons + search) stays under the top bar */
+  @media (max-width: 600px) {
+    .sticky { padding: 8px 0; }
+    .toolbar { flex-wrap: nowrap; gap: 8px; }
+    .segmented { flex: none; }
+    .seg { padding: 8px 10px; }
+    /* Icons only, the label stays the button's accessible name */
+    .seg-l { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .seg-i { display: block; }
+    .seg .n { display: none; }
+    .q-dock { min-width: 0; }
+    /* The whole row for the field while it is being typed in */
+    .toolbar:has(.q-dock :focus) :is(.segmented, .sort-btn) { display: none; }
+    .q-home, .q-home .search { height: 50px; }
+    .q-home .search { padding: 0 14px; gap: 10px; }
+    .q-home input { font-size: 16px; }
+    .examples { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px; }
+    .examples::-webkit-scrollbar { display: none; }
+    .examples > * { flex: none; }
+    .example { min-height: 34px; }
+    .sort-btn { flex: none; width: 40px; padding: 0; justify-content: center; }
+    .sort-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .sticky .jump { display: none; }
+    .jump.below { display: flex; }
+    .group { scroll-margin-top: 130px; }
+    .group-body { padding: 12px; }
+    .seg { padding: 9px 11px; }
+    .kbd { display: none; }
+    .jump .chip { min-height: 36px; padding-block: 6px; }
+    .jump { mask-image: linear-gradient(90deg, #000 85%, transparent); padding-right: 24px; }
+  }
+</style>

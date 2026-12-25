@@ -1,10 +1,13 @@
 ---
+// The code statistics, as the library of the house: a tower of wooden blocks drawn to scale beside a door, every project
+// a book as thick as its code, then the table. Counted by scripts/code-stats.mjs.
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import PageHead from "../components/PageHead.astro";
 import ProjectLogo from "../components/ProjectLogo.astro";
-import { projects, kindLabel, type Project } from "../lib/projects";
+import { categories, projects, kindLabel, type Project } from "../lib/projects";
 import { CATEGORIES, ownCode, totals } from "../lib/code-stats.mjs";
+import { scene } from "../lib/street";
 import stats from "../data/code-stats.json";
 
 const base = import.meta.env.BASE_URL;
@@ -19,18 +22,37 @@ const short = (n: number) => (n >= 1e6 ? `${(n / 1e6).toFixed(2)} M` : n >= 1e4 
 const pct = (n: number, of: number) => `${((100 * n) / of).toFixed(n / of < 0.1 ? 1 : 0)} %`;
 const date = new Date(stats.generated).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
 
-const kpis = [
-  { icon: "mdiCodeBraces", label: "Lines of code", value: own, hint: "cards, panels and integrations" },
-  { icon: "mdiTestTube", label: "Lines of tests", value: t.tests, hint: `${(t.tests / own).toFixed(2)} per line of code` },
-  { icon: "mdiTranslate", label: "Lines of translations", value: t.i18n, hint: "every card and integration" },
-  { icon: "mdiFileDocumentMultipleOutline", label: "Files", value: t.files, hint: `${fmt(t.lines)} lines in all` },
-];
+// A tower of toy blocks, one per 25,000 lines, two to a row of 5 cm (so 1 mm for 1,000 lines), drawn to scale beside a door
+const PER_BLOCK = 25_000;
+const ROW = 5;
+const DOOR = 204;
+const SCALE = 1.72; // pixels to a centimetre
+const FLOOR = 430;
+const all = CATEGORIES.flatMap((c) => Array.from({ length: Math.max(1, Math.round(t[c.id] / PER_BLOCK)) }, () => c));
+const blocks = all.length;
+const tower = all.map((c, i) => {
+  const row = Math.floor(i / 2);
+  const left = 684 + [0, 2, -1, 1, 3, 0, -2][row % 7]; // stacked by hand
+  const split = [34, 26, 40][row % 3];
+  const alone = i === blocks - 1 && i % 2 === 0;
+  return { c, x: alone ? left + 17 : left + (i % 2 ? split : 0), w: alone ? 34 : i % 2 ? 68 - split : split, y: FLOOR - (row + 1) * ROW * SCALE };
+});
+const pile = CATEGORIES.map((c) => {
+  const own = tower.filter((b) => b.c === c);
+  return { ...c, lines: t[c.id], mid: own.reduce((s, b) => s + b.y, 0) / own.length + (ROW * SCALE) / 2 };
+}).reverse();
+const height = Math.ceil(blocks / 2) * ROW;
+const TOP = FLOOR - height * SCALE;
+const metres = `${(height / 100).toFixed(2)} m`;
+const than = height > DOOR + 1 ? "taller than the door" : height < DOOR - 1 ? "not yet as tall as the door" : "as tall as the door";
+const LABEL = 48;
+const labelTop = FLOOR + 8 - pile.length * LABEL;
 
 // Own code by kind of project
 const kinds = [
-  { id: "card", label: "Lovelace cards", icon: "mdiViewDashboardVariant" },
-  { id: "integration", label: "Integrations", icon: "mdiPuzzle" },
-  { id: "theme", label: "Themes", icon: "mdiPalette" },
+  { id: "card", label: "Lovelace cards" },
+  { id: "integration", label: "Integrations" },
+  { id: "theme", label: "Themes" },
 ].map((k) => {
   const list = rows.filter((r) => r.p.kind === k.id);
   const sum = list.reduce((s, r) => s + r.own, 0);
@@ -38,9 +60,12 @@ const kinds = [
 }).filter((k) => k.n);
 
 const sorted = [...rows].sort((a, b) => b.own - a.own);
-const top = sorted.slice(0, 10);
 const median = sorted[Math.floor(sorted.length / 2)].own;
 const langs = Object.entries(t.languages).sort((a, b) => b[1] - a[1]);
+const shelves = categories.map((c) => ({ ...c, books: sorted.filter((r) => r.p.category === c.id) })).filter((c) => c.books.length);
+const thick = (n: number) => { const v = n / 1000; return v < 1 ? "less than 1 mm" : v < 10 ? `${v.toFixed(0)} mm` : `${(v / 10).toFixed(1)} cm`; };
+/** Rows of the table before « Show all ». */
+const SHOWN = 10;
 ---
 
 <Base navInBanner title="Code statistics" description={`${short(own)} lines of code, ${short(t.tests)} of tests: the size of the ${rows.length} Home Assistant projects.`}>
@@ -51,70 +76,110 @@ const langs = Object.entries(t.languages).sort((a, b) => b[1] - a[1]);
   </section>
 
   <div class="wrap">
-    <ul class="kpis">
-      {kpis.map((k) => (
-        <li class="ha-card kpi">
-          <span class="kpi-i"><Icon name={k.icon} /></span>
-          <span class="kpi-v">{short(k.value)}</span>
-          <span class="kpi-l">{k.label}</span>
-          <span class="muted kpi-h">{k.hint}</span>
-        </li>
-      ))}
-    </ul>
-
-    <section class="ha-card block">
-      <h2 class="block-title"><Icon name="mdiChartDonut" />Where the lines go</h2>
-      <div class="stack" role="img" aria-label={CATEGORIES.map((c) => `${c.label} ${pct(t[c.id], t.lines)}`).join(", ")}>
-        {CATEGORIES.map((c) => <span style={`--w:${(100 * t[c.id]) / t.lines}%;--c:${c.color}`} title={`${c.label}: ${fmt(t[c.id])}`}></span>)}
+    <section class="room" aria-labelledby="pile">
+      <div class="stage" aria-hidden="true">
+        <svg viewBox="0 0 1168 480" width="1168" height="480">
+          <defs>
+            <linearGradient id="pile-shade"><stop offset="0" stop-color="#fff" stop-opacity=".3" /><stop offset=".4" stop-color="#fff" stop-opacity="0" /><stop offset="1" stop-color="#000" stop-opacity=".28" /></linearGradient>
+            <pattern id="wall-paper" width="56" height="64" patternUnits="userSpaceOnUse"><path class="motif" d="M14 26q-7 -9 0 -18q7 9 0 18zM14 26v8M14 31q-6 0 -8 -6M14 31q6 0 8 -6M42 58q-7 -9 0 -18q7 9 0 18zM42 58v6M42 0v2M42 63q-6 0 -8 -6M42 63q6 0 8 -6" /></pattern>
+          </defs>
+          <rect class="wall" width="1168" height="430" /><rect width="1168" height="430" fill="url(#wall-paper)" />
+          {/* Picture rail, wainscot, skirting board, floorboards */}
+          <path class="trim" d="M0 40h1168v8H0zM0 318h1168v9H0z" /><path class="panel" d="M0 327h1168v90H0z" /><path class="line" d="M0 48.5h1168M0 327.5h1168" />
+          {Array.from({ length: 12 }, (_, i) => <path class="frame" d={`M${14 + i * 98} 340h76v64h-76z`} />)}
+          <path class="trim" d="M0 414h1168v16H0z" /><path class="line" d="M0 414.5h1168" />
+          <path class="floor" d="M0 430h1168v50H0z" /><path class="board" d={`M0 446h1168M0 463h1168${Array.from({ length: 9 }, (_, i) => `M${60 + i * 140} 430v16M${130 + i * 140} 446v17M${20 + i * 140} 463v17`).join("")}`} />
+          {/* The door, 204 cm high, with its height marked */}
+          <g transform={`translate(392 ${FLOOR})`}>
+            <path class="trim" d={`M-14 0V${-DOOR * SCALE - 14}H157V0h-14V${-DOOR * SCALE}H0V0z`} /><path class="line" d={`M-14 0V${-DOOR * SCALE - 14}H157V0M0 0V${-DOOR * SCALE}H143V0`} />
+            <path d={`M0 0V${-DOOR * SCALE}H143V0z`} fill="#2f7d86" /><path d="M16 -334h111v112H16zM16 -206h111v68H16zM16 -122h111V-16H16z" fill="#276a72" /><path d="M16 -222v-112h111M16 -138v-68h111M16 -16v-106h111" stroke="#1b4f56" stroke-width="3" fill="none" /><path d="M127 -334v112H16M127 -206v68H16M127 -122V-16H16" stroke="#5fb0b8" stroke-width="2" fill="none" />
+            <path class="lit" d="M24 -326h95v96H24z" /><path d="M71.5 -326v96M24 -278h95" stroke="#276a72" stroke-width="5" /><path d="M30 -240l40 -80h14l-46 90h-8z" fill="#fff" opacity=".28" />
+            <circle cx="129" cy="-170" r="6" fill="#e8c26a" /><path d="M129 -170h-17" stroke="#e8c26a" stroke-width="6" stroke-linecap="round" /><path d="M128 -156v9" stroke="#1b4f56" stroke-width="4" stroke-linecap="round" />
+            <path d="M12 0h119l8 9H4z" fill="#a8483a" /><path d="M14 3h115" stroke="#e0a27a" stroke-width="2" stroke-dasharray="5 4" />
+          </g>
+          {/* The tower: painted wooden blocks, a colour per category, a letter or a hole on some */}
+          <g>
+            <ellipse cx="718" cy="432" rx="46" ry="6" fill="#000" opacity=".25" />
+            {tower.map((b, i) => (
+              <g transform={`translate(${b.x} ${b.y.toFixed(1)})`}>
+                <rect width={b.w} height="8.6" rx="1.4" fill={b.c.color} stroke="#2b1608" stroke-opacity=".55" stroke-width=".7" />
+                <path d={`M1.5 1.3H${b.w - 1.5}`} stroke="#fff" stroke-opacity=".7" stroke-linecap="round" />
+                <path d={`M1.5 7.4H${b.w - 1.5}`} stroke="#000" stroke-opacity=".22" stroke-width="1.4" stroke-linecap="round" />
+                {i % 3 === 1 && <path d={`M${b.w / 2 - 4} 4.4h8`} stroke="#fff" stroke-opacity=".85" stroke-width="2" stroke-linecap="round" stroke-dasharray={i % 2 ? "0 4" : "none"} />}
+              </g>
+            ))}
+            {pile.map((c, i) => <><path class="lead" d={`M756 ${c.mid.toFixed(1)}h16L812 ${labelTop + i * LABEL + 21}h12`} /><circle cx="756" cy={c.mid.toFixed(1)} r="3" fill={c.color} stroke="#fff" /></>)}
+            <path class="ruler" d={`M676 ${TOP}h-14M669 ${TOP}V${FLOOR}M676 ${FLOOR}h-14`} />
+          </g>
+        </svg>
+        <span class="st dog" style={scene("retriever")}></span>
       </div>
-      <ul class="legend">
-        {CATEGORIES.map((c) => (
-          <li style={`--c:${c.color}`}><i></i><span>{c.label}</span><b>{short(t[c.id])}</b><span class="muted">{pct(t[c.id], t.lines)}</span></li>
+      <div class="story">
+        <h2 id="pile">A {metres} tower</h2>
+        <p>One wooden block for every {fmt(PER_BLOCK)} lines written: the {blocks} blocks stand {than}.</p>
+        <dl>
+          <div><dt>Lines in all</dt><dd>{fmt(t.lines)}</dd></div>
+          <div><dt>Files</dt><dd>{fmt(t.files)}</dd></div>
+          <div><dt>Tests per line of code</dt><dd>{(t.tests / own).toFixed(2)}</dd></div>
+        </dl>
+      </div>
+      <ul class="layers" style={`--top:${labelTop}px`}>
+        {pile.map((c) => (
+          <li style={`--c:${c.color}`}><i></i><span>{c.label}</span><b>{short(c.lines)}</b><small>{pct(c.lines, t.lines)}</small></li>
         ))}
       </ul>
     </section>
 
-    <div class="two">
-      <section class="ha-card block">
-        <h2 class="block-title"><Icon name="mdiShape" />By kind</h2>
-        <ul class="kinds">
-          {kinds.map((k) => (
-            <li>
-              <span class="kind-i"><Icon name={k.icon} /></span>
-              <span class="kind-n"><b>{k.label}</b><span class="muted">{k.n} projects · {fmt(k.avg)} lines each on average</span></span>
-              <b class="kind-v">{short(k.sum)}</b>
-            </li>
-          ))}
-        </ul>
-        <p class="muted note">Half of the projects have fewer than {fmt(median)} lines of code.</p>
-      </section>
+    <section class="library" aria-labelledby="books">
+      <div class="lib-head">
+        <div>
+          <h2 id="books">The library</h2>
+          <p>Every project is a book, as thick as its code. The tall ones are integrations. Take one off the shelf.</p>
+        </div>
+        <div class="order" role="group" aria-label="Order of the books">
+          <button type="button" data-order="category" aria-pressed="true">By category</button>
+          <button type="button" data-order="size" aria-pressed="false">By size</button>
+        </div>
+      </div>
+      <ul class="books" id="shelf">
+        {shelves.map((c, s) => (
+          <>
+            {c.books.map((r, i) => (
+              <li class:list={["book", r.p.kind, { first: !i }]} style={`--c:${r.p.accent};--n:${r.own}`} data-s={s} data-n={r.own}>
+                {!i && <span class="mark" style={`--c:${c.accent}`}><span><Icon name={c.icon} />{c.label}</span></span>}
+                <button type="button" aria-expanded="false" aria-label={`${r.p.title}: ${fmt(r.own)} lines of code`} title={`${r.p.title}: ${fmt(r.own)} lines`}
+                  data-slug={r.slug} data-title={r.p.title} data-kind={kindLabel(r.p)} data-v={[r.own, r.tests, r.i18n, r.docs, r.files].map(fmt).join("|")} data-thick={thick(r.lines)}><span>{r.p.title}</span></button>
+              </li>
+            ))}
+          </>
+        ))}
+      </ul>
+      <div class="ticket" id="ticket" role="dialog" aria-labelledby="ticket-t" hidden>
+        <button class="shut" type="button" aria-label="Put the book back"><Icon name="mdiClose" /></button>
+        <p class="t-kind"></p>
+        <h3 id="ticket-t"></h3>
+        <dl>{["Code", "Tests", "Translations", "Docs", "Files"].map((l) => <div><dt>{l}</dt><dd></dd></div>)}</dl>
+        <p class="t-thick"><b></b> of the tower</p>
+        <a href="#">Open the project <Icon name="mdiArrowRight" /></a>
+      </div>
+    </section>
 
-      <section class="ha-card block">
-        <h2 class="block-title"><Icon name="mdiCodeTags" />Languages</h2>
-        <ul class="bars">
-          {langs.map(([l, n]) => (
-            <li style={`--w:${(100 * n) / langs[0][1]}%`}><span class="bar-l">{l}</span><span class="bar"><i></i></span><b>{short(n)}</b></li>
-          ))}
-        </ul>
-        <p class="muted note">Code of the cards, panels and integrations, tests and translations aside.</p>
+    <div class="cards">
+      <section class="index" aria-labelledby="k-kind">
+        <h2 id="k-kind">By kind</h2>
+        <dl>{kinds.map((k) => <div><dt>{k.label}<small>{k.n} projects, {fmt(k.avg)} lines each on average</small></dt><dd>{short(k.sum)}</dd></div>)}</dl>
+        <p>Half of the projects have fewer than {fmt(median)} lines of code.</p>
+      </section>
+      <section class="index" aria-labelledby="k-lang">
+        <h2 id="k-lang">By language</h2>
+        <dl>{langs.map(([l, n]) => <div><dt>{l}</dt><dd>{short(n)}<small>{n / own < 0.001 ? "under 0.1 %" : pct(n, own)}</small></dd></div>)}</dl>
+        <p>Cards, panels and integrations, tests and translations aside.</p>
       </section>
     </div>
 
-    <section class="ha-card block">
-      <h2 class="block-title"><Icon name="mdiTrophyOutline" />Largest projects</h2>
-      <ul class="bars top">
-        {top.map((r) => (
-          <li style={`--w:${(100 * r.own) / top[0].own}%;--c:${r.p.accent}`}>
-            <a class="bar-l" href={`${base}projects/${r.slug}/`}><ProjectLogo project={r.p} size="sm" />{r.p.title}</a>
-            <span class="bar"><i></i></span><b>{short(r.own)}</b>
-          </li>
-        ))}
-      </ul>
-    </section>
-
     <section class="ha-card block" id="all">
       <div class="all-head">
-        <h2 class="block-title"><Icon name="mdiTable" />Every project</h2>
+        <h2 class="block-title"><Icon name="mdiTable" />In figures</h2>
         <label class="search tile">
           <Icon name="mdiMagnify" />
           <input type="search" id="sq" placeholder="Search a project" autocomplete="off" aria-label="Search a project" />
@@ -133,8 +198,8 @@ const langs = Object.entries(t.languages).sort((a, b) => b[1] - a[1]);
             </tr>
           </thead>
           <tbody>
-            {sorted.map((r) => (
-              <tr data-name={r.p.title.toLowerCase()} data-own={r.own} data-tests={r.tests} data-i18n={r.i18n} data-docs={r.docs} data-files={r.files} style={`--c:${r.p.accent}`}>
+            {sorted.map((r, i) => (
+              <tr class:list={{ far: i >= SHOWN }} data-name={r.p.title.toLowerCase()} data-own={r.own} data-tests={r.tests} data-i18n={r.i18n} data-docs={r.docs} data-files={r.files} style={`--c:${r.p.accent}`}>
                 <th scope="row"><a href={`${base}projects/${r.slug}/`}><ProjectLogo project={r.p} size="sm" /><span>{r.p.title}<small class="muted">{kindLabel(r.p)}</small></span></a></th>
                 <td class="num">{fmt(r.own)}</td>
                 <td class="num">{fmt(r.tests)}</td>
@@ -146,6 +211,7 @@ const langs = Object.entries(t.languages).sort((a, b) => b[1] - a[1]);
           </tbody>
         </table>
       </div>
+      <button class="btn all-btn" id="sall" type="button">Show all {rows.length} projects</button>
       <p class="muted empty" id="sempty" hidden>No project matches this search.</p>
     </section>
   </div>
@@ -158,6 +224,9 @@ const langs = Object.entries(t.languages).sort((a, b) => b[1] - a[1]);
     const rows = [...body.rows];
     const q = document.getElementById("sq") as HTMLInputElement;
     let key = "own";
+    let shown = rows.filter((r) => !r.classList.contains("far")).length;
+    const all = document.getElementById("sall")!;
+    all.addEventListener("click", () => { shown = rows.length; all.hidden = true; sort(); });
     let dir = -1;
     const sort = () => {
       const val = (r: HTMLTableRowElement) => (key === "name" ? r.dataset.name! : Number(r.dataset[key]));
@@ -166,6 +235,7 @@ const langs = Object.entries(t.languages).sort((a, b) => b[1] - a[1]);
         return (x < y ? -1 : x > y ? 1 : 0) * dir;
       });
       body.append(...rows);
+      rows.forEach((r, i) => r.classList.toggle("far", i >= shown));
       for (const th of table.tHead!.rows[0].cells)
         th.dataset.k === key ? th.setAttribute("aria-sort", dir > 0 ? "ascending" : "descending") : th.removeAttribute("aria-sort");
     };
@@ -178,55 +248,149 @@ const langs = Object.entries(t.languages).sort((a, b) => b[1] - a[1]);
       });
     q.addEventListener("input", () => {
       const s = q.value.trim().toLowerCase();
+      table.classList.toggle("finding", !!s);
+      all.hidden = !!s || shown === rows.length;
       for (const r of rows) r.hidden = !!s && !r.dataset.name!.includes(s);
       document.getElementById("sempty")!.hidden = rows.some((r) => !r.hidden);
     });
+  }
+  {
+    // The books: in the order asked, and the card of the one taken off the shelf
+    const shelf = document.getElementById("shelf")!;
+    const items = [...shelf.children] as HTMLElement[];
+    const orders = [...document.querySelectorAll<HTMLButtonElement>("[data-order]")];
+    const ticket = document.getElementById("ticket")!;
+    let taken: HTMLButtonElement | null = null;
+    const back = (focus = false) => {
+      taken?.setAttribute("aria-expanded", "false");
+      if (focus) taken?.focus({ preventScroll: true });
+      taken = null;
+      ticket.hidden = true;
+    };
+    for (const o of orders)
+      o.addEventListener("click", () => {
+        back();
+        for (const x of orders) x.setAttribute("aria-pressed", String(x === o));
+        const size = o.dataset.order === "size";
+        shelf.classList.toggle("by-size", size);
+        shelf.append(...(size ? [...items].sort((a, b) => Number(b.dataset.n ?? 0) - Number(a.dataset.n ?? 0)) : items));
+      });
+    const place = () => {
+      if (!taken) return;
+      const lib = ticket.parentElement!, box = lib.getBoundingClientRect(), b = taken.getBoundingClientRect();
+      const w = ticket.offsetWidth;
+      ticket.style.left = `${Math.max(12, Math.min(lib.clientWidth - w - 12, b.left - box.left - lib.clientLeft + b.width / 2 - w / 2))}px`;
+      ticket.style.top = `${b.bottom - box.top - lib.clientTop + 14}px`;
+    };
+    const base = ticket.querySelector("a")!;
+    shelf.addEventListener("click", (e) => {
+      const b = (e.target as HTMLElement).closest("button");
+      if (!b) return;
+      if (b === taken) return back();
+      back();
+      taken = b;
+      b.setAttribute("aria-expanded", "true");
+      const d = b.dataset;
+      ticket.querySelector(".t-kind")!.textContent = d.kind!;
+      ticket.querySelector("h3")!.textContent = d.title!;
+      ticket.querySelectorAll("dd").forEach((x, i) => { x.textContent = d.v!.split("|")[i]; });
+      ticket.querySelector(".t-thick b")!.textContent = d.thick!;
+      base.href = document.querySelector<HTMLAnchorElement>(`#st a[href$="/${d.slug}/"]`)!.href;
+      ticket.hidden = false;
+      place();
+    });
+    ticket.querySelector(".shut")!.addEventListener("click", () => back(true));
+    addEventListener("keydown", (e) => { if (e.key === "Escape" && taken) back(true); });
+    addEventListener("resize", place);
   }
 </script>
 
 <style>
   .head { padding-top: 16px; }
   @media (max-width: 600px) { .head { padding-top: 12px; } }
-  .kpis { list-style: none; margin: 20px 0 12px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-  .kpi { padding: 16px; display: grid; grid-template-columns: 40px 1fr; column-gap: 12px; align-items: center; }
-  .kpi-i {
-    grid-row: span 3; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; align-self: start;
-    color: color-mix(in srgb, var(--primary-color), var(--ink) var(--ink-amt)); background: color-mix(in srgb, var(--primary-color) 14%, transparent);
-  }
-  .kpi-i :global(svg) { width: 22px; height: 22px; }
-  .kpi-v { white-space: nowrap; font-size: 26px; font-weight: 500; line-height: 1.1; font-variant-numeric: tabular-nums; }
-  .kpi-l { font-size: 14px; font-weight: 500; }
-  .kpi-h { font-size: 12px; }
   .block { padding: 16px; margin-bottom: 12px; }
-  .block-title { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; font-size: 16px; font-weight: 500; }
+  .block-title { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; font-size: 18px; font-weight: 500; }
   .block-title :global(svg) { width: 20px; height: 20px; color: var(--secondary-text-color); }
-  .stack { display: flex; height: 18px; border-radius: 9px; overflow: hidden; gap: 2px; }
-  .stack span { width: var(--w); background: var(--c); min-width: 2px; }
-  .legend { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px 16px; font-size: 14px; }
-  .legend li { display: flex; align-items: center; gap: 8px; }
-  .legend i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); flex: none; }
-  .legend b { margin-left: auto; font-weight: 500; font-variant-numeric: tabular-nums; }
-  .legend .muted { width: 44px; text-align: right; font-size: 13px; font-variant-numeric: tabular-nums; }
-  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; margin-bottom: 12px; }
-  .two .block { margin: 0; }
-  .kinds { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-  .kinds li { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 10px; background: var(--secondary-background-color); }
-  .kind-i { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--card-background-color); color: var(--secondary-text-color); }
-  .kind-i :global(svg) { width: 20px; height: 20px; }
-  .kind-n { display: flex; flex-direction: column; font-size: 14px; min-width: 0; }
-  .kind-n b { font-weight: 500; }
-  .kind-n .muted { font-size: 12px; }
-  .kind-v { margin-left: auto; white-space: nowrap; font-size: 18px; font-weight: 500; font-variant-numeric: tabular-nums; }
-  .note { margin: 12px 0 0; font-size: 13px; }
-  .bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-  .bars li { display: grid; grid-template-columns: 110px 1fr 56px; align-items: center; gap: 10px; font-size: 14px; }
-  .bars.top li { grid-template-columns: minmax(150px, 220px) 1fr 56px; }
-  .bars b { white-space: nowrap; text-align: right; font-weight: 500; font-variant-numeric: tabular-nums; }
-  .bar { height: 10px; border-radius: 5px; background: var(--secondary-background-color); overflow: hidden; }
-  .bar i { display: block; height: 100%; width: var(--w); border-radius: 5px; background: var(--c, var(--primary-color)); }
-  .bar-l { display: flex; align-items: center; gap: 8px; min-width: 0; color: var(--primary-text-color); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .bar-l :global(.logo.sm), th :global(.logo.sm) { width: 24px; height: 24px; flex: none; }
-  .bar-l :global(.logo.sm svg), th :global(.logo.sm svg) { width: 14px; height: 14px; }
+  th :global(.logo.sm) { width: 24px; height: 24px; flex: none; }
+  th :global(.logo.sm svg) { width: 14px; height: 14px; }
+
+  /* The hall: the tower of blocks beside the door, drawn at one scale */
+  .room { position: relative; height: 480px; margin-top: 20px; border-radius: 16px; overflow: hidden; color: light-dark(#3a2412, #fff); background: light-dark(#f7e8cf, #26345f); }
+  .stage { position: absolute; top: 0; left: 50%; width: 1168px; margin-left: -584px; }
+  .stage svg { display: block; }
+  .wall { fill: light-dark(#f7e8cf, #26345f); } .motif { fill: light-dark(#ecd3aa, #2f3f70); stroke: light-dark(#ecd3aa, #2f3f70); stroke-width: 1.5; }
+  .trim { fill: light-dark(#fffaf0, #55669a); } .panel { fill: light-dark(#efe6d6, #3a4a7c); } .frame { fill: light-dark(#f7f0e3, #44558a); stroke: light-dark(#cfc0a4, #2a3866); stroke-width: 2; }
+  .line { stroke: light-dark(#cdb98f, #1f2b52); fill: none; } .floor { fill: light-dark(#c98f55, #6b4a34); } .board { stroke: light-dark(#8f5c2c, #3f2a1d); stroke-width: 1.5; }
+  .lit { fill: light-dark(#bfe3f5, #ffd77a); } .lead { fill: none; stroke: light-dark(#6b4a2c, #cbd8f5); stroke-width: 1.5; } .ruler { fill: none; stroke: light-dark(#6b4a2c, #cbd8f5); stroke-width: 2; }
+  .st { display: block; background: var(--l) center bottom / contain no-repeat; }
+  :global(:root[data-theme="dark"]) .st { background-image: var(--d); }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .st { background-image: var(--d); } }
+  .dog { position: absolute; left: 548px; top: 330px; width: 112px; height: 103px; }
+  .story { position: absolute; left: 28px; top: 70px; width: 330px; box-sizing: border-box; padding: 20px 22px 18px; border: 12px solid light-dark(#a8743f, #8a5f33); background: light-dark(#fffdf6, #16244a); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .25), 0 10px 18px -8px rgb(40 20 0 / .6); }
+  .story h2 { margin: 0; font-size: 34px; line-height: 1.1; font-weight: 700; }
+  .story p { margin: 8px 0 0; font-size: 16px; line-height: 1.45; }
+  dl { margin: 0; }
+  .story dl { margin-top: 12px; font-size: 15px; }
+  .story dl div { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border-top: 1px solid light-dark(#e6d8bd, #34467c); }
+  dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .layers { position: absolute; left: calc(50% + 242px); right: 22px; top: var(--top); list-style: none; margin: 0; padding: 0; }
+  .layers li { display: flex; align-items: center; gap: 9px; height: 42px; margin-bottom: 6px; box-sizing: border-box; padding: 0 12px; border-radius: 8px; font-size: 15px; background: light-dark(rgb(255 253 246 / .95), #16244a); box-shadow: 0 2px 5px rgb(40 20 0 / .22); }
+  .layers i { flex: none; width: 12px; height: 12px; border-radius: 3px; background: var(--c); }
+  .layers b { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; } .layers small { flex: none; width: 42px; text-align: right; font-size: 14px; }
+
+  /* The bookcase: a book's width is its lines of code */
+  .library {
+    --px: calc(1px / 118); --min: 19px; --back: light-dark(#7d5330, #2a1c12); position: relative; margin-top: 24px; border: 14px solid light-dark(#b98247, #7d5429); border-radius: 12px; color: #fff;
+    background: repeating-linear-gradient(90deg, rgb(0 0 0 / .1) 0 2px, transparent 2px 92px), var(--back); box-shadow: inset 0 6px 14px rgb(0 0 0 / .45), 0 14px 24px -14px rgb(40 25 0 / .7);
+  }
+  .lib-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 18px 20px; border-bottom: 12px solid light-dark(#b98247, #7d5429); background: light-dark(#5d3b20, #1f140c); }
+  .lib-head h2 { margin: 0; font-size: 26px; line-height: 1.2; } .lib-head p { margin: 4px 0 0; font-size: 16px; line-height: 1.45; }
+  .order { display: flex; gap: 4px; padding: 4px; border-radius: 22px; background: rgb(0 0 0 / .35); }
+  .order button { all: unset; cursor: pointer; padding: 8px 16px; border-radius: 18px; font-size: 14px; font-weight: 500; }
+  .order button[aria-pressed="true"] { color: #2b1d08; background: #fff3d9; }
+  .order button:focus-visible, .shut:focus-visible { outline: 3px solid #fff; outline-offset: 1px; }
+  .books { list-style: none; margin: 0; padding: 20px 14px 26px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 26px 2px; overflow: hidden; }
+  .books li { position: relative; flex: none; }
+  .books li::after { content: ""; position: absolute; z-index: 0; left: -1300px; right: -1300px; bottom: -14px; height: 14px; background: linear-gradient(light-dark(#e0ab66, #b98247), light-dark(#c08a4b, #935f30) 55%, light-dark(#8a5c2c, #573818)); }
+  .book { max-width: 100%; display: flex; align-items: flex-end; } .book.first { margin-left: 12px; max-width: calc(100% - 12px); } .book.first:first-child, .by-size .first { margin-left: 0; }
+  .book button { height: 172px; width: max(var(--min), calc(var(--n) * var(--px))); } .book.card button { height: 146px; } .book.theme button { height: 158px; }
+  .book button {
+    cursor: pointer; border: 0; font: inherit; position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; min-width: 0; box-sizing: border-box; padding: 20px 0; margin: 0; border-radius: 3px 3px 1px 1px; overflow: hidden; color: #fff;
+    --s: color-mix(in srgb, var(--c) 66%, #101828);
+    /* Rounded spine, two gilded bands at each end */
+    background: linear-gradient(90deg, rgb(0 0 0 / .38), rgb(255 255 255 / .2) 5px, transparent 11px calc(100% - 8px), rgb(0 0 0 / .32)),
+      linear-gradient(transparent 9px, #e9c873 9px 11px, transparent 11px 14px, #e9c873 14px 15px, transparent 15px calc(100% - 15px), #e9c873 calc(100% - 15px) calc(100% - 14px), transparent calc(100% - 14px) calc(100% - 11px), #e9c873 calc(100% - 11px) calc(100% - 9px), transparent calc(100% - 9px)), var(--s);
+    transition: translate .2s ease;
+  }
+  .book button span { writing-mode: vertical-rl; rotate: 180deg; max-height: 100%; font-size: 13px; line-height: 16px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 1px rgb(0 0 0 / .5); }
+  .book:hover button { translate: 0 -8px; } .book button[aria-expanded="true"] { translate: 0 -14px; outline: 3px solid #ffe08a; }
+  .book button:focus-visible { outline: 3px solid #fff; outline-offset: 1px; }
+  /* The bookend of each category */
+  /* A bookend stays with the first book of its category */
+  .mark { flex: none; height: 172px; width: 40px; margin-right: 6px; } .by-size .mark { display: none; }
+  .mark span { position: relative; z-index: 1; display: flex; align-items: center; justify-content: flex-start; gap: 8px; box-sizing: border-box; width: 100%; height: 100%; padding: 10px 0; writing-mode: vertical-rl; rotate: 180deg; border-radius: 4px; font-size: 14px; font-weight: 700; white-space: nowrap; color: #2b1d08; background: #fff3d9; border-left: 6px solid var(--c); }
+  .mark :global(svg) { width: 22px; height: 22px; rotate: 180deg; color: var(--c); }
+
+  /* The card of the book in hand */
+  .ticket { position: absolute; z-index: 5; width: 270px; box-sizing: border-box; padding: 16px 18px 18px; border-radius: 6px; color: #2b1d08; background: linear-gradient(#e2574c 0 2px, transparent 2px) 0 74px / 100% 200% no-repeat, #fffbea; box-shadow: 0 18px 34px -8px rgb(0 0 0 / .7); }
+  .ticket[hidden] { display: none; }
+  .ticket h3 { margin: 0 34px 0 0; font-size: 20px; line-height: 1.25; } .t-kind { margin: 0; font-size: 14px; color: #6b5532; }
+  .ticket dl { margin-top: 18px; font-size: 15px; } .ticket dl div { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid #cfe0ee; }
+  .t-thick { margin: 10px 0 0; font-size: 15px; }
+  .ticket a { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 9px 16px; border-radius: 20px; font-size: 15px; font-weight: 500; color: #fff; background: #1d4fa8; }
+  .ticket a :global(svg) { width: 18px; height: 18px; }
+  .shut { all: unset; cursor: pointer; position: absolute; right: 8px; top: 8px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; } .shut:hover { background: #f0e4c4; } .shut:focus-visible { outline-color: #1d4fa8; }
+  .shut :global(svg) { width: 22px; height: 22px; }
+
+  /* Two cards of the catalogue drawer */
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin: 24px 0; }
+  .index { position: relative; padding: 18px 24px 22px; border-radius: 8px; color: light-dark(#2b1d08, #f3f6ff); background: light-dark(#fffbea, #1a2a55); box-shadow: 0 8px 18px -10px rgb(40 25 0 / .6); }
+  .index h2 { margin: 0 -24px 4px; padding: 0 24px 12px; font-size: 20px; border-bottom: 2px solid #e2574c; }
+  .index dl div { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid light-dark(#cfe0ee, #34467c); font-size: 16px; }
+  .index dt small { display: block; font-size: 14px; color: light-dark(#6b5532, #cdd8f0); } .index dd { white-space: nowrap; font-size: 18px; } .index dd small { display: inline-block; min-width: 84px; font-size: 14px; font-weight: 400; text-align: right; }
+  .index p { margin: 12px 0 0; font-size: 15px; }
+  .far { display: none; } .finding .far:not([hidden]) { display: table-row; }
+  .all-btn { display: flex; margin: 16px auto 0; } .all-btn[hidden] { display: none; }
   .all-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
   .all-head .block-title { margin: 0; }
   .search {
@@ -256,11 +420,18 @@ const langs = Object.entries(t.languages).sort((a, b) => b[1] - a[1]);
   tbody th span { display: flex; flex-direction: column; }
   tbody th small { font-size: 12px; }
   .empty { padding: 24px 0; text-align: center; }
+  /* Narrower screens: the door and the tower alone, the words under them */
+  @media (max-width: 1167px) {
+    .room { height: auto; padding-top: 480px; }
+    .stage { margin-left: -612px; }
+    .lead { display: none; }
+    .story, .layers { position: static; width: auto; }
+    .story { margin: 0 16px; } .layers { padding: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 8px; } .layers li { margin: 0; }
+  }
+  @media (max-width: 760px) { .cards { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 600px) {
-    .kpis { grid-template-columns: 1fr 1fr; }
-    .kpi { grid-template-columns: 1fr; }
-    .kpi-i { grid-row: auto; margin-bottom: 8px; }
-    .bars.top li { grid-template-columns: minmax(0, 1fr) 70px 48px; }
+    .library { --px: calc(1px / 200); --min: 18px; border-width: 9px; } .books { padding-inline: 8px; }
+    .story { border-width: 9px; }
     .search { flex: 1 1 100%; }
     tbody td:nth-child(5), thead th:nth-child(5), tbody td:nth-child(6), thead th:nth-child(6) { display: none; }
   }

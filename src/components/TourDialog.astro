@@ -1,0 +1,44 @@
+---
+// The video tour's player, over the page. Any [data-tour] link opens it and starts the video; closing it stops it.
+import Icon from "./Icon.astro";
+import { TOUR_POSTER, TOUR_VIDEO } from "../lib/tour";
+---
+
+<dialog class="tour" id="tour" aria-label="Video tour of the projects">
+  <button class="close" type="button" aria-label="Close the video"><Icon name="mdiClose" /></button>
+  <video controls playsinline preload="none" poster={TOUR_POSTER} width="1920" height="1080">
+    <source src={TOUR_VIDEO} type="video/mp4" />
+  </video>
+</dialog>
+
+<script>
+  const dialog = document.getElementById("tour") as HTMLDialogElement;
+  const video = dialog.querySelector("video")!;
+  for (const a of document.querySelectorAll<HTMLAnchorElement>("[data-tour]"))
+    a.addEventListener("click", (e) => {
+      // A new tab or window, asked for with a key, still gets the file
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      dialog.showModal();
+      video.play().catch(() => {});
+    });
+  dialog.querySelector(".close")!.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+  dialog.addEventListener("close", () => video.pause());
+</script>
+
+<style>
+  .tour {
+    width: min(1200px, calc(100vw - 32px), calc((100vh - 120px) * 16 / 9)); max-width: none; padding: 0; border: 0; overflow: visible;
+    border-radius: 14px; background: #000; box-shadow: 0 30px 80px rgb(0 0 0 / .6);
+  }
+  .tour::backdrop { background: rgb(4 10 30 / .82); }
+  .tour video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 14px; }
+  .close {
+    all: unset; cursor: pointer; position: absolute; right: 0; top: -52px; width: 44px; height: 44px; border-radius: 50%;
+    display: grid; place-items: center; color: #fff; background: rgb(255 255 255 / .18);
+  }
+  .close:hover { background: rgb(255 255 255 / .3); }
+  .close:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  .close :global(svg) { width: 26px; height: 26px; }
+</style>

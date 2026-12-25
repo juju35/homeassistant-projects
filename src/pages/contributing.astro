@@ -1,0 +1,250 @@
+---
+// How to help, and who already did (`contributors` of projects.yaml). The house of the home page has a neighbourhood: the
+// ways to help are notes on the village's board, the coffee is served at the kiosk, and every contributor has a house in
+// the street, taller with the projects helped, with a free plot for the next one. The drawings are made by
+// scripts/street.py, src/lib/street.ts says who lives where.
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import PageHead from "../components/PageHead.astro";
+import { LAND, plots, scene } from "../lib/street";
+import { contributorsByLogin, projects, OWNER } from "../lib/projects";
+import { DISCUSSIONS, categoryUrl } from "../lib/community";
+
+const base = import.meta.env.BASE_URL;
+const COFFEE = "https://buymeacoffee.com/julienstep9";
+const MENU = [["Espresso", "a bug fixed"], ["Cappuccino", "a new option"], ["Large latte", "a whole new card"]];
+const repos = `https://github.com/${OWNER}?tab=repositories`;
+const notes = [
+  { icon: "mdiTranslate", title: "Translate", text: "Each card and integration keeps its texts in one file per language: add yours in a pull request on its repository.", links: [["Choose a repository", repos]] },
+  { icon: "mdiBugOutline", title: "Report a bug", text: "Open an issue on the project's repository, with your Home Assistant version and what you see.", links: [["Find the project", `${base}catalog/`]] },
+  { icon: "mdiLightbulbOnOutline", title: "Suggest an idea", text: "A brand to support, an option, a new card: share it in the discussions, where others can vote for it.", links: [["Share an idea", categoryUrl("ideas")]] },
+  { icon: "mdiForumOutline", title: "Ask and share", text: "Questions, tips and your own dashboards, for the others to borrow from.", links: [["Q&A", categoryUrl("q-a")], ["Show and tell", categoryUrl("show-and-tell")]] },
+];
+
+// One chip per project (its contributions in the tooltip); a contribution without a project keeps its text
+const neighbours = contributorsByLogin()
+  .map((c) => {
+    const chips = new Map<string, { title: string; texts: string[] }>();
+    const general: string[] = [];
+    for (const item of c.items) {
+      const p = item.project ? projects.find((x) => x.slug === item.project) : undefined;
+      if (!p) { general.push(item.contribution); continue; }
+      const chip = chips.get(p.slug) ?? { title: p.title, texts: [] };
+      chip.texts.push(item.contribution);
+      chips.set(p.slug, chip);
+    }
+    return { login: c.login, general, chips: [...chips].sort((a, b) => a[1].title.localeCompare(b[1].title)) };
+  })
+  .sort((a, b) => a.login.localeCompare(b.login, "en", { sensitivity: "base" }));
+const homes = plots(neighbours.map((c) => c.chips.length));
+---
+
+<Base
+  navInBanner
+  title="Contributions"
+  description="How to help the Home Assistant projects: translate, report a bug, suggest an idea, and the people who already contributed."
+>
+  <section class="wrap head">
+    <PageHead icon="mdiHandHeartOutline" title="Contributions">
+      <p class="muted lead">Every project is free and open source. A translation, a bug report or an idea makes it better for everyone.</p>
+    </PageHead>
+  </section>
+
+  <div class="wrap">
+    <section class="board" aria-labelledby="help">
+      <h2 id="help"><span>Want to help?</span></h2>
+      <ul>
+        {notes.map((n) => (
+          <li>
+            <h3><Icon name={n.icon} />{n.title}</h3>
+            <p>{n.text}</p>
+            <p class="go">{n.links.map(([label, url]) => <a href={url} {...(url.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}>{label}</a>)}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="cafe land" aria-labelledby="coffee" style={`${LAND};--shift:-60px`}>
+      <div class="kiosk st" style={scene("kiosk")} aria-hidden="true"></div>
+      <div class="slate">
+        <h2 id="coffee">Buy me a coffee</h2>
+        <p>Every project is free, open source and built on spare evenings. If one of them makes your home nicer, the next cup is on you.</p>
+        <dl>{MENU.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl>
+        <a class="bmc" href={COFFEE} target="_blank" rel="noopener">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="#0D0C22" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M6.9 10.2 8.2 21.100c.1.6.5.9 1 .9h5.600c.5 0 .9-.3 1-.9l1.3-10.9" fill="#fff"/><rect x="5.3" y="7.4" width="13.4" height="2.9" rx="1.45" fill="#fff"/><path d="M8.4 7.300V5.600c0-.9 1.6-1.9 3.6-1.900s3.6 1 3.6 1.900v1.7" fill="#fff"/></g></svg>
+          Buy me a coffee
+        </a>
+      </div>
+      <div class="lawn" aria-hidden="true"></div>
+    </section>
+
+    <section class="village land" aria-labelledby="street" style={LAND}>
+      <div class="sign">
+        <h2 id="street">The neighbours</h2>
+        <p>{neighbours.length} people helped to build the house, and each has one in the street. The more projects they help, the taller it gets.</p>
+        <span class="moon st" style={`--l:none;--d:url(${base}scenes/street/moon-dark.svg)`} aria-hidden="true"></span>
+      </div>
+      <ul class="street">
+        {neighbours.map((c, i) => {
+          const { house, behind, left, right } = homes[i];
+          return (
+            <li style={`--shift:${(i * 389) % 1600}px`}>
+              <div class="plot" aria-hidden="true">
+                {behind && <span class="st behind" style={`${scene(behind.name)};--w:${behind.w};--h:${behind.h}`}></span>}
+                <span class="st house" style={`${scene(house.name)};--w:${house.w};--h:${house.h}`}></span>
+                {left && <span class="st left" style={`${scene(left.name)};--w:${left.w};--h:${left.h}`}></span>}
+                {right && <span class="st right" style={`${scene(right.name)};--w:${right.w};--h:${right.h}`}></span>}
+              </div>
+              <div class="garden">
+                <a class="login" href={`https://github.com/${c.login}`} target="_blank" rel="noopener">
+                  <span class="avatar" aria-hidden="true">
+                    {c.login[0].toUpperCase()}
+                    <img src={`https://github.com/${c.login}.png?size=96`} alt="" width="40" height="40" loading="lazy" decoding="async" onerror="this.remove()" />
+                  </span>
+                  <span class="name">@{c.login}</span>
+                </a>
+                {c.general.map((text) => <span class="text">{text}</span>)}
+                {c.chips.length > 0 && (
+                  <span class="chips">
+                    {c.chips.map(([slug, chip]) => (
+                      <a class="pchip" href={`${base}projects/${slug}/`} title={chip.texts.join("\n")} aria-label={`${chip.title}: ${chip.texts.join("; ")}`}>{chip.title}</a>
+                    ))}
+                  </span>
+                )}
+              </div>
+            </li>
+          );
+        })}
+        <li class="free" style="--shift:900px">
+          <div class="plot">
+            <svg viewBox="0 0 200 200" aria-hidden="true">
+              <path d="M24 200v-92h152v92M6 116L100 30l94 86" fill="none" stroke="#fff" stroke-width="3.5" stroke-dasharray="9 8" stroke-linecap="round" />
+              <g stroke="#6b4a34" stroke-width="1"><path d="M52 200v-70h7v70zM141 200v-70h7v70z" fill="#a8743f" /><path d="M36 92h128v24H36z" fill="#d9a566" /><path d="M36 116h128v24H36z" fill="#cf985a" /></g>
+              <path d="M44 98q30 4 60 0t54 2M46 124q34 5 60 1t50 1" stroke="#8a5a34" stroke-width="1" fill="none" opacity=".6" /><g fill="#4a3222"><circle cx="42" cy="104" r="2" /><circle cx="158" cy="104" r="2" /><circle cx="42" cy="128" r="2" /><circle cx="158" cy="128" r="2" /></g>
+              <text x="100" y="110" text-anchor="middle" font-size="17" font-weight="700" fill="#2b1d08">Your house</text><text x="100" y="134" text-anchor="middle" font-size="16" fill="#2b1d08">goes here</text>
+              <g><path d="M70 200q2 -14 14 -16q4 -10 14 -8q12 -4 16 6q12 2 14 18z" fill="#c9824a" /><path d="M76 200q6 -10 16 -9q8 -8 18 -2q10 0 14 11z" fill="#de9a5e" /><path d="M112 180l22 -44" stroke="#8a5a34" stroke-width="4" /><path d="M106 178l10 5l-5 13q-9 3 -13 -3z" fill="#9aa6b2" stroke="#59636e" /></g>
+              <path d="M158 200l6 -30h8l6 30z" fill="#ff7a2e" /><path d="M161 186h14l1.5 7h-17zM163.5 174h9l1 5h-11z" fill="#fff" /><path d="M153 196h30v5h-30z" fill="#d95f1a" />
+            </svg>
+          </div>
+          <div class="garden"><a class="login" href="#help"><span class="name">Move in</span></a><span class="text">The first translation, fix or idea is enough</span></div>
+        </li>
+      </ul>
+    </section>
+    <p class="more"><a class="btn ghost" href={DISCUSSIONS} target="_blank" rel="noopener"><Icon name="mdiForumOutline" /> Join the discussions</a></p>
+  </div>
+</Base>
+
+<style>
+  .head { padding-top: 16px; }
+  /* The village's notice board */
+  .board {
+    margin-top: 20px; padding: 0 22px 26px; border: 12px solid light-dark(#b98247, #7d5429); border-radius: 12px;
+    background: radial-gradient(rgb(0 0 0 / .07) 1.5px, transparent 2px) 0 0 / 13px 11px, light-dark(#dcb27a, #5b432c);
+    box-shadow: inset 0 3px 8px rgb(0 0 0 / .3), 0 12px 22px -12px rgb(40 25 0 / .6);
+  }
+  .board h2 { margin: 0 0 24px; text-align: center; font-size: 22px; line-height: 1.2; }
+  .board h2 span { display: inline-block; padding: 9px 24px 11px; border-radius: 0 0 10px 10px; color: #fff; background: #1d4fa8; box-shadow: 0 3px 6px rgb(0 0 0 / .3); }
+  .board ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+  .board li {
+    position: relative; padding: 28px 18px 16px; display: flex; flex-direction: column; color: #2a2417; background: #fffbea; rotate: -1.4deg;
+    box-shadow: 0 9px 14px -6px rgb(40 25 0 / .55); transition: rotate .25s ease, translate .25s ease;
+  }
+  .board li:nth-child(2) { background: #ffe9e4; rotate: 1.1deg; } .board li:nth-child(3) { background: #fff2b8; rotate: -.700deg; } .board li:nth-child(4) { background: #e4f1ff; rotate: 1.5deg; }
+  .board li:hover { rotate: 0deg; translate: 0 -3px; }
+  /* The pin */
+  .board li::before { content: ""; position: absolute; top: 8px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ff9d8f, #d3281a 60%); box-shadow: 0 4px 4px rgb(0 0 0 / .35); }
+  .board h3 { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 700; }
+  .board h3 :global(svg) { width: 24px; height: 24px; flex: none; color: #1d4fa8; }
+  .board p { margin: 8px 0 0; font-size: 15px; line-height: 1.45; }
+  .board .go { margin-top: auto; padding-top: 12px; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .board a { font-weight: 700; color: #1546a0; text-decoration: underline; text-underline-offset: 3px; }
+
+  /* The street: the drawings of public/scenes/street/, by day (--l) or by night (--d) */
+  .st { display: block; background: var(--l) center bottom / contain no-repeat; }
+  .land { --sky: var(--sky-l); --garden: var(--garden-l); --edge: var(--edge-l); }
+  :global(:root[data-theme="dark"]) .st { background-image: var(--d); }
+  :global(:root[data-theme="dark"]) .land { --sky: var(--sky-d); --garden: var(--garden-d); --edge: var(--edge-d); }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .st { background-image: var(--d); }
+    :global(:root:not([data-theme="light"])) .land { --sky: var(--sky-d); --garden: var(--garden-d); --edge: var(--edge-d); }
+  }
+  .land {
+    --k: 1; --top: light-dark(#5fb0ee, #0a1230); --plate: light-dark(#fff, #16284f); --lawn: light-dark(#8ed26c, #284d31);
+    --road: linear-gradient(light-dark(#e6e1d6, #6b7690) 0 3px, light-dark(#cfc8ba, #515c78) 3px 15px, light-dark(#a89f8e, #3b4560) 15px 17px, var(--lawn) 17px);
+    margin-top: 24px; border-radius: 16px; overflow: hidden; isolation: isolate; background: var(--top);
+  }
+
+  /* The coffee kiosk and its slate */
+  .cafe { position: relative; display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr); gap: 8px; align-items: end; padding: 26px 28px 0 12px; background: var(--sky) var(--shift) calc(100% - 44px) / 1600px 300px repeat-x, var(--top); }
+  .kiosk { aspect-ratio: 780 / 374; margin-bottom: 40px; position: relative; z-index: 1; }
+  .cafe .lawn { position: absolute; inset: auto 0 0; height: 46px; background: var(--edge) 0 4px / 400px 26px repeat-x, var(--road); }
+  .cafe .lawn::after { content: ""; position: absolute; inset: 14px 0 0; background: var(--garden) 0 -90px; }
+  .slate {
+    position: relative; z-index: 1; margin-bottom: 26px; padding: 20px 22px 22px; border: 10px solid #9c6a40; border-radius: 8px; color: #f3f7f2; background: #25322e;
+    box-shadow: inset 0 0 0 2px rgb(0 0 0 / .35), 0 14px 22px -10px rgb(20 20 0 / .6);
+  }
+  .slate h2 { margin: 0; font: 400 40px/1 "Cookie", cursive; color: #ffdd00; }
+  .slate p { margin: 10px 0 0; font-size: 16px; line-height: 1.5; }
+  .slate dl { margin: 14px 0 0; font-size: 16px; }
+  .slate dl div { display: flex; align-items: baseline; gap: 8px; padding: 3px 0; }
+  .slate dt { font-weight: 700; }
+  .slate dt { flex: none; } .slate dd { margin: 0; flex: 1; display: flex; gap: 8px; align-items: baseline; justify-content: flex-end; text-align: right; }
+  .slate dd::before { content: ""; flex: 1; border-bottom: 2px dotted rgb(255 255 255 / .45); }
+  .bmc {
+    display: flex; align-items: center; justify-content: center; gap: 10px; height: 56px; margin-top: 18px; border-radius: 28px; background: #ffdd00; color: #0d0c22;
+    font: 400 31px/1 "Cookie", cursive; -webkit-text-stroke: .4px #0d0c22; box-shadow: 0 6px 0 #c9ab00; transition: translate .15s ease, box-shadow .15s ease;
+  }
+  .bmc svg { width: 34px; height: 34px; }
+  .bmc:hover { translate: 0 2px; box-shadow: 0 4px 0 #c9ab00; }
+  .bmc:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+  .sign { position: relative; padding: 30px 24px 18px; text-align: center; color: #fff; background: linear-gradient(light-dark(#2f86cf, #050a1c), var(--top)); }
+  .sign h2 { margin: 0; font-size: 28px; line-height: 1.2; font-weight: 700; }
+  .sign p { margin: 8px auto 0; max-width: 60ch; font-size: 17px; line-height: 1.5; }
+  .moon { position: absolute; z-index: 2; right: 7%; top: 26px; width: 96px; height: 96px; }
+  .street { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); }
+  .street li { position: relative; display: flex; flex-direction: column; min-width: 0; }
+  /* The countryside then the garden, over the whole width of the row whatever the number of houses in it */
+  .plot { position: relative; flex: none; height: calc(324px * var(--k)); }
+  .plot::before { content: ""; position: absolute; z-index: 0; inset: 0 -1300px; background: var(--sky) var(--shift) 100% / 1600px 300px repeat-x, var(--top); }
+  .plot .st { position: absolute; bottom: 0; width: calc(var(--w) * var(--k) * 1px); height: calc(var(--h) * var(--k) * 1px); }
+  .plot .house { z-index: 2; left: 50%; translate: -50% 1px; }
+  .plot .behind { z-index: 1; right: 0; translate: 50% -6px; }
+  .plot .left { z-index: 3; left: 0; } .plot .right { z-index: 3; right: 2px; }
+  .plot .left, .plot .right { bottom: -5px; }
+  .free .plot svg { position: absolute; z-index: 2; left: 50%; bottom: -2px; translate: -50% 0; width: calc(200px * var(--k)); height: auto; }
+  .garden { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 34px 8px 30px; text-align: center; }
+  .garden::before, .garden::after { content: ""; position: absolute; z-index: 0; inset: 0 -1300px; }
+  .garden::before { background: var(--edge) 0 4px / 400px 26px repeat-x, var(--road); }
+  .garden::after { top: 20px; background: var(--garden) var(--shift) 0; }
+  .garden > * { position: relative; z-index: 4; }
+  .login { max-width: 100%; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 3px 12px 3px 3px; border-radius: 23px; font-size: 15px; font-weight: 700; color: #fff; background: #1d4fa8; box-shadow: 0 0 0 2px #fff, 0 4px 8px rgb(10 30 0 / .35); }
+  .login:hover { background: #163f88; }
+  .free .login { padding: 9px 18px; }
+  .name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .avatar { position: relative; flex: none; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; font-size: 18px; color: #1d4fa8; background: #dcecff; }
+  .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .text { padding: 4px 10px; border-radius: 10px; font-size: 14px; line-height: 1.4; color: var(--primary-text-color); background: var(--plate); box-shadow: 0 1px 3px rgb(20 50 10 / .35); }
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
+  .pchip { padding: 3px 10px; border-radius: 12px; font-size: 14px; line-height: 19px; font-weight: 500; color: var(--primary-text-color); background: var(--plate); box-shadow: 0 1px 3px rgb(20 50 10 / .35); }
+  .pchip:hover { background: light-dark(#dcecff, #274379); }
+  .login:focus-visible, .pchip:focus-visible, .board a:focus-visible { outline: 3px solid light-dark(#062464, #fff); outline-offset: 3px; }
+  .more { display: flex; justify-content: center; margin: 20px 0 0; }
+
+  @media (max-width: 1000px) {
+    .board ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cafe { grid-template-columns: minmax(0, 1fr); padding: 18px 16px 0; }
+    .cafe .slate { order: -1; margin: 0; } .kiosk { margin-top: 10px; }
+    .moon { width: 64px; height: 64px; right: 14px; top: 14px; }
+  }
+  @media (max-width: 600px) {
+    .board { padding: 0 12px 18px; border-width: 9px; }
+    .board ul { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .land { --k: .82; }
+    .street { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .plot .left, .plot .right { scale: .8; transform-origin: bottom; }
+    .garden { padding-inline: 6px; }
+    .login { font-size: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .board li { transition: none; } }
+</style>

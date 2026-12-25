@@ -116,7 +116,7 @@ def site_copy(lang):
     d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
                               str(out / "tour.mp4")], capture_output=True, text=True, check=True).stdout)
     mb = (out / "tour.mp4").stat().st_size / 1e6
-    print(f"public/video/tour.mp4: {mb:.1f} MB, {d / 60:.1f} min (TOUR_MINUTES in src/pages/index.astro)")
+    print(f"public/video/tour.mp4: {mb:.1f} MB, {d / 60:.1f} min (TOUR_MINUTES in src/lib/tour.ts)")
 
 
 def main():

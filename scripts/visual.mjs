@@ -13,6 +13,12 @@ const dist = process.argv[2] ?? "dist";
 const out = "visual";
 const PAGES = [
   ["home", "/"],
+  ["catalog", "/catalog/"],
+  ["get-started", "/get-started/"],
+  ["news", "/news/"],
+  ["brands", "/brands/"],
+  ["contributing", "/contributing/"],
+  ["stats", "/stats/"],
   ["weather-card", "/projects/ha-weather-card/"],
   ["tapo", "/projects/ha-tapo/"],
   ["404", "/404.html"],
@@ -87,7 +93,7 @@ for (const [vpName, vp] of VIEWPORTS) {
         height: document.documentElement.scrollHeight,
       }));
       if (scroll > width + 1) problems.push(`${where}: ${scroll}px wide for a ${width}px screen`);
-      // WebKit can't capture more than 32,767 device pixels high: the long home page is cut there
+      // WebKit can't capture more than 32,767 device pixels high: the long catalog is cut there
       const max = Math.floor(32_000 / (vp.deviceScaleFactor ?? 1));
       await page.screenshot({
         path: `${out}/${name}-${vpName}-${scheme}.png`,

@@ -1,4 +1,4 @@
-// Type filter of the home page: the count on each button is the number of projects the button shows,
+// Type filter of the catalog: the count on each button is the number of projects the button shows,
 // the same number as the statistics above it ("22 Cards", "10 Integrations").
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -30,8 +30,8 @@ test("an integration that ships a card is listed (and counted) once, under Integ
   assert.equal(inFilter(withCard.kind, "all"), true);
 });
 
-test("the home page renders and filters with these helpers only", () => {
-  const page = readFileSync(new URL("../src/pages/index.astro", import.meta.url), "utf8");
+test("the catalog renders and filters with these helpers only", () => {
+  const page = readFileSync(new URL("../src/pages/catalog.astro", import.meta.url), "utf8");
   assert.match(page, /from "\.\.\/lib\/kinds"/);
   assert.doesNotMatch(page, /withCard\)?\s*\)?;?\s*$|dataset\.withCard/m, "no second definition in the page script");
 });

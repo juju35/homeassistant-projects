@@ -1,48 +1,22 @@
 ---
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
-import ProjectCard from "../components/ProjectCard.astro";
-import Languages from "../components/Languages.astro";
-import MadeIn from "../components/MadeIn.astro";
-import Support from "../components/Support.astro";
-import AskAI from "../components/AskAI.astro";
-import Scene from "../components/Scene.astro";
+import BrandShelf from "../components/BrandShelf.astro";
 import Banner from "../components/Banner.astro";
-import StarterPromo from "../components/StarterPromo.astro";
-import { categories, contributors, contributorsByLogin, packs, projects, OWNER } from "../lib/projects";
+import TourDialog from "../components/TourDialog.astro";
+import StarterLink from "../components/StarterLink.astro";
+import TourLink from "../components/TourLink.astro";
+import House from "../components/House.astro";
+import { categories, projects } from "../lib/projects";
 import { kindCounts } from "../lib/kinds";
-import ProjectLogo from "../components/ProjectLogo.astro";
-import { featuredNews } from "../lib/whats-new";
-import { headline } from "../lib/news.mjs";
-import { formatDate } from "../lib/releases";
-import { newSlugs } from "../lib/repo";
 import { brands } from "../lib/brands";
-import { DISCUSSIONS, categoryUrl } from "../lib/community";
+import { EXAMPLE_CATEGORIES, SEARCH_EXAMPLES } from "../lib/search-examples";
 
-const counts = kindCounts(projects);
-const cards = counts.card;
-const integrations = counts.integration;
-const themes = counts.theme;
-// en, fr, de, es, it, nl, pt, pl, sr (Cyrillic), sr-Latn, ro, da, sv, bg, ru, uk, hu, sk, cs, sl, lv
-// and el
-const LANGUAGES = 22;
+const { card: cards, integration: integrations, theme: themes } = kindCounts(projects);
 const base = import.meta.env.BASE_URL;
-// Length of public/video/tour.mp4 (written by video/render.py --site), shown under the player
-const TOUR_MINUTES = 7;
-const animations = projects.reduce((n, p) => n + (p.animations?.length ?? 0), 0);
-// Within a category, projects in alphabetical order of their name
-const byTitle = (a: { title: string }, b: { title: string }) =>
-  a.title.localeCompare(b.title, "en", { sensitivity: "base", numeric: true });
-// New projects and major feature releases, at most one per project
-const [latest, fresh] = await Promise.all([featuredNews(12), newSlugs()]);
-// Examples under the search field of the hero: each one finds several projects
-const SEARCH_EXAMPLES = ["Zigbee", "Linky", "Shelly", "Solar", "Pool", "Vacuum"];
 // The brands most projects support, and how many there are in all
 const allBrands = await brands();
 const topBrands = [...allBrands].sort((a, b) => b.projects.length - a.projects.length || a.name.localeCompare(b.name, "en")).slice(0, 12);
-const groups = categories
-  .map((c) => ({ ...c, items: projects.filter((p) => p.category === c.id).sort(byTitle) }))
-  .filter((g) => g.items.length);
 ---
 
 <Base
@@ -56,776 +30,143 @@ const groups = categories
   title="Home Assistant projects"
   description={`${cards} Lovelace cards, ${integrations} custom integrations and ${themes} ${themes === 1 ? "theme" : "themes"} for Home Assistant, all installable from the Marketplace.`}
 >
-  <section class="wrap hero">
-    <div class="ha-card hero-card" style="--c:var(--primary-color)">
-      <h1 class="sr-only">Home Assistant projects</h1>
-      <Banner />
-      <div class="hero-body">
-      <div class="hero-search" role="search">
-        {/* The page's only search field: it moves to #q-dock, in the filters, once this place is scrolled away */}
-        <div class="q-home" id="q-home"><label class="search">
-          <Icon name="mdiMagnify" />
-          <input type="search" id="q" placeholder="Search projects, brands, features" autocomplete="off" enterkeyhint="search" aria-label="Search a card, an integration or a theme" />
-          <kbd class="kbd" aria-hidden="true">/</kbd>
-          <button class="search-clear" type="button" id="q-clear" aria-label="Clear the search" title="Clear the search" hidden><Icon name="mdiClose" /></button>
-        </label></div>
-        <div class="examples" role="group" aria-label="Search examples">
-          <span class="muted">Try</span>
-          {SEARCH_EXAMPLES.map((e) => <button class="chip example" type="button" data-example={e} aria-pressed="false">{e}</button>)}
-        </div>
+  {/* The projects were listed on this page: their old addresses (a search, a filter, a category) open the catalog */}
+  <script is:inline define:vars={{ base, places: categories.map((c) => c.id) }}>
+    const q = new URLSearchParams(location.search);
+    if (["q", "kind", "sort"].some((k) => q.has(k)) || places.includes(location.hash.slice(1)))
+      location.replace(`${base}catalog/${location.search}${location.hash}`);
+    else {
+      // Sections that moved to a page of their own
+      const moved = { "#contributing": "contributing/", "#support": "contributing/#coffee", "#packs": "get-started/#packs", "#ask-ai": "get-started/#ask-ai" }[location.hash];
+      if (moved) location.replace(base + moved);
+    }
+  </script>
+
+  <House>
+    <div class="ha-card hero-card"><Banner /></div>
+    <form class="find" role="search" action={`${base}catalog/`}>
+      <div class="find-row">
+      <label class="search">
+        <Icon name="mdiMagnify" />
+        <input type="search" name="q" id="q" placeholder="Search projects, brands, features" autocomplete="off" enterkeyhint="search" aria-label="Search a card, an integration or a theme" required />
+        <kbd class="kbd" aria-hidden="true">/</kbd>
+        <button class="go" type="submit" aria-label="Search the catalog" title="Search the catalog"><Icon name="mdiArrowRight" /></button>
+      </label>
+      <a class="browse" href={`${base}catalog/`}><Icon name="mdiViewGridOutline" /><span>Browse the catalog<small>{projects.length} projects</small></span></a>
       </div>
-      {/* Steps aside during a search, with the Starter banner, so the results come right under the field */}
-      <div class="hero-intro">
-      <div class="hero-text">
-      <p class="lead">
-        Dashboard cards that look at home in Home Assistant and find their entities by themselves,
-        and integrations that keep things quiet until something really needs you. Light and dark themes,
-        22 languages: Français, English, Deutsch, Español, Italiano, Nederlands, Português, Polski,
-        Српски, Srpski, Română, Dansk, Svenska, Български, Русский, Українська, Magyar,
-        Slovenčina, Čeština, Slovenščina, Latviešu and Ελληνικά.
-      </p>
-      <p class="stats-inline muted">{cards} cards · {integrations} integrations · {themes} {themes === 1 ? "theme" : "themes"} · {animations} animations · {LANGUAGES} languages</p>
-        <div class="stats">
-          <div class="tile stat" style="--c:#5b6cf0">
-            <span class="logo"><Icon name="mdiViewDashboardVariant" /></span>
-            <div><div class="v">{cards}</div><div class="sub">Cards</div></div>
-          </div>
-          <div class="tile stat" style="--c:#26a69a">
-            <span class="logo"><Icon name="mdiPuzzle" /></span>
-            <div><div class="v">{integrations}</div><div class="sub">Integrations</div></div>
-          </div>
-          <div class="tile stat" style="--c:#78909c">
-            <span class="logo"><Icon name="mdiThemeLightDark" /></span>
-            <div><div class="v">{themes}</div><div class="sub">{themes === 1 ? "Theme" : "Themes"}</div></div>
-          </div>
-          <div class="tile stat" style="--c:#f5a623">
-            <span class="logo"><Icon name="mdiAnimationPlay" /></span>
-            <div><div class="v">{animations}</div><div class="sub">Animations</div></div>
-          </div>
-          <div class="tile stat" style="--c:#41bdf5">
-            <span class="logo"><Icon name="mdiTranslate" /></span>
-            <div><div class="v">{LANGUAGES}</div><div class="sub">Languages</div></div>
-          </div>
-        </div>
+      <div class="examples" role="group" aria-label="Search examples">
+        <span>Try</span>
+        {SEARCH_EXAMPLES.map((e) => <a class="example" style={`--c:${categories.find((c) => c.id === EXAMPLE_CATEGORIES[e])?.accent ?? "var(--primary-color)"}`} href={`${base}catalog/?q=${encodeURIComponent(e)}`}>{e}</a>)}
       </div>
-      <figure class="tour">
-        <video controls playsinline preload="none" poster={`${base}video/tour.jpg`} width="1920" height="1080"
-          aria-label="Video tour of the projects">
-          <source src={`${base}video/tour.mp4`} type="video/mp4" />
-        </video>
-        <figcaption class="muted"><Icon name="mdiPlayCircleOutline" />Watch the {TOUR_MINUTES}-minute tour</figcaption>
-      </figure>
-      </div>
-      </div>
-    </div>
-  </section>
-
-  <StarterPromo />
-
-  <div class="sticky">
-  <section class="wrap toolbar" aria-label="Filter projects">
-    <div class="segmented" role="group" aria-label="Type">
-      <button class="seg active" type="button" data-filter="all" aria-pressed="true"><Icon name="mdiViewGridOutline" class="seg-i" /><span class="seg-l">All</span> <span class="n">{projects.length}</span></button>
-      <button class="seg" type="button" data-filter="card" aria-pressed="false"><Icon name="mdiViewDashboardVariant" class="seg-i" /><span class="seg-l">Cards</span> <span class="n">{cards}</span></button>
-      <button class="seg" type="button" data-filter="integration" aria-pressed="false"><Icon name="mdiPuzzle" class="seg-i" /><span class="seg-l">Integrations</span> <span class="n">{integrations}</span></button>
-      <button class="seg" type="button" data-filter="theme" aria-pressed="false"><Icon name="mdiThemeLightDark" class="seg-i" /><span class="seg-l">Themes</span> <span class="n">{themes}</span></button>
-    </div>
-    <button class="sort-btn" type="button" id="sort" data-sort="az" aria-pressed="false" title="Sort by popularity (downloads, then stars)">
-      <Icon name="mdiSortAlphabeticalAscending" class="sort-az" /><Icon name="mdiFire" class="sort-pop" /><Icon name="mdiSortCalendarDescending" class="sort-new" /><span class="sort-l">A–Z</span>
-    </button>
-    <div class="q-dock" id="q-dock"></div>
-  </section>
-  <p class="sr-only" id="results" role="status" aria-live="polite"></p>
-
-  <nav class="wrap jump" aria-label="Categories">
-    {groups.map((g) => (
-      <a class="chip neutral" href={`#${g.id}`}><Icon name={g.icon} />{g.label}</a>
-    ))}
-    <a class="chip neutral to-brands" href={`${base}brands/`}><Icon name="mdiTagMultipleOutline" />Brands</a>
-    <a class="chip neutral to-stats" href={`${base}stats/`}><Icon name="mdiChartBar" />Stats</a>
-    <a class="chip neutral to-roadmap" href={`${base}roadmap/`}><Icon name="mdiMapMarkerPath" />Roadmap</a>
-  </nav>
-  </div>
-  <nav class="wrap jump below" aria-label="Categories">
-    {groups.map((g) => (
-      <a class="chip neutral" href={`#${g.id}`}><Icon name={g.icon} />{g.label}</a>
-    ))}
-    <a class="chip neutral to-brands" href={`${base}brands/`}><Icon name="mdiTagMultipleOutline" />Brands</a>
-    <a class="chip neutral to-stats" href={`${base}stats/`}><Icon name="mdiChartBar" />Stats</a>
-    <a class="chip neutral to-roadmap" href={`${base}roadmap/`}><Icon name="mdiMapMarkerPath" />Roadmap</a>
-  </nav>
-  <p class="wrap legend muted">
-    <span><b class="kind-line kind-card">Lovelace card</b> a tile you add to a dashboard</span>
-    <span><b class="kind-line kind-integration">Integration</b> brings devices and data into Home Assistant</span>
-    <span><b class="kind-line kind-withcard">Integration + card</b> both, the card ships with it</span>
-    <span><b class="kind-line kind-theme">Theme</b> changes the look of Home Assistant</span>
-  </p>
-
-  <!-- Hidden while searching or filtering, so the results come right under the filters -->
-  <div class="promo">
-  {latest.length > 0 && (
-    <section class="wrap news" aria-labelledby="news-title">
-      <div class="news-head">
-        <h2 class="section-title" id="news-title"><Icon name="mdiNewBox" />What's new</h2>
-        <a class="feed muted" href={`${base}releases.xml`} title="Atom feed of the new versions"><Icon name="mdiRss" />Feed</a>
-      </div>
-      <ul class="news-list">
-        {latest.map((n) => (
-          <li class="tile news-item" style={`--c:${n.project.accent}`}>
-            <ProjectLogo project={n.project} size="sm" />
-            <div class="news-text">
-              <a class="news-link" href={`${base}projects/${n.project.slug}/#${n.anchor}`}>
-                <span class="news-name">{n.title}</span>
-                {fresh.has(n.project.slug) && <span class="chip news-new" title="New project">New</span>}
-                <span class="chip news-v" style={`--c:${n.project.accent}`}>{n.version}</span>
-              </a>
-              <span class="news-when muted">{formatDate(`${n.date}T00:00:00Z`)}</span>
-              <span class="news-line">{headline(n.html)}</span>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )}
-
-  {topBrands.length > 0 && (
-    <section class="wrap bteaser" aria-labelledby="brands-title">
-      <div class="ha-card bt-card">
-        <div class="bt-head">
-          <span class="logo" style="--c:var(--primary-color)"><Icon name="mdiTagMultipleOutline" /></span>
-          <div>
-            <h2 class="bt-title" id="brands-title">Works with {allBrands.length} brands &amp; integrations</h2>
-            <p class="muted bt-sub">Find the cards and integrations for your devices</p>
-          </div>
-          <a class="btn bt-all" href={`${base}brands/`}>All brands <Icon name="mdiArrowRight" /></a>
-        </div>
-        <ul class="bt-row">
-          {topBrands.map((b) => (
-            <li><a class="bt-logo" href={`${base}brands/#${b.id}`} title={`${b.name}: ${b.projects.length} projects`}>
-              <img src={b.src} alt="" loading="lazy" decoding="async" />
-              <span>{b.name}</span>
-            </a></li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  )}
-
-  {packs.length > 0 && (
-    <section class="wrap packs" aria-labelledby="packs-title">
-      <h2 class="section-title" id="packs-title"><Icon name="mdiPackageVariant" />Start with a pack</h2>
-      <ul class="pack-list">
-        {packs.map((k) => (
-          <li class="tile pack" style={`--c:${k.accent}`}>
-            <div class="pack-head">
-              <span class="logo sm"><Icon name={k.icon} /></span>
-              <div>
-                <h3 class="pack-name">{k.label}</h3>
-                <p class="muted pack-blurb">{k.blurb}</p>
-              </div>
-            </div>
-            <ul class="pack-items">
-              {k.projects.map((slug) => projects.find((p) => p.slug === slug)!).map((p) => (
-                <li><a class="chip pack-chip" style={`--c:${p.accent}`} href={`${base}projects/${p.slug}/`}><Icon name={p.icon} />{p.title}</a></li>
-              ))}
-            </ul>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )}
-
-  <div class="wrap"><AskAI /></div>
-
-  <div class="wrap support-slot"><Support /></div>
-  </div>
-
+    </form>
+    <div class="firsts"><TourLink place="row" /><StarterLink place="row" /></div>
+    {topBrands.length > 0 && (
+      <section class="brands" slot="shelf" aria-labelledby="brands-title">
+        <h2 id="brands-title">Works with {allBrands.length} brands &amp; integrations</h2>
+        <BrandShelf brands={topBrands.map((b) => ({ src: b.src, name: b.name, href: `${base}brands/#${b.id}`, title: `${b.name}: ${b.projects.length} projects` }))} />
+        <a class="all" href={`${base}brands/`}>Find yours on the shelves <Icon name="mdiArrowRight" /></a>
+      </section>
+    )}
+  </House>
+  <TourDialog />
 
   <div class="wrap">
-    <!-- One card per category: its illustrated header folds and unfolds it (chevron right folded, down unfolded) -->
-    {groups.map((g) => (
-      <section class="ha-card group" id={g.id} data-group style={`--c:${g.accent}`}>
-        <h2 class="group-h">
-          <button class="group-toggle" type="button" aria-expanded="true" aria-controls={`${g.id}-items`}>
-            <Scene place={g.id}>
-              <span class="logo"><Icon name={g.icon} /></span>
-              <span class="titles">
-                <span class="group-name">{g.label}<span class="status-dot"></span></span>
-                <span class="sub kind-line" style={`--k:${g.accent}`}><span class="count">{g.items.length}</span> projects</span>
-              </span>
-              <span class="fold-btn" aria-hidden="true"><Icon name="mdiChevronRight" /></span>
-            </Scene>
-          </button>
-        </h2>
-        <div class="group-body" id={`${g.id}-items`}>
-          <div class="grid">
-            {g.items.map((p) => <ProjectCard project={p} />)}
-          </div>
-        </div>
-      </section>
-    ))}
-    <div class="empty" id="empty" hidden>
-      <span class="logo lg"><Icon name="mdiMagnifyClose" /></span>
-      <p class="muted" id="empty-text">No project matches this search.</p>
-      <button class="btn ghost" type="button" id="clear"><Icon name="mdiFilterRemoveOutline" /> Clear filters</button>
-    </div>
-
-    <Languages />
-    <MadeIn />
-
-    <section class="contrib" id="contributing" aria-labelledby="contributing-title">
-      <h2 class="section-title" id="contributing-title"><Icon name="mdiHandHeartOutline" />Contributions</h2>
-      <div class="ha-card contrib-card">
-        {contributors.length > 0 && (
-          <div class="people">
-            <h3 class="contrib-h">Thanks to</h3>
-            <ul class="people-list">
-              {contributorsByLogin().map((c) => {
-                // One chip per project (its contributions in the tooltip); a contribution without a project keeps its text
-                const chips = new Map<string, { title: string; texts: string[] }>();
-                const general: string[] = [];
-                for (const item of c.items) {
-                  const p = item.project ? projects.find((x) => x.slug === item.project) : undefined;
-                  if (!p) { general.push(item.contribution); continue; }
-                  const chip = chips.get(p.slug) ?? { title: p.title, texts: [] };
-                  chip.texts.push(item.contribution);
-                  chips.set(p.slug, chip);
-                }
-                return (
-                  <li class="person tile">
-                    <span class="avatar" aria-hidden="true">
-                      {c.login[0].toUpperCase()}
-                      <img src={`https://github.com/${c.login}.png?size=96`} alt="" width="40" height="40" loading="lazy" decoding="async" onerror="this.remove()" />
-                    </span>
-                    <span class="who">
-                      <a class="login" href={`https://github.com/${c.login}`} target="_blank" rel="noopener">@{c.login}</a>
-                      {general.map((text) => <span class="muted">{text}</span>)}
-                      {chips.size > 0 && (
-                        <span class="chips">
-                          {[...chips].sort((a, b) => a[1].title.localeCompare(b[1].title)).map(([slug, chip]) => (
-                            <a class="pchip" href={`${import.meta.env.BASE_URL}projects/${slug}/`} title={chip.texts.join("\n")} aria-label={`${chip.title}: ${chip.texts.join("; ")}`}>{chip.title}</a>
-                          ))}
-                        </span>
-                      )}
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        )}
-        <div class="ways">
-          <h3 class="contrib-h">Want to help?</h3>
-          <div class="ways-grid">
-            <div class="way" style="--c:#41bdf5">
-              <span class="logo sm"><Icon name="mdiTranslate" /></span>
-              <div><b>Translate</b><p class="muted">Each card and integration keeps its texts in one file per language: add yours in a pull request on its repository.</p></div>
-            </div>
-            <div class="way" style="--c:#db4437">
-              <span class="logo sm"><Icon name="mdiBugOutline" /></span>
-              <div><b>Report a bug</b><p class="muted">Open an issue on the project's repository, with your Home Assistant version and what you see.</p></div>
-            </div>
-            <div class="way" style="--c:#f5a623">
-              <span class="logo sm"><Icon name="mdiLightbulbOnOutline" /></span>
-              <div><b>Suggest an idea</b><p class="muted">A brand to support, an option, a new card: share it in the <a href={categoryUrl("ideas")} target="_blank" rel="noopener">discussions</a>.</p></div>
-            </div>
-            <div class="way" style="--c:#7e57c2">
-              <span class="logo sm"><Icon name="mdiForumOutline" /></span>
-              <div><b>Ask and share</b><p class="muted">Questions, tips and your own dashboards: <a href={categoryUrl("q-a")} target="_blank" rel="noopener">Q&amp;A</a> and <a href={categoryUrl("show-and-tell")} target="_blank" rel="noopener">Show and tell</a>.</p></div>
-            </div>
-          </div>
-          <div class="c-links">
-            <a class="btn ghost repos" href={`https://github.com/${OWNER}?tab=repositories`} target="_blank" rel="noopener"><Icon name="mdiGithub" /> Every repository on GitHub</a>
-            <a class="btn ghost repos" href={DISCUSSIONS} target="_blank" rel="noopener"><Icon name="mdiForumOutline" /> Join the discussions</a>
-          </div>
-        </div>
-      </div>
-    </section>
+    <a class="begin" href={`${base}get-started/`}>
+      <svg viewBox="-34 -56 68 100" aria-hidden="true">
+        <path d="M-15 6q-17 10 -15 34l16 -9zM15 6q17 10 15 34l-16 -9z" fill="#e2452a" />
+        <path d="M-15 6q-17 10 -15 34l6 -3.500q0 -18 9 -24z" fill="#b8321a" />
+        <path d="M0 -52q20 20 18 54q-1 18 -7 32h-22q-6 -14 -7 -32q-2 -34 18 -54z" fill="#fff" />
+        <path d="M0 -52q20 20 18 54q-1 18 -7 32h-9q12 -40 -2 -86z" fill="#d3deea" />
+        <path d="M0 -52q11 11 15.500 27h-31q4.500 -16 15.500 -27z" fill="#e2452a" />
+        <circle cy="-6" r="10.500" fill="#40597c" /><circle cy="-6" r="7.500" fill="#5ec8ff" /><path d="M-5 -8a6 6 0 0 1 5 -4" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" />
+        <rect x="-11" y="31" width="22" height="6" rx="2" fill="#40597c" />
+      </svg>
+      <span><b>Where to start?</b><span>Let Starter choose, take a ready-made pack, or ask an AI assistant to build your dashboards.</span></span>
+      <Icon name="mdiArrowRight" />
+    </a>
   </div>
 </Base>
 
 <script>
-  import { inFilter } from "../lib/kinds";
-  {
-    let kind = "all";
-    const q = document.getElementById("q") as HTMLInputElement;
-    const clearQ = document.getElementById("q-clear") as HTMLButtonElement;
-    const examples = [...document.querySelectorAll<HTMLButtonElement>("[data-example]")];
-    const bar = document.querySelector<HTMLElement>(".sticky")!;
-    const tour = document.querySelector<HTMLVideoElement>(".tour video");
-    const cards = [...document.querySelectorAll<HTMLElement>(".project")];
-    const groups = [...document.querySelectorAll<HTMLElement>("[data-group]")];
-    const jumps = [...document.querySelectorAll<HTMLAnchorElement>(".jump a")];
-    const segs = [...document.querySelectorAll<HTMLButtonElement>(".seg")];
-    // Category cards fold from their illustrated header
-    const setOpen = (g: HTMLElement, open: boolean) => {
-      g.querySelector(".group-toggle")?.setAttribute("aria-expanded", String(open));
-      const body = g.querySelector<HTMLElement>(".group-body");
-      if (body) body.hidden = !open;
-    };
-    for (const g of groups) {
-      g.querySelector(".group-toggle")?.addEventListener("click", (e) =>
-        setOpen(g, (e.currentTarget as HTMLElement).getAttribute("aria-expanded") !== "true"),
-      );
+  // "/" focuses the search, like in the catalog
+  const q = document.getElementById("q") as HTMLInputElement;
+  addEventListener("keydown", (e) => {
+    if (e.key === "/" && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName ?? "")) {
+      e.preventDefault();
+      q.focus();
     }
-    // A category chip or a #category link unfolds its card
-    const openFromHash = (hash: string) => {
-      const g = groups.find((x) => `#${x.id}` === hash);
-      if (g) setOpen(g, true);
-    };
-    for (const a of jumps) a.addEventListener("click", () => openFromHash(a.getAttribute("href")!));
-    addEventListener("hashchange", () => openFromHash(location.hash));
-    openFromHash(location.hash);
-    const apply = () => {
-      const term = q.value.trim().toLowerCase();
-      // Every word must match the start of a word somewhere (name, description, brands, doc headings…), accents ignored
-      const words = term.normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/\s+/).filter(Boolean);
-      const matches = (c: HTMLElement) => words.every((w) => (" " + c.dataset.search!).includes(" " + w));
-      const isKind = (c: HTMLElement, k: string) => inFilter(c.dataset.kind!, k);
-      for (const c of cards) c.hidden = !(isKind(c, kind) && matches(c));
-      // Counts on the type buttons follow the search
-      for (const b of segs) b.querySelector(".n")!.textContent = String(cards.filter((c) => isKind(c, b.dataset.filter!) && matches(c)).length);
-      const shownTotal = cards.filter((c) => !c.hidden).length;
-      document.getElementById("results")!.textContent = `${shownTotal} project${shownTotal === 1 ? "" : "s"}`;
-      let any = false;
-      groups.forEach((g) => {
-        const shown = g.querySelectorAll(".project:not([hidden])").length;
-        g.hidden = !shown;
-        // A search or a type filter unfolds the cards it finds something in
-        if (shown && (term || kind !== "all")) setOpen(g, true);
-        for (const a of jumps) if (a.getAttribute("href") === `#${g.id}`) a.hidden = !shown;
-        g.querySelector(".count")!.textContent = String(shown);
-        any ||= !!shown;
-      });
-      document.getElementById("empty")!.hidden = any;
-      // While searching or filtering, the news, packs, AI and support sections step aside for the results
-      document.body.classList.toggle("filtering", !!term || kind !== "all");
-      // A search also hides the intro, the figures, the video and the Starter banner above the filters
-      document.body.classList.toggle("searching", !!term);
-      if (term) tour?.pause();
-      clearQ.hidden = !term;
-      for (const b of examples) b.setAttribute("aria-pressed", String(b.dataset.example!.toLowerCase() === term));
-      // Shareable: ?kind=card&q=nas (replaceState, so typing doesn't flood the history)
-      const url = new URL(location.href);
-      kind === "all" ? url.searchParams.delete("kind") : url.searchParams.set("kind", kind);
-      term ? url.searchParams.set("q", q.value.trim()) : url.searchParams.delete("q");
-      history.replaceState(null, "", url);
-      const label = ({ card: "cards", integration: "integrations", theme: "themes" } as Record<string, string>)[kind];
-      document.getElementById("empty-text")!.textContent =
-        `No ${label ?? "project"} ${term ? `matches “${q.value.trim()}”` : "here"}.`;
-    };
-    const setQuery = (v: string) => { q.value = v; apply(); };
-    document.getElementById("clear")!.addEventListener("click", () => {
-      q.value = "";
-      document.querySelector<HTMLButtonElement>('.seg[data-filter="all"]')!.click();
-    });
-    segs.forEach((b) =>
-      b.addEventListener("click", () => {
-        segs.forEach((x) => {
-          x.classList.toggle("active", x === b);
-          x.setAttribute("aria-pressed", String(x === b));
-        });
-        kind = b.dataset.filter!;
-        apply();
-      }),
-    );
-    q.addEventListener("input", () => {
-      apply();
-      // Typed from further down the page: back to the first results, right under the filters
-      const first = groups.find((g) => !g.hidden) ?? document.getElementById("empty")!;
-      const top = first.getBoundingClientRect().top + scrollY - bar.offsetHeight - 61 - 12;
-      if (q.value.trim() && scrollY > top) scrollTo({ top, behavior: "instant" });
-    });
-    clearQ.addEventListener("click", () => { setQuery(""); q.focus(); });
-    for (const b of examples)
-      b.addEventListener("click", () => setQuery(b.getAttribute("aria-pressed") === "true" ? "" : b.dataset.example!));
-    // Sort, one click to the next: A–Z (the order of the page), popular (release downloads, then GitHub stars),
-    // newest (repository creation date, newest first)
-    const sortBtn = document.getElementById("sort") as HTMLButtonElement;
-    const grids = [...document.querySelectorAll<HTMLElement>(".grid")];
-    grids.forEach((g) => [...g.children].forEach((c, i) => ((c as HTMLElement).dataset.i = String(i))));
-    const num = (c: Element, k: string) => Number((c as HTMLElement).dataset[k] ?? 0);
-    type Sort = "az" | "popular" | "newest";
-    const SORTS: Record<Sort, { label: string; title: string; next: Sort; cmp: (a: Element, b: Element) => number }> = {
-      az: { label: "A–Z", title: "Sorted A–Z: sort by popularity", next: "popular", cmp: () => 0 },
-      popular: {
-        label: "Popular",
-        title: "Sorted by popularity: sort by creation date",
-        next: "newest",
-        cmp: (a, b) => num(b, "dl") - num(a, "dl") || num(b, "stars") - num(a, "stars"),
-      },
-      newest: { label: "Newest", title: "Sorted by creation date, newest first: sort A–Z", next: "az", cmp: (a, b) => num(b, "created") - num(a, "created") },
-    };
-    const setSort = (s: Sort) => {
-      const o = SORTS[s];
-      sortBtn.dataset.sort = s;
-      sortBtn.setAttribute("aria-pressed", String(s !== "az"));
-      sortBtn.title = o.title;
-      sortBtn.querySelector(".sort-l")!.textContent = o.label;
-      for (const g of grids) g.append(...[...g.children].sort((a, b) => o.cmp(a, b) || num(a, "i") - num(b, "i")));
-      const url = new URL(location.href);
-      s === "az" ? url.searchParams.delete("sort") : url.searchParams.set("sort", s);
-      history.replaceState(null, "", url);
-    };
-    sortBtn.addEventListener("click", () => setSort(SORTS[(sortBtn.dataset.sort as Sort) ?? "az"].next));
-    const initial = new URLSearchParams(location.search).get("sort");
-    if (initial === "popular" || initial === "newest") setSort(initial);
-    // Restore the filters from the URL
-    const params = new URLSearchParams(location.search);
-    const k = params.get("kind");
-    if (params.get("q")) q.value = params.get("q")!;
-    if (k === "card" || k === "integration" || k === "theme") document.querySelector<HTMLButtonElement>(`.seg[data-filter="${k}"]`)!.click();
-    else if (q.value) apply();
-    // "/" focuses the search, Escape clears it
-    addEventListener("keydown", (e) => {
-      if (e.key === "/" && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName ?? "")) {
-        e.preventDefault();
-        q.focus();
-      }
-    });
-    q.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && q.value) setQuery("");
-      // Enter: the results are already there, only the phone's keyboard is in the way
-      if (e.key === "Enter" && touch.matches) q.blur();
-    });
-    // The search field lives under the banner, and in the filters while that place is out of sight
-    const touch = matchMedia("(hover: none)");
-    const home = document.getElementById("q-home")!;
-    const dock = document.getElementById("q-dock")!;
-    const field = q.closest<HTMLElement>(".search")!;
-    let homeSeen = true;
-    const place = () => {
-      const to = homeSeen ? home : dock;
-      const typing = document.activeElement === q;
-      // Moving the field drops its focus: on a phone it stays in the filters until the typing ends
-      if (field.parentElement === to || (typing && homeSeen && touch.matches)) return;
-      to.append(field);
-      if (typing && !touch.matches) q.focus({ preventScroll: true });
-    };
-    new IntersectionObserver(([e]) => { homeSeen = e.isIntersecting; place(); }, { rootMargin: "-61px 0px 0px" }).observe(home);
-    q.addEventListener("blur", () => setTimeout(place));
-    // Divider under the filters once they stick under the top bar
-    const onScroll = () => bar.classList.toggle("stuck", bar.getBoundingClientRect().top <= 62);
-    addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-  }
+  });
 </script>
 
 <style>
-  .hero { padding-top: 24px; }
   .hero-card { overflow: hidden; }
-  @media (min-width: 900px) {
-    :global(:root.nav-banner) .hero { padding-top: 16px; }
+  /* Search, under the banner: it opens the catalog on the results */
+  .find-row { display: flex; gap: 12px; }
+  .find-row .search { flex: 1; min-width: 0; }
+  .browse {
+    flex: none; display: flex; align-items: center; gap: 12px; height: 54px; box-sizing: border-box; padding: 0 24px 0 20px; border-radius: 27px;
+    background: #2563eb; color: #fff; font-size: 16px; font-weight: 500; line-height: 1.2;
+    box-shadow: 0 10px 20px -10px light-dark(rgb(20 60 160 / .7), rgb(0 0 0 / .8)); transition: transform .2s ease, filter .2s ease;
   }
-  .hero-title { display: flex; align-items: center; gap: 10px; }
-  .hero-body { padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 16px; }
-  .hero-sub { font-size: 13px; margin-top: 2px; }
-  .lead { margin: 0; max-width: 70ch; color: var(--secondary-text-color); font-size: 15px; }
-  /* Video tour beside the intro text; under it on narrow screens */
-  .hero-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 400px); gap: 20px; align-items: start; }
-  .hero-text { display: flex; flex-direction: column; gap: 12px; }
-  .tour { margin: 0; display: flex; flex-direction: column; gap: 6px; }
-  .tour video { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; background: var(--secondary-background-color);
-    border: 1px solid var(--divider-color); display: block; }
-  .tour figcaption { display: flex; align-items: center; gap: 6px; font-size: 13px; }
-  .tour figcaption :global(svg) { width: 16px; height: 16px; }
-  @media (max-width: 860px) { .hero-intro { grid-template-columns: minmax(0, 1fr); } .tour { max-width: 560px; } }
-  /* Under the intro text, beside the video: three a row, so the text column is about as high as the video */
-  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  .stat { display: flex; align-items: center; gap: 12px; padding: 12px; }
-  .stat .v { font-size: 22px; font-weight: 500; line-height: 1.1; }
-  .stats-inline { display: none; margin: -4px 0 0; font-size: 13px; }
-
-  /* What's new: new projects and major feature releases, the whole tile opens the version on its project page */
-  .news { margin-top: 16px; }
-  .news-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
-  .news-head .section-title { margin: 0; }
-  .feed { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; }
-  .feed:hover { color: var(--primary-text-color); }
-  .feed :global(svg) { width: 16px; height: 16px; color: #f26522; }
-  .news-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  .news-item { position: relative; display: flex; gap: 12px; align-items: flex-start; padding: 12px; transition: background-color .2s ease; }
-  .news-item:hover { background: color-mix(in srgb, var(--c) 8%, var(--secondary-background-color)); }
-  .news-item :global(.logo) { flex: none; }
-  .news-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .news-link { display: flex; align-items: center; gap: 8px; color: inherit; outline: none; min-width: 0; }
-  .news-link::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
-  .news-item:has(.news-link:focus-visible) { outline: 2px solid var(--focus-color); outline-offset: 2px; }
-  .news-name { font-weight: 500; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .news-v { flex: none; padding: 1px 8px; font-size: 12px; }
-  .news-new { flex: none; padding: 1px 7px; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--card-background-color); background: var(--success-color); }
-  .news-when { font-size: 12px; }
-  .news-line {
-    font-size: 13px; line-height: 1.4; color: var(--secondary-text-color); margin-top: 2px;
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-  }
-  @media (max-width: 900px) { .news-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  /* Phones: one row that scrolls sideways */
-  @media (max-width: 600px) {
-    .news-list {
-      display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
-      margin-inline: -16px; padding-inline: 16px; scroll-padding-inline: 16px;
-    }
-    .news-list::-webkit-scrollbar { display: none; }
-    .news-item { flex: 0 0 82%; scroll-snap-align: start; }
-  }
-
-  /* Brands teaser: the most supported brands, each opening its entry of the brands page */
-  .bteaser { margin-top: 16px; }
-  /* Support sits right under the brands teaser, spaced like the sections above it */
-  .support-slot :global(.support) { margin-top: 16px; }
-  .bt-card { padding: 16px 20px; }
-  .bt-head { display: flex; align-items: center; gap: 14px; }
-  .bt-head .logo { flex: none; }
-  .bt-head > div { flex: 1; min-width: 0; }
-  .bt-title { margin: 0; font-size: 16px; font-weight: 500; }
-  .bt-sub { margin: 2px 0 0; font-size: 13px; }
-  .bt-all {
-    margin-left: auto; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; flex: none;
-    padding: 8px 16px; border-radius: 18px; font-size: 14px; font-weight: 500;
-    background: var(--primary-color); color: var(--card-background-color); transition: filter .2s ease;
-  }
-  .bt-all:hover { filter: brightness(1.08); }
-  .bt-all :global(svg) { width: 18px; height: 18px; }
-  .bt-row { list-style: none; margin: 14px 0 0; padding: 0; display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; }
-  .bt-row::-webkit-scrollbar { display: none; }
-  .bt-logo {
-    flex: none; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 80px; padding: 6px 2px;
-    border-radius: 12px; font-size: 12px; line-height: 1.25; color: var(--secondary-text-color); text-align: center;
-    transition: background-color .2s ease;
-  }
-  .bt-logo:hover { background: var(--secondary-background-color); color: var(--primary-text-color); }
-  /* On a white chip, so dark logos stay readable in the dark theme */
-  .bt-logo img { width: 72px; height: 44px; object-fit: contain; padding: 6px; box-sizing: border-box; background: #fff; border-radius: 10px; }
-  @media (max-width: 600px) {
-    .bt-card { padding: 14px 16px; }
-    .bt-head { flex-wrap: wrap; }
-    .bt-all { margin-left: 0; width: 100%; justify-content: center; order: 3; box-sizing: border-box; }
-    .bt-row { mask-image: linear-gradient(90deg, #000 85%, transparent); padding-right: 24px; }
-  }
-
-  /* Filters stay under the top bar while scrolling */
-  /* Kinds of projects, explained once under the filters */
-  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: 13px; }
-  .legend b { font-weight: 500; margin-right: 4px; }
-  :global(body.filtering) .promo { display: none; }
-  /* Packs: a few projects that go together for one need */
-  .packs { margin-top: 24px; }
-  .pack-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  .pack { display: flex; flex-direction: column; gap: 10px; padding: 14px; }
-  .pack-head { display: flex; gap: 12px; align-items: flex-start; }
-  .pack-head .logo { flex: none; }
-  .pack-name { margin: 0; font-size: 15px; font-weight: 500; }
-  .pack-blurb { margin: 2px 0 0; font-size: 13px; line-height: 1.45; }
-  .pack-items { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-  .pack-chip { text-decoration: none; font-size: 12.5px; }
-  .pack-chip :global(svg) { width: 14px; height: 14px; }
-  .pack-chip:hover { background: color-mix(in srgb, var(--c) 22%, transparent); }
-  @media (max-width: 900px) { .pack-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 600px) { .pack-list { grid-template-columns: minmax(0, 1fr); } }
-  .sticky {
-    position: sticky; top: 61px; z-index: 5; margin-top: 16px; padding: 10px 0 12px;
-    background: color-mix(in srgb, var(--primary-background-color) 92%, transparent);
-    backdrop-filter: saturate(1.4) blur(14px);
-    border-bottom: 1px solid transparent; transition: border-color .2s ease;
-  }
-  .sticky.stuck { border-bottom-color: var(--divider-color); }
-  .toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-  .segmented {
-    display: inline-flex; gap: 4px; padding: 4px;
-    background: var(--card-background-color);
-    border: 1px solid var(--divider-color);
-    border-radius: 22px;
-  }
-  .seg {
-    all: unset; cursor: pointer;
-    padding: 6px 14px; border-radius: 18px;
-    font-size: 14px; font-weight: 500; color: var(--secondary-text-color);
-    transition: background-color .2s ease, color .2s ease;
-  }
-  .seg { display: inline-flex; align-items: center; gap: 4px; }
-  .seg .n { font-weight: 400; }
-  .seg-i { width: 16px; height: 16px; display: none; }
-  .seg:hover { color: var(--primary-text-color); }
-  .seg.active { color: color-mix(in srgb, var(--primary-color), var(--ink) var(--ink-amt)); background: color-mix(in srgb, var(--primary-color) 14%, transparent); }
-  .seg:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 1px; }
-  .sort-btn {
-    all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px;
-    border-radius: 20px; font-size: 14px; font-weight: 500; color: var(--secondary-text-color);
-    background: var(--card-background-color); border: 1px solid var(--divider-color); box-sizing: border-box;
-    transition: color .2s ease, background-color .2s ease;
-  }
-  .sort-btn :global(svg) { width: 18px; height: 18px; }
-  .sort-btn:hover { color: var(--primary-text-color); }
-  .sort-btn:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 1px; }
-  .sort-btn :global(.sort-pop), .sort-btn :global(.sort-new), .sort-btn:not([data-sort="az"]) :global(.sort-az) { display: none; }
-  .sort-btn[data-sort="popular"] :global(.sort-pop) { display: block; color: #f4511e; }
-  .sort-btn[data-sort="popular"] { color: var(--primary-text-color); background: color-mix(in srgb, #f4511e 12%, var(--card-background-color)); }
-  .sort-btn[data-sort="newest"] :global(.sort-new) { display: block; color: var(--primary-color); }
-  .sort-btn[data-sort="newest"] { color: var(--primary-text-color); background: color-mix(in srgb, var(--primary-color) 12%, var(--card-background-color)); }
-  .q-dock { flex: 1; min-width: 220px; max-width: 420px; margin-left: auto; }
-  .q-dock:empty { display: none; }
+  .browse span { display: flex; flex-direction: column; }
+  .browse small { font-size: 13px; font-weight: 400; }
+  .browse :global(svg) { width: 24px; height: 24px; }
+  .browse:hover { filter: brightness(1.08); transform: translateY(-2px); }
+  .browse:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 3px; }
+  .find { max-width: 900px; margin: 18px auto 0; display: flex; flex-direction: column; gap: 10px; }
   .search {
-    display: flex; align-items: center; gap: 8px;
-    height: 40px; padding: 0 14px; border-radius: 20px;
-    background: var(--card-background-color); border: 1px solid var(--divider-color);
-    color: var(--secondary-text-color);
+    display: flex; align-items: center; gap: 12px; height: 54px; box-sizing: border-box; padding: 0 9px 0 18px; border-radius: 27px; cursor: text;
+    background: var(--card-background-color); border: 2px solid var(--primary-color); color: var(--secondary-text-color);
   }
-  .search :global(svg) { width: 20px; height: 20px; flex: none; color: var(--primary-color); }
-  .search input { all: unset; flex: 1; min-width: 0; font-size: 14px; color: var(--primary-text-color); text-overflow: ellipsis; }
+  .search > :global(svg) { width: 24px; height: 24px; flex: none; color: var(--primary-color); }
+  .search input { all: unset; flex: 1; min-width: 0; font-size: 17px; color: var(--primary-text-color); text-overflow: ellipsis; }
   .search input::placeholder { color: var(--secondary-text-color); opacity: 1; }
   .search input::-webkit-search-cancel-button { display: none; }
-  .q-dock .search { border-color: color-mix(in srgb, var(--primary-color) 55%, var(--divider-color)); }
-  /* Under the banner: the first thing to use on the page (its height is kept while the field is in the filters) */
-  .q-home { height: 54px; }
-  .hero-search { display: flex; flex-direction: column; gap: 10px; }
-  .q-home .search {
-    height: 54px; box-sizing: border-box; padding: 0 18px; gap: 12px; border-radius: 27px;
-    border: 2px solid var(--primary-color); cursor: text;
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary-color) 12%, transparent);
-  }
-  .q-home .search > :global(svg) { width: 24px; height: 24px; }
-  .q-home input { font-size: 17px; }
-  .search-clear {
-    all: unset; cursor: pointer; flex: none; width: 36px; height: 36px; margin-right: -8px; border-radius: 50%;
-    display: grid; place-items: center;
-  }
-  .search-clear[hidden] { display: none; }
-  .search-clear :global(svg) { width: 20px; height: 20px; color: var(--secondary-text-color); }
-  .search-clear:hover { background: var(--secondary-background-color); }
-  .search-clear:focus-visible, .example:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 1px; }
-  .examples { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; }
-  .example {
-    border: 0; cursor: pointer; font: 500 13px/1.4 var(--font); padding: 5px 12px;
-    color: color-mix(in srgb, var(--primary-color), var(--ink) var(--ink-amt));
-    background: color-mix(in srgb, var(--primary-color) 12%, transparent);
-  }
-  .example:hover { background: color-mix(in srgb, var(--primary-color) 20%, transparent); }
-  .example[aria-pressed="true"] { color: var(--card-background-color); background: var(--primary-color); }
-  :global(body.searching) :is(.hero-intro, .legend), :global(body.searching .starter-promo) { display: none; }
-  /* Focus ring of the search field (the input itself draws none) */
-  .search:focus-within { border-color: var(--focus-color); outline: 2px solid var(--focus-color); outline-offset: 1px; }
-  .kbd {
-    flex: none; font: 500 11px/1 var(--font); padding: 3px 7px; border-radius: 6px;
-    color: var(--secondary-text-color); border: 1px solid var(--divider-color);
-  }
+  .search:focus-within { outline: 2px solid var(--focus-color); outline-offset: 2px; }
+  .kbd { flex: none; font: 500 11px/1 var(--font); padding: 3px 7px; border-radius: 6px; border: 1px solid var(--divider-color); }
   .search:focus-within .kbd { display: none; }
   @media (hover: none) { .kbd { display: none; } }
+  .go {
+    all: unset; cursor: pointer; flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+    color: var(--primary-color); background: color-mix(in srgb, var(--primary-color) 14%, transparent);
+  }
+  .go :global(svg) { width: 20px; height: 20px; }
+  .go:hover { background: color-mix(in srgb, var(--primary-color) 24%, transparent); }
+  .go:focus-visible, .example:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 2px; }
+  .examples { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; font-size: 13px; color: light-dark(#062464, #d5e2ff); }
+  /* The pills of the brands page's aisles */
+  .example {
+    padding: 7px 13px 5px; border-radius: 14px; border-bottom: 3px solid light-dark(var(--c), color-mix(in srgb, var(--c), #fff 30%));
+    font-size: 14px; font-weight: 500; white-space: nowrap; color: var(--primary-text-color); background: light-dark(#fff, #22325e);
+  }
+  .example:hover { background: color-mix(in srgb, var(--c) 12%, light-dark(#fff, #22325e)); }
 
-  .jump { display: flex; gap: 8px; margin-top: 12px; overflow-x: auto; scrollbar-width: none; }
-  .jump::-webkit-scrollbar { display: none; }
-  .jump .chip { flex: none; }
-  .jump.below { display: none; }
-  .jump .chip { padding: 4px 12px; font-size: 13px; transition: background-color .2s ease; }
-  .jump .chip:hover { background: color-mix(in srgb, var(--secondary-text-color) 22%, transparent); }
+  /* Narrower screens: the video and Starter side by side; on wide ones they are in the sky */
+  .firsts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 820px; margin: 16px auto 0; }
+  @media (min-width: 1100px) { .firsts { display: none; } }
 
-  /* Category cards: the illustrated header is the fold button */
-  .group { margin-top: 16px; scroll-margin-top: 190px; overflow: hidden; }
-  /* The browser lays out and paints a category card only as it nears the screen (about 1,000 tiles' worth of
-     markup otherwise drawn at load); the placeholder height keeps the scrollbar and #category jumps right */
-  .group { content-visibility: auto; contain-intrinsic-size: auto 1600px; }
-  .group-h { margin: 0; font: inherit; }
-  .group-toggle {
-    all: unset; display: block; width: 100%; cursor: pointer; text-align: left;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .group-toggle:focus-visible { outline: 2px solid var(--focus-color); outline-offset: -2px; border-radius: var(--radius); }
-  .group-name { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 500; line-height: 1.25; }
-  .group-toggle .sub { font-size: 13px; }
-  .fold-btn {
-    width: 40px; height: 40px; flex: none; border-radius: 50%; display: grid; place-items: center;
-    color: var(--primary-text-color);
-    background: color-mix(in srgb, var(--card-background-color) 70%, transparent);
-    transition: background-color .2s ease;
-  }
-  .fold-btn :global(svg) { width: 22px; height: 22px; transition: transform .2s ease; }
-  .group-toggle[aria-expanded="true"] .fold-btn :global(svg) { transform: rotate(90deg); }
-  .group-toggle:hover .fold-btn { background: var(--card-background-color); }
-  .group-body { padding: 16px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
-  .empty { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 56px 0; text-align: center; }
-  .empty p { margin: 0; }
-  .empty .logo { --c: var(--secondary-text-color); }
+  /* Under the house, a shelf of the brands page: the most supported brands */
+  .brands { margin-top: 48px; }
+  .brands h2 { margin: 0; font-size: 28px; line-height: 1.2; font-weight: 700; }
+  .brands .all { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 10px 20px; border-radius: 22px; font-size: 16px; font-weight: 500; color: #2b1d08; background: #fff3d9; }
+  .brands .all :global(svg) { width: 20px; height: 20px; } .brands .all:hover { background: #fff; }
+  .brands a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 8px; }
+  @media (max-width: 600px) { .brands { margin-top: 36px; } .brands h2 { font-size: 24px; } }
 
-  /* Contributions */
-  .contrib { margin-top: 40px; scroll-margin-top: 130px; }
-  .contrib-card { display: grid; gap: 24px; padding: 20px; }
-  .contrib-h { margin: 0 0 12px; font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--secondary-text-color); }
-  .people-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); align-items: start; gap: 8px; }
-  .person { display: flex; align-items: flex-start; gap: 12px; padding: 10px 12px; }
-  /* Initial under the GitHub avatar, left alone if the avatar can't load */
-  .avatar {
-    position: relative; width: 40px; height: 40px; flex: none; border-radius: 50%; overflow: hidden;
-    display: grid; place-items: center; font-weight: 500; color: color-mix(in srgb, var(--primary-color), var(--ink) var(--ink-amt));
-    background: color-mix(in srgb, var(--primary-color) 16%, transparent);
-  }
-  .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .who { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: 14px; }
-  .who .login { font-weight: 500; }
-  .who a:hover { text-decoration: underline; }
-  .who .login { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
-  .pchip {
-    font-size: 12px; line-height: 18px; padding: 1px 8px; border-radius: 999px; white-space: nowrap;
-    color: var(--primary-text-color); border: 1px solid var(--divider-color); background: var(--card-background-color);
-  }
-  .who .pchip:hover { border-color: var(--primary-color); text-decoration: none; }
-  .who .muted { font-size: 13px; }
-  .ways-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .way { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; }
-  .way b { font-weight: 500; }
-  .way p { margin: 4px 0 0; font-size: 13px; line-height: 1.45; }
-  .c-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-  .way p a { color: var(--primary-color); }
+  /* Where to start: the three ways in, on their page */
+  .begin { display: flex; align-items: center; gap: 22px; margin-top: 16px; padding: 14px 28px; border-radius: 16px; color: #fff; background: #1d4fa8; }
+  .begin > svg { flex: none; width: 50px; height: 74px; rotate: 24deg; overflow: visible; } .begin > :global(svg:last-child) { width: 28px; height: 28px; rotate: none; margin-left: auto; transition: translate .2s ease; }
+  .begin > span { display: flex; flex-direction: column; gap: 4px; font-size: 16px; line-height: 1.45; } .begin b { font-size: 22px; line-height: 1.2; }
+  .begin:hover > :global(svg:last-child) { translate: 6px; } .begin:focus-visible { outline: 3px solid var(--focus-color); outline-offset: 3px; }
+  @media (max-width: 600px) { .begin { gap: 14px; padding: 16px; } .begin > svg { width: 38px; height: 56px; } }
   @media (max-width: 600px) {
-    .contrib-card { padding: 16px; }
-    .ways-grid { grid-template-columns: 1fr; gap: 12px; }
-  }
-
-  @media (max-width: 760px) {
-    .stats { grid-template-columns: repeat(2, 1fr); }
-    .stat .sub { white-space: nowrap; }
-    .q-dock { max-width: none; margin-left: 0; }
-  }
-  /* minmax(0, 1fr), not 1fr (= minmax(auto, 1fr)): the column must not grow to a card's min-content width (316px at 320px) */
-  @media (max-width: 380px) { .grid { grid-template-columns: minmax(0, 1fr); } }
-  /* Phones: the filters scroll with the page instead of taking a quarter of the screen,
-     bigger touch targets, and a fade hinting that the category row scrolls */
-  /* Phones: a short header, and only one compact row (type icons + search) stays under the top bar */
-  @media (max-width: 600px) {
-    .hero { padding-top: 12px; }
-    .hero-body { padding: 12px 16px 16px; gap: 12px; }
-    h1 { font-size: 18px; }
-    .lead { font-size: 14px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-    .stats { display: none; }
-    .stats-inline { display: block; }
-    .sticky { padding: 8px 0; }
-    .toolbar { flex-wrap: nowrap; gap: 8px; }
-    .segmented { flex: none; }
-    .seg { padding: 8px 10px; }
-    /* Icons only, the label stays the button's accessible name */
-    .seg-l { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    .seg-i { display: block; }
-    .seg .n { display: none; }
-    .q-dock { min-width: 0; }
-    /* The whole row for the field while it is being typed in */
-    .toolbar:has(.q-dock :focus) :is(.segmented, .sort-btn) { display: none; }
-    .q-home, .q-home .search { height: 50px; }
-    .q-home .search { padding: 0 14px; gap: 10px; }
-    .q-home input { font-size: 16px; }
-    .examples { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px; }
+    .find-row { flex-direction: column; gap: 10px; }
+    .find-row .search { flex: none; }
+    .browse { height: 54px; justify-content: center; }
+    .browse span { flex-direction: row; align-items: baseline; gap: 8px; }
+    .examples { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
     .examples::-webkit-scrollbar { display: none; }
     .examples > * { flex: none; }
-    .example { min-height: 34px; }
-    .sort-btn { flex: none; width: 40px; padding: 0; justify-content: center; }
-    .sort-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-    .sticky .jump { display: none; }
-    .jump.below { display: flex; }
-    .group { scroll-margin-top: 130px; }
-    .group-body { padding: 12px; }
-    .seg { padding: 9px 11px; }
-    .kbd { display: none; }
-    .jump .chip { min-height: 36px; padding-block: 6px; }
-    .jump { mask-image: linear-gradient(90deg, #000 85%, transparent); padding-right: 24px; }
+    .search input { font-size: 16px; }
   }
 </style>

@@ -58,17 +58,15 @@ export const compact = (n: number) =>
 // catalogue is a few weeks old: a wider window would put the badge on half the tiles).
 export const NEW_DAYS = 7;
 export const NEW_MAX = 12;
+/** Every project created these last days, newest first (the News page). */
+export async function weekProjects(now = Date.now()): Promise<{ project: Project; created: string }[]> {
+  const all = await Promise.all(projects.map(async (project) => ({ project, created: (await repoInfo(project))?.created ?? "" })));
+  return all
+    .filter(({ created }) => created && now - Date.parse(created) < NEW_DAYS * 86_400_000)
+    .sort((a, b) => b.created.localeCompare(a.created) || a.project.title.localeCompare(b.project.title));
+}
 let fresh: Promise<Set<string>> | undefined;
-export function newSlugs(now = Date.now()): Promise<Set<string>> {
-  fresh ??= Promise.all(projects.map(async (p) => ({ slug: p.slug, r: await repoInfo(p) }))).then(
-    (all) =>
-      new Set(
-        all
-          .filter(({ r }) => r && now - Date.parse(r.created) < NEW_DAYS * 86_400_000)
-          .sort((a, b) => b.r!.created.localeCompare(a.r!.created))
-          .slice(0, NEW_MAX)
-          .map(({ slug }) => slug),
-      ),
-  );
+export function newSlugs(): Promise<Set<string>> {
+  fresh ??= weekProjects().then((all) => new Set(all.slice(0, NEW_MAX).map(({ project }) => project.slug)));
   return fresh;
 }

@@ -1,0 +1,176 @@
+---
+// Get started: the three ways in, each with its sign on the lawn: Starter (a rocket on its pad), a pack (moving boxes) or
+// an AI assistant (a robot at its bench). The rocket of the home page leads here.
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import PageHead from "../components/PageHead.astro";
+import StarterPromo from "../components/StarterPromo.astro";
+import Packs from "../components/Packs.astro";
+import ManualShelf from "../components/ManualShelf.astro";
+import AskAI from "../components/AskAI.astro";
+import { LAND, scene } from "../lib/street";
+import { packs, projects } from "../lib/projects";
+
+const base = import.meta.env.BASE_URL;
+const ways = [
+  { id: "starter", art: "rocket", title: "Let Starter choose", text: "It looks at your devices, installs what fits and builds a first dashboard.", go: "See Starter" },
+  { id: "packs", art: "boxes", title: "Take a pack", text: `${packs?.length ?? 0} boxes of projects that go together: energy, rooms, security, homelab…`, go: "Open the boxes" },
+  { id: "ask-ai", art: "robot", title: "Ask an AI assistant", text: "A ready-made prompt has it build new dashboards, next to the ones you have.", go: "Get the prompt" },
+];
+---
+
+<Base navInBanner title="Get started" description="Three ways to start with the juju35 projects for Home Assistant: let Starter choose, take a pack, or ask an AI assistant to build your dashboards.">
+  <section class="wrap head">
+    <PageHead icon="mdiRocketLaunchOutline" title="Get started">
+      <p class="muted lead">{projects.length} projects is a lot. Here are three ways to find yours.</p>
+    </PageHead>
+  </section>
+
+  <div class="wrap">
+    <nav class="land cross" aria-label="Ways to start" style={LAND}>
+      <ul>
+        {ways.map((w) => (
+          <li>
+            <a href={`#${w.id}`}>
+              <span class="board"><b>{w.title}</b><span>{w.text}</span><em>{w.go}<Icon name="mdiArrowDown" /></em></span>
+              <span class="art" aria-hidden="true">
+                {w.art === "rocket" && (
+                  <svg viewBox="0 0 320 250">
+                    <ellipse cx="160" cy="244" rx="128" ry="6" fill="#000" opacity=".2" />
+                    {/* Pad and launch tower */}
+                    <path d="M52 226h216l14 18H38z" fill="#8d99a6" /><path d="M52 226h216l3 4H49z" fill="#c3ccd6" /><path d="M70 234h22M108 234h22M190 234h22M228 234h22" stroke="#ffd23f" stroke-width="5" />
+                    <path d="M222 226V34M250 226V34" stroke="#d8432b" stroke-width="6" /><path d="M222 226l28 -32l-28 -32l28 -32l-28 -32l28 -32l-28 -32M250 226l-28 -32l28 -32l-28 -32l28 -32l-28 -32l28 -32" stroke="#b5321d" stroke-width="2.5" fill="none" /><path d="M216 34h40" stroke="#8a2412" stroke-width="7" stroke-linecap="round" />
+                    <path d="M236 34V14" stroke="#66737f" stroke-width="3" /><circle cx="236" cy="12" r="5" fill="#ff5b45" class="blink" />
+                    <path d="M222 92h-40M222 150h-38" stroke="#66737f" stroke-width="7" /><path d="M222 88h-40M222 146h-38" stroke="#aab5c0" stroke-width="2" />
+                    {/* Rocket */}
+                    <path d="M130 150q-34 20 -31 74l32 -20zM190 150q34 20 31 74l-32 -20z" fill="#e2452a" /><path d="M130 150q-34 20 -31 74l12 -7q0 -40 19 -52z" fill="#b8321a" />
+                    <path d="M160 28q42 42 38 114q-2 40 -14 68h-48q-12 -28 -14 -68q-4 -72 38 -114z" fill="#fbfdff" /><path d="M160 28q42 42 38 114q-2 40 -14 68h-19q24 -82 -5 -182z" fill="#d3deea" />
+                    <path d="M160 28q23 23 32 56h-64q9 -33 32 -56z" fill="#e2452a" /><path d="M160 28q23 23 32 56h-18q-2 -30 -14 -56z" fill="#b8321a" />
+                    <path d="M125 172h70M127 180h66" stroke="#2f80ed" stroke-width="4" /><path d="M126 96h68" stroke="#b9c6d3" stroke-width="2" />
+                    <circle cx="160" cy="122" r="21" fill="#40597c" /><circle cx="160" cy="122" r="15" fill="#5ec8ff" /><path d="M150 118a11 11 0 0 1 10 -8" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" />
+                    <circle cx="142" cy="109" r="1.5" fill="#c3ccd6" /><circle cx="178" cy="109" r="1.5" fill="#c3ccd6" /><circle cx="142" cy="135" r="1.5" fill="#c3ccd6" /><circle cx="178" cy="135" r="1.5" fill="#c3ccd6" />
+                    <path d="M136 210h48l6 14h-60z" fill="#40597c" /><path d="M142 224v4M160 224v4M178 224v4" stroke="#2b3f5b" stroke-width="5" />
+                    <g class="puff"><circle cx="126" cy="230" r="9" /><circle cx="194" cy="230" r="10" /><circle cx="110" cy="236" r="6" /><circle cx="210" cy="236" r="6" /></g>
+                    {/* The ladder and the toolbox left at the foot */}
+                    <path d="M62 244l14 -94M78 246l14 -94M65 224h16M68 206h15M71 188h15M73 170h16" stroke="#e8a63b" stroke-width="4" stroke-linecap="round" />
+                    <path d="M18 222h38v22H18z" fill="#2563eb" /><path d="M18 222h38v7H18z" fill="#1d4fa8" /><path d="M29 222v-7h16v7" stroke="#66737f" stroke-width="3" fill="none" /><path d="M34 226h6v6h-6z" fill="#ffd23f" />
+                  </svg>
+                )}
+                {w.art === "boxes" && (
+                  <svg viewBox="0 0 320 250">
+                    <ellipse cx="160" cy="244" rx="142" ry="6" fill="#000" opacity=".2" />
+                    {/* Hand truck behind the pile */}
+                    <path d="M42 238L24 70q-3 -16 12 -16" stroke="#d8432b" stroke-width="6" fill="none" stroke-linecap="round" /><path d="M36 190h20M32 150h20M28 110h20" stroke="#b5321d" stroke-width="4" /><circle cx="42" cy="232" r="13" fill="#2b3440" /><circle cx="42" cy="232" r="5" fill="#c3ccd6" />
+                    {/* Two closed boxes, one on the other */}
+                    <path d="M54 164h112v80H54z" fill="#d09c58" /><path d="M150 164h16v80h-16z" fill="#000" opacity=".09" /><path d="M54 164h112" stroke="#f0cd97" stroke-width="2.5" /><path d="M101 164h18v80h-18z" fill="#e8c790" /><path d="M66 224v-13m-5 5l5 -5l5 5M80 224v-13m-5 5l5 -5l5 5M58 230h30" stroke="#7d5628" stroke-width="2" fill="none" />
+                    <path d="M126 192h30v22h-30z" fill="#fff" /><path d="M130 197h22M130 202h22M130 207h13" stroke="#8d99a6" stroke-width="2" />
+                    <path d="M62 98h88v66H62z" fill="#dcab69" /><path d="M136 98h14v66h-14z" fill="#000" opacity=".09" /><path d="M62 98h88" stroke="#f0cd97" stroke-width="2.5" /><path d="M99 98h14v66H99z" fill="#2563eb" opacity=".85" />
+                    <path d="M71 140l10 -10l10 10M74 138v12h14v-12" stroke="#7d5628" stroke-width="2.5" fill="none" stroke-linejoin="round" />
+                    {/* A lamp on top */}
+                    <path d="M92 98h28l-4 -7h-20z" fill="#40597c" /><path d="M106 91V62" stroke="#40597c" stroke-width="4" /><path d="M92 36h28l12 28H80z" fill="#ffcf3f" /><path d="M92 36h28l3 7H89z" fill="#ffe693" />
+                    {/* The open box, with cards sticking out */}
+                    <path d="M176 150h118v16H176z" fill="#7d5628" /><path d="M176 152l12 -22h94l12 22z" fill="#c99a5b" />
+                    <g transform="rotate(-9 206 130)"><rect x="180" y="82" width="46" height="80" rx="6" fill="#fff" /><rect x="184" y="86" width="38" height="28" rx="3" fill="#8fcdfb" /><circle cx="213" cy="95" r="6" fill="#ffc933" /><path d="M184 114v-6q10 -9 20 0q9 -5 18 1v5z" fill="#6bb548" /><path d="M186 122h22M186 129h30" stroke="#9aa6b2" stroke-width="3" stroke-linecap="round" /></g>
+                    <g transform="rotate(4 240 120)"><rect x="216" y="72" width="46" height="90" rx="6" fill="#fff" /><rect x="220" y="76" width="38" height="28" rx="3" fill="#33406b" /><path d="M226 98a13 13 0 0 1 26 0" stroke="#ffb020" stroke-width="5" fill="none" /><path d="M222 113h20M222 120h30" stroke="#9aa6b2" stroke-width="3" stroke-linecap="round" /></g>
+                    <g transform="rotate(13 272 130)"><rect x="250" y="92" width="42" height="74" rx="6" fill="#fff" /><rect x="254" y="96" width="34" height="24" rx="3" fill="#ffd8dd" /><path d="M264 114v-6a7 7 0 0 1 14 0v6zM262 114h18" stroke="#e04f5f" stroke-width="3" fill="none" /></g>
+                    <path d="M176 152h118v92H176z" fill="#d6a564" /><path d="M278 152h16v92h-16z" fill="#000" opacity=".09" /><path d="M176 152l-18 24l8 6l20 -23zM294 152l18 24l-8 6l-20 -23z" fill="#e3b577" /><path d="M176 154h118" stroke="#a87436" stroke-width="3" />
+                    <circle cx="235" cy="202" r="21" fill="#2563eb" /><path d="M223 203l12 -12l12 12M227 201v11h16v-11" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+                    <path d="M184 166v70M286 166v70" stroke="#c08c49" stroke-width="1.5" stroke-dasharray="4 7" />
+                    
+                  </svg>
+                )}
+                {w.art === "robot" && (
+                  <svg viewBox="0 0 320 250">
+                    <ellipse cx="160" cy="244" rx="140" ry="6" fill="#000" opacity=".2" />
+                    {/* Robot */}
+                    <path d="M150 40V22" stroke="#66737f" stroke-width="4" /><circle cx="150" cy="17" r="7" fill="#ffb020" class="blink" />
+                    <rect x="98" y="56" width="10" height="26" rx="5" fill="#66737f" /><rect x="192" y="56" width="10" height="26" rx="5" fill="#66737f" />
+                    <rect x="106" y="38" width="88" height="66" rx="20" fill="#eef3f8" /><path d="M174 38a20 20 0 0 1 20 20v26a20 20 0 0 1 -20 20h-12q18 -30 0 -66z" fill="#cfdae5" /><rect x="116" y="50" width="68" height="40" rx="14" fill="#1f2d4a" />
+                    <g class="eyes"><rect x="129" y="60" width="11" height="17" rx="5.5" fill="#5ee0ff" /><rect x="160" y="60" width="11" height="17" rx="5.5" fill="#5ee0ff" /></g><path d="M143 82q7 5 14 0" stroke="#5ee0ff" stroke-width="2.5" stroke-linecap="round" fill="none" />
+                    <rect x="138" y="103" width="24" height="10" fill="#8d99a6" /><path d="M104 126q0 -16 16 -16h60q16 0 16 16v62h-92z" fill="#eef3f8" /><path d="M176 110h4q16 0 16 16v62h-22z" fill="#cfdae5" />
+                    <circle cx="150" cy="140" r="15" fill="#03a9f4" /><path d="M142 141l8 -8l8 8M145 140v8h10v-8" stroke="#fff" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round" />
+                    <path d="M106 124q-28 10 -26 44" stroke="#8d99a6" stroke-width="13" fill="none" stroke-linecap="round" /><path d="M80 160v14" stroke="#eef3f8" stroke-width="15" stroke-linecap="round" />
+                    <g class="arm"><path d="M194 124q30 -2 36 -30" stroke="#8d99a6" stroke-width="13" fill="none" stroke-linecap="round" /><circle cx="231" cy="88" r="9" fill="#eef3f8" /><path d="M233 84L250 46" stroke="#a9683a" stroke-width="6" stroke-linecap="round" /><path d="M247 52l9 -22l6 2l-7 23z" fill="#c3ccd6" /><path d="M255 31q2 -16 14 -17q-1 13 -8 20z" fill="#e04fa0" /></g>
+                    {/* Bench */}
+                    <path d="M26 178h268v14H26z" fill="#c98a4c" /><path d="M26 178h268v4H26z" fill="#e6b377" /><path d="M38 192h16v52H38zM266 192h16v52h-16z" fill="#a06c3a" /><path d="M54 222h212v9H54z" fill="#b57b42" /><path d="M70 192h180v22H70z" fill="#b57b42" /><path d="M160 192v22" stroke="#8a5a2c" stroke-width="2" /><path d="M108 203h14M198 203h14" stroke="#ffe08a" stroke-width="4" stroke-linecap="round" />
+                    
+                    <g transform="translate(196 122)"><rect width="82" height="54" rx="5" fill="#40597c" /><rect x="4" y="4" width="74" height="46" rx="2" fill="#f3f6fa" /><rect x="8" y="8" width="32" height="18" rx="3" fill="#8fcdfb" /><circle cx="31" cy="14" r="4" fill="#ffc933" /><rect x="43" y="8" width="31" height="18" rx="3" fill="#ffd9a8" /><path d="M49 22a9 9 0 0 1 18 0" stroke="#e2452a" stroke-width="3" fill="none" /><rect x="8" y="29" width="20" height="17" rx="3" fill="#cdeccf" /><rect x="31" y="29" width="43" height="17" rx="3" fill="#dcd6fb" /><path d="M35 42l8 -7l7 4l8 -7l11 6" stroke="#6d4fd8" stroke-width="2" fill="none" /><path d="M36 54h10v3H36z" fill="#2b3f5b" /></g>
+                    {/* Paint pots, screwdriver */}
+                    <path d="M44 156h22v22H44z" fill="#e04fa0" /><path d="M42 153h26v5H42z" fill="#c3ccd6" /><path d="M50 158q0 9 4 9t3 -9z" fill="#fff" opacity=".45" /><path d="M94 162h20v16H94z" fill="#2f80ed" /><path d="M92 159h24v5H92z" fill="#c3ccd6" />
+                    <path d="M126 175h26" stroke="#c3ccd6" stroke-width="3" /><path d="M150 175h18" stroke="#d8432b" stroke-width="6" stroke-linecap="round" />
+                    {/* Offcuts and a mug under the bench */}
+                    <path d="M112 244l5 -14h24l5 14z" fill="#8d99a6" /><path d="M184 244v-12h20v12z" fill="#e8a63b" /><path d="M188 232l3 -8h10l3 8z" fill="#ffd23f" />
+                  </svg>
+                )}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <span class="st pet" style={scene("retriever")} aria-hidden="true"></span>
+      <div class="lawn" aria-hidden="true"></div>
+    </nav>
+  </div>
+
+  <div id="starter" class="way"><StarterPromo /></div>
+  <div class="wrap way"><div class="shelf"><Packs open /></div></div>
+  <div class="wrap way"><AskAI /></div>
+  <div class="wrap way"><ManualShelf /></div>
+  <p class="wrap else">Prefer to look around? <a href={`${base}catalog/`}>Browse all {projects.length} projects</a> or <a href={`${base}brands/`}>find your brands</a>.</p>
+</Base>
+
+<style>
+  .head { padding-top: 16px; }
+  @media (max-width: 600px) { .head { padding-top: 12px; } }
+  /* The lawn of the contributions page */
+  .st { display: block; background: var(--l) center bottom / contain no-repeat; }
+  :global(:root[data-theme="dark"]) .st { background-image: var(--d); }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .st { background-image: var(--d); } }
+  .land { --sky: var(--sky-l); --garden: var(--garden-l); --edge: var(--edge-l); }
+  :global(:root[data-theme="dark"]) .land { --sky: var(--sky-d); --garden: var(--garden-d); --edge: var(--edge-d); }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .land { --sky: var(--sky-d); --garden: var(--garden-d); --edge: var(--edge-d); }
+  }
+  .land {
+    --k: 1; --top: light-dark(#5fb0ee, #0a1230); --plate: light-dark(#fff, #16284f); --lawn: light-dark(#8ed26c, #284d31);
+    --road: linear-gradient(light-dark(#e6e1d6, #6b7690) 0 3px, light-dark(#cfc8ba, #515c78) 3px 15px, light-dark(#a89f8e, #3b4560) 15px 17px, var(--lawn) 17px);
+    margin-top: 24px; border-radius: 16px; overflow: hidden; isolation: isolate; background: var(--top);
+  }
+
+
+  .cross { position: relative; padding: 26px 20px 0; background: var(--sky) -340px calc(100% - 44px) / 1600px 300px repeat-x, var(--top); }
+  .cross ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .cross li { display: flex; position: relative; z-index: 1; }
+  .cross a { flex: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: center; color: inherit; border-radius: 12px; }
+  .cross a:focus-visible { outline: 3px solid light-dark(#062464, #fff); outline-offset: 4px; }
+  /* A wooden sign */
+  .board {
+    width: 100%; box-sizing: border-box; padding: 16px 20px 18px; border: 9px solid #9c6a40; border-radius: 8px; display: flex; flex-direction: column; flex: 1;
+    color: light-dark(#2b1d08, #fff); background: light-dark(#fffdf6, #16244a); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .3), 0 12px 18px -10px rgb(20 20 0 / .6);
+  }
+  .board b { font-size: 22px; line-height: 1.2; } .board > span { margin-top: 6px; font-size: 16px; line-height: 1.45; }
+  .board em { margin-top: auto; padding-top: 12px; display: flex; align-items: center; gap: 6px; font-style: normal; font-size: 16px; font-weight: 700; color: light-dark(#1546a0, #a9c8ff); }
+  .board em :global(svg) { width: 20px; height: 20px; transition: translate .2s ease; }
+  .cross a:hover em :global(svg) { translate: 0 4px; }
+  .art { display: block; width: 100%; max-width: 330px; margin: 18px 0 24px; }
+  .art svg { display: block; width: 100%; height: auto; overflow: visible; }
+  :global(:root[data-theme="dark"]) .art { filter: brightness(.86); }
+  .puff { fill: light-dark(#fff, #c9d6ee); opacity: .9; } .blink { animation: blink 1.6s infinite; } .eyes { transform-origin: 150px 68px; animation: wink 5s infinite; }
+  .arm { transform-origin: 194px 124px; animation: arm 3s ease-in-out infinite alternate; }
+  @keyframes blink { 50% { opacity: .35; } } @keyframes wink { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(.1); } } @keyframes arm { to { transform: rotate(7deg); } }
+  .lawn { position: absolute; inset: auto 0 0; height: 46px; background: var(--edge) 0 4px / 400px 26px repeat-x, var(--road); }
+  .lawn::after { content: ""; position: absolute; inset: 14px 0 0; background: var(--garden) 0 -90px; }
+  .pet { position: absolute; z-index: 2; left: 33.6%; bottom: 14px; width: 62px; height: 57px; }
+
+  .way { margin-top: 24px; scroll-margin-top: 80px; } .way :global(.starter-promo), .way :global(.askai) { margin-top: 0; }
+  .way :global(.sp-text) { font-size: 15px; }
+  .shelf { padding: 20px 22px 22px; border-radius: 16px; background: light-dark(#efe3cd, #16244a); }
+  .else { margin: 24px auto 0; text-align: center; font-size: 16px; } .else a { font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 860px) {
+    .cross ul { grid-template-columns: minmax(0, 1fr); gap: 8px; } .cross { padding: 16px 14px 0; background: var(--sky) -340px calc(100% - 44px) / 1600px 300px repeat-x, var(--top); }
+    .cross a { flex-direction: row; gap: 12px; } .board { padding: 12px 14px; border-width: 7px; } .board b { font-size: 19px; }
+    .art { flex: none; width: 34%; margin: 0; align-self: flex-end; } .cross li:last-child { margin-bottom: 30px; } .pet { display: none; }
+    .shelf { padding: 16px 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .blink, .eyes, .arm { animation: none; } }
+</style>

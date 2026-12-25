@@ -1,5 +1,5 @@
 // CSS rules checked without a browser: the colour of the GitHub alert titles in the README sections
-// (4.5:1 in both themes, for every accent an alert can take) and the home page grid on 320px phones.
+// (4.5:1 in both themes, for every accent an alert can take) and the catalog grid on 320px phones.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -7,7 +7,7 @@ import { load } from "js-yaml";
 
 const read = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 const docs = read("../src/components/Docs.astro");
-const index = read("../src/pages/index.astro");
+const catalog = read("../src/pages/catalog.astro");
 const globalCss = read("../src/styles/global.css");
 const { projects } = load(read("../src/data/projects.yaml"));
 
@@ -74,8 +74,8 @@ test("the alert icon uses the same (contrasted) colour as its title", () => {
   assert.equal(before, titleRule);
 });
 
-test("home page grid: the single column can shrink below its cards' min-content width (320px phones)", () => {
-  const phone = index.match(/@media \(max-width: 380px\)\s*\{\s*\.grid\s*\{\s*grid-template-columns:\s*([^;]+);/);
+test("catalog grid: the single column can shrink below its cards' min-content width (320px phones)", () => {
+  const phone = catalog.match(/@media \(max-width: 380px\)\s*\{\s*\.grid\s*\{\s*grid-template-columns:\s*([^;]+);/);
   assert.ok(phone, "phone rule of .grid found");
   assert.equal(phone[1].trim(), "minmax(0, 1fr)");
 });

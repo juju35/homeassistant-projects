@@ -1,7 +1,7 @@
 ---
-// Served by GitHub Pages for any address of the site that doesn't exist. Drawn like the home page's category cards
+// Served by GitHub Pages for any address of the site that doesn't exist. Drawn like the catalog's category cards
 // (ha-* card charter): a 90 px illustrated header with its pastille, title and status, then calm tiles, one per
-// category, leading back to the home page.
+// category, leading to the catalog.
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import Scene from "../components/Scene.astro";
@@ -12,7 +12,7 @@ const groups = categories
   .filter((g) => g.count);
 ---
 
-<Base noindex title="Page not found" description="This page doesn't exist: every card and integration is listed on the home page.">
+<Base noindex title="Page not found" description="This page doesn't exist: every card and integration is listed in the catalog.">
   <section class="wrap nf">
     <div class="ha-card nf-card" style="--c:#d97706">
       <Scene place="lost">
@@ -23,10 +23,10 @@ const groups = categories
         </div>
       </Scene>
       <div class="nf-body">
-        <p class="muted">This address doesn't lead to a page of the site. Every card and integration is on the home page, by category.</p>
+        <p class="muted">This address doesn't lead to a page of the site. Every card and integration is in the catalog, by category.</p>
         <div class="grid">
           {groups.map((g) => (
-            <a class="tile cat" href={`${base}#${g.id}`} style={`--c:${g.accent}`}>
+            <a class="tile cat" href={`${base}catalog/#${g.id}`} style={`--c:${g.accent}`}>
               <span class="logo"><Icon name={g.icon} /></span>
               <span class="titles">
                 <span class="name">{g.label}</span>
@@ -36,7 +36,7 @@ const groups = categories
             </a>
           ))}
         </div>
-        <a class="btn" href={base}><Icon name="mdiHomeOutline" /> All projects</a>
+        <a class="btn" href={`${base}catalog/`}><Icon name="mdiViewGridOutline" /> All projects</a>
       </div>
     </div>
   </section>

@@ -1,0 +1,39 @@
+---
+// The user manuals of the projects that have one, side by side, their covers in the projects' colours: on Get started.
+import ProjectLogo from "./ProjectLogo.astro";
+import { projects } from "../lib/projects";
+import { getManual } from "../lib/manual";
+
+const base = import.meta.env.BASE_URL;
+const books = await Promise.all(projects.filter((p) => p.manual).map(async (p) => ({ p, manual: (await getManual(p))! })));
+---
+
+<section class="manuals" id="manuals" aria-labelledby="manuals-title">
+  <h2 id="manuals-title">Read the manual first</h2>
+  <p>The biggest integrations come with an illustrated user manual, written for a first time with Home Assistant.</p>
+  <ul>
+    {books.map(({ p, manual }) => (
+      <li><a href={`${base}projects/${p.slug}/#manual`} style={`--c:${p.accent}`}>
+        <span class="cover"><small>User manual</small><b>{p.title}</b><ProjectLogo project={p} size="lg" own />{manual.chapters.length > 0 && <span>{manual.chapters.length} chapters</span>}</span>
+      </a></li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .manuals { padding: 22px 26px 0; border-radius: 16px; overflow: hidden; background: light-dark(#e4ecf7, #16244a); scroll-margin-top: 80px; }
+  h2 { margin: 0; font-size: 24px; line-height: 1.2; font-weight: 700; } p { margin: 6px 0 0; font-size: 16px; line-height: 1.45; }
+  ul { list-style: none; margin: 22px -26px 0; padding: 0 26px 20px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 24px 16px; background: linear-gradient(transparent calc(100% - 20px), light-dark(#e0ab66, #b98247) 0 calc(100% - 14px), light-dark(#a9743c, #7d5429) 0); }
+  a { display: block; height: 100%; }
+  .cover {
+    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 8px; height: 206px; box-sizing: border-box; padding: 16px 10px 14px 18px; border-radius: 3px 8px 8px 3px; text-align: center; color: #fff;
+    background: linear-gradient(90deg, rgb(0 0 0 / .3) 0 3px, rgb(255 255 255 / .22) 3px 5px, transparent 5px 9px, rgb(0 0 0 / .18) 9px 11px, transparent 11px), color-mix(in srgb, var(--c) 66%, #101828);
+    box-shadow: inset -3px 0 0 rgb(255 255 255 / .85), 4px 0 8px -2px rgb(20 20 40 / .45); transition: translate .2s ease;
+  }
+  a:hover .cover { translate: 0 -8px; } a:focus-visible { outline: 3px solid var(--focus-color); outline-offset: 3px; }
+  .cover b { font-size: 18px; line-height: 1.2; font-weight: 700; } .cover small, .cover > span:last-child { font-size: 14px; }
+  .cover :global(.logo) { background-color: #fff; } .cover :global(.logo.has-img) { background: none; }
+  @media (max-width: 1000px) { ul { grid-template-columns: repeat(4, minmax(0, 1fr)); padding-bottom: 20px; } }
+  @media (max-width: 600px) { .manuals { padding: 18px 14px 0; } ul { display: flex; gap: 12px; margin-inline: -14px; padding-inline: 14px; overflow-x: auto; padding-top: 10px; margin-top: 12px; scrollbar-width: none; } li { flex: none; width: 132px; } .cover { height: 190px; } }
+  @media (prefers-reduced-motion: reduce) { .cover { transition: none; } }
+</style>

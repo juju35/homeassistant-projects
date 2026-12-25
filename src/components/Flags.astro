@@ -1,0 +1,131 @@
+---
+// "Speaks your language", at the top of the house's attic: one flag per language the cards and integrations ship
+// (flag-icons, MIT), French first, on two ropes. A flag says hello in its language.
+import gb from "flag-icons/flags/4x3/gb.svg";
+import fr from "flag-icons/flags/4x3/fr.svg";
+import de from "flag-icons/flags/4x3/de.svg";
+import es from "flag-icons/flags/4x3/es.svg";
+import it from "flag-icons/flags/4x3/it.svg";
+import nl from "flag-icons/flags/4x3/nl.svg";
+import pt from "flag-icons/flags/4x3/pt.svg";
+import pl from "flag-icons/flags/4x3/pl.svg";
+import rs from "flag-icons/flags/4x3/rs.svg";
+import ro from "flag-icons/flags/4x3/ro.svg";
+import dk from "flag-icons/flags/4x3/dk.svg";
+import se from "flag-icons/flags/4x3/se.svg";
+import bg from "flag-icons/flags/4x3/bg.svg";
+import ru from "flag-icons/flags/4x3/ru.svg";
+import ua from "flag-icons/flags/4x3/ua.svg";
+import hu from "flag-icons/flags/4x3/hu.svg";
+import sk from "flag-icons/flags/4x3/sk.svg";
+import cz from "flag-icons/flags/4x3/cz.svg";
+import si from "flag-icons/flags/4x3/si.svg";
+import lv from "flag-icons/flags/4x3/lv.svg";
+import gr from "flag-icons/flags/4x3/gr.svg";
+
+const LANGS = [
+  { code: "fr", flag: fr, name: "Français", hello: "Bonjour" },
+  { code: "en", flag: gb, name: "English", hello: "Hello" },
+  { code: "de", flag: de, name: "Deutsch", hello: "Hallo" },
+  { code: "es", flag: es, name: "Español", hello: "¡Hola!" },
+  { code: "it", flag: it, name: "Italiano", hello: "Ciao" },
+  { code: "nl", flag: nl, name: "Nederlands", hello: "Hallo" },
+  { code: "pt", flag: pt, name: "Português", hello: "Olá" },
+  { code: "pl", flag: pl, name: "Polski", hello: "Cześć" },
+  { code: "sr", flag: rs, name: "Српски", hello: "Здраво" },
+  { code: "sr-Latn", flag: rs, name: "Srpski", hello: "Zdravo" },
+  { code: "ro", flag: ro, name: "Română", hello: "Bună" },
+  { code: "da", flag: dk, name: "Dansk", hello: "Hej" },
+  { code: "sv", flag: se, name: "Svenska", hello: "Hej" },
+  { code: "bg", flag: bg, name: "Български", hello: "Здравей" },
+  { code: "ru", flag: ru, name: "Русский", hello: "Привет" },
+  { code: "uk", flag: ua, name: "Українська", hello: "Привіт" },
+  { code: "hu", flag: hu, name: "Magyar", hello: "Szia" },
+  { code: "sk", flag: sk, name: "Slovenčina", hello: "Ahoj" },
+  { code: "cs", flag: cz, name: "Čeština", hello: "Ahoj" },
+  { code: "sl", flag: si, name: "Slovenščina", hello: "Živjo" },
+  { code: "lv", flag: lv, name: "Latviešu", hello: "Sveiki" },
+  { code: "el", flag: gr, name: "Ελληνικά", hello: "Γεια σου" },
+];
+const half = Math.ceil(LANGS.length / 2);
+const ropes = [LANGS.slice(0, half), LANGS.slice(half)];
+/** How far the rope sags at a flag, in pixels. */
+const sag = (i: number, n: number) => { const t = (i + 0.5) / n; return Math.round(4 * 20 * t * (1 - t)); };
+---
+
+<section class="flags" id="languages" aria-labelledby="languages-title">
+  <div class="ropes">
+    {ropes.map((langs, r) => (
+      <div class="rope">
+        <svg viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6Q50 46 100 6" /></svg>
+        <i></i>
+        <ul>
+          {langs.map((l, i) => (
+            <li style={`--y:${sag(i, langs.length)}px;--i:${i + r * half}`}>
+              <button type="button" lang={l.code} aria-label={`${l.name}: ${l.hello}`} title={l.name} data-hello={l.hello} data-name={l.name} aria-pressed={i + r === 0 ? "true" : "false"}><img src={l.flag.src} alt="" width="40" height="30" decoding="async" /></button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+  <div class="says">
+    <p class="hello" aria-live="polite"><b lang="fr">{LANGS[0].hello}</b><span>{LANGS[0].name}</span></p>
+    <p class="about"><strong id="languages-title">Speaks your language.</strong> {LANGS.length} of them: cards, editors and integrations follow your Home Assistant profile. <a href={`${import.meta.env.BASE_URL}contributing/`}>Improve a translation</a></p>
+  </div>
+</section>
+
+<script>
+  const root = document.getElementById("languages")!;
+  const flags = [...root.querySelectorAll<HTMLButtonElement>("button")];
+  const word = root.querySelector(".hello b") as HTMLElement;
+  const say = (b: HTMLButtonElement) => {
+    for (const f of flags) f.setAttribute("aria-pressed", String(f === b));
+    word.textContent = b.dataset.hello!;
+    word.lang = b.lang;
+    root.querySelector(".hello span")!.textContent = b.dataset.name!;
+  };
+  for (const b of flags) {
+    b.addEventListener("click", () => say(b));
+    b.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") say(b); });
+  }
+</script>
+
+<style>
+  /* The wall of the attic, under it (House.astro, .h-attic) */
+  .flags {
+    border-inline: 14px solid var(--out); padding: 10px 22px 0; color: var(--room-text);
+    background: repeating-linear-gradient(90deg, var(--line) 0 2px, transparent 2px 64px) light-dark(#f3dfc3, #5a4335);
+  }
+  .ropes { display: grid; grid-template-columns: 1fr 1fr; }
+  .rope { position: relative; height: 72px; }
+  .rope svg { position: absolute; inset: 0 0 auto; width: 100%; height: 34px; }
+  .rope path { fill: none; stroke: light-dark(#8c5526, #d9a86c); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+  .rope::before, .rope::after, .rope i { content: ""; position: absolute; top: 1px; width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe9a8, #b9862c); }
+  .rope::before { left: -5px; } .rope::after { right: -5px; } .rope i { display: none; }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; }
+  li { flex: 1; min-width: 0; display: flex; justify-content: center; translate: 0 var(--y); }
+  button {
+    all: unset; cursor: pointer; position: relative; padding: 9px 4px 4px; transform-origin: 50% 8px;
+    animation: sway 4s ease-in-out calc(var(--i) * -.37s) infinite alternate;
+  }
+  button::before { content: ""; position: absolute; z-index: 1; left: 50%; top: 4px; width: 5px; height: 11px; margin-left: -2.5px; border-radius: 1px; background: light-dark(#a9683a, #c98a4c); }
+  img { display: block; width: 36px; height: 27px; object-fit: cover; border-radius: 2px; box-shadow: 0 0 0 1px rgb(40 20 0 / .3), 0 4px 7px -2px rgb(40 20 0 / .5); }
+  button[aria-pressed="true"] img { outline: 3px solid light-dark(#2563eb, #ffd45e); outline-offset: 1px; }
+  button:focus-visible img { outline: 3px solid var(--room-text); outline-offset: 2px; }
+  @keyframes sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+  .says { display: flex; align-items: center; justify-content: center; gap: 18px; padding: 4px 0 6px; }
+  .says p { margin: 0; font-size: 16px; line-height: 1.45; }
+  .hello { position: relative; flex: none; min-width: 132px; box-sizing: border-box; padding: 6px 16px 7px; border-radius: 14px; text-align: center; color: #1c1e21; background: #fff; box-shadow: 0 4px 10px -3px rgb(40 20 0 / .4); }
+  .hello::after { content: ""; position: absolute; right: -9px; top: 50%; margin-top: -7px; border: 7px solid transparent; border-right-width: 0; border-left: 10px solid #fff; }
+  .hello b { display: block; font-size: 20px; line-height: 1.2; } .hello span { font-size: 14px; }
+  .about { max-width: 66ch; } .about a { font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 700px) {
+    .flags { border-inline-width: 8px; padding: 10px 14px 0; }
+    .ropes { grid-template-columns: minmax(0, 1fr); } .rope { height: 60px; }
+    img { width: 25px; height: 19px; } button { padding-inline: 1px; }
+    .says { flex-direction: column; gap: 12px; padding: 8px 2px 0; } .about { text-align: center; }
+    .hello::after { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { button { animation: none; } }
+</style>

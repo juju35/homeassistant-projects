@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { atom, featureCount, featured, headline, isMajorRelease, isNotable, newest } from "../src/lib/news.mjs";
+import { atom, byDay, featureCount, featureItems, headline, isMajorRelease, isNotable, newest } from "../src/lib/news.mjs";
 
 test("headline takes the first Features item", () => {
   const html = "<h4>Fixes</h4><ul><li>A fix</li></ul><h4>Features</h4><ul><li>New <strong>panel</strong> &amp; card</li><li>b</li></ul>";
@@ -68,15 +68,24 @@ test("featureCount and isMajorRelease identify major feature updates", () => {
   assert.equal(isMajorRelease("1.5.0", oneFeat), false);
 });
 
-test("featured puts new projects and major feature additions ahead of minor updates and drops fixes", () => {
-  const out = featured(
+test("byDay groups a project's versions of the day, majors first, without fix-only patches", () => {
+  const v = (slug, version, date, html) => ({ project: { slug }, title: slug, version, date, html });
+  const f = (...x) => `<h3>Features</h3><ul>${x.map((l) => `<li>${l}</li>`).join("")}</ul>`;
+  const days = byDay(
     [
-      { title: "Fix Only", version: "1.2.1", date: "2026-12-17", at: "2026-12-17T23:00:00Z", html: "<h3>Fixes</h3><ul><li>Fix</li></ul>" },
-      { title: "Minor Feat", version: "1.2.0", date: "2026-12-17", at: "2026-12-17T22:00:00Z", html: "<h3>Features</h3><ul><li>Small option</li></ul>" },
-      { title: "Major Feat", version: "1.5.0", date: "2026-12-17", at: "2026-12-17T20:00:00Z", html: "<h3>Features</h3><ul><li>A</li><li>B</li></ul>" },
-      { title: "New Card", version: "0.1.0", date: "2026-12-17", at: "2026-12-17T18:00:00Z", isNew: true, html: "<h3>Features</h3><ul><li>First release</li></ul>" },
+      v("a", "1.2.0", "2026-12-02", f("one")), v("a", "1.1.0", "2026-12-02", f("two")), v("a", "1.0.1", "2026-12-01", "<h3>Fixes</h3><ul><li>x</li></ul>"),
+      v("b", "2.0.0", "2026-12-02", f("three")), v("c", "1.1.0", "2026-11-30", f("four")), v("d", "1.1.0", "2026-11-29", f("five")), v("e", "1.1.0", "", f("six")),
     ],
-    3,
+    2,
   );
-  assert.deepEqual(out.map((i) => i.title), ["Major Feat", "New Card", "Minor Feat"]);
+  assert.deepEqual(days.map((d) => d.date), ["2026-12-02", "2026-11-30"]);
+  assert.deepEqual(days[0].items.map((i) => i.title), ["b", "a"]);
+  assert.deepEqual(days[0].items[1].versions, ["1.2.0", "1.1.0"]);
+  assert.deepEqual(days[0].items[1].lines, ["one", "two"]);
+});
+
+test("featureItems lists the features and breaking changes, not the fixes", () => {
+  const html = "<h3>Features</h3><ul><li><strong>Wi-Fi</strong> &amp; more</li><li>Second</li></ul><h3>Fixes</h3><ul><li>Typo</li></ul><h3>Breaking changes</h3><ul><li>Renamed</li></ul>";
+  assert.deepEqual(featureItems(html), ["Wi-Fi & more", "Second", "Renamed"]);
+  assert.deepEqual(featureItems("<h3>Fixes</h3><ul><li>Typo</li></ul>"), []);
 });

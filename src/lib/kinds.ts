@@ -1,4 +1,4 @@
-// Type filter of the home page ("All", "Cards", "Integrations", "Themes"): one definition for the counts rendered on
+// Type filter of the catalog ("All", "Cards", "Integrations", "Themes"): one definition for the counts rendered on
 // the buttons, the statistics and what the filter shows in the browser. Cards, integrations and themes split the
 // projects: an integration that ships its own card ("Integration + card") is an integration.
 // Plain module, no Astro import: unit-tested with `node --test` (test/kinds.test.mjs).

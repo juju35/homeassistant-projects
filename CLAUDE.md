@@ -25,7 +25,7 @@ node scripts/check-links.mjs dist      # internal links and #anchors of the buil
 node scripts/visual.mjs dist           # WebKit renders to visual/ (BROWSER=chromium BROWSER_PATH=… locally)
 node scripts/check-captures.mjs        # every capture of projects.yaml answers 200 (also weekly in CI)
 ```
-On a PR, the **Rendering** workflow renders the home, two project pages and the 404 in WebKit (light/dark,
+On a PR, the **Rendering** workflow renders the home, catalog and contributions pages, two project pages and the 404 in WebKit (light/dark,
 desktop/phone) and attaches the captures as the `webkit-captures` artifact: look at them for Safari.
 The build takes ~10 min the first time (every capture is fetched and re-encoded to WebP); run it in the
 background. It fails on a duplicate id or any **IPTV** mention in the pages (`src/lib/dist-check.mjs`).
@@ -34,6 +34,28 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
 (`watch-releases.yml`): nothing to trigger by hand.
 
 ## Where things live
+- `src/pages/index.astro` — the **home page**: banner, search (it opens the catalog with `?q=`), then the presentation,
+  `src/components/House.astro`: a house cut in half, one floor per theme with two real animated cards each (chosen in its
+  `floors` list), the ground explaining cards / integrations / themes, the workshop (`MadeIn.astro`, « behind the projects ») and the doors to the catalog's categories. The rooms
+  are drawn by `scripts/house.py` → `src/assets/house/*.svg` (edit the room's function and run it, never the SVG by hand).
+  The sun beside its roof (the moon at night) is the theme switch. The rocket beside it
+  leads to Get started (`StarterLink.astro`), the airship's screen and the living room's TV to the video tour (`TourLink.astro`).
+- `src/pages/catalog.astro` — **every project**, by category, with search, filters and sort. Old home page addresses
+  (`/?q=`, `/?kind=`, `/#energy`) are sent there by the home page.
+- `src/pages/get-started.astro` — **Get started**, the three ways in, on a lawn: Starter (`StarterPromo.astro`), the packs
+  (`Packs.astro`, cardboard boxes, also on the catalog, hidden while searching or filtering) and the AI assistant (`AskAI.astro`). The home page only links
+  to it (rocket, « Where to start? »); the languages are the flags hung in the house's attic (`Flags.astro`).
+- `src/lib/manual.ts` — **the user manuals** (`manual` of `projects.yaml`): summary and chapters read at build time from `docs/content/*.md`
+  of the repository, link by link from its welcome page. Shown as an open book on the project's page (`ManualBook.astro`) and as covers on Get
+  started (`ManualShelf.astro`). The manual itself stays on its own site: a wrong title or subtitle is fixed in the project's repository.
+- `src/pages/brands.astro` — **the brands**, on shelves by aisle (`src/lib/brand-shelves.mjs` sorts them from the categories of their
+  projects); a brand opens its drawer (also from `/brands/#<id>`), and « My home » is a crate of the visitor's own brands, kept in their browser.
+- `src/pages/news.astro` — **the news** (menu entry « News »): the projects created this week with their capture (« Just arrived »),
+  then the feature releases of the last 14 days, one line per project and day. Built from the changelogs, nothing to edit.
+- `src/pages/contributing.astro` — how to help and who already did (`contributors` of `projects.yaml`): the ways to help are
+  notes on a board, the coffee is served at a kiosk, each contributor has a house in the street (`src/lib/street.ts`: which one, taller
+  with the projects helped). Everything is drawn by `scripts/street.py` → `public/scenes/street/*.svg` from the drawings of `ha-seasons`
+  (`python3 scripts/street.py <clone of ha-seasons>`), never edit the SVG by hand.
 - `src/data/projects.yaml` — **the content**: `categories`, `contributors`, `projects` (one entry per repo,
   fields documented at the top of `README.md`). Almost every update is an edit of this file only.
 - `src/lib/docs.ts`, `changelog.ts`, `releases.ts` — documentation, changelog and version read from each
@@ -44,11 +66,17 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
 - `src/lib/projects.ts` — `CUSTOM_ICONS` for icons MDI lacks (e.g. `matterLogo`); check an MDI name exists
   in `node_modules/@mdi/js/mdi.js` before using it.
 - `scripts/scenes.py` → `public/scenes/<place>-{light,dark}.svg` — the **illustrated headers**, one place per category
-  (weather station, solar house, server room, school…), by day and by night: home, project pages, roadmap, 404 (`lost`)
+  (weather station, solar house, server room, school…), by day and by night: catalog, project pages, roadmap, 404 (`lost`)
   and the category scenes of the presentation video. Edit the place's function and run `python3 scripts/scenes.py`, never the SVG by hand. A new
   category needs its place there and its entry in `src/lib/scenes.ts` (sky or room, ground bar, subject shown on a phone);
   `test/projects-data.test.mjs` checks both.
-- `src/data/code-stats.json` — line counts of the stats page (`/stats/`, linked from the top bar and the home page
+- `src/pages/projects/[slug].astro` — **a project's page**: it opens in the room of the house where its category lives (`src/lib/rooms.ts`,
+  `ProjectRoom.astro`), the hero capture hung in a tablet; then what it does, the gallery on the same wallpaper, the installation as an assembly
+  leaflet, the brands on a shelf (`BrandShelf.astro`, also on the home page), the README and changelog, and the two doors to the next projects.
+  The rooms' colours and animations are in `src/styles/rooms.css`, shared with the house. A new category needs its room in `rooms.ts`.
+- `src/pages/stats.astro` — the **stats page**, as a library: a tower of wooden blocks drawn to scale beside a door
+  (one per 25,000 lines, two to a row of 5 cm; no paper, the owner found it wasteful), every project a book as wide as its code, then the table. All computed from:
+- `src/data/code-stats.json` — line counts of the stats page (`/stats/`, linked from the top bar and the catalog's
   category bar), written by `scripts/code-stats.mjs` (git + cloc); `deploy.yml` recounts before each build and falls
   back to the committed snapshot. See « Keeping the stats current » below.
 - `src/data/roadmap.yaml` — ideas not built yet (`new` projects and `improvement`s of a listed project); `ROADMAP.md`
@@ -56,14 +84,14 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
   remove its entry in the same PR that adds it to `projects.yaml` (the test fails otherwise).
 - `src/data/starter-rules.yaml` + `src/lib/starter.mjs` — what **Starter** (`ha-starter`) reads from this site, built at
   every deployment: `starter/catalog.json` (every project and its detection rule: when it fits a home, which card goes
-  on Starter's dashboard) and `starter/news.json` (new projects and feature releases of the last 90 days, the home page's
-  What's new rule). Starter reads them every 12 hours, so a new project or rule reaches users without a Starter release:
+  on Starter's dashboard) and `starter/news.json` (new projects and feature releases of the last 90 days, the News page's
+  rule). Starter reads them every 12 hours, so a new project or rule reaches users without a Starter release:
   when a project is added, add its rule in the same PR when it has something to detect (`test/starter.test.mjs`
   checks every rule against `projects.yaml`, card types included).
 - `docs/NEW-PROJECT.md` — the guide for creating a new `ha-*` repo (charter, layout, cards, headers, integrations,
   panels, translations, screenshots, tests, CI, releases, README). Update it when the owner decides a new convention.
-- `src/lib/community.ts` — the **Community** space: GitHub Discussions of this repo (top bar pill, footer, home
-  Contributions, roadmap) and the Giscus ids (`GISCUS.repoId` / `categoryId`, from https://giscus.app, category
+- `src/lib/community.ts` — the **Community** space: GitHub Discussions of this repo (top bar pill, footer,
+  contributions page, roadmap) and the Giscus ids (`GISCUS.repoId` / `categoryId`, from https://giscus.app, category
   « Comments » in Announcement format). `src/components/Community.astro` ends each project page and the roadmap: Ask a
   question / Suggest an idea (Discussions, title pre-filled), Report a bug (the project's issues), then the page's
   Giscus thread (`mapping: specific`, term `projects/<slug>` or `roadmap`, loaded near the end of the page, theme
@@ -99,7 +127,7 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
   README; dark twins (`X-dark.png`) are found automatically, set `dark` only when the name differs.
   One tab (`group`) per card/variant; animations under `animations`. Check every new file answers 200:
   `curl -sI https://raw.githubusercontent.com/juju35/<repo>/main/screenshots/<file>`.
-- Icons: home tiles all use the site pastille (`icon` + `accent`); a card's page uses its card icon, an
+- Icons: catalog tiles all use the site pastille (`icon` + `accent`); a card's page uses its card icon, an
   integration's page its own README icon, shown whole (never cropped to a circle). For a new project, take
   `icon`/`accent` from its brand icon (integrations) or card pastille.
 - **Archived repositories are ignored**: never add an archived or deprecated repo to the site, nor its news, captures
@@ -117,7 +145,7 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
   category, each a place of its own). Check rendering in **Safari/WebKit**. Keep share pictures, home-screen icons, the official
   Marketplace badge colour and the rounded Buy Me a Coffee button. No mention of the owner's city.
 - Visual reworks: propose design options to choose from before implementing.
-- **What's new** (`src/lib/whats-new.ts`, `src/lib/news.mjs`, `src/pages/index.astro`): the home page section must highlight
+- **What's new** (`src/lib/whats-new.ts`, `src/lib/news.mjs`, `src/pages/news.astro`): the News page (not the home page, which has no news section) must highlight
   **new projects** (badged `New` via `newSlugs()`) and **major feature additions** (`### Features` / `### Breaking changes`,
   with multi-feature and `x.0.0` releases ranked ahead of small single-item tweaks). Never let fix-only or maintenance patch
   releases (`### Fixes`, `1.0.1`…) crowd out new projects or feature releases.
@@ -144,7 +172,8 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
    - the **brands page**: new README logos come by themselves, but add the ids of services, protocols and add-ons to
      `src/lib/brand-kinds.mjs`, or they are listed as brands.
 
-   **Video thumbnail**: the home page's video poster (`public/video/tour.jpg`) is a frame of the video's intro,
+   **Video thumbnail**: the picture shown on the home page's airship, on the living room's TV and under the search on narrow screens
+   (`TourLink.astro`; they open the player, `TourDialog.astro`), `public/video/tour.jpg`, is a frame of the video's intro,
    with the counts of projects, cards, integrations, brands, animations and panels baked in — it does **not**
    follow `projects.yaml` by itself. Whenever a project is added or removed (or the counts moved), regenerate
    the English video and its poster in the same PR (see the next routine: `build.py --lang en`,
@@ -205,7 +234,7 @@ Everything is in `video/` (see `video/README.md` for the scene list and what to 
 (cd video && npm ci) && pip install pyyaml pillow playwright
 python3 video/build.py --lang fr && python3 video/render.py --lang fr --still 5.5   # check the stills first
 python3 video/render.py --lang fr        # then en; output in video/dist/ (git-ignored)
-python3 video/render.py --lang en --site # web copy + poster in public/video/, played in the home page hero
+python3 video/render.py --lang en --site # web copy + poster in public/video/, played on the home page
 ```
 The poster `tour.jpg` is only rewritten by `--site`: a stale poster (old counts) means the video was not
 regenerated after the last new project.

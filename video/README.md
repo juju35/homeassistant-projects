@@ -16,7 +16,7 @@ python3 video/render.py --lang fr       # ~10 min with 3 browsers → video/dist
 
 `--lang en` gives `video/dist/home-assistant-projects-en.mp4`. The site's home page plays the
 English one: `python3 video/render.py --lang en --site` writes a lighter copy (`public/video/tour.mp4`)
-and its poster (`tour.jpg`); update `TOUR_MINUTES` in `src/pages/index.astro` if the length changed. Needs `ffmpeg` and access to
+and its poster (`tour.jpg`); update `TOUR_MINUTES` in `src/lib/tour.ts` if the length changed. Needs `ffmpeg` and access to
 `raw.githubusercontent.com`. Every build fetches the READMEs, logos, captures and animations again,
 so the video shows the repos as they are now (`--offline` reuses `video/.cache/`).
 
@@ -58,7 +58,7 @@ python3 video/render.py --lang fr --scenes 3,13   # re-render those scenes, then
 
 ## Rules decided by the owner
 
-- On the site: English version only, in the home page hero, beside the intro text.
+- On the site: English version only, on the home page, under the Starter banner.
 
 - Never show IPTV / `ha-iptv`; archived projects are left out.
 - Light, sober background (pale grey, faint blue haze); light-theme captures and GIFs.

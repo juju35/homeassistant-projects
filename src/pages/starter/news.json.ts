@@ -1,5 +1,5 @@
 // starter/news.json: new projects and feature releases of the last 90 days, read by Starter (juju35/ha-starter) for
-// its What's new tab. Same rule as the home page's What's new: fix-only versions are left out.
+// its What's new tab. Same rule as the News page: fix-only versions are left out.
 import type { APIRoute } from "astro";
 import { getChangelog } from "../../lib/changelog";
 import { isMajorRelease, isNotable } from "../../lib/news.mjs";

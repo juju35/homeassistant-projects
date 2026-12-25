@@ -1,0 +1,64 @@
+---
+// « Get started », offered at first sight on the home page: a rocket taking off between the sun and the roof (wide screens),
+// or a tile beside the video's under the search (narrower ones). Leads to the Get started page (Starter, packs, assistant).
+interface Props {
+  place: "sky" | "row";
+}
+const { place } = Astro.props;
+const stops = [[16, 118, "#ffb020"], [44, 108, "#2f80ed"], [70, 92, "#e04fa0"]] as const;
+---
+
+<a class={`sl sl-${place}`} href={`${import.meta.env.BASE_URL}get-started/`}>
+  <span class="art">
+    <svg viewBox="0 0 170 130" aria-hidden="true">
+      <path d="M2 122Q70 116 100 74" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" />
+      {stops.map(([x, y, c]) => <><circle cx={x} cy={y} r="8" fill="#fff" /><circle cx={x} cy={y} r="5" fill={c} /></>)}
+      <g transform="translate(120 50) rotate(40)">
+        <g class="flame"><path d="M-11 34q11 48 22 0z" fill="#ff8a1f" /><path d="M-6 34q6 28 12 0z" fill="#ffe27a" /></g>
+        <path d="M-15 6q-17 10 -15 34l16 -9zM15 6q17 10 15 34l-16 -9z" fill="#e2452a" />
+        <path d="M-15 6q-17 10 -15 34l6 -3.500q0 -18 9 -24z" fill="#b8321a" />
+        <path d="M0 -52q20 20 18 54q-1 18 -7 32h-22q-6 -14 -7 -32q-2 -34 18 -54z" fill="#fff" />
+        <path d="M0 -52q20 20 18 54q-1 18 -7 32h-9q12 -40 -2 -86z" fill="#d3deea" />
+        <path d="M0 -52q11 11 15.500 27h-31q4.500 -16 15.500 -27z" fill="#e2452a" />
+        <circle cy="-6" r="10.500" fill="#40597c" /><circle cy="-6" r="7.500" fill="#5ec8ff" /><path d="M-5 -8a6 6 0 0 1 5 -4" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" />
+        <rect x="-11" y="31" width="22" height="6" rx="2" fill="#40597c" />
+      </g>
+    </svg>
+  </span>
+  <span class="label"><span>Not sure where to start?</span><b>Get started</b></span>
+</a>
+
+<style>
+  .sl { color: inherit; }
+  .sl:focus-visible { outline: 3px solid light-dark(#062464, #fff); outline-offset: 4px; border-radius: 14px; }
+  .art svg { display: block; width: 100%; height: 100%; overflow: visible; transition: transform .5s cubic-bezier(.3, .1, .3, 1); }
+  .sl:hover svg { transform: translate(10px, -10px); }
+  .flame { animation: flame .5s ease-in-out infinite alternate; }
+  @keyframes flame { to { transform: scaleY(.78) translateY(9px); } }
+  .label { display: flex; flex-direction: column; line-height: 1.3; }
+  .label b { font-weight: 700; }
+
+  .sl-sky { display: none; }
+  @media (min-width: 1100px) {
+    .sl-sky { display: block; position: absolute; z-index: 2; left: 150px; top: -22px; width: 186px; }
+    .sl-sky .art { display: block; width: 132px; height: 101px; margin: 0 auto; }
+    .sl-sky .label {
+      width: max-content; margin: 4px auto 0; padding: 5px 14px 6px; border-radius: 16px; text-align: center; font-size: 12px; color: #062464; background: #fff;
+      box-shadow: 0 4px 10px rgb(10 20 50 / .3);
+    }
+    .sl-sky .label b { font-size: 14px; }
+  }
+  @media (min-width: 1100px) and (max-width: 1199px) { .sl-sky { left: 118px; top: -30px; } .sl-sky .art { width: 112px; height: 86px; } .sl-sky .label { padding-inline: 10px; } }
+
+  .sl-row { display: flex; align-items: center; gap: 16px; padding: 8px; border-radius: 16px; background: var(--card-background-color); box-shadow: 0 10px 20px -12px rgb(10 20 50 / .6); }
+  .sl-row .art { flex: none; width: 150px; aspect-ratio: 16 / 9; box-sizing: border-box; padding: 6px; overflow: hidden; border-radius: 10px; background: light-dark(#8fcdfb, #14224a); }
+  .sl-row .label { font-size: 14px; color: var(--secondary-text-color); }
+  .sl-row .label b { font-size: 18px; color: var(--primary-text-color); }
+  @media (max-width: 760px) {
+    .sl-row { flex-direction: column; align-items: stretch; gap: 8px; }
+    .sl-row .art { width: 100%; }
+    .sl-row .label { padding: 0 6px 6px; font-size: 13px; } .sl-row .label b { font-size: 16px; }
+  }
+  @media (min-width: 1100px) { .sl-row { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .flame { animation: none; } .art svg { transition: none; } }
+</style>

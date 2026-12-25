@@ -1,0 +1,52 @@
+/* The rooms of the house, inlined pictures (scripts/house.py): colours by day and by night, wallpapers, what moves.
+   For the home page's house (House.astro) and the room of a project's page (ProjectRoom.astro). */
+:is(.house, .p-room) {
+  --sky: light-dark(#aedafe, #0b1a44); --out: light-dark(#40597c, #3a5080); --slab: light-dark(#c98a4c, #a06c3a);
+  --roof: light-dark(#f0531f, #b83c14); --roof2: light-dark(#c93a10, #8a2708);
+  --soil: light-dark(#5a4030, #3a2a22); --soil2: light-dark(#624535, #463329); --bezel: light-dark(#fff, #5a6f9e);
+  --room-text: light-dark(#1c1e21, #fff); --room-sub: light-dark(#474d56, #e3e9f5);
+  --pat: light-dark(rgb(255 255 255 / .32), rgb(255 255 255 / .045)); --line: light-dark(rgb(120 70 20 / .13), rgb(0 0 0 / .2));
+  --glow: .25; --dim: 1;
+}
+:root[data-theme="dark"] :is(.house, .p-room) { --glow: 1; --dim: .9; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.house, .p-room) { --glow: 1; --dim: .9; } }
+
+/* What shows by day only, by night only */
+.h-night { display: none; }
+:root[data-theme="dark"] .h-night { display: inline; }
+:root[data-theme="dark"] .h-day { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .h-night { display: inline; }
+  :root:not([data-theme="light"]) .h-day { display: none; }
+}
+
+.h-attic { background: repeating-linear-gradient(90deg, var(--line) 0 2px, transparent 2px 64px) light-dark(#f3dfc3, #5a4335); }
+.h-upstairs { background: radial-gradient(var(--pat) 3px, transparent 3.500px) 0 0 / 34px 34px light-dark(#d9e6f7, #32457a); }
+.h-living { background: repeating-linear-gradient(90deg, var(--pat) 0 22px, transparent 22px 44px) light-dark(#f6e6d8, #573a4c); }
+.h-kitchen { background: linear-gradient(var(--pat) 2px, transparent 2px) 0 0 / 46px 46px, linear-gradient(90deg, var(--pat) 2px, transparent 2px) 0 0 / 46px 46px light-dark(#dcefe6, #23514c); }
+.h-cellar { background: linear-gradient(var(--line) 2px, transparent 2px) 0 0 / 60px 28px, linear-gradient(90deg, var(--line) 2px, transparent 2px) 0 0 / 60px 56px light-dark(#d5d8de, #38415a); --line: rgb(0 0 0 / .08); }
+/* The workshop wears the striped jersey */
+.h-workshop { background: repeating-linear-gradient(var(--stripe) 0 9px, transparent 9px 30px) light-dark(#f4efe4, #344063); --stripe: light-dark(rgb(34 56 107 / .09), rgb(255 255 255 / .035)); }
+.h-pics { position: absolute; inset: auto 0 0; }
+.h-art { display: block; width: 100%; height: auto; overflow: visible; filter: brightness(var(--dim)); }
+.h-lit { position: absolute; inset: 0; filter: none; }
+.h-art text { font-family: var(--font); }
+
+/* What moves in the rooms */
+.h-glow { opacity: var(--glow); }
+.h-wall { fill: var(--out); }
+.h-sky { fill: light-dark(#aedafe, #14224a); } .h-hill { fill: light-dark(#8ccf6b, #1f4040); } .h-hill2 { fill: light-dark(#5ba83f, #173230); }
+.h-heat { animation: h-heat 2.400s ease-in-out infinite; }
+.h-led { animation: h-led 1.600s infinite; }
+.h-spin { animation: h-spin 2.500s linear infinite; transform-origin: 0 0; }
+.h-robot { animation: h-robot 11s ease-in-out infinite; }
+.h-shutter { animation: h-shutter 14s ease-in-out infinite; }
+.h-head { animation: h-head 2.200s ease-in-out infinite alternate; }
+@keyframes h-heat { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+@keyframes h-led { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@keyframes h-spin { to { transform: rotate(360deg); } }
+@keyframes h-robot { 0%, 12%, 100% { transform: none; } 50%, 62% { transform: translateX(-150px); } }
+@keyframes h-shutter { 0%, 25%, 100% { transform: none; } 50%, 75% { transform: translateY(-82px); } }
+@keyframes h-head { to { transform: translateX(14px); } }
+@keyframes h-smoke { 0% { transform: translateY(16px); opacity: 0; } 30% { opacity: .55; } 100% { transform: translateY(-22px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { :is(.h-heat, .h-led, .h-spin, .h-robot, .h-shutter, .h-head, .h-smoke circle, .h-rays) { animation: none; } }
