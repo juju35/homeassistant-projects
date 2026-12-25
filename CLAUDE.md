@@ -41,6 +41,8 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
   The sun beside its roof (the moon at night) is the theme switch.
 - `src/pages/catalog.astro` — **every project**, by category, with search, filters and sort. Old home page addresses
   (`/?q=`, `/?kind=`, `/#energy`) are sent there by the home page.
+- `src/pages/news.astro` — **the news** (menu entry « News »): the projects created this week with their capture (« Just arrived »),
+  then the feature releases of the last 14 days, one line per project and day. Built from the changelogs, nothing to edit.
 - `src/pages/contributing.astro` — how to help and who already did (`contributors` of `projects.yaml`).
 - `src/data/projects.yaml` — **the content**: `categories`, `contributors`, `projects` (one entry per repo,
   fields documented at the top of `README.md`). Almost every update is an edit of this file only.
@@ -64,8 +66,8 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
   remove its entry in the same PR that adds it to `projects.yaml` (the test fails otherwise).
 - `src/data/starter-rules.yaml` + `src/lib/starter.mjs` — what **Starter** (`ha-starter`) reads from this site, built at
   every deployment: `starter/catalog.json` (every project and its detection rule: when it fits a home, which card goes
-  on Starter's dashboard) and `starter/news.json` (new projects and feature releases of the last 90 days, the home page's
-  What's new rule). Starter reads them every 12 hours, so a new project or rule reaches users without a Starter release:
+  on Starter's dashboard) and `starter/news.json` (new projects and feature releases of the last 90 days, the News page's
+  rule). Starter reads them every 12 hours, so a new project or rule reaches users without a Starter release:
   when a project is added, add its rule in the same PR when it has something to detect (`test/starter.test.mjs`
   checks every rule against `projects.yaml`, card types included).
 - `docs/NEW-PROJECT.md` — the guide for creating a new `ha-*` repo (charter, layout, cards, headers, integrations,
@@ -125,7 +127,7 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
   category, each a place of its own). Check rendering in **Safari/WebKit**. Keep share pictures, home-screen icons, the official
   Marketplace badge colour and the rounded Buy Me a Coffee button. No mention of the owner's city.
 - Visual reworks: propose design options to choose from before implementing.
-- **What's new** (`src/lib/whats-new.ts`, `src/lib/news.mjs`, `src/pages/index.astro`): the home page section must highlight
+- **What's new** (`src/lib/whats-new.ts`, `src/lib/news.mjs`, `src/pages/news.astro`): the News page (not the home page, which has no news section) must highlight
   **new projects** (badged `New` via `newSlugs()`) and **major feature additions** (`### Features` / `### Breaking changes`,
   with multi-feature and `x.0.0` releases ranked ahead of small single-item tweaks). Never let fix-only or maintenance patch
   releases (`### Fixes`, `1.0.1`…) crowd out new projects or feature releases.

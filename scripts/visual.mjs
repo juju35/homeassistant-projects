@@ -14,6 +14,7 @@ const out = "visual";
 const PAGES = [
   ["home", "/"],
   ["catalog", "/catalog/"],
+  ["news", "/news/"],
   ["contributing", "/contributing/"],
   ["weather-card", "/projects/ha-weather-card/"],
   ["tapo", "/projects/ha-tapo/"],

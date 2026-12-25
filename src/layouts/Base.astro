@@ -90,6 +90,7 @@ const ld = jsonLd && !noindex
         <nav class="actions" id="site-nav" aria-label="Site">
           <a class="brands-btn home-btn" href={base} aria-current={current("")} title="Home" aria-label="Home"><Icon name="mdiHomeOutline" /><span>Home</span></a>
           <a class="brands-btn catalog-btn" href={`${base}catalog/`} aria-current={current("catalog")} title="Every project, by category" aria-label="Catalog"><Icon name="mdiViewGridOutline" /><span>Catalog</span></a>
+          <a class="brands-btn" href={`${base}news/`} aria-current={current("news")} title="New projects and new versions, day by day" aria-label="News"><Icon name="mdiNewspaperVariantOutline" /><span>News</span></a>
           <a class="brands-btn" href={`${base}brands/`} aria-current={current("brands")} title="Every brand and integration, and the projects that support it" aria-label="Brands"><Icon name="mdiTagMultipleOutline" /><span>Brands</span></a>
           <a class="brands-btn stats-btn" href={`${base}stats/`} aria-current={current("stats")} title="Code statistics of every project" aria-label="Code statistics"><Icon name="mdiChartBar" /><span>Stats</span></a>
           <a class="brands-btn roadmap-btn" href={`${base}roadmap/`} aria-current={current("roadmap")} title="What comes next: new projects and improvements" aria-label="Roadmap"><Icon name="mdiMapMarkerPath" /><span>Roadmap</span></a>
@@ -116,7 +117,7 @@ const ld = jsonLd && !noindex
     </button>
 
     <footer class="wrap footer muted">
-      <span>Made by <a href={`https://github.com/${OWNER}`}>{OWNER}</a> (<a href={LINKEDIN} rel="me noopener">LinkedIn</a>) · Every project is free and open source · <a href={`${base}contributing/`}>Contributions</a> · <a href={`${base}brands/`}>Brands</a> · <a href={`${base}stats/`}>Code statistics</a> · <a href={`${base}roadmap/`}>Roadmap</a> · <a href={DISCUSSIONS} rel="noopener">Community</a></span>
+      <span>Made by <a href={`https://github.com/${OWNER}`}>{OWNER}</a> (<a href={LINKEDIN} rel="me noopener">LinkedIn</a>) · Every project is free and open source · <a href={`${base}news/`}>News</a> · <a href={`${base}contributing/`}>Contributions</a> · <a href={`${base}brands/`}>Brands</a> · <a href={`${base}stats/`}>Code statistics</a> · <a href={`${base}roadmap/`}>Roadmap</a> · <a href={DISCUSSIONS} rel="noopener">Community</a></span>
       <span>Not affiliated with Home Assistant or the brands shown</span>
     </footer>
 
@@ -194,7 +195,7 @@ const ld = jsonLd && !noindex
   .actions { margin-left: auto; display: flex; align-items: center; gap: 4px; }
   /* Brands index and code statistics, on every page: pills beside the coffee button, their icon alone on phones */
   .brands-btn {
-    display: inline-flex; align-items: center; gap: 6px; flex: none; height: 36px; padding: 0 14px 0 11px; margin-right: 4px;
+    display: inline-flex; align-items: center; gap: 6px; flex: none; height: 36px; padding: 0 14px 0 11px;
     box-sizing: border-box; border-radius: 18px; font-size: 14px; font-weight: 500; white-space: nowrap;
     color: var(--primary-text-color); background: var(--card-background-color); border: 1px solid var(--divider-color);
     transition: background-color .2s ease;
@@ -211,25 +212,25 @@ const ld = jsonLd && !noindex
     border-color: color-mix(in srgb, var(--primary-color) 55%, transparent);
   }
   .brands-btn:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 2px; }
-  /* Icons alone in the top bar, beside the site's name; in the banner the labels have room from 1020 px */
+  /* Icons alone in the top bar, beside the site's name; in the banner the labels have room from 1050 px */
   .bar .brands-btn { width: 36px; padding: 0; justify-content: center; }
   .bar .brands-btn span { display: none; }
-  /* Not enough room beside the site's name: the cup alone; on phones the Home pill replaces the name */
-  @media (max-width: 860px) {
+  /* Not enough room beside the site's name: the cup alone; on small tablets and phones the Home pill replaces the name */
+  @media (max-width: 880px) {
     .bar .coffee-btn { width: 36px; padding: 0; justify-content: center; }
     .bar .coffee-btn span { display: none; }
   }
-  @media (max-width: 600px) {
+  @media (max-width: 760px) {
     .bar .brand { display: none; }
     .bar .actions { width: 100%; margin: 0; gap: 0; justify-content: space-between; }
     .bar .actions > * { margin: 0; }
   }
-  @media (max-width: 1159px) {
+  @media (max-width: 1189px) {
     :global(#nav-dock) .coffee-btn { width: 36px; padding: 0; justify-content: center; }
     :global(#nav-dock) .coffee-btn span { display: none; }
   }
   /* Tablets and phones: the icons alone, spread over the width of the banner */
-  @media (max-width: 1019px) {
+  @media (max-width: 1049px) {
     :global(#nav-dock) .actions { justify-content: space-between; }
     :global(#nav-dock) .actions > * { margin: 0; }
     :global(#nav-dock) .brands-btn { width: 40px; padding: 0; justify-content: center; }
@@ -257,11 +258,13 @@ const ld = jsonLd && !noindex
     .coffee-btn span { display: none; }
   }
   /* Narrowest phones: a smaller button so the theme switch still fits */
-  @media (max-width: 340px) {
-    :global(#nav-dock) .actions > * { width: 32px; height: 32px; }
+  @media (max-width: 430px) {
+    :global(#nav-dock) .brands-btn { width: 34px; }
+  }
+  @media (max-width: 359px) {
+    :global(#nav-dock) .actions > *, .bar .actions > * { width: 30px; height: 30px; }
   }
   @media (max-width: 380px) {
-    :global(#nav-dock) .brands-btn { width: 34px; }
     .actions { gap: 0; }
     .coffee-btn { width: 32px; height: 32px; margin-right: 4px; }
     .coffee-cup { width: 22px; height: 22px; }

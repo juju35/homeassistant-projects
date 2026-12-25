@@ -9,11 +9,6 @@ import House from "../components/House.astro";
 import StarterPromo from "../components/StarterPromo.astro";
 import { categories, packs, projects } from "../lib/projects";
 import { kindCounts } from "../lib/kinds";
-import ProjectLogo from "../components/ProjectLogo.astro";
-import { featuredNews } from "../lib/whats-new";
-import { headline } from "../lib/news.mjs";
-import { formatDate } from "../lib/releases";
-import { newSlugs } from "../lib/repo";
 import { brands } from "../lib/brands";
 import { SEARCH_EXAMPLES } from "../lib/search-examples";
 
@@ -21,8 +16,6 @@ const { card: cards, integration: integrations, theme: themes } = kindCounts(pro
 const base = import.meta.env.BASE_URL;
 // Length of public/video/tour.mp4 (written by video/render.py --site), shown under the player
 const TOUR_MINUTES = 7;
-// New projects and major feature releases, at most one per project
-const [latest, fresh] = await Promise.all([featuredNews(12), newSlugs()]);
 // The brands most projects support, and how many there are in all
 const allBrands = await brands();
 const topBrands = [...allBrands].sort((a, b) => b.projects.length - a.projects.length || a.name.localeCompare(b.name, "en")).slice(0, 12);
@@ -77,31 +70,6 @@ const topBrands = [...allBrands].sort((a, b) => b.projects.length - a.projects.l
       <figcaption class="muted"><Icon name="mdiPlayCircleOutline" />Watch the {TOUR_MINUTES}-minute tour</figcaption>
     </figure>
   </section>
-
-  {latest.length > 0 && (
-    <section class="wrap news" aria-labelledby="news-title">
-      <div class="news-head">
-        <h2 class="section-title" id="news-title"><Icon name="mdiNewBox" />What's new</h2>
-        <a class="feed muted" href={`${base}releases.xml`} title="Atom feed of the new versions"><Icon name="mdiRss" />Feed</a>
-      </div>
-      <ul class="news-list">
-        {latest.map((n) => (
-          <li class="tile news-item" style={`--c:${n.project.accent}`}>
-            <ProjectLogo project={n.project} size="sm" />
-            <div class="news-text">
-              <a class="news-link" href={`${base}projects/${n.project.slug}/#${n.anchor}`}>
-                <span class="news-name">{n.title}</span>
-                {fresh.has(n.project.slug) && <span class="chip news-new" title="New project">New</span>}
-                <span class="chip news-v" style={`--c:${n.project.accent}`}>{n.version}</span>
-              </a>
-              <span class="news-when muted">{formatDate(`${n.date}T00:00:00Z`)}</span>
-              <span class="news-line">{headline(n.html)}</span>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )}
 
   {topBrands.length > 0 && (
     <section class="wrap bteaser" aria-labelledby="brands-title">
@@ -213,40 +181,6 @@ const topBrands = [...allBrands].sort((a, b) => b.projects.length - a.projects.l
   .tour video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--secondary-background-color); }
   .tour figcaption { display: flex; align-items: center; gap: 6px; padding: 12px 20px; font-size: 14px; }
   .tour figcaption :global(svg) { width: 18px; height: 18px; }
-
-  /* What's new: new projects and major feature releases, the whole tile opens the version on its project page */
-  .news { margin-top: 16px; }
-  .news-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
-  .news-head .section-title { margin: 0; }
-  .feed { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; }
-  .feed:hover { color: var(--primary-text-color); }
-  .feed :global(svg) { width: 16px; height: 16px; color: #f26522; }
-  .news-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  .news-item { position: relative; display: flex; gap: 12px; align-items: flex-start; padding: 12px; transition: background-color .2s ease; }
-  .news-item:hover { background: color-mix(in srgb, var(--c) 8%, var(--secondary-background-color)); }
-  .news-item :global(.logo) { flex: none; }
-  .news-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .news-link { display: flex; align-items: center; gap: 8px; color: inherit; outline: none; min-width: 0; }
-  .news-link::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
-  .news-item:has(.news-link:focus-visible) { outline: 2px solid var(--focus-color); outline-offset: 2px; }
-  .news-name { font-weight: 500; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .news-v { flex: none; padding: 1px 8px; font-size: 12px; }
-  .news-new { flex: none; padding: 1px 7px; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--card-background-color); background: var(--success-color); }
-  .news-when { font-size: 12px; }
-  .news-line {
-    font-size: 13px; line-height: 1.4; color: var(--secondary-text-color); margin-top: 2px;
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-  }
-  @media (max-width: 900px) { .news-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  /* Phones: one row that scrolls sideways */
-  @media (max-width: 600px) {
-    .news-list {
-      display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
-      margin-inline: -16px; padding-inline: 16px; scroll-padding-inline: 16px;
-    }
-    .news-list::-webkit-scrollbar { display: none; }
-    .news-item { flex: 0 0 82%; scroll-snap-align: start; }
-  }
 
   /* Brands teaser: the most supported brands, each opening its entry of the brands page */
   .bteaser { margin-top: 16px; }

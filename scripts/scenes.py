@@ -386,7 +386,32 @@ def lost(s):
     s.a(P('M838 80l12-9 12 4 12-4 8 9-12 2-10-3-12 3z','#fff')+Ln('M850 71l2 8M862 75v5','#c3ccd6',1)+Ln('M855 77l6-2 8 2','#e5484d',1.4))
 
 
-PLACES = [climate, energy, home, outdoor, security, appliances, network, servers, car, family, everyday, maintenance, themes, lost]
+def post(s):
+    stars(s,[(520,14,1),(640,24,.8),(760,12,1),(1090,14,1)]);hills(s);suns(s,560,22,10)
+    c=('#fff','#d5e2ee') if not s.n else('#64769b','#4b5c80')
+    s.a(cloud(660,8,.9,*c),cloud(1080,6,.7,*c),tree(620,1.05),fir(664,1.1),tree(1132,1.1,'#5aa84a','#3f8a3f'))
+    solarhouse(s,1002,1.25)
+    # garden fence, open at the letterbox
+    for a,b in((688,812),(934,1000)):
+        s.a(R(a,64,b-a,2.6,'#dfe5ec')+R(a,73,b-a,2.6,'#dfe5ec')+''.join(P(f'M{x} 82V61l3-4 3 4v21z','#fff','stroke="#c9d2dc" stroke-width=".6"') for x in range(a+2,b-4,11)))
+    s.a(bush(704,.8),bush(966,.8,'#7cc04a'))
+    # letterbox, full: flag up, a newspaper and letters sticking out
+    s.a(R(880,54,6,28,'#8a5a34',1)+R(872,79,22,3,'#6f4526',1))
+    s.a(g(852,40,1,f'<g transform="rotate(-14)">{R(-20,-9,30,15,"#fff",1,"stroke=\'#b9c5d0\' stroke-width=\'.7\'")}{R(-17,-6.4,15,2.6,"#26303d")}{Ln("M-17-1.4h10M-17 1.4h10M-17 4h7","#8fa0b2",1)}{R(-4,-2,11,6,"#6fb4f0")}</g>'))
+    s.a(P('M856 56V38q0-12 12-12h30q12 0 12 12v18z','#2f80ed')+P('M856 56V38q0-12 12-12t12 12v18z','#1c5fc0')+P('M859.5 53V38q0-8.5 8.5-8.500t8.5 8.500v15z','#123f86'))
+    s.a(g(866,45,1,f'<g transform="rotate(-8)">{R(-13,-6,22,12,"#fff7e2",1,"stroke=\'#d9c9a0\' stroke-width=\'.7\'")}{Ln("M-13-6l11 7 11-7","#d9c9a0",1)}{C(5,3,1.7,"#e5484d")}</g>'))
+    s.a(R(902,20,2.6,22,'#c4343a')+R(902,20,12,8,'#e5484d',1)+R(886,42,18,3,'#fff',1.5,'opacity=".75"'))
+    # postman's bicycle, its bags full of papers
+    w=lambda x: C(x,71,10.5,'none','stroke="#26303d" stroke-width="2.4"')+Ln(f'M{x-10} 71h20M{x} 61v20M{x-7} 64l14 14M{x+7} 64l-14 14','#aebac7',.7)+C(x,71,1.8,'#46566a')
+    s.a(w(748)+w(794)+Ln('M748 71l12-22h24l-15 22h-21M760 49l9 22M784 49l10 22M784 49l-2-9h-8','#f5b81f',2.6)+Ln('M760 49l-2-6','#46566a',2.2)+R(751,40,14,4,'#7a4a2c',2)+C(769,71,3.6,'#46566a'))
+    s.a(R(734,46,17,16,'#2f80ed',2)+R(733,45,19,5,'#1c5fc0',2)+R(737,36,5,10,'#fff',1,'stroke="#b9c5d0" stroke-width=".6"')+R(743,34,5,12,'#fff7e2',1,'stroke="#d9c9a0" stroke-width=".6"'))
+    s.a(P('M784 42h20l-2.5 14h-15z','#c98a4b')+Ln('M785 46h18M786 50h16M791 42l1 14M797 42l-1 14','#9a6430',.9)+R(787,34,13,9,'#fff',1,'stroke="#b9c5d0" stroke-width=".6"')+Ln('M789 37h9M789 40h6','#8fa0b2',1))
+    s.l(C(806,58,2.2,'#ffe08a'))
+    # the paper on the ground
+    s.a(g(922,78,1,R(-11,-4,22,7,'#fff',3,'stroke="#b9c5d0" stroke-width=".7"')+R(-2,-4.5,4,8,'#e5484d',1)))
+
+
+PLACES = [climate, energy, home, outdoor, security, appliances, network, servers, car, family, everyday, maintenance, themes, post, lost]
 DIM, SAT = .74, .92
 
 

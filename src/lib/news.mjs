@@ -15,6 +15,18 @@ export function headline(html, max = 120) {
   return t.length > max ? `${t.slice(0, max - 1).replace(/[\s,.;:–-]+\S*$/, "")}…` : t;
 }
 
+/** The items of the version's Features and Breaking lists, as plain text of at most `max` characters each. */
+export function featureItems(html = "", max = 140) {
+  const out = [];
+  for (const [, , body] of html.matchAll(NOTABLE_SECTION)) {
+    for (const [, li] of body.matchAll(/<li>([\s\S]*?)(?=<li>|<\/li>|<\/ul>)/gi)) {
+      const line = headline(`<li>${li.split(/<ul>|<ol>/)[0]}</li>`, max);
+      if (line) out.push(line);
+    }
+  }
+  return out;
+}
+
 const NOTABLE_HEADING = /<h\d[^>]*>[^<]*(?:feature|breaking)[^<]*<\/h\d>/i;
 const NOTABLE_SECTION = /<h(\d)[^>]*>[^<]*(?:feature|breaking)[^<]*<\/h\1>([\s\S]*?)(?=<h\d[^>]*>|$)/gi;
 
@@ -48,30 +60,31 @@ export function newest(items, n) {
     .slice(0, n);
 }
 
-/** Curated "What's new" selection: keeps only new projects and feature/breaking releases (never fix-only patches),
- *  putting new projects and major feature additions ahead of single-item minor updates on the same day. */
-export function featured(items, n) {
-  const key = (i) => i.at || i.date;
-  const tier = (i) => (i.isNew || i.isMajor || isMajorRelease(i.version, i.html) ? 2 : 1);
-  const count = (i) => i.features ?? featureCount(i.html);
-  const seen = new Set();
-  return items
-    .filter((i) => i.date && (i.isNew || isNotable(i.html)))
-    .sort(
-      (a, b) =>
-        b.date.localeCompare(a.date) ||
-        tier(b) - tier(a) ||
-        count(b) - count(a) ||
-        key(b).localeCompare(key(a)) ||
-        a.title.localeCompare(b.title),
-    )
-    .filter((i) => {
-      const id = i.project?.slug ?? i.title;
-      if (seen.has(id)) return false;
-      seen.add(id);
-      return true;
-    })
-    .slice(0, n);
+/** The News page: the last `days` days with feature or breaking releases (never fix-only patches), newest day first.
+ *  One line per project and day, its versions of the day together (newest first in `versions`, all their features in
+ *  `lines`); major releases first, then the ones with most features. `items` come newest version first per project. */
+export function byDay(items, days) {
+  const map = new Map();
+  for (const i of items) {
+    if (!i.date || !isNotable(i.html)) continue;
+    if (!map.has(i.date)) map.set(i.date, new Map());
+    const day = map.get(i.date);
+    const id = i.project.slug;
+    if (!day.has(id)) day.set(id, { ...i, versions: [], lines: [], isMajor: false });
+    const e = day.get(id);
+    e.versions.push(i.version);
+    e.lines.push(...featureItems(i.html));
+    e.isMajor ||= isMajorRelease(i.version, i.html);
+  }
+  return [...map]
+    .sort((a, b) => b[0].localeCompare(a[0]))
+    .slice(0, days)
+    .map(([date, m]) => ({
+      date,
+      items: [...m.values()].sort(
+        (a, b) => b.isMajor - a.isMajor || b.lines.length - a.lines.length || a.title.localeCompare(b.title),
+      ),
+    }));
 }
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
