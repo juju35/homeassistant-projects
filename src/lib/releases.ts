@@ -1,8 +1,7 @@
-// Latest release of each repository, read at build time from the GitHub API.
-// In GitHub Actions the workflow passes GITHUB_TOKEN. A repository without a release shows no version; an API
-// that can't be reached stops the build (see sources.ts), unless ALLOW_MISSING_SOURCES is set.
-import { OWNER, type Project } from "./projects";
-import { fetchSource, tolerant } from "./sources";
+// Latest release of each repository, read at build time from the GitHub API (github.ts). A repository without a release
+// shows no version.
+import { releasesOf } from "./github";
+import type { Project } from "./projects";
 
 export interface Release {
   tag: string;
@@ -18,20 +17,8 @@ export function latestRelease(p: Project): Promise<Release | null> {
 }
 
 async function load(slug: string): Promise<Release | null> {
-  const headers: Record<string, string> = { Accept: "application/vnd.github+json", "User-Agent": "homeassistant-projects" };
-  const token = process.env.GITHUB_TOKEN;
-  if (token) headers.Authorization = `Bearer ${token}`;
-  const api = process.env.GITHUB_API_URL ?? "https://api.github.com";
-  const res = await fetchSource(`${api}/repos/${OWNER}/${slug}/releases/latest`, {
-    what: `${slug} latest release`,
-    optional: true,
-    init: { headers },
-    tolerant: import.meta.env.DEV || tolerant(),
-  });
-  if (!res) return null;
-  const r = (await res.json()) as { tag_name?: string; published_at?: string; html_url?: string };
-  if (!r.tag_name || !r.published_at || !r.html_url) return null;
-  return { tag: r.tag_name, date: r.published_at, url: r.html_url };
+  const r = (await releasesOf(slug)).find((x) => !x.prerelease && x.html_url);
+  return r ? { tag: r.tag_name!, date: r.published_at!, url: r.html_url! } : null;
 }
 
 // "Oct 29, 2026"

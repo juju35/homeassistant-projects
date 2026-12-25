@@ -3,6 +3,7 @@
 import { Marked } from "marked";
 import { OWNER, type Project } from "./projects";
 import { alerts, fixHtml, siteLinks } from "./docs";
+import { releasesOf } from "./github";
 import { fetchSource, tolerant } from "./sources";
 import { sanitizeReadme } from "./readme-html";
 
@@ -45,22 +46,7 @@ function splitVersions(md: string) {
 
 // Release dates by version, for the headings that don't carry one.
 async function releaseDates(slug: string): Promise<Map<string, string>> {
-  const dates = new Map<string, string>();
-  const headers: Record<string, string> = { Accept: "application/vnd.github+json", "User-Agent": "homeassistant-projects" };
-  if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
-  const api = process.env.GITHUB_API_URL ?? "https://api.github.com";
-  const res = await fetchSource(`${api}/repos/${OWNER}/${slug}/releases?per_page=100`, {
-    what: `${slug} releases`,
-    optional: true,
-    init: { headers },
-    tolerant: import.meta.env.DEV || tolerant(),
-  });
-  if (!res) return dates;
-  for (const r of (await res.json()) as { tag_name?: string; published_at?: string; draft?: boolean }[]) {
-    if (r.draft || !r.tag_name || !r.published_at) continue;
-    dates.set(r.tag_name.replace(/^v/, ""), r.published_at.slice(0, 10));
-  }
-  return dates;
+  return new Map((await releasesOf(slug)).map((r) => [r.tag_name!.replace(/^v/, ""), r.published_at!.slice(0, 10)]));
 }
 
 function renderer(slug: string) {
