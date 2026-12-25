@@ -9,6 +9,7 @@ import { caption, shotUrl, type Project, type Shot as ShotT } from "../lib/proje
 import { imageSize } from "../lib/imgsize";
 import { fullUrl, optimizedUrl } from "../lib/optimize";
 import { withTwin } from "../lib/twins";
+import { roomOf } from "../lib/rooms";
 
 interface Props {
   project: Project;
@@ -64,7 +65,7 @@ const hasDark = data.some((d) => d.dark);
 
 {
   !(items.length === 1 && project.hero) && items.length > 0 && (
-    <section class="ha-card gallery" id="gallery" data-gallery={JSON.stringify(data)}>
+    <section class={`gallery p-room h-${roomOf(project.category).id}`} id="gallery" data-gallery={JSON.stringify(data)}>
       <div class="g-head">
         <h2 class="section-title">
           <Icon name="mdiImageMultiple" /> Gallery <span class="chip neutral count">{items.length}</span>
@@ -568,9 +569,10 @@ const hasDark = data.some((d) => d.dark);
 </script>
 
 <style>
-  .gallery { padding: 16px 20px 20px; scroll-margin-top: 120px; }
+  /* On the wallpaper of the project's room (styles/rooms.css), each capture in its frame */
+  .gallery { padding: 22px 26px 30px; scroll-margin-top: 120px; border-radius: 12px; color: var(--room-text); }
   .g-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-bottom: 16px; }
-  .g-head .section-title { margin: 0; }
+  .g-head .section-title { margin: 0; color: inherit; font-size: 24px; line-height: 1.2; font-weight: 700; } .g-head .section-title > :global(svg:first-child) { display: none; }
   .count { letter-spacing: 0; text-transform: none; }
 
   /* Light / dark switch of the screenshots: labelled, so that the two themes are obvious */
@@ -612,22 +614,22 @@ const hasDark = data.some((d) => d.dark);
   .tab:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 1px; }
 
   /* Even tiles: whole capture, or its top for portrait captures */
-  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px 16px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px 22px; }
   .tile-fig { margin: 0; min-width: 0; }
   .tile-fig[hidden] { display: none; }
   .tile-btn {
     all: unset; cursor: zoom-in; position: relative; display: block; width: 100%; box-sizing: border-box;
     aspect-ratio: 4 / 3; overflow: hidden;
     background: var(--primary-background-color);
-    border: 1px solid var(--divider-color); border-radius: var(--radius);
-    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    border: 8px solid var(--bezel); border-radius: 10px; box-shadow: 0 12px 20px -10px rgb(10 20 50 / .5), 0 0 0 1px rgb(10 20 50 / .12);
+    transition: transform .25s ease, border-color .25s ease;
   }
   .tile-btn :global(img) { width: 100%; height: 100%; object-fit: contain; transition: transform .4s ease; }
   .tile-btn :global(img[data-tall]) {
     object-fit: cover; object-position: top center;
     mask-image: linear-gradient(#000 70%, transparent);
   }
-  .tile-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--c) 45%, var(--divider-color)); }
+  .tile-btn:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--c) 45%, var(--divider-color)); }
   .tile-btn:hover :global(img) { transform: scale(1.025); }
   .tile-btn:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 2px; }
   .badge, .expand {
@@ -644,7 +646,7 @@ const hasDark = data.some((d) => d.dark);
   .badge.play { color: var(--c); }
   .expand { right: 8px; top: 8px; opacity: 0; transform: scale(.9); transition: opacity .2s ease, transform .2s ease; color: var(--primary-text-color); }
   .tile-btn:hover .expand, .tile-btn:focus-visible .expand { opacity: 1; transform: none; }
-  figcaption { margin-top: 8px; padding: 0 2px; font-size: 13px; color: var(--secondary-text-color); line-height: 1.35; }
+  figcaption { margin-top: 8px; padding: 0 4px; font-size: 15px; font-weight: 500; color: var(--room-text); line-height: 1.35; text-align: center; }
 
   /* Viewer, near the top of the viewport */
   .viewer {

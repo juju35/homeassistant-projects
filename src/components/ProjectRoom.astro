@@ -1,0 +1,121 @@
+---
+// The top of a project's page: the room of the house where its category lives (lib/rooms.ts), its main capture hung on the
+// wall in a tablet, the name, the words and the buttons beside it. The capture opens the gallery.
+import Icon from "./Icon.astro";
+import ProjectLogo from "./ProjectLogo.astro";
+import Shot from "./Shot.astro";
+import MarketplaceBadge from "./MarketplaceBadge.astro";
+import WipBanner from "./WipBanner.astro";
+import { caption, categoryOf, kindLabel, repoUrl, shotCount, shotUrl, type Project } from "../lib/projects";
+import { latestRelease, formatDate } from "../lib/releases";
+import { imageSize } from "../lib/imgsize";
+import { roomOf } from "../lib/rooms";
+import "../styles/rooms.css";
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const category = categoryOf(project);
+const room = roomOf(category.id);
+const release = await latestRelease(project);
+const shots = shotCount(project);
+// Captures are taken at 2x: never shown larger than their own size
+const size = project.hero ? await imageSize(shotUrl(project, project.hero.src)) : null;
+const art = import.meta.glob<string>("../assets/house/*.svg", { query: "?raw", import: "default", eager: true });
+---
+
+<section class={`p-room h-${room.id}`} id="overview" style={`--vx:${room.view[0]};--vw:${room.view[1]}`}>
+  <div class="h-pics" aria-hidden="true">
+    <Fragment set:html={art[`../assets/house/${room.id}.svg`]} />
+    <Fragment set:html={art[`../assets/house/${room.id}-lit.svg`]} />
+  </div>
+  <div class="words">
+    <div class="who">
+      <ProjectLogo project={project} size="lg" accent own />
+      <div>
+        <h1>{project.title}</h1>
+        <p class="kind">{kindLabel(project)} · <a href={`${base}catalog/#${category.id}`}>{category.label}</a></p>
+      </div>
+    </div>
+    <p class="lead">{project.tagline}</p>
+    <p class="summary">{project.summary}</p>
+    {project.wip && <WipBanner project={project} />}
+    <div class="actions">
+      <MarketplaceBadge project={project} height={42} class="head-cta" />
+      {project.manual && <a class="act" href={project.manual} target="_blank" rel="noopener"><Icon name="mdiBookOpenVariant" /> User manual</a>}
+      <a class="act" href={repoUrl(project)} target="_blank" rel="noopener"><Icon name="mdiGithub" /> GitHub</a>
+      <button class="act share" type="button" data-title={project.title}><Icon name="mdiShareVariantOutline" /> <span class="share-l">Share</span></button>
+    </div>
+    <p class="facts">
+      {release && <a href={release.url} target="_blank" rel="noopener" title="Latest release and its changelog">{release.tag}, {formatDate(release.date)}</a>}
+      <span>Home Assistant {project.homeassistant} or newer</span>
+    </p>
+  </div>
+  {project.hero ? (
+    <div class="wall">
+      <button class="tablet" type="button" data-open-gallery style={size ? `--shot-w:${Math.round(size.w / 2)}px` : undefined} aria-label={`Open the gallery: ${caption(project.hero)}`}>
+        <span class="screen"><Shot project={project} shot={project.hero} eager /></span>
+        {shots > 1 && <span class="hint"><Icon name="mdiImageMultiple" /> See all {shots}</span>}
+      </button>
+    </div>
+  ) : (
+    <div class="wall">
+      <div class="tablet none">
+        <ProjectLogo project={project} size="xl" accent own />
+        <b>Runs in the background</b>
+        <p>No dashboard of its own: it works on the server, with the entities, actions and notifications described in the documentation.</p>
+        <a href="#documentation">Read the documentation</a>
+      </div>
+    </div>
+  )}
+</section>
+
+<style>
+  .p-room {
+    position: relative; overflow: hidden; scroll-margin-top: 140px; border: 14px solid var(--out); border-top: 0; border-radius: 6px; box-sizing: border-box; color: var(--room-text);
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 36px; align-items: start;
+    padding: 50px 36px calc((min(100vw - 32px, 1168px) - 28px) * 280 / 1092 + 24px);
+  }
+  .p-room::before { content: ""; position: absolute; inset: 0 0 auto; height: 16px; background: var(--slab); box-shadow: inset 0 3px 0 rgb(255 255 255 / .25), inset 0 -4px 0 rgb(0 0 0 / .18); }
+  .p-room::after { content: ""; position: absolute; inset: auto 0 0; height: 6px; background: var(--slab); }
+  /* The picture stops at a wall plate, so that the hood and the pipes don't run behind the words */
+  .p-room :global(.h-art) { overflow: hidden; }
+  .p-room:is(.h-kitchen, .h-cellar) :global(.h-pics)::before { content: ""; position: absolute; z-index: 1; inset: -6px 0 auto; height: 12px; background: var(--slab); box-shadow: inset 0 2px 0 rgb(255 255 255 / .25), 0 4px 6px -2px rgb(0 0 0 / .3); }
+  .words, .wall { position: relative; z-index: 1; min-width: 0; }
+  .who { display: flex; align-items: center; gap: 16px; }
+  .who :global(.logo) { flex: none; }
+  h1 { margin: 0; font-size: 36px; line-height: 1.1; font-weight: 700; overflow-wrap: anywhere; }
+  .kind { margin: 6px 0 0; font-size: 16px; } .kind a { text-decoration: underline; text-underline-offset: 3px; }
+  .lead { margin: 20px 0 0; font-size: 20px; line-height: 1.4; font-weight: 500; }
+  .summary { margin: 10px 0 0; font-size: 16px; line-height: 1.55; color: var(--room-sub); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 22px; }
+  .act {
+    all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; height: 42px; box-sizing: border-box; padding: 0 14px; border-radius: 21px; font-size: 15px; font-weight: 500;
+    color: light-dark(#1c1e21, #fff); background: light-dark(#fff, #1d2b50); box-shadow: 0 4px 10px -4px rgb(10 20 50 / .45); transition: translate .2s ease;
+  }
+  .act:hover { translate: 0 -2px; } .act:focus-visible { outline: 3px solid var(--room-text); outline-offset: 2px; }
+  .act :global(svg) { width: 20px; height: 20px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 16px 0 0; font-size: 15px; color: var(--room-sub); } .facts a { font-weight: 500; color: var(--room-text); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* The capture, in a tablet screwed to the wall */
+  .tablet {
+    all: unset; cursor: zoom-in; position: relative; display: block; width: fit-content; max-width: 100%; box-sizing: border-box; margin: 0 auto; padding: 11px; border-radius: 22px; background: var(--bezel);
+    box-shadow: 0 22px 34px -14px rgb(10 20 50 / .55), 0 0 0 1px rgb(10 20 50 / .12); transition: translate .25s ease;
+  }
+  .tablet:hover { translate: 0 -3px; } .tablet:focus-visible { outline: 3px solid var(--room-text); outline-offset: 3px; }
+  .screen { display: block; position: relative; overflow: hidden; max-height: 460px; border-radius: 12px; background: var(--primary-background-color); }
+  .screen :global(img) { width: var(--shot-w, 100%); max-width: 100%; height: auto; }
+  .hint { position: absolute; right: 22px; bottom: 22px; display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 20px; font-size: 15px; font-weight: 500; color: #fff; background: #1d4fa8; box-shadow: 0 6px 14px -4px rgb(10 20 50 / .6); }
+  .hint :global(svg) { width: 18px; height: 18px; }
+  .none { cursor: default; max-width: 440px; padding: 34px 32px; text-align: center; color: var(--primary-text-color); background: var(--card-background-color); }
+  .none:hover { translate: none; } .none :global(.logo) { width: 96px; height: 96px; margin: 0 auto 16px; } .none :global(.logo svg) { width: 52px; height: 52px; } .none b { font-size: 20px; } .none p { margin: 8px 0 14px; font-size: 16px; line-height: 1.5; } .none a { font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 899px) { .p-room { grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 44px 24px calc((100vw - 60px) * 280 / 1092 + 24px); } .words { max-width: 640px; } }
+  @media (max-width: 700px) {
+    .p-room { margin-inline: -8px; border-width: 0 8px 8px; padding: 36px 16px calc((100vw - 32px) * 280 / var(--vw) + 20px); }
+    .p-room :global(.h-pics) { right: auto; width: calc(1092 / var(--vw) * 100%); left: calc(var(--vx) / var(--vw) * -100%); }
+    h1 { font-size: 28px; } .lead { font-size: 18px; } .screen { max-height: 400px; } .tablet { padding: 8px; border-radius: 18px; } .hint { right: 16px; bottom: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .tablet, .act { transition: none; } }
+</style>

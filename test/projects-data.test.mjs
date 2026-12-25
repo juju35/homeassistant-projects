@@ -77,3 +77,9 @@ test("every category has its illustrated header, by day and by night", () => {
       assert.ok(existsSync(new URL(`../public/scenes/${id}-${theme}.svg`, import.meta.url)), `${id}-${theme}.svg: run scripts/scenes.py`);
   }
 });
+
+test("each category lives in one room of the house (src/lib/rooms.ts)", () => {
+  const rooms = readFileSync(new URL("../src/lib/rooms.ts", import.meta.url), "utf8");
+  const places = [...rooms.matchAll(/places: \[([^\]]+)\]/g)].flatMap((m) => [...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1]));
+  assert.deepEqual([...places].sort(), categories.map((c) => c.id).sort());
+});

@@ -3,14 +3,18 @@
 // animations of the projects' repositories) over the things they draw; the ground tells cards, integrations and themes
 // apart; the brass plate leads to the catalog. The sun (the moon at night) is the site's theme switch: everything follows it.
 // The rooms are drawn by scripts/house.py and inlined, so they follow the theme and move. The slot (banner, search) sits
-// in the sky above the roof.
+// in the sky above the roof; the slot « shelf » (the brands) under the house, before the catalog.
 import Icon from "./Icon.astro";
 import HouseFloor, { type Floor } from "./HouseFloor.astro";
 import { categories, projects, type Shot as Capture } from "../lib/projects";
+import StarterLink from "./StarterLink.astro";
+import Flags from "./Flags.astro";
 import TourLink from "./TourLink.astro";
 import MadeIn from "./MadeIn.astro";
 import Shot from "./Shot.astro";
 import { PLACES } from "../lib/scenes";
+import { ROOMS } from "../lib/rooms";
+import "../styles/rooms.css";
 import { kindCounts } from "../lib/kinds";
 
 const base = import.meta.env.BASE_URL;
@@ -20,7 +24,7 @@ const pair = (name: string, caption: string): Capture => ({ src: `${name}.gif`, 
 
 const floors: Floor[] = [
   {
-    id: "attic", title: "Under the roof", view: [446, 424], places: ["climate", "energy"],
+    id: "attic", ...ROOMS.attic,
     text: "Sun, storm or clear night: the card has the sky that is outside. Panels, battery and house are drawn with the power that flows between them.",
     cards: [
       { slug: "ha-weather-card", shot: { src: "scene-sunny.gif", dark: "scene-clear-night-dark.gif", caption: "the weather, by day and by night" }, size: [292, 178], bare: true, w: 340 },
@@ -28,7 +32,7 @@ const floors: Floor[] = [
     ],
   },
   {
-    id: "upstairs", title: "Upstairs", view: [16, 430], places: ["home", "family"],
+    id: "upstairs", ...ROOMS.upstairs,
     text: "The shutter moves on the card as it does at the window, and the radiator glows when it heats.",
     cards: [
       { slug: "ha-cover-card", shot: { src: "shutter-opening.gif", dark: "shutter-closing-dark.gif", caption: "a roller shutter moving" }, size: [452, 269], w: 350 },
@@ -36,7 +40,7 @@ const floors: Floor[] = [
     ],
   },
   {
-    id: "living", title: "Living room", view: [372, 440], places: ["appliances", "outdoor", "everyday"],
+    id: "living", ...ROOMS.living,
     text: "Music plays, the robot leaves its dock: each has its drawing, and it moves.",
     cards: [
       { slug: "ha-media-card", shot: pair("playing", "music playing"), size: [492, 447], cut: 300, w: 330 },
@@ -44,7 +48,7 @@ const floors: Floor[] = [
     ],
   },
   {
-    id: "kitchen", title: "Kitchen and garage", view: [640, 452], places: ["car", "maintenance"],
+    id: "kitchen", ...ROOMS.kitchen,
     text: "The dishwasher counts down its cycle. The car charges, with the time and the cost.",
     cards: [
       { slug: "ha-smart-appliance-card", shot: pair("dishwasher-running", "a dishwasher running"), size: [492, 272], w: 335 },
@@ -52,7 +56,7 @@ const floors: Floor[] = [
     ],
   },
   {
-    id: "cellar", title: "Cellar", view: [246, 440], places: ["servers", "network", "security"],
+    id: "cellar", ...ROOMS.cellar,
     text: "Hot water, servers, network: what hums down here deserves a picture too, and tells you when something is wrong.",
     cards: [
       { slug: "ha-water-heater-card", shot: pair("wh-heating", "water heating"), size: [492, 451], cut: 309, w: 330 },
@@ -93,6 +97,7 @@ const panels = [0, 62, 124, 186];
           </svg>
           <span class="h-orb-label"><span class="h-day">See it at night</span><span class="h-night">See it by day</span></span>
         </button>
+        <StarterLink place="sky" />
         <TourLink place="sky" />
         <div class="h-roof">
           {/* Shared by the two roofs: a hidden drawing would hide its own patterns */}
@@ -141,6 +146,7 @@ const panels = [0, 62, 124, 186];
           </div>
         </div>
         <div class="h-slab" aria-hidden="true"></div>
+        <Flags />
         {floors.slice(0, -1).map((f) => <HouseFloor floor={f}>{f.id === "living" && <TourLink place="tv" />}</HouseFloor>)}
       </div>
     </div>
@@ -165,6 +171,7 @@ const panels = [0, 62, 124, 186];
             </li>
           ))}
         </ul>
+        <slot name="shelf" />
         <nav class="h-doors" aria-labelledby="doors">
           <h2 id="doors">The catalog</h2>
           <p>{projects.length} projects behind {doors.length} doors. Pick one, or open them all.</p>
@@ -205,22 +212,7 @@ const panels = [0, 62, 124, 186];
 <style is:global>
   /* Global: the rooms are inlined pictures. Every class is prefixed with h-. */
   .house {
-    --sky: light-dark(#aedafe, #0b1a44); --out: light-dark(#40597c, #22314a); --slab: light-dark(#c98a4c, #7a5029);
-    --roof: light-dark(#f0531f, #b83c14); --roof2: light-dark(#c93a10, #8a2708);
-    --soil: light-dark(#5a4030, #2a1f1a); --soil2: light-dark(#624535, #33261f); --bezel: light-dark(#fff, #0c0e11);
-    --room-text: light-dark(#1c1e21, #f1f3f6); --room-sub: light-dark(#474d56, #c9cfd8);
-    --pat: light-dark(rgb(255 255 255 / .32), rgb(255 255 255 / .045)); --line: light-dark(rgb(120 70 20 / .13), rgb(0 0 0 / .2));
-    --glow: .25; --dim: 1;
     margin-bottom: 32px;
-  }
-  :root[data-theme="dark"] .house { --glow: 1; --dim: .72; }
-  .h-night { display: none; }
-  :root[data-theme="dark"] .h-night { display: inline; }
-  :root[data-theme="dark"] .h-day { display: none; }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .house { --glow: 1; --dim: .72; }
-    :root:not([data-theme="light"]) .h-night { display: inline; }
-    :root:not([data-theme="light"]) .h-day { display: none; }
   }
   .h-above { background: linear-gradient(var(--sky) 0 0); overflow-x: clip; }
   .h-top { padding-top: 16px; }
@@ -288,17 +280,6 @@ const panels = [0, 62, 124, 186];
     /* Drawn, and animated, only near the screen */
     content-visibility: auto; contain-intrinsic-size: auto 600px;
   }
-  .h-attic { background: repeating-linear-gradient(90deg, var(--line) 0 2px, transparent 2px 64px) light-dark(#f3dfc3, #3a2f2a); }
-  .h-upstairs { background: radial-gradient(var(--pat) 3px, transparent 3.500px) 0 0 / 34px 34px light-dark(#d9e6f7, #232d47); }
-  .h-living { background: repeating-linear-gradient(90deg, var(--pat) 0 22px, transparent 22px 44px) light-dark(#f6e6d8, #3a2a2c); }
-  .h-kitchen { background: linear-gradient(var(--pat) 2px, transparent 2px) 0 0 / 46px 46px, linear-gradient(90deg, var(--pat) 2px, transparent 2px) 0 0 / 46px 46px light-dark(#dcefe6, #1f3532); }
-  .h-cellar { background: linear-gradient(var(--line) 2px, transparent 2px) 0 0 / 60px 28px, linear-gradient(90deg, var(--line) 2px, transparent 2px) 0 0 / 60px 56px light-dark(#d5d8de, #23262d); --line: rgb(0 0 0 / .08); }
-  /* The workshop wears the striped jersey */
-  .h-workshop { background: repeating-linear-gradient(var(--stripe) 0 9px, transparent 9px 30px) light-dark(#f4efe4, #262b36); --stripe: light-dark(rgb(34 56 107 / .09), rgb(255 255 255 / .035)); }
-  .h-pics { position: absolute; inset: auto 0 0; }
-  .h-art { display: block; width: 100%; height: auto; overflow: visible; filter: brightness(var(--dim)); }
-  .h-lit { position: absolute; inset: 0; filter: none; }
-  .h-art text { font-family: var(--font); }
   .h-text, .h-tab { position: relative; z-index: 1; }
   .h-text h2, .h-under h2 { margin: 0; font-size: 28px; line-height: 1.2; font-weight: 700; }
   .h-text p { margin: 10px 0 0; font-size: 16px; line-height: 1.55; color: var(--room-sub); max-width: 34ch; }
@@ -314,25 +295,6 @@ const panels = [0, 62, 124, 186];
   .h-frame { display: block; position: relative; overflow: hidden; border-radius: 10px; }
   .h-frame img { position: absolute; left: var(--x, 0); top: var(--y, 0); width: var(--w, 100%); max-width: none; height: auto; }
 
-  /* What moves in the rooms */
-  .h-glow { opacity: var(--glow); }
-  .h-wall { fill: var(--out); }
-  .h-sky { fill: light-dark(#aedafe, #14224a); } .h-hill { fill: light-dark(#8ccf6b, #1f4040); } .h-hill2 { fill: light-dark(#5ba83f, #173230); }
-  .h-heat { animation: h-heat 2.400s ease-in-out infinite; }
-  .h-led { animation: h-led 1.600s infinite; }
-  .h-spin { animation: h-spin 2.500s linear infinite; transform-origin: 0 0; }
-  .h-robot { animation: h-robot 11s ease-in-out infinite; }
-  .h-shutter { animation: h-shutter 14s ease-in-out infinite; }
-  .h-head { animation: h-head 2.200s ease-in-out infinite alternate; }
-  @keyframes h-heat { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
-  @keyframes h-led { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
-  @keyframes h-spin { to { transform: rotate(360deg); } }
-  @keyframes h-robot { 0%, 12%, 100% { transform: none; } 50%, 62% { transform: translateX(-150px); } }
-  @keyframes h-shutter { 0%, 25%, 100% { transform: none; } 50%, 75% { transform: translateY(-82px); } }
-  @keyframes h-head { to { transform: translateX(14px); } }
-  @keyframes h-smoke { 0% { transform: translateY(16px); opacity: 0; } 30% { opacity: .55; } 100% { transform: translateY(-22px); opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { :is(.h-heat, .h-led, .h-spin, .h-robot, .h-shutter, .h-head, .h-smoke circle, .h-rays) { animation: none; } }
-
   /* Underground */
   .h-ground {
     color: #fff; background: radial-gradient(ellipse 26px 15px at 40px 60px, var(--soil2) 98%, transparent), radial-gradient(ellipse 16px 10px at 150px 170px, var(--soil2) 98%, transparent), radial-gradient(ellipse 34px 18px at 210px 40px, var(--soil2) 98%, transparent), var(--soil);
@@ -344,19 +306,19 @@ const panels = [0, 62, 124, 186];
   .h-mats svg { flex: none; }
   .h-mats h3 { margin: 0; font-size: 20px; font-weight: 700; }
   .h-mats p { margin: 6px 0 0; font-size: 16px; line-height: 1.5; color: #efe3d8; }
-  .h-doors { margin-top: 48px; padding: 28px; border-radius: 16px; color: #2c2411; background: linear-gradient(#e9d9ae, #cdb77f); box-shadow: 0 16px 30px -14px rgb(0 0 0 / .6); }
+  .h-doors { margin-top: 48px; padding: 28px; border-radius: 16px; color: light-dark(#2c2411, #fff); background: linear-gradient(light-dark(#e9d9ae, #34477c), light-dark(#cdb77f, #2a3a68)); box-shadow: 0 16px 30px -14px rgb(0 0 0 / .6); }
   .h-doors > p { margin: 6px 0 20px; font-size: 16px; }
   .h-doors ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-  .h-doors li a { display: block; height: 100%; border-radius: 12px; overflow: hidden; background: light-dark(#fff, #1c1f23); color: light-dark(#1c1e21, #e8eaed); box-shadow: 0 8px 16px -10px rgb(40 25 0 / .7); transition: transform .2s ease; }
+  .h-doors li a { display: block; height: 100%; border-radius: 12px; overflow: hidden; background: light-dark(#fff, #1d2b50); color: light-dark(#1c1e21, #fff); box-shadow: 0 8px 16px -10px rgb(40 25 0 / .7); transition: transform .2s ease; }
   .h-doors li a:hover { transform: translateY(-3px); }
-  .h-doors li a:focus-visible { outline: 3px solid #2c2411; outline-offset: 3px; }
+  .h-doors li a:focus-visible { outline: 3px solid light-dark(#2c2411, #fff); outline-offset: 3px; }
   /* The place of each category, the same as its header in the catalog, around its main subject */
   .h-view { display: block; position: relative; height: 90px; overflow: hidden; }
   .h-view.outdoor { background: light-dark(#a0d2f5, #14224a); }
   .h-view.room { background: light-dark(color-mix(in srgb, var(--c) 24%, #fff), color-mix(in srgb, var(--c) 28%, #1a1e2a)); }
   .h-view > span { position: absolute; top: 0; left: calc(50% - var(--focus)); width: 1168px; height: 90px; background-size: 1168px 90px; }
   .h-door { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; font-size: 15px; font-weight: 500; line-height: 1.25; }
-  .h-door svg { width: 20px; height: 20px; flex: none; color: color-mix(in srgb, var(--c), var(--ink) 20%); }
+  .h-door svg { width: 20px; height: 20px; flex: none; color: light-dark(color-mix(in srgb, var(--c), #000 20%), color-mix(in srgb, var(--c), #fff 50%)); }
   .h-door > span { flex: 1; } .h-door small { font-size: 15px; font-weight: 400; color: var(--secondary-text-color); }
   .h-all { grid-column: span 3; }
   .h-doors .h-all a { position: relative; display: flex; align-items: center; min-height: 138px; background: #062464; color: #fff; }

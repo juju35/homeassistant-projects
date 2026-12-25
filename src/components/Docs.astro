@@ -10,7 +10,7 @@ interface Props {
 }
 const { project } = Astro.props;
 const all = await getDocs(project);
-// The README's Support section (Buy Me a Coffee) stands on its own between the gallery and the documentation, never folded.
+// The README's Support section (Buy Me a Coffee) stands on its own after the changelog, never folded.
 const support = all?.find((s) => s.fixed);
 const sections = all?.filter((s) => !s.fixed) ?? null;
 const changelog = await getChangelog(project);
@@ -29,19 +29,6 @@ const iconFor = (t: string) => {
   return "mdiTextBoxOutline";
 };
 ---
-
-{
-  support && (
-    <section class="docs support" id={support.id} aria-labelledby={`${support.id}-title`}>
-      <div class="docs-head">
-        <h2 class="section-title" id={`${support.id}-title`}><Icon name="mdiCoffeeOutline" /> {support.title}</h2>
-      </div>
-      <div class="ha-card doc fixed">
-        <div class="md" set:html={support.html} />
-      </div>
-    </section>
-  )
-}
 
 <section class="docs" id="documentation">
   <p class="sr-only" id="docs-live" aria-live="polite"></p>
@@ -120,6 +107,19 @@ const iconFor = (t: string) => {
           <div class="md" set:html={e.html} />
         </details>
       ))}
+    </section>
+  )
+}
+
+{
+  support && (
+    <section class="docs support" id={support.id} aria-labelledby={`${support.id}-title`}>
+      <div class="docs-head">
+        <h2 class="section-title" id={`${support.id}-title`}><Icon name="mdiCoffeeOutline" /> {support.title}</h2>
+      </div>
+      <div class="ha-card doc fixed">
+        <div class="md" set:html={support.html} />
+      </div>
     </section>
   )
 }
