@@ -26,6 +26,12 @@ the project concerned.
 | Idea | What | Status |
 |---|---|---|
 | **Voltage quality** — [ha-zlinky-card](https://github.com/juju35/ha-zlinky-card) | The mains voltage over 30 days, with its lowest and highest and the dips and surges outside the limits, to show your grid operator | Planned |
+| **Water: leaks and full price** — [ha-energy-hub](https://github.com/juju35/ha-energy-hub) | Energy Hub 3.0: a leak alert when the water never stops at night, the standing charge and price tiers, litres per person, several meters, and suppliers that only import statistics | In progress |
+| **Gas in kWh, corrected for the weather** — [ha-energy-hub](https://github.com/juju35/ha-energy-hub) | Energy Hub 3.0: gas converted to kWh with the factor of your bill, heating set apart from hot water and cooking, and use per degree day to tell a cold winter from a real drift | In progress |
+| **Electricity without solar panels** — [ha-energy-hub](https://github.com/juju35/ha-energy-hub) | Energy Hub 3.0: whether your subscribed power fits your real peaks, alerts on the budget, standby use, red days and power, and what shifting to off-peak hours really saved | In progress |
+| **One budget for every energy** — [ha-energy-hub](https://github.com/juju35/ha-energy-hub) | Energy Hub 3.0: electricity, water and gas in one monthly budget with its forecast, set in the panel, compared with last year, with a monthly report and a CSV export | In progress |
+| **Plan ahead** — [ha-energy-hub](https://github.com/juju35/ha-energy-hub) | Energy Hub 3.0: the best time to run an appliance from the price, EcoWatt and the solar forecast, tomorrow's production, hourly prices, and a simulator for a battery, more panels or another contract | In progress |
+| **Ready for automations** — [ha-energy-hub](https://github.com/juju35/ha-energy-hub) | Energy Hub 3.0: sensors for the price, cost of the day, forecast of the month, standby use, off-peak hours, solar surplus and each meter, and a panel cleaning log that measures the gain | In progress |
 
 ### Home control
 
