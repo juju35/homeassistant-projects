@@ -45,6 +45,8 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
 - `src/pages/get-started.astro` — **Get started**, the three ways in, on a lawn: Starter (`StarterPromo.astro`), the packs
   (`Packs.astro`, cardboard boxes, also on the catalog, hidden while searching or filtering) and the AI assistant (`AskAI.astro`). The home page only links
   to it (rocket, « Where to start? »); the languages are the flags hung in the house's attic (`Flags.astro`).
+- `src/pages/brands.astro` — **the brands**, on shelves by aisle (`src/lib/brand-shelves.mjs` sorts them from the categories of their
+  projects); a brand opens its drawer (also from `/brands/#<id>`), and « My home » is a crate of the visitor's own brands, kept in their browser.
 - `src/pages/news.astro` — **the news** (menu entry « News »): the projects created this week with their capture (« Just arrived »),
   then the feature releases of the last 14 days, one line per project and day. Built from the changelogs, nothing to edit.
 - `src/pages/contributing.astro` — how to help and who already did (`contributors` of `projects.yaml`): the ways to help are

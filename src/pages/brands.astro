@@ -1,195 +1,494 @@
 ---
+// The brands, on shelves: one aisle per category (src/lib/brand-shelves.mjs), each brand a box. A box opens a drawer
+// with the projects that support it; « Add to my home » puts it in the crate at the bottom of the screen, which lists the
+// projects for every brand in it. The projects are in the page once, as data (#shelf-data): 600 brands stay light.
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import PageHead from "../components/PageHead.astro";
-import ProjectLogo from "../components/ProjectLogo.astro";
-import { brands } from "../lib/brands";
+import Scene from "../components/Scene.astro";
+import { brands, type Brand } from "../lib/brands";
 import { brandKind } from "../lib/brand-kinds.mjs";
+import { EVERYWHERE, aisle, shelved } from "../lib/brand-shelves.mjs";
+import { optimizedUrl } from "../lib/optimize";
+import { categories, icon, projects, shotUrl, type Project } from "../lib/projects";
+import { withTwin } from "../lib/twins";
 
 const list = await brands();
-const base = import.meta.env.BASE_URL;
-const letter = (name: string) => {
-  const c = name.normalize("NFD")[0].toUpperCase();
-  return /[A-Z]/.test(c) ? c : "#";
-};
-const letters = [...new Set(list.map((b) => letter(b.name)))];
-const nBrands = list.filter((b) => brandKind(b.id) === "brand").length;
-const nIntegrations = list.length - nBrands;
-// Kinds of the projects that support it, for the "Supported by" filter
-const kinds = (b: (typeof list)[number]) => [...new Set(b.projects.map((p) => p.kind))].join(" ");
-const nByCard = list.filter((b) => b.projects.some((p) => p.kind === "card")).length;
-const nByIntegration = list.filter((b) => b.projects.some((p) => p.kind === "integration")).length;
+const sizes = Object.fromEntries(categories.map((c) => [c.id, projects.filter((p) => p.category === c.id).length]));
+const places = new Map(list.map((b) => [b.id, aisle(b.projects, sizes)]));
+const aisles = [
+  { id: EVERYWHERE, label: "Around the house", icon: "mdiHomeAssistant", accent: "#2563eb", scene: "themes" },
+  ...categories.map((c) => ({ id: c.id, label: c.label, icon: c.icon, accent: c.accent, scene: c.id })),
+]
+  .map((a) => ({ ...a, brands: shelved(list.filter((b) => places.get(b.id) === a.id)) as Brand[] }))
+  .filter((a) => a.brands.length);
 const fold = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const nIntegrations = list.filter((b) => brandKind(b.id) === "integration").length;
+
+// What the drawers and the crate show of a project: title, colour, icon and a small picture by day and by night
+const supported = [...new Set(list.flatMap((b) => b.projects))];
+const small = (p: Project, file: string) => optimizedUrl(shotUrl(p, file), 240, true);
+const data = Object.fromEntries(
+  await Promise.all(
+    supported.map(async (p) => {
+      const shot = p.hero && (await withTwin(p, p.hero));
+      const [day, night] = shot ? await Promise.all([small(p, shot.src), shot.dark ? small(p, shot.dark) : undefined]) : [];
+      return [p.slug, { title: p.title, c: p.accent, icon: icon(p.icon), day, night }] as const;
+    }),
+  ),
+);
+const json = JSON.stringify({ base: import.meta.env.BASE_URL, projects: data }).replace(/</g, "\\u003c");
 ---
 
-<Base navInBanner title="Brands" description={`The ${list.length} brands and integrations the Home Assistant projects work with, and which project supports each.`}>
+<Base navInBanner title="Brands" description={`The ${list.length} brands and integrations the Home Assistant projects work with: pick yours and get the projects for your home.`}>
   <section class="wrap head">
     <PageHead icon="mdiTagMultipleOutline" title="Brands & integrations">
-      <p class="muted lead">{list.length} brands and integrations, and the cards and integrations that support them.</p>
+      <p class="muted lead">Open a box to see its projects. Add what you own to your home, and get the projects that go with it.</p>
     </PageHead>
     <div class="tools">
-      <div class="segmented" role="group" aria-label="Type" data-group="type">
-        <button class="seg active" type="button" data-v="all" aria-pressed="true"><span class="seg-l">All</span> <span class="n">{list.length}</span></button>
-        <button class="seg" type="button" data-v="brand" aria-pressed="false"><Icon name="mdiFactory" class="seg-i" /><span class="seg-l">Brands</span> <span class="n">{nBrands}</span></button>
-        <button class="seg" type="button" data-v="integration" aria-pressed="false"><Icon name="mdiHomeAssistant" class="seg-i" /><span class="seg-l">Integrations</span> <span class="n">{nIntegrations}</span></button>
-      </div>
-      <div class="segmented" role="group" aria-label="Supported by" data-group="by">
-        <button class="seg active" type="button" data-v="all" aria-pressed="true" title="Supported by any project"><span class="seg-l">Any project</span></button>
-        <button class="seg" type="button" data-v="card" aria-pressed="false" title="Supported by a card"><Icon name="mdiViewDashboardVariant" class="seg-i" /><span class="seg-l">Cards</span> <span class="n">{nByCard}</span></button>
-        <button class="seg" type="button" data-v="integration" aria-pressed="false" title="Supported by an integration"><Icon name="mdiPuzzle" class="seg-i" /><span class="seg-l">Integrations</span> <span class="n">{nByIntegration}</span></button>
-      </div>
-      <label class="search tile">
+      <label class="search">
         <Icon name="mdiMagnify" />
-        <input type="search" id="bq" placeholder="Search a brand" autocomplete="off" aria-label="Search a brand" />
+        <input type="search" id="bq" placeholder={`Search among ${list.length} brands`} autocomplete="off" aria-label="Search a brand" />
       </label>
-      <nav class="letters" aria-label="Initials">
-        {letters.map((l) => <a class="chip neutral" href={`#letter-${l === "#" ? "0" : l}`}>{l}</a>)}
-      </nav>
+      <div class="segmented" role="group" aria-label="Type">
+        <button class="seg active" type="button" data-type="all" aria-pressed="true">All <span>{list.length}</span></button>
+        <button class="seg" type="button" data-type="brand" aria-pressed="false">Brands <span>{list.length - nIntegrations}</span></button>
+        <button class="seg" type="button" data-type="integration" aria-pressed="false">Integrations <span>{nIntegrations}</span></button>
+      </div>
     </div>
+    <nav class="aisle-nav" aria-label="Aisles">
+      {aisles.map((a) => <a href={`#aisle-${a.id}`} style={`--c:${a.accent}`}>{a.label}</a>)}
+    </nav>
   </section>
 
   <div class="wrap">
-    {letters.map((l) => (
-      <section class="letter-group" id={`letter-${l === "#" ? "0" : l}`} data-letter>
-        <h2 class="letter">{l}</h2>
-        <ul class="brand-grid">
-          {list.filter((b) => letter(b.name) === l).map((b) => (
-            <li class="ha-card brand-card" id={b.id} data-name={fold(b.name)} data-type={brandKind(b.id)} data-by={kinds(b)}>
-              <div class="brand-head">
-                <img src={b.src} alt="" loading="lazy" decoding="async" />
-                <div>
-                  <h3 class="brand-title">{b.name}</h3>
-                  <span class="muted n">{brandKind(b.id) === "integration" ? "Integration" : "Brand"} · {b.projects.length} project{b.projects.length > 1 ? "s" : ""}</span>
-                </div>
-              </div>
-              <ul class="uses">
-                {b.projects.map((p) => (
-                  <li style={`--c:${p.accent}`}>
-                    <a href={`${base}projects/${p.slug}/`}><ProjectLogo project={p} size="sm" />{p.title}</a>
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ul>
+    {aisles.map((a) => (
+      <section class="ha-card aisle" id={`aisle-${a.id}`} data-aisle style={`--c:${a.accent}`}>
+        <Scene place={a.scene}>
+          <span class="logo"><Icon name={a.icon} /></span>
+          <span class="titles"><h2>{a.label}</h2><span class="sub"><span class="count">{a.brands.length} brands</span></span></span>
+        </Scene>
+        <div class="rack">
+          <ul class="shelves">
+            {a.brands.map((b) => (
+              <li id={b.id} data-name={fold(b.name)} data-type={brandKind(b.id)} data-p={b.projects.map((p) => p.slug).join(" ")}>
+                <button class="box" type="button" aria-expanded="false" title={`${b.name}: ${b.projects.length} project${b.projects.length > 1 ? "s" : ""}`}>
+                  <span class="face"><img src={b.src} alt="" loading="lazy" decoding="async" /></span>
+                  <span class="tag">{b.name}</span>
+                </button>
+                <button class="add" type="button" tabindex="-1" aria-hidden="true" title="Add to my home"></button>
+              </li>
+            ))}
+          </ul>
+          <button class="more" type="button" aria-expanded="false" hidden>Show all {a.brands.length}</button>
+        </div>
       </section>
     ))}
     <p class="muted empty" id="bempty" hidden>No brand matches this search.</p>
   </div>
+
+  {/* My home: the crate, on screen once something is in it */}
+  <div class="crate" id="crate" hidden>
+    <button class="crate-open" type="button" aria-haspopup="dialog">
+      <span class="crate-logos" aria-hidden="true"></span>
+      <span class="crate-front"><span class="crate-name"><b>My home</b><span id="crate-n"></span></span><span class="crate-go"><span id="crate-p"></span><Icon name="mdiArrowRight" /></span></span>
+    </button>
+  </div>
+  <dialog class="home" id="home" aria-labelledby="home-title">
+    <div class="home-head">
+      <h2 id="home-title">My home</h2>
+      <button class="icon-btn" id="home-close" type="button" aria-label="Close"><Icon name="mdiClose" /></button>
+    </div>
+    <ul class="mine" id="mine"></ul>
+    <h3 id="home-sum"></h3>
+    <div class="projects" id="home-projects"></div>
+    <button class="btn" id="home-clear" type="button"><Icon name="mdiTrashCanOutline" />Empty my home</button>
+  </dialog>
+  <p class="sr" id="say" role="status"></p>
+  <script is:inline type="application/json" id="shelf-data" set:html={json} />
 </Base>
 
 <script>
-  {
-    const q = document.getElementById("bq") as HTMLInputElement;
-    const cards = [...document.querySelectorAll<HTMLElement>(".brand-card")];
-    const groups = [...document.querySelectorAll<HTMLElement>("[data-letter]")];
-    const letters = [...document.querySelectorAll<HTMLAnchorElement>(".letters a")];
-    const fold = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
-    const state: Record<string, string> = { type: "all", by: "all" };
-    const segs = [...document.querySelectorAll<HTMLElement>("[data-group]")];
-    const pass = (c: HTMLElement, s: Record<string, string>, t: string) =>
-      (s.type === "all" || c.dataset.type === s.type) &&
-      (s.by === "all" || c.dataset.by!.split(" ").includes(s.by)) &&
-      (!t || c.dataset.name!.includes(t));
-    const apply = () => {
-      const t = fold(q.value);
-      for (const c of cards) c.hidden = !pass(c, state, t);
-      for (const g of groups) g.hidden = !g.querySelector(".brand-card:not([hidden])");
-      for (const a of letters) a.hidden = !!document.querySelector(`${a.getAttribute("href")}[hidden]`);
-      // Each button counts what it would show with the other filter and the search
-      for (const g of segs)
-        for (const b of g.querySelectorAll<HTMLElement>(".seg")) {
-          const n = b.querySelector(".n");
-          if (n) n.textContent = String(cards.filter((c) => pass(c, { ...state, [g.dataset.group!]: b.dataset.v! }, t)).length);
-        }
-      document.getElementById("bempty")!.hidden = cards.some((c) => !c.hidden);
-      const url = new URL(location.href);
-      for (const k of ["type", "by"]) state[k] === "all" ? url.searchParams.delete(k) : url.searchParams.set(k, state[k]);
-      history.replaceState(null, "", url);
-    };
-    for (const g of segs)
-      for (const b of g.querySelectorAll<HTMLElement>(".seg"))
-        b.addEventListener("click", () => {
-          for (const x of g.querySelectorAll<HTMLElement>(".seg")) {
-            x.classList.toggle("active", x === b);
-            x.setAttribute("aria-pressed", String(x === b));
-          }
-          state[g.dataset.group!] = b.dataset.v!;
-          apply();
-        });
-    q.addEventListener("input", apply);
-    const params = new URLSearchParams(location.search);
-    for (const k of ["type", "by"]) {
-      const v = params.get(k);
-      document.querySelector<HTMLElement>(`[data-group="${k}"] .seg[data-v="${v}"]`)?.click();
+  interface P { title: string; c: string; icon: string; day?: string; night?: string }
+  const { base, projects } = JSON.parse(document.getElementById("shelf-data")!.textContent!) as { base: string; projects: Record<string, P> };
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const q = $<HTMLInputElement>("bq");
+  const items = [...document.querySelectorAll<HTMLLIElement>(".shelves > li")];
+  const aisles = [...document.querySelectorAll<HTMLElement>("[data-aisle]")];
+  const byId = new Map(items.map((li) => [li.id, li]));
+  const nameOf = (li: HTMLElement) => li.querySelector(".tag")!.textContent!;
+  const logoOf = (li: HTMLElement) => {
+    const img = document.createElement("img");
+    img.src = li.querySelector("img")!.src;
+    img.alt = "";
+    return img;
+  };
+  const slugs = (li: HTMLElement) => li.dataset.p!.split(" ");
+  const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
+  const el = (tag: string, cls = "", text = "") => {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    e.textContent = text;
+    return e;
+  };
+
+  /** A project: its picture (the theme's), its title and, in the crate, the brands it comes for. */
+  const tile = (slug: string, why = "") => {
+    const p = projects[slug];
+    const a = el("a", "pj") as HTMLAnchorElement;
+    a.href = `${base}projects/${slug}/`;
+    a.style.setProperty("--c", p.c);
+    const pic = el("span", "pj-pic");
+    if (p.day) {
+      for (const [src, cls] of p.night ? [[p.day, "day"], [p.night, "night"]] : [[p.day, ""]]) {
+        const img = el("img", cls!) as HTMLImageElement;
+        img.loading = "lazy";
+        img.alt = "";
+        img.src = src!;
+        pic.append(img);
+      }
+    } else {
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", p.icon);
+      path.setAttribute("fill", "currentColor");
+      svg.append(path);
+      pic.append(svg);
     }
-    addEventListener("keydown", (e) => {
-      if (e.key === "/" && document.activeElement !== q) { e.preventDefault(); q.focus(); }
+    const text = el("span", "pj-text");
+    text.append(el("b", "", p.title));
+    if (why) text.append(el("small", "", why));
+    a.append(pic, text);
+    return a;
+  };
+
+  // ---------- My home, kept in this browser ----------
+  const KEY = "my-home";
+  let mine: string[] = [];
+  try {
+    const saved: unknown = JSON.parse(localStorage.getItem(KEY) ?? "[]");
+    if (Array.isArray(saved)) mine = saved.filter((id): id is string => byId.has(id));
+  } catch {}
+  const crate = $("crate");
+  const dialog = $<HTMLDialogElement>("home");
+  const say = $("say");
+  const drawer = el("li", "drawer");
+  let open: HTMLLIElement | null = null;
+
+  /** The projects for the brands of the crate, the ones that go with most of them first. */
+  const matches = () => {
+    const m = new Map<string, string[]>();
+    for (const id of mine) for (const s of slugs(byId.get(id)!)) m.set(s, [...(m.get(s) ?? []), nameOf(byId.get(id)!)]);
+    return [...m].sort((a, b) => b[1].length - a[1].length || projects[a[0]].title.localeCompare(projects[b[0]].title));
+  };
+  const drawHome = () => {
+    const found = matches();
+    crate.hidden = !mine.length;
+    document.documentElement.classList.toggle("has-crate", mine.length > 0);
+    for (const li of items) {
+      const on = mine.includes(li.id);
+      li.classList.toggle("mine", on);
+      (li.querySelector(".add") as HTMLElement).title = on ? "Take out of my home" : "Add to my home";
+    }
+    crate.querySelector(".crate-logos")!.replaceChildren(...mine.slice(-5).map((id) => {
+      const s = el("span");
+      s.append(logoOf(byId.get(id)!));
+      return s;
+    }));
+    $("crate-n").textContent = plural(mine.length, "brand");
+    $("crate-p").textContent = `See ${plural(found.length, "project")}`;
+    $("home-sum").textContent = `${plural(found.length, "project")} for your home`;
+    $("mine").replaceChildren(...mine.map((id) => {
+      const li = el("li");
+      const b = el("button", "", "") as HTMLButtonElement;
+      b.type = "button";
+      b.setAttribute("aria-label", `Take ${nameOf(byId.get(id)!)} out of my home`);
+      b.append(logoOf(byId.get(id)!), el("span", "", nameOf(byId.get(id)!)), el("span", "x", "×"));
+      b.addEventListener("click", () => toggle(id));
+      li.append(b);
+      return li;
+    }));
+    $("home-projects").replaceChildren(...found.map(([s, why]) => tile(s, why.join(", "))));
+    if (!mine.length && dialog.open) dialog.close();
+    const t = drawer.querySelector<HTMLElement>(".drawer-add");
+    if (t && open) t.textContent = mine.includes(open.id) ? "Take out of my home" : "Add to my home";
+  };
+  const toggle = (id: string) => {
+    const on = !mine.includes(id);
+    mine = on ? [...mine, id] : mine.filter((x) => x !== id);
+    try { localStorage.setItem(KEY, JSON.stringify(mine)); } catch {}
+    drawHome();
+    say.textContent = `${nameOf(byId.get(id)!)} ${on ? "added to" : "taken out of"} my home: ${plural(matches().length, "project")}`;
+  };
+  crate.querySelector(".crate-open")!.addEventListener("click", () => dialog.showModal());
+  $("home-close").addEventListener("click", () => dialog.close());
+  $("home-clear").addEventListener("click", () => {
+    mine = [];
+    try { localStorage.removeItem(KEY); } catch {}
+    drawHome();
+  });
+  dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+
+  // ---------- The drawer, under the row of the box that is open ----------
+  const place = () => {
+    if (!open) return;
+    drawer.remove();
+    const row = [...open.parentElement!.children].filter((x) => (x as HTMLElement).offsetTop === open!.offsetTop && (x as HTMLElement).offsetParent);
+    row.at(-1)!.after(drawer);
+    drawer.style.setProperty("--at", `${open.offsetLeft + open.offsetWidth / 2}px`);
+  };
+  const close = () => {
+    open?.querySelector(".box")!.setAttribute("aria-expanded", "false");
+    open?.classList.remove("open");
+    drawer.remove();
+    open = null;
+  };
+  const show = (li: HTMLLIElement) => {
+    close();
+    open = li;
+    li.classList.add("open");
+    li.querySelector(".box")!.setAttribute("aria-expanded", "true");
+    const head = el("div", "drawer-head");
+    const title = el("p");
+    title.append(el("b", "", nameOf(li)), ` works with ${plural(slugs(li).length, "project")}`);
+    const add = el("button", "btn drawer-add", mine.includes(li.id) ? "Take out of my home" : "Add to my home") as HTMLButtonElement;
+    add.type = "button";
+    add.addEventListener("click", () => toggle(li.id));
+    head.append(title, add);
+    const grid = el("div", "projects");
+    grid.append(...slugs(li).map((s) => tile(s)));
+    drawer.replaceChildren(head, grid);
+    place();
+  };
+  const setHash = (h: string) => history.replaceState(null, "", h || location.pathname + location.search);
+  document.addEventListener("click", (e) => {
+    const t = e.target as HTMLElement;
+    const li = t.closest<HTMLLIElement>(".shelves > li:not(.drawer)");
+    if (!li) return;
+    if (t.closest(".add")) toggle(li.id);
+    else if (t.closest(".box")) {
+      if (open === li) { close(); setHash(""); }
+      else { show(li); setHash(`#${li.id}`); }
+    }
+  });
+  addEventListener("resize", place);
+
+  // ---------- Aisles, search and type ----------
+  const more = (a: HTMLElement) => a.querySelector<HTMLButtonElement>(".more")!;
+  const total = (a: HTMLElement) => a.querySelectorAll(".shelves > li:not(.drawer)").length;
+  const setFull = (a: HTMLElement, full: boolean) => {
+    a.classList.toggle("full", full);
+    more(a).setAttribute("aria-expanded", String(full));
+    more(a).textContent = full ? "Show less" : `Show all ${total(a)}`;
+  };
+  const fold = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  const segs = [...document.querySelectorAll<HTMLElement>(".seg")];
+  let type = "all";
+  const apply = () => {
+    const t = fold(q.value);
+    const filtering = !!t || type !== "all";
+    document.documentElement.classList.toggle("filtering", !!t);
+    for (const li of items) li.hidden = !((type === "all" || li.dataset.type === type) && (!t || li.dataset.name!.includes(t)));
+    for (const a of aisles) {
+      const left = [...a.querySelectorAll<HTMLElement>(".shelves > li:not(.drawer)")].filter((li) => !li.hidden);
+      a.hidden = !left.length;
+      a.querySelector(".count")!.textContent = plural(left.length, "brand");
+      // Every match shows while a filter is on; the shelves fold again without one
+      a.classList.toggle("all", filtering);
+      if (!filtering) more(a).hidden = left.every((li) => li.offsetParent) && !a.classList.contains("full");
+      else more(a).hidden = true;
+    }
+    for (const s of segs)
+      s.querySelector("span")!.textContent = String(items.filter((li) => (s.dataset.type === "all" || li.dataset.type === s.dataset.type) && (!t || li.dataset.name!.includes(t))).length);
+    $("bempty").hidden = items.some((li) => !li.hidden);
+    if (open?.hidden || (open && !open.offsetParent)) close();
+    else place();
+  };
+  for (const a of aisles)
+    more(a).addEventListener("click", () => {
+      const full = !a.classList.contains("full");
+      setFull(a, full);
+      if (open && !open.offsetParent) { close(); setHash(""); } else place();
+      if (!full) a.scrollIntoView({ block: "nearest" });
     });
-    // Coming from a project page: the brand is highlighted
-    const hit = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    if (hit && hit.classList.contains("brand-card")) hit.classList.add("hit");
-  }
+  q.addEventListener("input", apply);
+  for (const s of segs)
+    s.addEventListener("click", () => {
+      type = s.dataset.type!;
+      for (const x of segs) { x.classList.toggle("active", x === s); x.setAttribute("aria-pressed", String(x === s)); }
+      apply();
+    });
+  addEventListener("keydown", (e) => {
+    if (e.key === "/" && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName ?? "")) { e.preventDefault(); q.focus(); }
+    if (e.key === "Escape" && open && !dialog.open) { const b = open.querySelector<HTMLElement>(".box")!; close(); setHash(""); b.focus({ preventScroll: true }); }
+  });
+
+  // Coming from the home page or a project's page: the brand's box is open
+  const fromHash = () => {
+    const li = byId.get(decodeURIComponent(location.hash.slice(1)));
+    if (!li) return;
+    const a = li.closest<HTMLElement>("[data-aisle]")!;
+    if (!li.offsetParent) setFull(a, true);
+    show(li);
+    li.scrollIntoView({ block: "center" });
+  };
+  drawHome();
+  apply();
+  fromHash();
+  addEventListener("hashchange", fromHash);
 </script>
 
-<style>
+<style is:global>
+  /* Global: the drawers and the crate are filled in the browser */
   .head { padding-top: 16px; }
-  @media (max-width: 600px) { .head { padding-top: 12px; } }
-  .tools {
-    position: sticky; top: 61px; z-index: 5; display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
-    margin-top: 16px; padding: 10px 0;
-    background: color-mix(in srgb, var(--primary-background-color) 92%, transparent); backdrop-filter: blur(14px);
+  .tools { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin-top: 18px; }
+  .tools .search {
+    flex: 0 1 560px; display: flex; align-items: center; gap: 12px; height: 52px; box-sizing: border-box; padding: 0 20px; border-radius: 26px; cursor: text;
+    background: var(--card-background-color); border: 2px solid var(--primary-color); color: var(--secondary-text-color);
   }
-  .search {
-    flex: 0 1 320px; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-radius: 20px;
-    background: var(--card-background-color); border: 1px solid var(--divider-color); color: var(--secondary-text-color);
-  }
-  .search :global(svg) { width: 20px; height: 20px; flex: none; }
-  .search input { all: unset; flex: 1; min-width: 0; font-size: 14px; color: var(--primary-text-color); }
-  .search:focus-within { border-color: var(--focus-color); outline: 2px solid var(--focus-color); outline-offset: 1px; }
-  .segmented {
-    display: inline-flex; gap: 4px; padding: 4px; flex: none;
-    background: var(--card-background-color); border: 1px solid var(--divider-color); border-radius: 22px;
-  }
-  .seg {
-    all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
-    padding: 6px 12px; border-radius: 18px; font-size: 14px; font-weight: 500; color: var(--secondary-text-color);
-    transition: background-color .2s ease, color .2s ease;
-  }
-  .seg .n { font-weight: 400; }
-  .seg :global(.seg-i) { width: 16px; height: 16px; }
+  .tools .search svg { flex: none; color: var(--primary-color); }
+  .tools .search input::placeholder { color: var(--secondary-text-color); opacity: 1; }
+  .tools .search input { all: unset; flex: 1; min-width: 0; font-size: 16px; color: var(--primary-text-color); }
+  .tools .search:focus-within { outline: 2px solid var(--focus-color); outline-offset: 2px; }
+  .segmented { display: inline-flex; gap: 4px; padding: 5px; border-radius: 26px; background: var(--card-background-color); border: 1px solid var(--divider-color); }
+  .seg { all: unset; cursor: pointer; padding: 10px 14px; border-radius: 20px; font-size: 14px; line-height: 20px; font-weight: 500; color: light-dark(var(--secondary-text-color), #cdd8f0); white-space: nowrap; }
+  .seg span { font-weight: 400; }
   .seg:hover { color: var(--primary-text-color); }
   .seg.active { color: color-mix(in srgb, var(--primary-color), var(--ink) var(--ink-amt)); background: color-mix(in srgb, var(--primary-color) 14%, transparent); }
-  .seg:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 1px; }
-  .letters { display: flex; gap: 4px; flex-wrap: wrap; flex-basis: 100%; }
-  .letters .chip { min-width: 28px; justify-content: center; padding: 3px 6px; }
-  .letter-group { scroll-margin-top: 130px; }
-  .letter { margin: 24px 0 10px; font-size: 18px; font-weight: 500; color: var(--secondary-text-color); }
-  .brand-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
-  .brand-card { padding: 14px; scroll-margin-top: 130px; transition: box-shadow .3s ease; }
-  .brand-card.hit { box-shadow: 0 0 0 2px var(--primary-color); }
-  .brand-head { display: flex; align-items: center; gap: 12px; }
-  /* On a white chip, so dark logos stay readable in the dark theme */
-  .brand-head img {
-    height: 44px; width: 64px; object-fit: contain; padding: 5px; box-sizing: border-box; flex: none;
-    background: #fff; border-radius: 10px;
+  .seg:focus-visible, .box:focus-visible, .more:focus-visible, .crate-open:focus-visible, .mine button:focus-visible, .pj:focus-visible { outline: 3px solid var(--focus-color); outline-offset: 2px; }
+  .aisle-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 14px; }
+  .aisle-nav a { padding: 7px 13px 5px; border-radius: 14px; border-bottom: 3px solid light-dark(var(--c), color-mix(in srgb, var(--c), #fff 30%)); font-size: 14px; font-weight: 500; white-space: nowrap; background: light-dark(#fff, #22325e); }
+  .aisle-nav a:hover { background: color-mix(in srgb, var(--c) 12%, var(--card-background-color)); }
+  .filtering .aisle-nav { display: none; }
+
+  .aisle { margin-top: 20px; overflow: hidden; scroll-margin-top: 72px; }
+  .aisle[hidden] { display: none; }
+  .aisle h2 { margin: 0; font-size: 18px; font-weight: 500; line-height: 1.3; }
+  .aisle .sub { font-size: 14px; color: light-dark(var(--secondary-text-color), #cdd8f0); }
+  .aisle h2 { font-weight: 700; }
+  /* The aisle's icon, readable on the night sky */
+  .aisle .illus-row > .logo { color: light-dark(var(--c), color-mix(in srgb, var(--c), #fff 55%)); }
+
+  /* The shelves: each box draws the plank over the whole width of its row */
+  .rack {
+    --wall: light-dark(#f7ecd9, #2c3d6b); --wall2: light-dark(#efe0c6, #33467a);
+    --plank: linear-gradient(light-dark(#e0ab66, #d09a5a), light-dark(#c08a4b, #a87240) 60%, light-dark(#96652f, #6f4a25));
+    padding: 24px 0 22px; overflow: hidden;
+    /* A lamp lights the shelves at night */
+    background: radial-gradient(ellipse 60% 260px at 50% 0, light-dark(transparent, rgb(255 214 140 / .22)), transparent), repeating-linear-gradient(90deg, var(--wall) 0 118px, var(--wall2) 118px 120px);
   }
-  .brand-title { margin: 0; font-size: 16px; font-weight: 500; }
-  .n { font-size: 12px; }
-  .uses { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-  .uses a {
-    display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 3px; border-radius: 16px; font-size: 13px;
-    color: var(--primary-text-color); background: var(--secondary-background-color); transition: background-color .2s ease;
+  .shelves { list-style: none; margin: 0; padding: 0 20px; position: relative; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); row-gap: 26px; }
+  .shelves > li { position: relative; display: flex; justify-content: center; min-width: 0; scroll-margin: 120px; }
+  .shelves > li[hidden] { display: none; }
+  .shelves > li:not(.drawer)::after { content: ""; position: absolute; left: -1200px; right: -1200px; bottom: -4px; height: 16px; background: var(--plank); }
+  .aisle:not(.full, .all) .shelves > li:nth-child(n + 17 of :not(.drawer)) { display: none; }
+  .box { all: unset; cursor: pointer; position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 124px; }
+  .face {
+    width: calc(100% - 14px); height: 78px; box-sizing: border-box; padding: 0 10px; border-radius: 5px 5px 0 0; display: grid; place-items: center; background: light-dark(#fff, #f6f8fc);
+    border-top: 5px solid var(--c); box-shadow: 5px 0 0 -1px color-mix(in srgb, var(--c) 45%, #cbbfa9), 0 0 0 1px rgb(120 80 30 / .16);
+    transition: transform .2s ease, box-shadow .2s ease;
   }
-  .uses a:hover { background: color-mix(in srgb, var(--c) 14%, var(--secondary-background-color)); }
-  .uses :global(.logo.sm) { width: 24px; height: 24px; }
-  .uses :global(.logo.sm svg) { width: 14px; height: 14px; }
+  /* Logos with a white ground of their own melt into the box */
+  .face img { width: 100%; height: 46px; object-fit: contain; mix-blend-mode: multiply; }
+  .tag {
+    position: relative; top: 5px; box-sizing: border-box; max-width: 100%; padding: 1px 7px; border-radius: 3px; font-size: 13px; line-height: 19px; font-weight: 500;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #2b1d08; background: light-dark(#fffdf5, #fff3d9); border: 1px solid light-dark(#d9c7a3, #e2c48d);
+  }
+  .box:hover .face { transform: translateY(-5px); }
+  .open .face { transform: translateY(-9px); box-shadow: 0 0 0 3px var(--c), 0 14px 14px -6px rgb(0 0 0 / .4); }
+  .add {
+    all: unset; cursor: pointer; position: absolute; z-index: 2; top: -7px; right: max(-6px, calc(50% - 66px)); width: 26px; height: 26px; border-radius: 50%;
+    display: grid; place-items: center; font: 500 20px/1 var(--font); color: #2b1d08; background: light-dark(#fffdf5, #fff3d9); box-shadow: 0 0 0 1px light-dark(#d9c7a3, #e2c48d), 0 2px 5px rgb(60 35 0 / .25);
+  }
+  .add::before { content: "+"; }
+  .add:hover { color: #fff; background: var(--primary-color); }
+  .mine > .add { color: #fff; background: #1f8a4c; box-shadow: 0 0 0 2px #fff; }
+  .mine > .add::before { content: "✓"; font-size: 15px; font-weight: 700; }
+  @media (hover: hover) { .shelves > li:not(:hover, .mine, .open) > .add { opacity: 0; } }
+  .more {
+    all: unset; cursor: pointer; display: block; width: max-content; margin: 28px auto 0; padding: 9px 20px; border-radius: 20px; font-size: 14px; font-weight: 500;
+    color: var(--primary-text-color); background: var(--card-background-color); border: 1px solid var(--divider-color);
+  }
+  .more[hidden] { display: none; }
+  .more:hover { background: color-mix(in srgb, var(--c) 10%, var(--card-background-color)); }
+
+  .shelves > .drawer {
+    grid-column: 1 / -1; display: block; padding: 16px; border-radius: 14px; background: light-dark(#fff, #141f3f); box-shadow: 0 10px 22px -10px rgb(60 35 0 / .6);
+  }
+  .drawer::before { content: ""; position: absolute; top: -9px; left: calc(var(--at) - 30px); border: 10px solid transparent; border-top: 0; border-bottom-color: light-dark(#fff, #141f3f); }
+  .drawer-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 12px; }
+  .drawer-head p { margin: 0; font-size: 16px; }
+  .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+  .pj { display: flex; align-items: center; gap: 12px; min-width: 0; padding-right: 10px; border-radius: 10px; overflow: hidden; background: light-dark(var(--secondary-background-color), #26376a); transition: background-color .2s ease; }
+  .pj:hover { background: color-mix(in srgb, var(--c) 14%, var(--secondary-background-color)); }
+  .pj-pic { flex: none; width: 100px; height: 64px; display: grid; place-items: center; color: var(--c); background: color-mix(in srgb, var(--c) 16%, var(--card-background-color)); }
+  .pj-pic img { width: 100px; height: 64px; object-fit: cover; object-position: top; }
+  .pj-pic svg { width: 28px; height: 28px; }
+  .pj-pic .night { display: none; }
+  :root[data-theme="dark"] .pj-pic .night { display: block; } :root[data-theme="dark"] .pj-pic .day { display: none; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pj-pic .night { display: block; } :root:not([data-theme="light"]) .pj-pic .day { display: none; } }
+  .pj-text { min-width: 0; padding: 6px 0; }
+  .pj b { display: block; font-size: 15px; font-weight: 500; line-height: 1.3; }
+  .pj small { display: block; margin-top: 2px; font-size: 13px; line-height: 1.35; color: light-dark(var(--secondary-text-color), #cdd8f0); }
+
+  /* The crate, at the bottom of the screen */
+  .crate { position: fixed; z-index: 8; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); width: min(430px, calc(100vw - 24px)); transform: translateX(-50%); }
+  .crate[hidden] { display: none; }
+  .crate-open { all: unset; cursor: pointer; display: block; width: 100%; border-radius: 8px; }
+  .crate-logos { display: flex; justify-content: center; height: 34px; }
+  .crate-logos span {
+    width: 58px; height: 56px; margin: 0 -3px; padding-top: 8px; box-sizing: border-box; display: flex; justify-content: center; border-radius: 6px 6px 0 0;
+    background: light-dark(#fff, #dde5f3); box-shadow: 0 1px 6px rgb(0 0 0 / .35); rotate: -5deg;
+  }
+  .crate-logos span:nth-child(2n) { rotate: 4deg; } .crate-logos span:nth-child(3n) { rotate: -2deg; }
+  .crate-logos img { width: 42px; height: 22px; object-fit: contain; mix-blend-mode: multiply; }
+  .crate-front {
+    position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 62px; padding: 0 12px 0 16px; border-radius: 6px; color: light-dark(#3a2205, #f9ecd5);
+    --dark: light-dark(#c08a4b, #6e4722);
+    background: linear-gradient(light-dark(#a8743a, #6e4722) 0 2px, transparent 2px) 0 0 / 100% 31px, linear-gradient(90deg, var(--dark) 0 8px, transparent 8px calc(100% - 8px), var(--dark) calc(100% - 8px)), light-dark(#e2b071, #93622f);
+    box-shadow: 0 12px 26px -6px rgb(0 0 0 / .55);
+  }
+  .crate-name { padding: 5px 12px; border-radius: 4px; display: flex; flex-direction: column; line-height: 1.2; color: #2b1d08; background: light-dark(#fffdf5, #fff3d9); }
+  .crate-name b { font-size: 16px; } .crate-name span { font-size: 12px; }
+  .crate-go { display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px 0 16px; border-radius: 20px; font-size: 14px; font-weight: 500; white-space: nowrap; color: #fff; background: #1d4fd7; }
+  .crate-go svg { width: 20px; height: 20px; }
+  .crate-open:hover .crate-go { background: #1a43b5; }
+  .has-crate main { padding-bottom: 110px; }
+  .has-crate .to-top { bottom: 124px; }
+
+  .home { width: min(860px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 48px); box-sizing: border-box; padding: 20px; border: 0; border-radius: 18px; overflow: auto; color: var(--primary-text-color); background: var(--card-background-color); box-shadow: 0 30px 80px rgb(0 0 0 / .5); }
+  .home::backdrop { background: rgb(4 10 30 / .6); }
+  .home-head { display: flex; align-items: center; justify-content: space-between; }
+  .home h2 { margin: 0; font-size: 24px; font-weight: 700; }
+  .home h3 { margin: 20px 0 10px; font-size: 16px; font-weight: 500; }
+  .home .mine { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .home .mine button { all: unset; cursor: pointer; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px 0 4px; border-radius: 10px; font-size: 14px; border: 1px solid var(--divider-color); }
+  .home .mine button:hover { background: var(--secondary-background-color); }
+  .home .mine img { width: 44px; height: 32px; padding: 4px; box-sizing: border-box; border-radius: 7px; object-fit: contain; background: #fff; }
+  .home .mine .x { font-size: 18px; color: var(--secondary-text-color); }
+  #home-clear { margin-top: 18px; }
+  .sr { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); }
   .empty { padding: 40px 0; text-align: center; }
-  @media (max-width: 600px) {
-    .tools { position: static; }
-    .search { flex: 1 1 100%; order: -1; }
-    .segmented { flex: 1 1 100%; }
-    .seg { flex: 1; justify-content: center; padding: 8px 6px; font-size: 13px; }
-    .seg :global(.seg-i) { display: none; }
+
+  @media (max-width: 1099px) {
+    .shelves { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .aisle:not(.full, .all) .shelves > li:nth-child(n + 13 of :not(.drawer)) { display: none; }
   }
+  @media (max-width: 760px) {
+    .shelves { grid-template-columns: repeat(4, minmax(0, 1fr)); padding-inline: 12px; }
+    .aisle:not(.full, .all) .shelves > li:nth-child(n + 9 of :not(.drawer)) { display: none; }
+    .drawer::before { left: calc(var(--at) - 22px); }
+    .tools .search { flex-basis: 100%; }
+    .segmented { flex: 1 1 100%; } .seg { flex: 1; text-align: center; padding-inline: 4px; }
+    .aisle-nav { flex-wrap: nowrap; justify-content: start; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
+    .aisle-nav::-webkit-scrollbar { display: none; }
+  }
+  @media (max-width: 480px) {
+    .shelves { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-inline: 8px; }
+    .drawer::before { left: calc(var(--at) - 18px); }
+    .projects { grid-template-columns: minmax(0, 1fr); }
+    .home { padding: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .face { transition: none; } }
 </style>
