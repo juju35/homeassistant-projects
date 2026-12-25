@@ -32,6 +32,11 @@ jobs:
           restore-keys: |
             hp-images-${{ hashFiles('src/data/projects.yaml', 'src/lib/optimize.ts') }}-
             hp-images-
+      - name: Garden data
+        continue-on-error: true
+        run: node scripts/garden-data.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - run: npm run build
         env:
           GITHUB_TOKEN: ${{ github.token }}

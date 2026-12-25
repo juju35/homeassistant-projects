@@ -49,6 +49,13 @@ jobs:
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q cloc
           node scripts/code-stats.mjs
+      # The garden of the profile README: merged pull requests and stars (scripts/garden-data.mjs). If GitHub doesn't
+      # answer, the snapshot committed in src/data/garden.json is used.
+      - name: Garden data
+        continue-on-error: true
+        run: node scripts/garden-data.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       # A README, CHANGELOG or release that can't be fetched fails the build (src/lib/sources.ts), as does a page
       # with a duplicate id or an IPTV mention (src/lib/dist-check.mjs): the site already online then stays as is.
       - run: npm run build

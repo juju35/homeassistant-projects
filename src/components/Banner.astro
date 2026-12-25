@@ -1,50 +1,28 @@
 ---
-// The juju35/juju35 banner (light and dark; phones have the closer view of MobileHeroBanner). The site's menu takes the
-// place of its gauges: Base.astro draws the menu in the top bar, the script moves it here, and back once this place is
-// scrolled away. The page passes `navInBanner` to Base. The picture leads to the home page.
-import MobileHeroBanner from "./MobileHeroBanner.astro";
-import { OWNER } from "../lib/projects";
-import { optimizedSet } from "../lib/optimize";
-
+// The juju35 banner: the house of the home page, cut in half, beside the name (public/banner/, drawn by scripts/banner.py;
+// the README of juju35/juju35 shows it too). The site's menu sits under it: Base.astro draws the menu in the top bar, the
+// script moves it here, and back once this place is scrolled away. The page passes `navInBanner` to Base. The picture
+// leads to the home page.
 const base = import.meta.env.BASE_URL;
-const bannerWidths = [800, 1200, 1600, 2172];
-const [bannerLight, bannerDark] = await Promise.all([
-  optimizedSet(`https://raw.githubusercontent.com/${OWNER}/${OWNER}/main/banner-light.png`, { widths: bannerWidths }),
-  optimizedSet(`https://raw.githubusercontent.com/${OWNER}/${OWNER}/main/banner-dark.png`, { widths: bannerWidths }),
-]);
+const pictures = [
+  { kind: "site", className: "banner-wide", width: 1900, height: 455 },
+  { kind: "phone", className: "banner-phone", width: 800, height: 521 },
+];
 ---
 
 <a class="hero-banner has-dark" href={base} aria-label="juju35, Home Assistant projects: home page">
-  <img
-    class="shot-light banner-img"
-    src={bannerLight.src}
-    srcset={bannerLight.srcset}
-    sizes="(max-width: 1200px) calc(100vw - 32px), 1168px"
-    alt="juju35 — Home Assistant projects"
-    width={bannerLight.width ?? 2172}
-    height={bannerLight.height ?? 510}
-    loading="lazy"
-    decoding="async"
-  />
-  <img
-    class="shot-dark banner-img"
-    src={bannerDark.src}
-    srcset={bannerDark.srcset}
-    sizes="(max-width: 1200px) calc(100vw - 32px), 1168px"
-    alt="juju35 — Home Assistant projects"
-    width={bannerDark.width ?? 2172}
-    height={bannerDark.height ?? 510}
-    loading="lazy"
-    decoding="async"
-  />
+  {pictures.map((p) => ["light", "dark"].map((theme) => (
+    <span class={p.className}>
+      <img class={`shot-${theme} banner-img`} src={`${base}banner/${p.kind}-${theme}.svg`} alt="juju35 — Home Assistant projects" width={p.width} height={p.height} loading="lazy" decoding="async" />
+    </span>
+  )))}
 </a>
 <script is:inline>
   // Only the picture on screen is fetched, at once: not the other theme's, nor any where the banner is hidden
   for (const i of document.currentScript.previousElementSibling.querySelectorAll("img"))
     if (i.getClientRects().length) { i.fetchPriority = "high"; i.loading = "eager"; }
 </script>
-<a class="hero-mobile-head" href={base} aria-label="juju35, Home Assistant projects: home page"><MobileHeroBanner /></a>
-{/* The site's menu, in place of the banner's gauges; back in the top bar once scrolled away */}
+{/* The site's menu, under the banner; back in the top bar once scrolled away */}
 <div class="nav-dock" id="nav-dock"></div>
 <script is:inline>
   (() => {
@@ -69,18 +47,18 @@ const [bannerLight, bannerDark] = await Promise.all([
 </script>
 
 <style>
-  /* The picture down to its ground line (374 of its 510 px): the menu replaces the gauges under it */
-  .hero-banner { display: block; aspect-ratio: 2172 / 374; overflow: hidden; }
+  .hero-banner { display: block; overflow: hidden; }
   .banner-img { width: 100%; height: auto; }
-  .hero-mobile-head { display: none; }
-  .hero-banner:focus-visible, .hero-mobile-head:focus-visible { outline: 3px solid var(--focus-color); outline-offset: -3px; }
+  .banner-wide { display: contents; }
+  .banner-phone { display: none; }
+  .hero-banner:focus-visible { outline: 3px solid var(--focus-color); outline-offset: -3px; }
   .nav-dock {
     display: flex; align-items: center; height: 60px; padding: 0 16px;
     background: light-dark(#f8f4f1, #06112b); border-bottom: 1px solid var(--divider-color);
   }
   @media (max-width: 600px) {
-    .hero-banner { display: none; }
-    .hero-mobile-head { display: block; }
+    .banner-wide { display: none; }
+    .banner-phone { display: contents; }
     .nav-dock { height: 56px; padding: 0 12px; }
   }
 </style>
