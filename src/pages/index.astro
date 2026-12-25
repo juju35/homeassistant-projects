@@ -5,6 +5,8 @@ import Languages from "../components/Languages.astro";
 import Support from "../components/Support.astro";
 import AskAI from "../components/AskAI.astro";
 import Banner from "../components/Banner.astro";
+import TourDialog from "../components/TourDialog.astro";
+import TourLink from "../components/TourLink.astro";
 import House from "../components/House.astro";
 import StarterPromo from "../components/StarterPromo.astro";
 import { categories, packs, projects } from "../lib/projects";
@@ -14,8 +16,6 @@ import { SEARCH_EXAMPLES } from "../lib/search-examples";
 
 const { card: cards, integration: integrations, theme: themes } = kindCounts(projects);
 const base = import.meta.env.BASE_URL;
-// Length of public/video/tour.mp4 (written by video/render.py --site), shown under the player
-const TOUR_MINUTES = 7;
 // The brands most projects support, and how many there are in all
 const allBrands = await brands();
 const topBrands = [...allBrands].sort((a, b) => b.projects.length - a.projects.length || a.name.localeCompare(b.name, "en")).slice(0, 12);
@@ -57,19 +57,11 @@ const topBrands = [...allBrands].sort((a, b) => b.projects.length - a.projects.l
         {SEARCH_EXAMPLES.map((e) => <a class="example" href={`${base}catalog/?q=${encodeURIComponent(e)}`}>{e}</a>)}
       </div>
     </form>
+    <TourLink place="row" />
   </House>
+  <TourDialog />
 
   <StarterPromo />
-
-  <section class="wrap" aria-label="Video tour">
-    <figure class="ha-card tour">
-      <video controls playsinline preload="none" poster={`${base}video/tour.jpg`} width="1920" height="1080"
-        aria-label="Video tour of the projects">
-        <source src={`${base}video/tour.mp4`} type="video/mp4" />
-      </video>
-      <figcaption class="muted"><Icon name="mdiPlayCircleOutline" />Watch the {TOUR_MINUTES}-minute tour</figcaption>
-    </figure>
-  </section>
 
   {topBrands.length > 0 && (
     <section class="wrap bteaser" aria-labelledby="brands-title">
@@ -176,11 +168,6 @@ const topBrands = [...allBrands].sort((a, b) => b.projects.length - a.projects.l
     background: color-mix(in srgb, var(--card-background-color) 80%, transparent);
   }
   .example:hover { background: var(--card-background-color); }
-
-  .tour { margin: 16px 0 0; overflow: hidden; }
-  .tour video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--secondary-background-color); }
-  .tour figcaption { display: flex; align-items: center; gap: 6px; padding: 12px 20px; font-size: 14px; }
-  .tour figcaption :global(svg) { width: 18px; height: 18px; }
 
   /* Brands teaser: the most supported brands, each opening its entry of the brands page */
   .bteaser { margin-top: 16px; }

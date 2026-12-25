@@ -7,6 +7,7 @@
 import Icon from "./Icon.astro";
 import HouseFloor, { type Floor } from "./HouseFloor.astro";
 import { categories, projects, type Shot as Capture } from "../lib/projects";
+import TourLink from "./TourLink.astro";
 import MadeIn from "./MadeIn.astro";
 import Shot from "./Shot.astro";
 import { PLACES } from "../lib/scenes";
@@ -35,7 +36,7 @@ const floors: Floor[] = [
     ],
   },
   {
-    id: "living", title: "Living room", view: [16, 440], places: ["appliances", "outdoor", "everyday"],
+    id: "living", title: "Living room", view: [372, 440], places: ["appliances", "outdoor", "everyday"],
     text: "Music plays, the robot leaves its dock: each has its drawing, and it moves.",
     cards: [
       { slug: "ha-media-card", shot: pair("playing", "music playing"), size: [492, 447], cut: 300, w: 330 },
@@ -92,6 +93,7 @@ const panels = [0, 62, 124, 186];
           </svg>
           <span class="h-orb-label"><span class="h-day">See it at night</span><span class="h-night">See it by day</span></span>
         </button>
+        <TourLink place="sky" />
         <div class="h-roof">
           {/* Shared by the two roofs: a hidden drawing would hide its own patterns */}
           <svg class="h-defs" width="0" height="0" aria-hidden="true">
@@ -139,7 +141,7 @@ const panels = [0, 62, 124, 186];
           </div>
         </div>
         <div class="h-slab" aria-hidden="true"></div>
-        {floors.slice(0, -1).map((f) => <HouseFloor floor={f} />)}
+        {floors.slice(0, -1).map((f) => <HouseFloor floor={f}>{f.id === "living" && <TourLink place="tv" />}</HouseFloor>)}
       </div>
     </div>
   </div>

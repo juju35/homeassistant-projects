@@ -1,6 +1,6 @@
 ---
 // One floor of the home page's house (House.astro, which holds its styles): the room drawn by scripts/house.py, a few
-// words with the categories it stands for, and two real cards on the wall.
+// words with the categories it stands for, and two real cards on the wall. What lies on the picture (the TV) goes in the slot.
 import Shot from "./Shot.astro";
 import { categories, projects, type Shot as Capture } from "../lib/projects";
 
@@ -54,6 +54,7 @@ const crop = ({ size: [w, h], cut, bare }: Card) => {
     <Fragment set:html={art[`../assets/house/${f.id}.svg`]} />
     <Fragment set:html={art[`../assets/house/${f.id}-lit.svg`]} />
   </div>
+  <slot />
   <div class="h-text">
     <h2 id={`floor-${f.id}`}>{f.title}</h2>
     <p>{f.text}</p>

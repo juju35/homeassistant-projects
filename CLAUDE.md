@@ -154,7 +154,8 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
    - the **brands page**: new README logos come by themselves, but add the ids of services, protocols and add-ons to
      `src/lib/brand-kinds.mjs`, or they are listed as brands.
 
-   **Video thumbnail**: the home page's video poster (`public/video/tour.jpg`) is a frame of the video's intro,
+   **Video thumbnail**: the picture shown on the home page's airship, on the living room's TV and under the search on narrow screens
+   (`TourLink.astro`; they open the player, `TourDialog.astro`), `public/video/tour.jpg`, is a frame of the video's intro,
    with the counts of projects, cards, integrations, brands, animations and panels baked in — it does **not**
    follow `projects.yaml` by itself. Whenever a project is added or removed (or the counts moved), regenerate
    the English video and its poster in the same PR (see the next routine: `build.py --lang en`,

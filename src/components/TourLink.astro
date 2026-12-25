@@ -1,0 +1,84 @@
+---
+// The video tour, offered where it is seen at once: on the screen an airship carries beside the roof (wide screens), in
+// a row under the search (narrower ones), and on the living room's TV. Opens TourDialog.astro; the file itself without
+// JavaScript. The TV's place is its screen in scripts/house.py (living).
+import { TOUR_MINUTES, TOUR_POSTER, TOUR_VIDEO } from "../lib/tour";
+
+interface Props {
+  place: "sky" | "row" | "tv";
+}
+const { place } = Astro.props;
+---
+
+<div class={`tl tl-${place}`}>
+  <a href={TOUR_VIDEO} data-tour aria-label={`Watch the video, ${TOUR_MINUTES} minutes`}>
+    {place === "sky" && (
+      <svg class="ship" viewBox="0 0 230 74" aria-hidden="true">
+        <path d="M58 52L30 74M172 52L200 74M92 58L88 74M138 58L142 74" stroke="#40597c" stroke-width="2" />
+        <path d="M196 12l26 -10v22zM196 46l26 12v-22z" fill="#c93a10" />
+        <ellipse cx="112" cy="30" rx="100" ry="28" fill="#f0531f" />
+        <path d="M12 30a100 28 0 0 1 200 0q-100 -15 -200 0z" fill="#ff7a45" />
+        <path d="M14 36a100 28 0 0 0 196 0q-98 14 -196 0z" fill="#c93a10" />
+        <path d="M52 8.500q-14 21.500 0 43M172 8.500q14 21.500 0 43M112 2v56" stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none" />
+        <path d="M190 24h30v12h-30z" fill="#a62f0c" />
+      </svg>
+    )}
+    <span class="screen">
+      <img src={TOUR_POSTER} alt="" width="1280" height="720" decoding="async" loading={place === "tv" ? "lazy" : "eager"} />
+      <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" /></svg></span>
+    </span>
+    <span class="label"><b>Watch the video</b><span>{TOUR_MINUTES} min</span></span>
+  </a>
+</div>
+
+<style>
+  a { color: inherit; }
+  a:focus-visible { outline: 3px solid light-dark(#062464, #fff); outline-offset: 4px; border-radius: 10px; }
+  .screen { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 9; background: #0f1b3a; }
+  .screen img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .play {
+    position: absolute; inset: 0; margin: auto; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center;
+    color: #fff; background: #e02d1b; box-shadow: 0 0 0 4px rgb(255 255 255 / .9), 0 6px 16px rgb(0 0 0 / .45); transition: transform .2s ease;
+  }
+  .play svg { width: 34px; height: 34px; }
+  a:hover .play { transform: scale(1.12); }
+  .label { display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; }
+  .label b { font-weight: 700; }
+
+  /* In the sky, right of the chimney, like the sun on the left */
+  .tl-sky { display: none; }
+  @media (min-width: 1100px) {
+    .tl-sky { display: block; position: absolute; z-index: 2; right: 0; top: -22px; width: 212px; animation: float 9s ease-in-out infinite; }
+    .tl-sky a { display: block; }
+    .ship { display: block; width: 100%; margin-bottom: -2px; overflow: visible; }
+    .tl-sky .screen { border: 5px solid #26303d; border-radius: 9px; box-shadow: 0 14px 24px -10px rgb(10 20 50 / .6); }
+    .tl-sky .label {
+      position: relative; width: max-content; margin: -15px auto 0; padding: 5px 14px; border-radius: 16px; font-size: 14px;
+      color: #062464; background: #fff; box-shadow: 0 4px 10px rgb(10 20 50 / .3);
+    }
+  }
+  @media (min-width: 1100px) and (max-width: 1199px) { .tl-sky { width: 184px; } }
+  @keyframes float { 0%, 100% { transform: none; } 50% { transform: translateY(-6px); } }
+  @media (prefers-reduced-motion: reduce) { .tl-sky { animation: none; } }
+
+  .tl-row { max-width: 420px; margin: 16px auto 0; }
+  .tl-row a { display: flex; align-items: center; gap: 16px; padding: 8px; border-radius: 16px; background: var(--card-background-color); box-shadow: 0 10px 20px -12px rgb(10 20 50 / .6); }
+  .tl-row .screen { flex: none; width: 150px; border-radius: 10px; }
+  .tl-row .play { width: 40px; height: 40px; }
+  .tl-row .play svg { width: 26px; height: 26px; }
+  .tl-row .label { flex-direction: column; align-items: flex-start; gap: 2px; font-size: 14px; color: var(--secondary-text-color); }
+  .tl-row .label b { font-size: 18px; color: var(--primary-text-color); }
+  @media (min-width: 1100px) { .tl-row { display: none; } }
+
+  /* On the TV: a layer the size of the room's picture, the screen at its place */
+  .tl-tv { position: absolute; inset: auto 0 0; aspect-ratio: 1092 / 280; z-index: 1; pointer-events: none; }
+  .tl-tv a { position: absolute; left: calc(566% / 10.92); top: 30%; width: calc(212% / 10.92); pointer-events: auto; }
+  .tl-tv .screen { border-radius: 3px; }
+  .tl-tv .label {
+    position: absolute; inset: auto 0 0; padding: 6px 4px; font-size: 14px; color: #fff; background: rgb(6 20 60 / .86); border-radius: 0 0 3px 3px;
+  }
+  .tl-tv .play { bottom: 30px; }
+  @media (max-width: 1099px) { .tl-tv .play { width: 40px; height: 40px; } .tl-tv .play svg { width: 26px; height: 26px; } .tl-tv .label { padding: 3px; font-size: 13px; } }
+  @media (max-width: 1099px) and (min-width: 701px) { .tl-tv .label span { display: none; } }
+  @media (max-width: 700px) { .tl-tv { right: auto; width: calc(1092 / var(--vw) * 100%); left: calc(var(--vx) / var(--vw) * -100%); } }
+</style>
