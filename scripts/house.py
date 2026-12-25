@@ -283,6 +283,51 @@ def cellar(r):
     a(P("M836 280v-10q0 -12 11 -12t11 12v10z", "#1c2128"), g(848, 280, E(0, -5, 9, 5, "#9aa4ae") + C(-8, -7, 4.500, "#9aa4ae") + C(-7, -11.500, 3, "#d9b3ae") + C(-10, -7.500, .9, "#222") + C(-12.500, -6, 1, "#d9694f") + L("M9 -4q8 1 9 -5", "#d9b3ae", 1.500)), L("M1092 40l-40 0M1092 40l-34 26M1092 40l-10 36M1062 40q2 12 10 18t18 12", "#fff", 1, 'opacity=".5"'))
 
 
+def workshop(r):
+    a, l, u = r.a, r.l, r.u
+    a(baseboard("#33507d", ".55"))
+    # bunting: the French and the Breton flags
+    a(L("M0 6Q136 48 272 14T546 14T820 14T1092 6", "#7d6a58", 1.6))
+    for i in range(20):
+        x = 20 + i * 55; y = 10 + 17 * abs(__import__("math").sin(x / 273 * 3.1416))
+        flag = R(0, 0, 10, 20, "#1f3f94") + R(10, 0, 10, 20, "#fff") + R(20, 0, 10, 20, "#e1343f") if i % 2 else R(0, 0, 30, 20, "#fff") + "".join(R(0, k * 4.444, 30, 2.222, "#1c1e21") for k in range(5)) + R(0, 0, 12, 10, "#fff") + "".join(P(f"M{2+c*3.6} {2+q*3.4}l1 2h-2z", "#1c1e21") for c in range(3) for q in range(2))
+        a(g(x, y, flag + R(0, 0, 30, 20, "none", 0, 'stroke="#000" stroke-opacity=".18"'), 1, 4 if i % 3 else -4))
+    # coat rack: a yellow raincoat, a striped jersey, boots
+    a(R(22, 66, 150, 9, u("wood"), 3), grain(22, 66, 150, 9, 1), "".join(L(f"M{x} 74v8q0 5 6 4", "#8b97a3", 3) for x in (52, 128)))
+    a(P("M34 92q18 -14 36 0l16 26l-10 8l-6 -8v78h-38v-78l-6 8l-10 -8z", u("lamp")), P("M42 90q10 -12 20 0q-2 12 -10 12t-10 -12z", "#d98b00"), L("M52 104v90M38 150h10M56 150h10", "#b87300", 1.600), "".join(C(56, y, 1.800, "#7a4d00") for y in (118, 138, 158, 178)), R(34, 158, 14, 14, "#f5a300", 2), R(56, 158, 14, 14, "#f5a300", 2))
+    a('<clipPath id="hwo-j"><path d="M108 90q8 6 12 6h16q4 0 12 -6l18 14l-9 18l-8 -4v62h-42v-62l-8 4l-9 -18z"/></clipPath><g clip-path="url(#hwo-j)">' + R(84, 84, 90, 100, "#fbf7ee") + "".join(R(84, 100 + i * 9, 90, 4, "#22386b") for i in range(10)) + "</g>", P("M118 95q10 9 20 0", "none", 'stroke="#c9c2b0" stroke-width="2"'))
+    a(sh(82, 60), "".join(g(x, 279, P("M-10 -52h20v34q14 2 14 12v6h-34z", u("green")) + R(-11, -54, 22, 6, "#1c6440", 2) + R(-10, -4, 34, 4, "#174d32", 1)) for x in (48, 92)), L("M140 279l10 -96", "#7b4a22", 4), P("M144 190q-4 -14 8 -26q10 12 4 28z", u("steel")))
+    # framed lighthouse, tide clock, shelf
+    a(frame(r, 214, 60, 104, 124, R(0, 0, 90, 110, "#a9dcf7") + R(0, 66, 90, 44, "#3f88c9") + "".join(L(f"M{x} {y}q5 -4 10 0t10 0", "#fff", 1.500, 'opacity=".8"') for x, y in ((4, 78), (58, 84), (10, 98), (62, 102))) + P("M20 88q10 -16 26 -16t28 18v20H14z", "#7d6a58") + P("M38 74l3 -46h12l3 46z", "#fff") + P("M38.700 64l.700 -11h15.200l.700 11zM40.200 42l.600 -9h12.400l.600 9z", "#d9382a") + R(39, 20, 16, 9, "#2a323d") + R(42, 21, 10, 7, "#ffe27a") + P("M38 20l9 -9l9 9z", "#d9382a") + P("M55 24l34 -10v22z", "#ffe27a", 'opacity=".55"') + E(16, 16, 10, 3.500, "#fff") + L("M64 44q4 -5 7 0q3 -5 7 0", "#33507d", 1.500), "wood2"))
+    a(R(212, 204, 108, 7, u("wood"), 2), P("M224 211h5v12zM304 211h5v12z", "#6b3c1c"), books(218, 204, ((8, 22, "#22386b"), (7, 25, "#d9382a"), (9, 20, "#e8b84a"))), P("M250 192h22q0 12 -8 12h-6q-8 0 -8 -12z", "#fbf7ee"), L("M250 194h-4M272 194h4", "#fbf7ee", 4), L("M251 195h20", "#2357c4", 1.600), C(261, 199, 1.500, "#d9382a"), g(296, 204, R(-8, -13, 16, 13, u("teal"), 2) + leafy(r, 0, -12, 4, 0.1 + 20, 12)))
+    a(sh(262, 46), R(226, 236, 74, 42, u("kraft"), 2), R(257, 236, 12, 24, "#ecd3a8"), T(284, 272, "v2.0", 8, "#6b4320"), R(236, 226, 52, 10, "#22386b", 1), R(240, 218, 44, 8, "#d9382a", 1))
+    # corkboard with sketches of cards
+    a(R(352, 56, 196, 88, u("wood"), 3), R(359, 63, 182, 74, "#d6a870"), "".join(C(364 + (i * 37) % 172, 67 + (i * 23) % 66, 1.100, "#a87440") for i in range(44)))
+    for x, y, t, k in ((370, 72, -4, 0), (428, 70, 3, 1), (486, 74, -2, 2)):
+        art = (P("M0 0h44v14h-44z", "#aedafe") + C(36, 6, 3.500, "#ffc02e") + L("M5 21h20M5 27h30M5 33h14", "#8b97a3", 2), R(0, 0, 44, 14, "#dcefe6") + "".join(R(4 + i * 7, 38 - h, 5, h, "#f5a300") for i, h in enumerate((8, 13, 18, 11, 15))), R(0, 0, 44, 14, "#f6d9cf") + C(22, 28, 8, "none", 'stroke="#2f9e5b" stroke-width="3.500" stroke-dasharray="36 50"'))[k]
+        a(g(x, y, R(1, 2, 44, 44, "#000", 1, 'opacity=".18"') + R(0, 0, 44, 44, "#fff", 1) + art + C(22, 0, 3, ("#d9382a", "#2357c4", "#2f9e5b")[k]), 1, t))
+    a(L("M414 74q8 10 14 4M474 80q6 8 12 2", "#d9382a", 1.200), R(420, 122, 34, 12, "#fff3a8", 0, 'transform="rotate(2 437 128)"'), T(437, 131, "TODO", 7, "#6b4320", 700, 'transform="rotate(2 437 128)"'))
+    # desk: two screens, keyboard, mug, lamp, chair
+    a(sh(572, 210), R(364, 204, 420, 11, u("wood"), 3), grain(364, 204, 420, 11, 2), R(376, 215, 12, 63, u("dark")), R(762, 215, 12, 63, u("dark")), R(690, 215, 72, 60, u("wood2"), 2), "".join(R(695, 219 + i * 19, 62, 16, "#fff", 2, 'opacity=".12"') + C(726, 227 + i * 19, 2.300, "#ffe0a8") for i in range(3)))
+    a(R(420, 200, 60, 4, "#465365", 2), R(446, 184, 8, 18, "#465365"), R(566, 200, 70, 4, "#465365", 2), R(597, 184, 8, 18, "#465365"))
+    l(R(386, 112, 126, 76, u("dark"), 5), R(391, 117, 116, 66, "#0f1524", 2), "".join(R(405 + d, 122 + i * 7, w, 3, c, 1) + R(395, 122 + i * 7, 4, 3, "#465365", 1) for i, (d, w, c) in enumerate(((0, 34, "#c792ea"), (6, 52, "#82aaff"), (12, 40, "#c3e88d"), (12, 62, "#f78c6c"), (6, 24, "#82aaff"), (0, 46, "#ffcb6b"), (6, 70, "#c3e88d"), (0, 12, "#c792ea")))), R(418, 171, 3, 5, "#fff", 0, 'class="h-led"'))
+    l(R(524, 100, 156, 88, u("dark"), 5), R(529, 105, 146, 78, "#e9ecef", 2), R(529, 105, 146, 16, "#aedafe"), R(529, 119, 146, 3, "#58ad36"), P("M640 119v-7l8 -6l8 6v7z", "#40597c"), P("M637 113l11 -8l11 8z", "#f0531f"), C(664, 110, 3, "#ffc02e"), "".join(R(534 + i * 47, 127, 43, 24, "#fff", 3) + C(541 + i * 47, 135, 4, c) + R(548 + i * 47, 132, 22, 3, "#8b97a3", 1) + R(548 + i * 47, 138, 14, 3, c, 1) for i, c in enumerate(("#f5a300", "#2f9e5b", "#2357c4"))), R(534, 155, 90, 24, "#fff", 3), L("M539 173l12 -8l12 5l14 -11l14 7l14 -6l12 4", "#f5a300", 2), R(628, 155, 43, 24, "#fff", 3), C(649, 167, 7, "none", 'stroke="#2f9e5b" stroke-width="3" stroke-dasharray="30 60"'))
+    a(P("M500 198h84l5 6h-94z", "#c3ccd6"), L("M504 200h76", "#8b97a3", 1, 'stroke-dasharray="3 1.500"'), E(604, 202, 7, 3.500, "#c3ccd6"), g(248, 0, R(400, 188, 14, 16, "#fff", 2) + L("M400 191h-3q-4 0 -4 4t4 4h3", "#fff", 2.500) + "".join(R(400, 190 + i * 4, 14, 1.800, "#1c1e21") for i in range(3))))
+    l(f'<g class="h-heat">{L("M652 186q-3 -4 0 -8M658 186q3 -4 0 -8", "#fff", 1.600)}</g>')
+    a(R(728, 199, 30, 5, u("steel"), 2), L("M743 200L752 150L712 118", "#8b97a3", 4), C(752, 150, 4, "#465365"), R(690, 190, 26, 14, u("red"), 2), R(694, 184, 20, 6, u("blue"), 1))
+    l(halo(r, 700, 136, 78), P("M690 106l28 10l-10 24l-36 -12z", u("lamp")), P("M672 128l36 12l-2 4l-36 -12z", "#fff3c4"))
+    a(sh(560, 36), R(556, 246, 8, 22, "#465365"), L("M560 266L532 275M560 266L588 275M560 266V276", "#2a323d", 5), "".join(C(x, 276, 3.500, "#10161d") for x in (532, 560, 588)), R(526, 234, 68, 13, u("navy"), 6), R(532, 184, 56, 48, u("navy"), 12), P("M540 190h40", "none", 'stroke="#8fb3ff" stroke-width="3" stroke-linecap="round" opacity=".5"'), L("M560 230v8", "#465365", 6))
+    a(R(394, 236, 44, 42, u("white"), 4), R(400, 242, 32, 10, "#dfe5ea", 1), C(416, 264, 5, "#aab4be"))
+    l(C(426, 272, 2, "#3ddc84", 'class="h-led"'))
+    # tool wall and small electronics bench
+    a(R(812, 60, 250, 96, "#5a7396", 4), "".join(C(822 + i * 15.500, 70 + j * 15.500, 1.400, "#33507d") for i in range(16) for j in range(6)), L("M836 76v44", "#c3ccd6", 5), P("M828 68h16v12h-16z", "#8b97a3"), L("M866 78l12 40", "#c3ccd6", 5), C(864, 74, 7, "none", 'stroke="#c3ccd6" stroke-width="5"'), "".join(R(x, 70, 9, 22, u(c), 3) + L(f"M{x+4.5} 92v24", "#c3ccd6", 3) for x, c in ((896, "red"), (914, "lamp"), (932, "green"))), C(976, 94, 20, u("lamp")), C(976, 94, 9, "#33507d"), C(976, 94, 20, "none", 'stroke="#b87300" stroke-width="1.500"'), L("M995 94h16", "#ffe27a", 5), P("M1024 72h26l-4 12h-18zM1033 84h8v34h-8z", u("copper")), "".join(L(f"M{836+i*30} 134q8 12 16 0", ("#ff6a4a", "#5ea0ff", "#3ddc84", "#ffb63d", "#a862dc", "#fff", "#ff6a4a")[i], 4) for i in range(7)))
+    a(sh(930, 118), R(812, 208, 240, 10, u("wood2"), 2), R(822, 218, 11, 60, u("wood")), R(1030, 218, 11, 60, u("wood")), R(833, 250, 197, 7, u("wood")), R(846, 186, 60, 22, u("dark"), 3), C(894, 197, 6, "#c3ccd6"), L("M906 200q20 6 24 -6l12 -20", "#1a212c", 3), P("M938 178l14 -22l5 3l-12 22z", u("teal")), L("M954 158l6 -10", "#c3ccd6", 2.500), R(968, 200, 62, 7, "#1d6b45", 1), "".join(R(973 + i * 10, 196, 7, 5, "#10161d", 1) for i in range(5)), R(1012, 194, 12, 6, "#c3ccd6", 1))
+    l(T(868, 201, "320°", 9, "#ff9a3d"), C(1027, 198, 1.800, "#3ddc84", 'class="h-led"'), C(1021, 198, 1.800, "#ff5c5c", 'class="h-led"'))
+    a(box(r, 842, 222, 48, 28), "".join(R(898 + i * 22, 230, 19, 20, u(c), 2) + R(902 + i * 22, 235, 11, 5, "#fff", 1, 'opacity=".8"') for i, c in enumerate(("blue", "red", "lamp"))), R(972, 226, 44, 24, "#eef2f5", 2), "".join(R(975 + i * 13.500, 229 + j * 10, 11.500, 8, "#c3d3e2", 1) for i in range(3) for j in range(2)), box(r, 850, 257, 40, 21), R(904, 260, 60, 18, u("green"), 2))
+    # hydrangea
+    a(sh(1066, 24), "".join(P(f"M1062 244q{d*12} -26 {d*24} -22q-2 18 -{0 if d>0 else 0}{d*24} 22z", u("leaf2")) for d in (-1, 1)), "".join(C(1062 + x + dx, 206 + y + dy, 5, c) for x, y, c in ((-15, 8, "#7f9cf0"), (13, 4, "#a48be8"), (-1, -12, "#6c8fee")) for dx, dy in ((0, 0), (-7, -3), (6, -5), (-4, 6), (5, 5), (0, -9), (-10, 4), (10, 2))), pot(r, 1062, 40, 34))
+
+
 def svg(r, body, lit):
     defs = "".join(f'<linearGradient id="{r.p}-{k}" x1="0" y1="0" x2=".15" y2="1"><stop offset="0" stop-color="{c[0]}"/><stop offset="1" stop-color="{c[1]}"/></linearGradient>' for k, c in GRAD.items() if f"{r.p}-{k})" in body)
     if f"{r.p}-glow)" in body: defs += f'<radialGradient id="{r.p}-glow"><stop offset="0" stop-color="#ffd76a" stop-opacity=".85"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient>'
@@ -293,7 +338,7 @@ def svg(r, body, lit):
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    for name, draw in dict(attic=attic, upstairs=upstairs, living=living, kitchen=kitchen, cellar=cellar).items():
+    for name, draw in dict(attic=attic, upstairs=upstairs, living=living, kitchen=kitchen, cellar=cellar, workshop=workshop).items():
         room = Room(name)
         draw(room)
         for suffix, parts in (("", room.art), ("-lit", room.lit)):

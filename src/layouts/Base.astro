@@ -201,6 +201,10 @@ const ld = jsonLd && !noindex
   }
   .brands-btn :global(svg) { width: 18px; height: 18px; color: var(--primary-color); }
   .brands-btn:hover { background: color-mix(in srgb, var(--primary-color) 10%, var(--card-background-color)); }
+  /* The catalog stands out, on every page but its own */
+  .catalog-btn:not([aria-current]) { background: var(--primary-color); border-color: transparent; color: light-dark(#fff, #0b1a44); }
+  .catalog-btn:not([aria-current]) :global(svg) { color: inherit; }
+  .catalog-btn:not([aria-current]):hover { background: color-mix(in srgb, var(--primary-color) 88%, var(--ink)); }
   .brands-btn[aria-current] {
     color: color-mix(in srgb, var(--primary-color), var(--ink) var(--ink-amt));
     background: color-mix(in srgb, var(--primary-color) 16%, var(--card-background-color));
@@ -210,6 +214,16 @@ const ld = jsonLd && !noindex
   /* Icons alone in the top bar, beside the site's name; in the banner the labels have room from 1020 px */
   .bar .brands-btn { width: 36px; padding: 0; justify-content: center; }
   .bar .brands-btn span { display: none; }
+  /* Not enough room beside the site's name: the cup alone; on phones the Home pill replaces the name */
+  @media (max-width: 860px) {
+    .bar .coffee-btn { width: 36px; padding: 0; justify-content: center; }
+    .bar .coffee-btn span { display: none; }
+  }
+  @media (max-width: 600px) {
+    .bar .brand { display: none; }
+    .bar .actions { width: 100%; margin: 0; gap: 0; justify-content: space-between; }
+    .bar .actions > * { margin: 0; }
+  }
   @media (max-width: 1159px) {
     :global(#nav-dock) .coffee-btn { width: 36px; padding: 0; justify-content: center; }
     :global(#nav-dock) .coffee-btn span { display: none; }
@@ -244,7 +258,6 @@ const ld = jsonLd && !noindex
   }
   /* Narrowest phones: a smaller button so the theme switch still fits */
   @media (max-width: 340px) {
-    .bar .home-btn { display: none; } /* the logo leads there too */
     :global(#nav-dock) .actions > * { width: 32px; height: 32px; }
   }
   @media (max-width: 380px) {

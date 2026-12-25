@@ -2,13 +2,12 @@
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import Languages from "../components/Languages.astro";
-import MadeIn from "../components/MadeIn.astro";
 import Support from "../components/Support.astro";
 import AskAI from "../components/AskAI.astro";
 import Banner from "../components/Banner.astro";
 import House from "../components/House.astro";
 import StarterPromo from "../components/StarterPromo.astro";
-import { categories, contributorsByLogin, packs, projects } from "../lib/projects";
+import { categories, packs, projects } from "../lib/projects";
 import { kindCounts } from "../lib/kinds";
 import ProjectLogo from "../components/ProjectLogo.astro";
 import { featuredNews } from "../lib/whats-new";
@@ -27,7 +26,6 @@ const [latest, fresh] = await Promise.all([featuredNews(12), newSlugs()]);
 // The brands most projects support, and how many there are in all
 const allBrands = await brands();
 const topBrands = [...allBrands].sort((a, b) => b.projects.length - a.projects.length || a.name.localeCompare(b.name, "en")).slice(0, 12);
-const people = contributorsByLogin();
 ---
 
 <Base
@@ -52,27 +50,21 @@ const people = contributorsByLogin();
   <House>
     <div class="ha-card hero-card"><Banner /></div>
     <form class="find" role="search" action={`${base}catalog/`}>
+      <div class="find-row">
       <label class="search">
         <Icon name="mdiMagnify" />
         <input type="search" name="q" id="q" placeholder="Search projects, brands, features" autocomplete="off" enterkeyhint="search" aria-label="Search a card, an integration or a theme" required />
         <kbd class="kbd" aria-hidden="true">/</kbd>
         <button class="go" type="submit" aria-label="Search the catalog" title="Search the catalog"><Icon name="mdiArrowRight" /></button>
       </label>
+      <a class="browse" href={`${base}catalog/`}><Icon name="mdiViewGridOutline" /><span>Browse the catalog<small>{projects.length} projects</small></span></a>
+      </div>
       <div class="examples" role="group" aria-label="Search examples">
         <span>Try</span>
         {SEARCH_EXAMPLES.map((e) => <a class="example" href={`${base}catalog/?q=${encodeURIComponent(e)}`}>{e}</a>)}
       </div>
     </form>
   </House>
-
-  <div class="wrap about">
-    <MadeIn />
-    <a class="ha-card thanks" href={`${base}contributing/`}>
-      <span class="logo"><Icon name="mdiHandHeartOutline" /></span>
-      <span class="titles"><b>Contributions</b><span class="muted">{people.length} people helped so far. See who, and how to help.</span></span>
-      <Icon name="mdiArrowRight" />
-    </a>
-  </div>
 
   <StarterPromo />
 
@@ -178,9 +170,21 @@ const people = contributorsByLogin();
 <style>
   .hero-card { overflow: hidden; }
   /* Search, under the banner: it opens the catalog on the results */
-  .find { max-width: 760px; margin: 18px auto 0; display: flex; flex-direction: column; gap: 10px; }
+  .find-row { display: flex; gap: 12px; }
+  .find-row .search { flex: 1; min-width: 0; }
+  .browse {
+    flex: none; display: flex; align-items: center; gap: 12px; height: 54px; box-sizing: border-box; padding: 0 24px 0 20px; border-radius: 27px;
+    background: var(--primary-color); color: light-dark(#fff, #0b1a44); font-size: 16px; font-weight: 500; line-height: 1.2;
+    box-shadow: 0 10px 20px -10px light-dark(rgb(20 60 160 / .7), rgb(0 0 0 / .8)); transition: transform .2s ease, filter .2s ease;
+  }
+  .browse span { display: flex; flex-direction: column; }
+  .browse small { font-size: 13px; font-weight: 400; }
+  .browse :global(svg) { width: 24px; height: 24px; }
+  .browse:hover { filter: brightness(1.08); transform: translateY(-2px); }
+  .browse:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 3px; }
+  .find { max-width: 900px; margin: 18px auto 0; display: flex; flex-direction: column; gap: 10px; }
   .search {
-    display: flex; align-items: center; gap: 12px; height: 54px; padding: 0 9px 0 18px; border-radius: 27px; cursor: text;
+    display: flex; align-items: center; gap: 12px; height: 54px; box-sizing: border-box; padding: 0 9px 0 18px; border-radius: 27px; cursor: text;
     background: var(--card-background-color); border: 2px solid var(--primary-color); color: var(--secondary-text-color);
   }
   .search > :global(svg) { width: 24px; height: 24px; flex: none; color: var(--primary-color); }
@@ -204,12 +208,6 @@ const people = contributorsByLogin();
     background: color-mix(in srgb, var(--card-background-color) 80%, transparent);
   }
   .example:hover { background: var(--card-background-color); }
-
-  .thanks { display: flex; align-items: center; gap: 14px; margin-top: 16px; padding: 14px 20px; color: inherit; }
-  .thanks .titles { display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
-  .thanks b { font-size: 16px; font-weight: 500; }
-  .thanks:hover { background: color-mix(in srgb, var(--primary-color) 6%, var(--card-background-color)); }
-  .thanks > :global(svg) { flex: none; color: var(--secondary-text-color); }
 
   .tour { margin: 16px 0 0; overflow: hidden; }
   .tour video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--secondary-background-color); }
@@ -299,6 +297,10 @@ const people = contributorsByLogin();
   @media (max-width: 900px) { .pack-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 600px) { .pack-list { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 600px) {
+    .find-row { flex-direction: column; gap: 10px; }
+    .find-row .search { flex: none; }
+    .browse { height: 54px; justify-content: center; }
+    .browse span { flex-direction: row; align-items: baseline; gap: 8px; }
     .examples { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
     .examples::-webkit-scrollbar { display: none; }
     .examples > * { flex: none; }
