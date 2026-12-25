@@ -76,7 +76,7 @@ export function projectPrompt(p: PromptProject, related: string[] = []): string 
     "",
     `Project page: ${SITE}projects/${p.slug}/`,
     `Documentation: ${repo}#readme`,
-    ...(p.manual ? [`User manual: ${p.manual}`] : []),
+    ...(p.manual ? [`User manual: ${SITE}projects/${p.slug}/manual/`] : []),
     "",
     "Read the documentation first and follow it rather than guessing. Then:",
     ...steps.map((s, i) => `${i + 1}. ${s}`),

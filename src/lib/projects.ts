@@ -55,7 +55,7 @@ export interface Project {
   wip?: boolean;
   /** What works already and what is missing, shown in the banner. */
   wipNote?: string;
-  /** Address of the project's user manual (a getting-started guide published apart from the README). */
+  /** Address of the project's user manual; its chapters are read on this site (src/lib/manual.ts). */
   manual?: string;
 }
 

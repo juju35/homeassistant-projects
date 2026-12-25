@@ -33,7 +33,7 @@ test("an integration: restart, Devices & services, no secret in the chat; its ca
   assert.match(withCard, /\(category Integration\), download it, then restart Home Assistant/);
   assert.match(withCard, /Devices & services > Add integration > Smart Comfort/);
   assert.match(withCard, /Never ask me to paste passwords/);
-  assert.match(withCard, /User manual: https:\/\/juju35\.github\.io\/ha-smart-comfort\//);
+  assert.match(withCard, /User manual: https:\/\/juju35\.github\.io\/homeassistant-projects\/projects\/ha-smart-comfort\/manual\//);
   assert.match(withCard, /custom:smart-comfort-card/);
   const noCard = projectPrompt(bySlug("ha-tapo"));
   assert.doesNotMatch(noCard, /Card types|dashboard/i);

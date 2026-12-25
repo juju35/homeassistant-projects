@@ -1,6 +1,6 @@
 ---
 // The user manual of a project, open on the table: on the left what the project is, in short; on the right its table of
-// contents, each chapter leading to its page. Everything is read from the manual (lib/manual.ts).
+// contents, each chapter leading to its page (pages/projects/[slug]/manual/). Everything is read from the manual (lib/manual.ts).
 import Icon from "./Icon.astro";
 import ProjectLogo from "./ProjectLogo.astro";
 import Shot from "./Shot.astro";
@@ -12,8 +12,7 @@ interface Props {
   manual: Manual;
 }
 const { project, manual } = Astro.props;
-const start = manual.chapters.find((c) => /getting-started/.test(c.url));
-const ext = { target: "_blank", rel: "noopener" };
+const start = manual.chapters.find((c) => c.page === "getting-started");
 ---
 
 <section class="desk" id="manual" aria-labelledby="manual-title">
@@ -23,8 +22,8 @@ const ext = { target: "_blank", rel: "noopener" };
       <h2 id="manual-title">{project.title}, the user manual</h2>
       {manual.summary ? <p set:html={manual.summary} /> : <p>A step-by-step guide, from the installation to everyday use.</p>}
       <p class="go">
-        {start && <a class="main" href={start.url} {...ext}>Start reading <Icon name="mdiArrowRight" /></a>}
-        <a class:list={{ main: !start }} href={manual.url} {...ext}>Open the manual</a>
+        {start && <a class="main" href={start.url}>Start reading <Icon name="mdiArrowRight" /></a>}
+        <a class:list={{ main: !start }} href={manual.url}>Open the manual</a>
       </p>
       {project.hero && <div class="plate" aria-hidden="true"><Shot project={project} shot={project.hero} /></div>}
     </div>
@@ -32,7 +31,7 @@ const ext = { target: "_blank", rel: "noopener" };
       <h3>Contents</h3>
       <ol>
         {manual.chapters.map((c, i) => (
-          <li><a href={c.url} title={c.subtitle} {...ext}><Icon name={c.icon} /><span><b>{c.title}</b><small>{c.subtitle}</small></span><i>{i + 1}</i></a></li>
+          <li><a href={c.url} title={c.subtitle}><Icon name={c.icon} /><span><b>{c.title}</b><small>{c.subtitle}</small></span><i>{i + 1}</i></a></li>
         ))}
       </ol>
     </div>

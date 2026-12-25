@@ -52,8 +52,9 @@ const OPTIONS = {
 
 const prefixed = (prefix: string, value: string) => (value.startsWith(prefix) ? value : prefix + value);
 
-/** Sanitizes rendered README / CHANGELOG HTML; ids and names of anchors, and #links to them, get `prefix`. */
-export function sanitizeReadme(html: string, prefix = ID_PREFIX): string {
+/** Sanitizes rendered README / CHANGELOG HTML; ids and names of anchors, and #links to them, get `prefix`. `classes`: the
+ * classes the pages may use on top of the code languages, by tag (the buttons of a user manual). */
+export function sanitizeReadme(html: string, prefix = ID_PREFIX, classes: Record<string, string[]> = {}): string {
   const transform = (tagName: string, attribs: Record<string, string>) => {
     const out = { ...attribs };
     if (out.id) out.id = prefixed(prefix, out.id);
@@ -72,6 +73,7 @@ export function sanitizeReadme(html: string, prefix = ID_PREFIX): string {
   };
   return sanitizeHtml(html, {
     ...OPTIONS,
+    allowedClasses: { ...OPTIONS.allowedClasses, ...classes },
     transformTags: Object.fromEntries(OPTIONS.allowedTags.map((t) => [t, transform])),
     // An <input> that isn't a task list check box is dropped
     exclusiveFilter: (frame) => frame.tag === "input" && (frame.attribs.type ?? "").toLowerCase() !== "checkbox",

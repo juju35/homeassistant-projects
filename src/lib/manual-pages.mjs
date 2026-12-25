@@ -19,3 +19,20 @@ export function summary(md) {
 
 /** The other pages of the manual a page links to (page.md, page.md#anchor). */
 export const links = (md) => [...new Set([...md.matchAll(/(?:\]\(|href=")([\w-]+\.md)(?=[)#"])/g)].map((m) => m[1]))];
+
+/** Prefix of the ids of a chapter's headings, so they never collide with the page's own. */
+export const MANUAL_PREFIX = "m-";
+
+/** Address of a chapter on this site ("" for the welcome page). */
+export const manualUrl = (slug, page = "") => `${import.meta.env?.BASE_URL ?? "/"}projects/${slug}/manual/${page ? `${page}/` : ""}`;
+
+/** A chapter without its front matter. */
+export const bodyOf = (md) => md.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, "");
+
+/** The anchor of a heading, as the guides of the projects make it (docs/src/lib/guide.mjs of each repository). */
+export const anchor = (html) =>
+  html.toLowerCase().replace(/<[^>]+>/g, "").replace(/&[a-z0-9#]+;/g, "").replace(/[^\p{L}\p{N}\s-]/gu, "").trim().replace(/\s+/g, "-");
+
+/** The anchors of a chapter's sections, from its Markdown (headings inside code blocks left out). */
+export const anchors = (md) =>
+  new Set([...md.replace(/^(```|~~~)[\s\S]*?^\1/gm, "").matchAll(/^#{2,4} +(.+?) *#*$/gm)].map((m) => anchor(m[1].replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/[`*]/g, ""))));
