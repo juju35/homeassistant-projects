@@ -25,7 +25,7 @@ node scripts/check-links.mjs dist      # internal links and #anchors of the buil
 node scripts/visual.mjs dist           # WebKit renders to visual/ (BROWSER=chromium BROWSER_PATH=… locally)
 node scripts/check-captures.mjs        # every capture of projects.yaml answers 200 (also weekly in CI)
 ```
-On a PR, the **Rendering** workflow renders the home, two project pages and the 404 in WebKit (light/dark,
+On a PR, the **Rendering** workflow renders the home, catalog and contributions pages, two project pages and the 404 in WebKit (light/dark,
 desktop/phone) and attaches the captures as the `webkit-captures` artifact: look at them for Safari.
 The build takes ~10 min the first time (every capture is fetched and re-encoded to WebP); run it in the
 background. It fails on a duplicate id or any **IPTV** mention in the pages (`src/lib/dist-check.mjs`).
@@ -34,6 +34,14 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
 (`watch-releases.yml`): nothing to trigger by hand.
 
 ## Where things live
+- `src/pages/index.astro` — the **home page**: banner, search (it opens the catalog with `?q=`), then the presentation,
+  `src/components/House.astro`: a house cut in half, one floor per theme with two real animated cards each (chosen in its
+  `floors` list), the ground explaining cards / integrations / themes, and the doors to the catalog's categories. The rooms
+  are drawn by `scripts/house.py` → `src/assets/house/*.svg` (edit the room's function and run it, never the SVG by hand).
+  Its light switch is the theme switch.
+- `src/pages/catalog.astro` — **every project**, by category, with search, filters and sort. Old home page addresses
+  (`/?q=`, `/?kind=`, `/#energy`) are sent there by the home page.
+- `src/pages/contributing.astro` — how to help and who already did (`contributors` of `projects.yaml`).
 - `src/data/projects.yaml` — **the content**: `categories`, `contributors`, `projects` (one entry per repo,
   fields documented at the top of `README.md`). Almost every update is an edit of this file only.
 - `src/lib/docs.ts`, `changelog.ts`, `releases.ts` — documentation, changelog and version read from each
@@ -44,11 +52,11 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
 - `src/lib/projects.ts` — `CUSTOM_ICONS` for icons MDI lacks (e.g. `matterLogo`); check an MDI name exists
   in `node_modules/@mdi/js/mdi.js` before using it.
 - `scripts/scenes.py` → `public/scenes/<place>-{light,dark}.svg` — the **illustrated headers**, one place per category
-  (weather station, solar house, server room, school…), by day and by night: home, project pages, roadmap, 404 (`lost`)
+  (weather station, solar house, server room, school…), by day and by night: catalog, project pages, roadmap, 404 (`lost`)
   and the category scenes of the presentation video. Edit the place's function and run `python3 scripts/scenes.py`, never the SVG by hand. A new
   category needs its place there and its entry in `src/lib/scenes.ts` (sky or room, ground bar, subject shown on a phone);
   `test/projects-data.test.mjs` checks both.
-- `src/data/code-stats.json` — line counts of the stats page (`/stats/`, linked from the top bar and the home page
+- `src/data/code-stats.json` — line counts of the stats page (`/stats/`, linked from the top bar and the catalog's
   category bar), written by `scripts/code-stats.mjs` (git + cloc); `deploy.yml` recounts before each build and falls
   back to the committed snapshot. See « Keeping the stats current » below.
 - `src/data/roadmap.yaml` — ideas not built yet (`new` projects and `improvement`s of a listed project); `ROADMAP.md`
@@ -62,8 +70,8 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
   checks every rule against `projects.yaml`, card types included).
 - `docs/NEW-PROJECT.md` — the guide for creating a new `ha-*` repo (charter, layout, cards, headers, integrations,
   panels, translations, screenshots, tests, CI, releases, README). Update it when the owner decides a new convention.
-- `src/lib/community.ts` — the **Community** space: GitHub Discussions of this repo (top bar pill, footer, home
-  Contributions, roadmap) and the Giscus ids (`GISCUS.repoId` / `categoryId`, from https://giscus.app, category
+- `src/lib/community.ts` — the **Community** space: GitHub Discussions of this repo (top bar pill, footer,
+  contributions page, roadmap) and the Giscus ids (`GISCUS.repoId` / `categoryId`, from https://giscus.app, category
   « Comments » in Announcement format). `src/components/Community.astro` ends each project page and the roadmap: Ask a
   question / Suggest an idea (Discussions, title pre-filled), Report a bug (the project's issues), then the page's
   Giscus thread (`mapping: specific`, term `projects/<slug>` or `roadmap`, loaded near the end of the page, theme
@@ -99,7 +107,7 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
   README; dark twins (`X-dark.png`) are found automatically, set `dark` only when the name differs.
   One tab (`group`) per card/variant; animations under `animations`. Check every new file answers 200:
   `curl -sI https://raw.githubusercontent.com/juju35/<repo>/main/screenshots/<file>`.
-- Icons: home tiles all use the site pastille (`icon` + `accent`); a card's page uses its card icon, an
+- Icons: catalog tiles all use the site pastille (`icon` + `accent`); a card's page uses its card icon, an
   integration's page its own README icon, shown whole (never cropped to a circle). For a new project, take
   `icon`/`accent` from its brand icon (integrations) or card pastille.
 - **Archived repositories are ignored**: never add an archived or deprecated repo to the site, nor its news, captures
@@ -205,7 +213,7 @@ Everything is in `video/` (see `video/README.md` for the scene list and what to 
 (cd video && npm ci) && pip install pyyaml pillow playwright
 python3 video/build.py --lang fr && python3 video/render.py --lang fr --still 5.5   # check the stills first
 python3 video/render.py --lang fr        # then en; output in video/dist/ (git-ignored)
-python3 video/render.py --lang en --site # web copy + poster in public/video/, played in the home page hero
+python3 video/render.py --lang en --site # web copy + poster in public/video/, played on the home page
 ```
 The poster `tour.jpg` is only rewritten by `--site`: a stale poster (old counts) means the video was not
 regenerated after the last new project.

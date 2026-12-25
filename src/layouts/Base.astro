@@ -88,11 +88,13 @@ const ld = jsonLd && !noindex
           <span class="brand-text"><b>Home Assistant</b> projects</span>
         </a>
         <nav class="actions" id="site-nav" aria-label="Site">
-          <a class="brands-btn home-btn" href={base} aria-current={current("")} title="Every project" aria-label="Home"><Icon name="mdiHomeOutline" /><span>Home</span></a>
+          <a class="brands-btn home-btn" href={base} aria-current={current("")} title="Home" aria-label="Home"><Icon name="mdiHomeOutline" /><span>Home</span></a>
+          <a class="brands-btn catalog-btn" href={`${base}catalog/`} aria-current={current("catalog")} title="Every project, by category" aria-label="Catalog"><Icon name="mdiViewGridOutline" /><span>Catalog</span></a>
           <a class="brands-btn" href={`${base}brands/`} aria-current={current("brands")} title="Every brand and integration, and the projects that support it" aria-label="Brands"><Icon name="mdiTagMultipleOutline" /><span>Brands</span></a>
           <a class="brands-btn stats-btn" href={`${base}stats/`} aria-current={current("stats")} title="Code statistics of every project" aria-label="Code statistics"><Icon name="mdiChartBar" /><span>Stats</span></a>
           <a class="brands-btn roadmap-btn" href={`${base}roadmap/`} aria-current={current("roadmap")} title="What comes next: new projects and improvements" aria-label="Roadmap"><Icon name="mdiMapMarkerPath" /><span>Roadmap</span></a>
           <a class="brands-btn community-btn" href={DISCUSSIONS} target="_blank" rel="noopener" title="Questions, ideas and setups: the GitHub discussions" aria-label="Community"><Icon name="mdiForumOutline" /><span>Community</span></a>
+          <a class="brands-btn contrib-btn" href={`${base}contributing/`} aria-current={current("contributing")} title="How to help, and who already did" aria-label="Contributions"><Icon name="mdiHandHeartOutline" /><span>Contribute</span></a>
           <a class="coffee-btn" href={COFFEE} target="_blank" rel="noopener" title="Buy me a coffee" aria-label="Buy me a coffee">
             <svg class="coffee-cup" aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="#0D0C22" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M6.9 10.2 8.2 21.1c.1.6.5.9 1 .9h5.6c.5 0 .9-.3 1-.9l1.3-10.9" fill="#fff"/><path d="M7.4 12.6c1.6-.7 3.3.5 4.9-.1 1.4-.6 2.7-.6 4.1-.2L16.7 10.2H7.3Z" fill="#FFDD00" stroke="none"/><rect x="5.3" y="7.4" width="13.4" height="2.9" rx="1.45" fill="#FFDD00"/><path d="M8.4 7.3V5.6c0-.9 1.6-1.9 3.6-1.9s3.6 1 3.6 1.9v1.7" fill="#FFDD00"/></g></svg><span>Buy me a coffee</span>
           </a>
@@ -114,7 +116,7 @@ const ld = jsonLd && !noindex
     </button>
 
     <footer class="wrap footer muted">
-      <span>Made by <a href={`https://github.com/${OWNER}`}>{OWNER}</a> (<a href={LINKEDIN} rel="me noopener">LinkedIn</a>) · Every project is free and open source · <a href={`${base}#contributing`}>Contributions</a> · <a href={`${base}brands/`}>Brands</a> · <a href={`${base}stats/`}>Code statistics</a> · <a href={`${base}roadmap/`}>Roadmap</a> · <a href={DISCUSSIONS} rel="noopener">Community</a></span>
+      <span>Made by <a href={`https://github.com/${OWNER}`}>{OWNER}</a> (<a href={LINKEDIN} rel="me noopener">LinkedIn</a>) · Every project is free and open source · <a href={`${base}contributing/`}>Contributions</a> · <a href={`${base}brands/`}>Brands</a> · <a href={`${base}stats/`}>Code statistics</a> · <a href={`${base}roadmap/`}>Roadmap</a> · <a href={DISCUSSIONS} rel="noopener">Community</a></span>
       <span>Not affiliated with Home Assistant or the brands shown</span>
     </footer>
 
@@ -152,6 +154,8 @@ const ld = jsonLd && !noindex
         };
         apply(read());
         toggle.addEventListener("click", () => apply(MODES[(MODES.indexOf(read()) + 1) % MODES.length]));
+        // The light switch of the home page's house
+        addEventListener("set-theme", (e) => apply(e.detail));
         // Back to top, once the page has been scrolled for two screens
         const up = document.getElementById("to-top");
         up.hidden = false;
@@ -203,17 +207,15 @@ const ld = jsonLd && !noindex
     border-color: color-mix(in srgb, var(--primary-color) 55%, transparent);
   }
   .brands-btn:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 2px; }
-  /* In the top bar beside the site's name; in the banner the labels have room from 780 px */
-  @media (max-width: 1080px) {
-    .bar .brands-btn { width: 36px; padding: 0; justify-content: center; }
-    .bar .brands-btn span { display: none; }
-  }
-  @media (max-width: 899px) {
+  /* Icons alone in the top bar, beside the site's name; in the banner the labels have room from 1020 px */
+  .bar .brands-btn { width: 36px; padding: 0; justify-content: center; }
+  .bar .brands-btn span { display: none; }
+  @media (max-width: 1159px) {
     :global(#nav-dock) .coffee-btn { width: 36px; padding: 0; justify-content: center; }
     :global(#nav-dock) .coffee-btn span { display: none; }
   }
   /* Tablets and phones: the icons alone, spread over the width of the banner */
-  @media (max-width: 779px) {
+  @media (max-width: 1019px) {
     :global(#nav-dock) .actions { justify-content: space-between; }
     :global(#nav-dock) .actions > * { margin: 0; }
     :global(#nav-dock) .brands-btn { width: 40px; padding: 0; justify-content: center; }
@@ -223,6 +225,8 @@ const ld = jsonLd && !noindex
   @media (max-width: 640px) { .linkedin { display: none; } }
   /* GitHub too on phones (also in the footer), to make room for the Stats pill */
   @media (max-width: 600px) { .github { display: none; } }
+  /* Contributions too: the home page and the footer lead there */
+  @media (max-width: 600px) { .contrib-btn { display: none; } }
   /* Buy Me a Coffee, on every page: the official button (yellow pill, the take-away cup, Cookie lettering in BMC navy) */
   .coffee-btn {
     display: inline-flex; align-items: center; gap: 5px; flex: none; height: 36px; padding: 0 16px 0 10px; margin-right: 6px;
@@ -233,7 +237,7 @@ const ld = jsonLd && !noindex
   .coffee-cup { width: 26px; height: 26px; flex: none; }
   .coffee-btn:hover { filter: brightness(1.04); }
   .coffee-btn:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 2px; }
-  /* Tablets and phones: the cup alone in the yellow pill, so Home, Brands, Stats, Roadmap and Community all keep their place */
+  /* Tablets and phones: the cup alone in the yellow pill, so Home, Catalog, Brands, Stats, Roadmap and Community all keep their place */
   @media (max-width: 760px) {
     .coffee-btn { width: 36px; padding: 0; justify-content: center; }
     .coffee-btn span { display: none; }
@@ -241,9 +245,10 @@ const ld = jsonLd && !noindex
   /* Narrowest phones: a smaller button so the theme switch still fits */
   @media (max-width: 340px) {
     .bar .home-btn { display: none; } /* the logo leads there too */
-    :global(#nav-dock) .actions > * { width: 34px; height: 34px; }
+    :global(#nav-dock) .actions > * { width: 32px; height: 32px; }
   }
-  @media (max-width: 360px) {
+  @media (max-width: 380px) {
+    :global(#nav-dock) .brands-btn { width: 34px; }
     .actions { gap: 0; }
     .coffee-btn { width: 32px; height: 32px; margin-right: 4px; }
     .coffee-cup { width: 22px; height: 22px; }

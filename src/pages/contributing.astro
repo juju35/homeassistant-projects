@@ -1,0 +1,129 @@
+---
+// How to help, and who already did (`contributors` of projects.yaml: one tile per person, one chip per project).
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import PageHead from "../components/PageHead.astro";
+import { contributors, contributorsByLogin, projects, OWNER } from "../lib/projects";
+import { DISCUSSIONS, categoryUrl } from "../lib/community";
+---
+
+<Base
+  navInBanner
+  title="Contributions"
+  description="How to help the Home Assistant projects: translate, report a bug, suggest an idea, and the people who already contributed."
+>
+  <section class="wrap head">
+    <PageHead icon="mdiHandHeartOutline" title="Contributions">
+      <p class="muted lead">Every project is free and open source. A translation, a bug report or an idea makes it better for everyone.</p>
+    </PageHead>
+  </section>
+
+  <div class="wrap contrib">
+      <div class="ha-card contrib-card">
+        <div class="ways">
+          <h2 class="contrib-h">Want to help?</h2>
+          <div class="ways-grid">
+            <div class="way" style="--c:#41bdf5">
+              <span class="logo sm"><Icon name="mdiTranslate" /></span>
+              <div><b>Translate</b><p class="muted">Each card and integration keeps its texts in one file per language: add yours in a pull request on its repository.</p></div>
+            </div>
+            <div class="way" style="--c:#db4437">
+              <span class="logo sm"><Icon name="mdiBugOutline" /></span>
+              <div><b>Report a bug</b><p class="muted">Open an issue on the project's repository, with your Home Assistant version and what you see.</p></div>
+            </div>
+            <div class="way" style="--c:#f5a623">
+              <span class="logo sm"><Icon name="mdiLightbulbOnOutline" /></span>
+              <div><b>Suggest an idea</b><p class="muted">A brand to support, an option, a new card: share it in the <a href={categoryUrl("ideas")} target="_blank" rel="noopener">discussions</a>.</p></div>
+            </div>
+            <div class="way" style="--c:#7e57c2">
+              <span class="logo sm"><Icon name="mdiForumOutline" /></span>
+              <div><b>Ask and share</b><p class="muted">Questions, tips and your own dashboards: <a href={categoryUrl("q-a")} target="_blank" rel="noopener">Q&amp;A</a> and <a href={categoryUrl("show-and-tell")} target="_blank" rel="noopener">Show and tell</a>.</p></div>
+            </div>
+          </div>
+          <div class="c-links">
+            <a class="btn ghost repos" href={`https://github.com/${OWNER}?tab=repositories`} target="_blank" rel="noopener"><Icon name="mdiGithub" /> Every repository on GitHub</a>
+            <a class="btn ghost repos" href={DISCUSSIONS} target="_blank" rel="noopener"><Icon name="mdiForumOutline" /> Join the discussions</a>
+          </div>
+        </div>
+      </div>
+      <div class="ha-card contrib-card">
+        {contributors.length > 0 && (
+          <div class="people">
+            <h2 class="contrib-h">Thanks to</h2>
+            <ul class="people-list">
+              {contributorsByLogin().map((c) => {
+                // One chip per project (its contributions in the tooltip); a contribution without a project keeps its text
+                const chips = new Map<string, { title: string; texts: string[] }>();
+                const general: string[] = [];
+                for (const item of c.items) {
+                  const p = item.project ? projects.find((x) => x.slug === item.project) : undefined;
+                  if (!p) { general.push(item.contribution); continue; }
+                  const chip = chips.get(p.slug) ?? { title: p.title, texts: [] };
+                  chip.texts.push(item.contribution);
+                  chips.set(p.slug, chip);
+                }
+                return (
+                  <li class="person tile">
+                    <span class="avatar" aria-hidden="true">
+                      {c.login[0].toUpperCase()}
+                      <img src={`https://github.com/${c.login}.png?size=96`} alt="" width="40" height="40" loading="lazy" decoding="async" onerror="this.remove()" />
+                    </span>
+                    <span class="who">
+                      <a class="login" href={`https://github.com/${c.login}`} target="_blank" rel="noopener">@{c.login}</a>
+                      {general.map((text) => <span class="muted">{text}</span>)}
+                      {chips.size > 0 && (
+                        <span class="chips">
+                          {[...chips].sort((a, b) => a[1].title.localeCompare(b[1].title)).map(([slug, chip]) => (
+                            <a class="pchip" href={`${import.meta.env.BASE_URL}projects/${slug}/`} title={chip.texts.join("\n")} aria-label={`${chip.title}: ${chip.texts.join("; ")}`}>{chip.title}</a>
+                          ))}
+                        </span>
+                      )}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
+      </div>
+  </div>
+</Base>
+
+<style>
+  /* Two cards: how to help, then who helped */
+  .head { padding-top: 16px; }
+  .contrib { margin-top: 16px; display: grid; gap: 16px; }
+  .contrib-card { display: grid; gap: 24px; padding: 20px; }
+  .contrib-h { margin: 0 0 12px; font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--secondary-text-color); }
+  .people-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); align-items: start; gap: 8px; }
+  .person { display: flex; align-items: flex-start; gap: 12px; padding: 10px 12px; }
+  /* Initial under the GitHub avatar, left alone if the avatar can't load */
+  .avatar {
+    position: relative; width: 40px; height: 40px; flex: none; border-radius: 50%; overflow: hidden;
+    display: grid; place-items: center; font-weight: 500; color: color-mix(in srgb, var(--primary-color), var(--ink) var(--ink-amt));
+    background: color-mix(in srgb, var(--primary-color) 16%, transparent);
+  }
+  .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .who { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: 14px; }
+  .who .login { font-weight: 500; }
+  .who a:hover { text-decoration: underline; }
+  .who .login { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+  .pchip {
+    font-size: 12px; line-height: 18px; padding: 1px 8px; border-radius: 999px; white-space: nowrap;
+    color: var(--primary-text-color); border: 1px solid var(--divider-color); background: var(--card-background-color);
+  }
+  .who .pchip:hover { border-color: var(--primary-color); text-decoration: none; }
+  .who .muted { font-size: 13px; }
+  .ways-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .way { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; }
+  .way b { font-weight: 500; }
+  .way p { margin: 4px 0 0; font-size: 13px; line-height: 1.45; }
+  .c-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .way p a { color: var(--primary-color); }
+  @media (max-width: 600px) {
+    .contrib-card { padding: 16px; }
+    .ways-grid { grid-template-columns: 1fr; gap: 12px; }
+  }
+
+</style>

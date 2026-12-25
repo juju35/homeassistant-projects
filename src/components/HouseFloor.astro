@@ -1,0 +1,68 @@
+---
+// One floor of the home page's house (House.astro, which holds its styles): the room drawn by scripts/house.py, a few
+// words with the categories it stands for, and two real cards on the wall.
+import Shot from "./Shot.astro";
+import { categories, projects, type Shot as Capture } from "../lib/projects";
+
+export interface Card {
+  slug: string;
+  /** The capture by day and by night. */
+  shot: Capture;
+  /** Size of the capture, and how much of its height shows (its grey margin of 16 px is trimmed). */
+  size: [number, number];
+  cut?: number;
+  /** Without the grey margin. */
+  bare?: boolean;
+  /** Width on a wide screen. */
+  w: number;
+}
+export interface Floor {
+  id: string;
+  title: string;
+  text: string;
+  places: string[];
+  cards: [Card, Card];
+  /** Part of the picture shown on a phone: left edge and width, out of 1092. */
+  view: [number, number];
+}
+interface Props {
+  floor: Floor;
+}
+const { floor: f } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const art = import.meta.glob<string>("../assets/house/*.svg", { query: "?raw", import: "default", eager: true });
+const project = (slug: string) => {
+  const p = projects.find((x) => x.slug === slug);
+  if (!p) throw new Error(`House: ${slug} is not in projects.yaml`);
+  return p;
+};
+const place = (id: string) => {
+  const c = categories.find((x) => x.id === id);
+  if (!c) throw new Error(`House: no category ${id}`);
+  return { ...c, n: projects.filter((p) => p.category === id).length };
+};
+// The capture is enlarged and shifted so that its grey margin falls outside the frame
+const crop = ({ size: [w, h], cut, bare }: Card) => {
+  if (bare) return `aspect-ratio:${w}/${h}`;
+  const shown = cut ?? h - 32;
+  return `aspect-ratio:${w - 36}/${shown};--x:-4.6%;--y:${((-16 * 1.092 * (w - 36)) / w / shown * 100).toFixed(2)}%;--w:109.2%`;
+};
+---
+
+<section class={`h-floor h-${f.id}`} aria-labelledby={`floor-${f.id}`} style={`--vx:${f.view[0]};--vw:${f.view[1]}`}>
+  <div class="h-pics" aria-hidden="true">
+    <Fragment set:html={art[`../assets/house/${f.id}.svg`]} />
+    <Fragment set:html={art[`../assets/house/${f.id}-lit.svg`]} />
+  </div>
+  <div class="h-text">
+    <h2 id={`floor-${f.id}`}>{f.title}</h2>
+    <p>{f.text}</p>
+    <ul>{f.places.map(place).map((c) => <li><a href={`${base}catalog/#${c.id}`}>{c.label} ({c.n})</a></li>)}</ul>
+  </div>
+  {f.cards.map((c) => (
+    <a class="h-tab" href={`${base}projects/${c.slug}/`} title={project(c.slug).title} style={`--cw:${c.w}px`}>
+      <span class="h-frame" style={crop(c)}><Shot project={project(c.slug)} shot={c.shot} sizes="(max-width: 700px) 100vw, 360px" /></span>
+    </a>
+  ))}
+</section>
+<div class="h-slab" aria-hidden="true"></div>
