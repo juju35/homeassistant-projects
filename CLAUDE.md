@@ -178,10 +178,10 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
    follow `projects.yaml` by itself. Whenever a project is added or removed (or the counts moved), regenerate
    the English video and its poster in the same PR (see the next routine: `build.py --lang en`,
    `render.py --lang en`, then `render.py --lang en --site`) and check `tour.jpg` shows the new counts.
-   All the thumbnails share the look of the **juju35 banner** (sky, house, shelf, cream strip with gauges, Home Assistant
-   logo and « juju35 »): home `og.png` (live counts), project `og/<slug>.png` (title, capture on the shelf, facts) and the
-   video's intro. `scripts/share_banner.py` cuts the banner into their backdrops (`src/assets/share-*.png`,
-   `banner-{name,line}.svg`, `video/assets/intro.jpg`): run it again when the banner changes.
+   The video's intro has the look of the **juju35 banner**: `scripts/share_banner.py` cuts it into its backdrop (`video/assets/intro.jpg`)
+   and traces its lettering (`src/assets/banner-{name,line}.svg`): run it again when the banner changes.
+   The share pictures show what the page opens on (`src/lib/og.ts`): the house for the site (live counts on the roof), and for a project the
+   room of its category with its hero capture in a tablet. The words are sized to stay above the furniture.
    **Share pictures** (the thumbnails of the home `og.png` and of every project page `og/<slug>.png`) are drawn at
    build time from `projects.yaml` and the hero capture, so they are always current on the site — but messaging apps
    and social sites cache them **by URL**. The pages therefore link them as `og/<slug>.png?v=<hash of the PNG>`

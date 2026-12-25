@@ -4,9 +4,11 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { createHash } from "node:crypto";
 import satori from "satori";
+import sharp from "sharp";
 import { Resvg } from "@resvg/resvg-js";
 import { icon, kindLabel, categories, projects, shotUrl, type Project } from "./projects";
 import { kindCounts } from "./kinds";
+import { roomOf } from "./rooms";
 
 const require = createRequire(import.meta.url);
 const font = (w: number) => readFileSync(require.resolve(`@fontsource/roboto/files/roboto-latin-${w}-normal.woff`));
@@ -16,7 +18,6 @@ export const OG = { width: 1200, height: 630 };
 const HA = "#41bdf5";
 // The ha-neutral palette of the ha-* cards' charter (light theme), as in global.css
 const CARD_BG = "#ffffff";
-const PRIMARY = "#2563eb";
 
 // color-mix(in srgb, a p%, b) for #rrggbb colours (satori and resvg know no color-mix)
 const rgb = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
@@ -49,90 +50,128 @@ const png = async (node: Node, width: number, height: number) => {
   return new Resvg(svg, { fitTo: { mode: "width", value: width } }).render().asPng();
 };
 
-// The hero screenshot as a data URI, with its size, or nothing if it can't be read (the picture is drawn without it)
+// The hero screenshot, with its size, or nothing if it can't be read (the picture is drawn without it)
 async function hero(p: Project) {
   if (!p.hero) return null;
   try {
     const res = await fetch(shotUrl(p, p.hero.src), { signal: AbortSignal.timeout(30_000) });
     if (!res.ok) return null;
     const buf = Buffer.from(await res.arrayBuffer());
-    const type = res.headers.get("content-type") ?? "image/png";
     // PNG: width and height are in the IHDR chunk; GIF: in the logical screen descriptor
     const [w, ht] = buf.toString("ascii", 1, 4) === "PNG" ? [buf.readUInt32BE(16), buf.readUInt32BE(20)]
       : buf.toString("ascii", 0, 3) === "GIF" ? [buf.readUInt16LE(6), buf.readUInt16LE(8)] : [0, 0];
     if (!w || !ht) return null;
-    return { src: `data:${type};base64,${buf.toString("base64")}`, w, h: ht };
+    return { data: buf, w, h: ht };
   } catch {
     return null;
   }
 }
 
-// The pictures are the juju35 banner recomposed at this format (scripts/share_banner.py): its sky, its shelf, and its
-// cream strip whose gauges carry the figures of the site or the facts of the project
-const NAVY = "#02236b";
-const SLATE = "#415a85";
-const backdrop = (name: string): Node => ({ type: "img", props: {
-  src: `data:image/png;base64,${readFileSync(`src/assets/share-${name}.png`).toString("base64")}`,
-  width: OG.width, height: OG.height, style: { position: "absolute", top: 0, left: 0 } } });
-const picture = (art: string, shelf: number, gauges: Node[], ...sky: Node[]) =>
-  png(
-    h("div", { position: "relative", width: OG.width, height: OG.height, fontFamily: "Roboto" },
-      backdrop(art), ...sky,
-      h("div", { position: "absolute", left: 32, top: shelf, width: OG.width - 64, height: OG.height - shelf, alignItems: "center", gap: 20 }, ...gauges)),
-    OG.width, OG.height,
-  );
-const gauge = (height: number, i: string, c: string, ...text: Node[]) =>
-  h("div", { flexGrow: 1, flexShrink: 0, flexBasis: height > 80 ? 0 : "auto", height, padding: "0 14px", alignItems: "center", justifyContent: "center", gap: 14, borderRadius: 18, background: "#f0f0f0", border: "2px solid #d9dadd" },
-    mdi(i, Math.round(height * 0.55), c),
-    h("div", { alignItems: "baseline", gap: 10, whiteSpace: "nowrap" }, ...text));
+// The pictures show what the page opens on (light theme): the house for the site, for a project the room of the house
+// where its category lives (lib/rooms.ts), its capture hung in front. Few words, large: they are seen as small thumbnails.
+const NAVY = "#062464";
+const WALL = "#40597c";
+const SLAB = "#c98a4c";
+const uri = (type: string, data: Buffer | string) => `data:image/${type};base64,${Buffer.from(data).toString("base64")}`;
+const img = (src: string, width: number, height: number, style: Record<string, unknown> = {}): Node => ({ type: "img", props: { src, width, height, style: { position: "absolute", ...style } } });
+const svg = (width: number, height: number, body: string) => `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">${body}</svg>`;
 
-// The banner's signature: the Home Assistant logo and the name
-const mark = (name: string, width: number, height: number, style: Record<string, unknown> = {}): Node => ({ type: "img", props: {
-  src: `data:image/svg+xml;base64,${readFileSync(`src/assets/banner-${name}.svg`).toString("base64")}`, width, height, style } });
-const signature = () => h("div", { alignItems: "center", gap: 8, flex: "none" }, mark("logo", 72, 70), mark("name", 186, 52));
+// Colours and repeating pattern of each room's wallpaper, by day (styles/rooms.css)
+const PAPER: Record<string, [string, string]> = {
+  attic: ["#f3dfc3", '<pattern id="w" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M0 0h2v64h-2z" fill="#784614" opacity=".13"/></pattern>'],
+  upstairs: ["#d9e6f7", '<pattern id="w" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="17" cy="17" r="3" fill="#fff" opacity=".45"/></pattern>'],
+  living: ["#f6e6d8", '<pattern id="w" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M0 0h22v44h-22z" fill="#fff" opacity=".32"/></pattern>'],
+  kitchen: ["#dcefe6", '<pattern id="w" width="46" height="46" patternUnits="userSpaceOnUse"><path d="M0 1h46M1 0v46" stroke="#fff" stroke-width="2" opacity=".5"/></pattern>'],
+  cellar: ["#d5d8de", '<pattern id="w" width="60" height="56" patternUnits="userSpaceOnUse"><path d="M0 1h60M0 29h60M1 0v29M31 29v27" stroke="#000" stroke-width="2" opacity=".08"/></pattern>'],
+  workshop: ["#f4efe4", '<pattern id="w" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M0 0h30v9h-30z" fill="#22386b" opacity=".09"/></pattern>'],
+};
+// The classes of the rooms' pictures (styles/rooms.css), which resvg can't read from the page
+const DAY = "<style>.h-night{display:none}.h-glow{opacity:.25}.h-wall{fill:#40597c}.h-sky{fill:#aedafe}.h-hill{fill:#8ccf6b}.h-hill2{fill:#5ba83f}text{font-family:Roboto,Arial,sans-serif}</style>";
+const rendered = new Map<string, string>();
+/** A room furnished, `width` × `height`, its picture along the bottom: rendered once, whatever the number of projects. */
+function room(id: string, width: number, height: number) {
+  const key = `${id}-${width}-${height}`;
+  if (!rendered.has(key)) {
+    const [color, pattern] = PAPER[id];
+    const wall = new Resvg(svg(width, height, `<defs>${pattern}</defs><path d="M0 0h${width}v${height}H0z" fill="${color}"/><path d="M0 0h${width}v${height}H0z" fill="url(#w)"/>`)).render().asPng();
+    const h2 = Math.round((width * 280) / 1092);
+    const layer = (suffix: string) => {
+      const art = readFileSync(`src/assets/house/${id}${suffix}.svg`, "utf8").replace(/<svg([^>]*)>/, `<svg$1 width="${width}" height="${h2}">${DAY}`);
+      return `<image x="0" y="${height - h2}" width="${width}" height="${h2}" href="${uri("png", new Resvg(art, { fitTo: { mode: "width", value: width } }).render().asPng())}"/>`;
+    };
+    rendered.set(key, uri("png", new Resvg(svg(width, height, `<image width="${width}" height="${height}" href="${uri("png", wall)}"/>${layer("")}${layer("-lit")}`)).render().asPng()));
+  }
+  return rendered.get(key)!;
+}
+const page = (background: string, ...nodes: Node[]) =>
+  png(h("div", { position: "relative", width: OG.width, height: OG.height, fontFamily: "Roboto", background }, ...nodes), OG.width, OG.height);
+const box = (left: number, top: number, width: number, height: number, background: string, style: Record<string, unknown> = {}) => h("div", { position: "absolute", left, top, width, height, background, ...style });
+
+// The banner's lettering, in the colour of the place
+const lettering = (color: string) => uri("svg+xml", readFileSync("src/assets/banner-name.svg", "utf8").replace(/fill="#[0-9a-f]{3,6}"/gi, `fill="${color}"`));
+
+// The roof of the house, wider than the picture, with its panels, its chimney and the sun
+const ROOF = 338;
+const roof = () => {
+  const panels = [0, 62, 124, 186].map((x) => `<g transform="translate(${x} 0)"><rect width="57" height="40" rx="3" fill="#163a86" stroke="#c3ccd6" stroke-width="2"/><path d="M14.5 2v36M28.5 2v36M42.5 2v36M2 13.5h53M2 26.5h53" stroke="#7fa8f0" stroke-width="1.2"/></g>`).join("");
+  const side = `<g transform="translate(96 253) rotate(-26.5)">${panels}</g>`;
+  const rays = Array.from({ length: 12 }, (_, i) => `<rect x="-5" y="-78" width="10" height="${i % 2 ? 16 : 24}" rx="5" fill="#ffbf1f" transform="rotate(${i * 30})"/>`).join("");
+  return svg(OG.width, ROOF, `<defs><linearGradient id="b" x1="0" x2="1"><stop offset="0" stop-color="#c8674a"/><stop offset="1" stop-color="#8f3d27"/></linearGradient>
+    <pattern id="t" width="34" height="26" patternUnits="userSpaceOnUse"><path d="M0 0v7a17 15 0 0 0 34 0V0M-17 13v7a17 15 0 0 0 34 0v-7M17 13v7a17 15 0 0 0 34 0v-7" fill="none" stroke="#000" stroke-opacity=".13" stroke-width="2"/></pattern>
+    <pattern id="k" width="26" height="20" patternUnits="userSpaceOnUse"><path d="M0 0h26M0 10h26M8 0v10M21 10v10" stroke="#fff" stroke-opacity=".22" stroke-width="1.5"/></pattern></defs>
+    <g transform="translate(118 96)">${rays}<circle r="44" fill="#ffc92e"/></g>
+    <path d="M600 -34L1346 ${ROOF}H-146z" fill="#f0531f"/><path d="M600 -34L1346 ${ROOF}H-146z" fill="url(#t)"/><path d="M600 6L1266 ${ROOF}H-66z" fill="#c93a10"/>
+    <path d="M880 40h84v124l-84 -42z" fill="url(#b)"/><path d="M880 40h84v124l-84 -42z" fill="url(#k)"/><rect x="869" y="28" width="106" height="19" rx="4" fill="#9aa6b2"/><path d="M886 28l4 -18h24l4 18zM926 28l4 -18h24l4 18z" fill="#c8674a"/>
+    ${side}<g transform="translate(1200 0) scale(-1 1)">${side}</g>`);
+};
 
 async function drawHome() {
   const counts = kindCounts(projects);
-  const count = (v: number, l: string, c: string, i: string) =>
-    gauge(90, i, c, h("div", { fontSize: 42, fontWeight: 700, color: NAVY }, `${v}`), h("div", { fontSize: 29, fontWeight: 500, color: SLATE }, l));
-  return picture("banner", 500, [
-    count(counts.card, "cards", "#ffc107", "mdiViewDashboardVariant"),
-    count(counts.integration, "integrations", "#0fd6a0", "mdiPuzzle"),
-    count(counts.theme, counts.theme === 1 ? "theme" : "themes", "#ff5252", "mdiThemeLightDark"),
-  ],
-    mark("logo", 160, 156, { position: "absolute", left: 396, top: 22 }),
-    mark("name", 448, 125, { position: "absolute", left: 576, top: 46 }),
-    mark("line", 585, 49, { position: "absolute", left: 420, top: 184 }));
+  const plural = (n: number, l: string) => `${n} ${l}${n === 1 ? "" : "s"}`;
+  const line = (top: number, fontSize: number, fontWeight: number, text: string) =>
+    h("div", { position: "absolute", left: 0, top, width: OG.width, justifyContent: "center", fontSize, fontWeight, color: "#fff", whiteSpace: "nowrap" }, text);
+  return page("#aedafe",
+    img(uri("svg+xml", roof()), OG.width, ROOF, { left: 0, top: 0 }),
+    h("div", { position: "absolute", left: 555, top: 32 }, mdi("mdiHomeAssistant", 90, "#fff")),
+    img(lettering("#ffffff"), 372, 104, { left: 414, top: 120 }),
+    line(224, 44, 700, "Home Assistant projects"),
+    line(281, 30, 500, `${plural(counts.card, "card")}, ${plural(counts.integration, "integration")}, ${plural(counts.theme, "theme")}`),
+    box(34, ROOF, 1132, 630 - ROOF, WALL),
+    img(room("living", 1100, 630 - ROOF - 16), 1100, 630 - ROOF - 16, { left: 50, top: ROOF + 10 }),
+    box(20, ROOF - 4, 1160, 16, SLAB), box(34, 618, 1132, 12, SLAB));
 }
 
 async function drawProject(p: Project) {
   const shot = await hero(p);
-  const category = categories.find((c) => c.id === p.category);
-  const fact = (l: string, c: string, i: string) => gauge(72, i, c, h("div", { fontSize: 23, fontWeight: 500, color: NAVY }, l));
-  // The capture stands on the shelf in the place of the living room; a tall one shows its top and goes down behind it
-  const SHELF = 507;
-  const room = { w: 400, h: SHELF - 34 };
-  const scale = shot ? Math.min(room.w / shot.w, 1.6) : 0;
+  const category = categories.find((c) => c.id === p.category)!;
+  const inner = { w: OG.width - 32, h: OG.height - 28 };
+  // The capture in its tablet, on the right and in front of the furniture; a tall one shows its top
+  const max = { w: 460, h: 520 };
+  const scale = shot ? Math.min(max.w / shot.w, 1.6) : 0;
   const [w, tall] = shot ? [Math.round(shot.w * scale), Math.round(shot.h * scale)] : [0, 0];
-  const shown = Math.min(tall, room.h);
-  const r = tall > room.h ? "18px 18px 0 0" : "18px";
-  const text = shot ? 690 : 1120;
-  return picture(shot ? "sky" : "room", 520, [
-    signature(),
-    fact(kindLabel(p), p.kind === "theme" ? "#ff5252" : p.kind === "integration" ? "#0fd6a0" : "#ffc107", p.kind === "theme" ? "mdiThemeLightDark" : p.kind === "integration" ? "mdiPuzzle" : "mdiViewDashboardVariant"),
-    ...(p.kind === "theme" ? [] : [fact(category?.label ?? "", category?.accent ?? PRIMARY, category?.icon ?? "mdiShape")]),
-    fact("Marketplace", "#0a9dff", "mdiStorefrontOutline"),
-  ],
-    h("div", { position: "absolute", left: 36, top: 32, width: text, flexDirection: "column", gap: 16 },
-      h("div", { alignItems: "center", gap: 22 },
+  const shown = Math.min(tall, max.h);
+  // Reduced here: resvg would leave the small text of a wide panel jagged
+  const capture = shot && uri("png", await sharp(shot.data).resize({ width: w, height: tall, fit: "fill" }).png().toBuffer());
+  const text = shot ? inner.w - max.w - 118 : 1060;
+  // The words stay on the wall, above the furniture: the title on one line (two when long), the tagline as large as fits
+  const long = p.title.length > 19;
+  const size = long ? 42 : Math.min(70, Math.floor((text - 104) / (p.title.length * 0.55)));
+  const lines = (px: number) => Math.ceil((p.tagline.length * px * 0.53) / text);
+  const words = [32, 30, 28, 26, 24, 22].find((px) => lines(px) * px * 1.28 <= 116) ?? 20;
+  return page(WALL,
+    img(room(roomOf(p.category).id, inner.w, inner.h), inner.w, inner.h, { left: 16, top: 16 }),
+    box(0, 0, OG.width, 16, SLAB), box(0, OG.height - 12, OG.width, 12, SLAB),
+    h("div", { position: "absolute", left: 52, top: 44, width: text, flexDirection: "column" },
+      h("div", { alignItems: "center", gap: 12, color: NAVY, fontSize: 27, fontWeight: 500, whiteSpace: "nowrap" },
+        { type: "img", props: { src: lettering(NAVY), width: 107, height: 30 } }, `${kindLabel(p)}${p.kind === "theme" ? "" : `, ${category.label}`}`),
+      h("div", { alignItems: "center", gap: 20, marginTop: 16 },
         pastille(p.icon, p.accent, 84, CARD_BG),
-        h("div", { flexDirection: "column" },
-          h("div", { fontSize: p.title.length > 20 ? 44 : 56, fontWeight: 700, color: NAVY, letterSpacing: -0.5, lineHeight: 1.1, whiteSpace: "nowrap" }, p.title),
-          h("div", { fontSize: 23, fontWeight: 500, color: SLATE, whiteSpace: "nowrap" }, "for Home Assistant"))),
-      h("div", { fontSize: p.tagline.length > 105 ? 23 : 27, fontWeight: 500, color: "#23447c", lineHeight: 1.32 }, p.tagline)),
+        h("div", { fontSize: size, fontWeight: 700, color: NAVY, letterSpacing: -0.5, lineHeight: 1.05, width: text - 104 }, p.title)),
+      h("div", { marginTop: 16, fontSize: words, fontWeight: 500, color: "#23365c", lineHeight: 1.28 }, p.tagline)),
     ...(shot
-      ? [h("div", { position: "absolute", left: 764 + Math.round((room.w - w) / 2), top: SHELF - shown, width: w, height: shown, borderRadius: r, overflow: "hidden", boxShadow: "0 0 0 5px #fff, 0 10px 34px 4px rgba(2,35,107,.35)" },
-          { type: "img", props: { src: shot.src, width: w, height: tall, style: { position: "absolute", top: 0, left: 0 } } })]
+      ? [h("div", { position: "absolute", left: 1132 - max.w - 12 + Math.round((max.w - w) / 2), top: shown === max.h ? 52 : Math.max(52, Math.round((OG.height - shown) / 2) - 30), padding: 12, borderRadius: 26, background: "#fff", boxShadow: "0 14px 34px 4px rgba(10,20,50,.42)" },
+          h("div", { position: "relative", width: w, height: shown, borderRadius: 14, overflow: "hidden" },
+            { type: "img", props: { src: capture, width: w, height: tall, style: { position: "absolute", top: 0, left: 0 } } }))]
       : []));
 }
 
