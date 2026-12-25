@@ -88,7 +88,7 @@ const ld = jsonLd && !noindex
       <div class="wrap bar">
         <a class="brand" href={base}>
           <span class="logo sm" style="--c:#41bdf5"><Icon name="mdiHomeAssistant" /></span>
-          <span class="brand-text"><b>Home Assistant</b> projects</span>
+          <span class="brand-text"><b>juju35</b><span class="brand-more"> Home Assistant projects</span></span>
         </a>
         <nav class="actions" id="site-nav" aria-label="Site">
           <a class="brands-btn home-btn" href={base} aria-current={current("")} title="Home" aria-label="Home"><Icon name="mdiHomeOutline" /><span>Home</span></a>
@@ -193,7 +193,7 @@ const ld = jsonLd && !noindex
   :global(#nav-dock) .actions { width: 100%; margin: 0; }
   :global(#nav-dock) .coffee-btn { margin-left: auto; }
   .brand { flex: none; white-space: nowrap; display: flex; align-items: center; gap: 10px; font-size: 16px; }
-  .brand b { font-weight: 500; }
+  .brand b { font-weight: 700; }
   .brand-text { color: var(--secondary-text-color); }
   .brand-text b { color: var(--primary-text-color); }
   .actions { margin-left: auto; display: flex; align-items: center; gap: 4px; }
@@ -285,6 +285,7 @@ const ld = jsonLd && !noindex
     padding-top: 32px; padding-bottom: 40px; font-size: 13px;
   }
   .footer a { color: var(--primary-text-color); font-weight: 500; }
+  @media (max-width: 940px) { .brand-more { display: none; } }
   @media (max-width: 560px) { .brand-text { display: none; } }
   .to-top {
     position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 9;
