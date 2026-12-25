@@ -1669,13 +1669,22 @@ projects:
   category: energy
   icon: mdiSolarPowerVariant
   accent: '#f9a935'
-  tagline: 'A sidebar panel for the energy of the home: solar production, batteries, losses and payback or, without solar panels, the price, the budget, the standby use and the meters.'
-  summary: 'An integration and sidebar panel that reads the solar, battery, meter and forecast integrations you already have (Enphase, Huawei, SolarEdge, Fronius, SMA, Solax, Solarman, Victron, Powerwall, OpenDTU, Anker Solix, EcoFlow, Zendure, Marstek, BMS BLE, ZLinky, Solcast and more), detects most of them by itself, and finds where the production goes: clipping, shading, soiling, export limitation and outages, with methods from the PV monitoring literature. In a home without solar panels, it shows what electricity costs now, today and this month instead. A demo mode lets you try every screen without any equipment.'
+  tagline: 'A sidebar panel for the energy of the home: solar production, batteries, losses and payback, and with or without solar panels, the budget, the heating, the best time to run an appliance and what the energy was used for.'
+  summary: 'An integration and sidebar panel that reads the solar, battery, meter and forecast integrations you already have (Enphase, Huawei, SolarEdge, Fronius, SMA, Solax, Solarman, Victron, Powerwall, OpenDTU, Anker Solix, EcoFlow, Zendure, Marstek, BMS BLE, ZLinky, Solcast and more), detects most of them by itself, and finds where the production goes: clipping, shading, soiling, export limitation and outages, with methods from the PV monitoring literature. With or without solar panels, it also follows the electricity, the water and the gas: one budget for all, the heating of the days ahead, the cheapest moment for each machine, leaks, and the showers, meals and appliance cycles recognised from the meters. A demo mode lets you try every screen without any equipment.'
   highlights:
-  - Detection from the Energy dashboard and 27 integration profiles, YAML to override anything
+  - Detection from the Energy dashboard and 29 integration profiles, YAML to override anything
   - "Homes without solar panels: price of the kWh, cost of the day, budget and forecast of the month, standby use and what to put off, with Tempo and EcoWatt"
+  - "What the energy was used for: showers, baths, meals and appliance cycles recognised from the meters, with their duration, litres, kWh and cost, in a journal for administrators only, off until you turn it on"
+  - "Machines at work with the time left, their cost per cycle, and appliances without a metering plug recognised on the main meter"
+  - "Planner: the price, the solar surplus and the tense hours of the grid over the next 24 hours, with the best moment to run each machine"
+  - "Heating of the 7 days ahead in kWh and in money, and this winter against the last one at the same weather"
+  - "One budget for electricity, water and gas, with its forecast, a monthly report, last year side by side and a CSV export"
+  - "Simulator: solar panels, a battery or another contract replayed over your last year, with the saving and the years to pay it back"
+  - "Water leaks, unusual days of water or gas, rising standby use and a fridge that uses more than it should, as alerts"
+  - "Heating tank (oil, pellets, propane): what is left, when it runs out and before which day to order"
+  - "Solar surplus shared between the appliances you list, in your order"
   - "The day hour by hour under its tariff and EcoWatt periods, what uses electricity, and 7 days as a heat map"
-  - "Electricity, water and gas meters with their index, daily use and cost"
+  - "Electricity, water and gas meters with their index, daily use and full cost: subscription, price tiers, gas in kWh, litres per person, and whether your subscribed power fits"
   - "Illustrated header following the sun, the clouds, the battery, the tariff period and the alerts, with a scene of its own for each tab, folding into a compact bar on scroll"
   - Live energy flow, the day's KPIs with their trend and the production chart over today, 7 days, 30 days or 12 months
   - Yield of each panel on a roof drawing, strings compared, performance index after IEC 61724-1
@@ -1687,7 +1696,7 @@ projects:
   - Contract, price of the kWh and Tempo colour read from Tarif EDF, RTE Tempo or EDF Zen Flex, savings valued half hour by half hour
   - Expected production from an irradiance sensor, the solar forecast or the weather's cloud cover, with no network call of its own
   - Clickable DC/AC layout, attachment suggestions and the data quality of the last 24 hours
-  - 12 sensors, an alert event, notifications through Notify Hub in your language and a sidebar badge with the number of alerts
+  - Sensors for the price, the cost of the day, the forecast of the month, the solar surplus and each meter, a best time action, an alert event, notifications through Notify Hub in your language and a sidebar badge with the number of alerts
   - Demo mode with a simulated installation and more than a year of history
   - "The entity behind every role chosen from the panel or the options, with backups: several arrays added up, a Linky module standing in for the meter"
   - "Large consumers (EV charger, heat pump, air conditioning, water heater) as their own nodes in the flow and slices of the consumption curve, found in the Energy dashboard or declared in YAML"
@@ -1705,7 +1714,7 @@ projects:
   - "EDF's EJP option: the peak days in red with their hours, the next one as soon as it is known, compared with the offers on sale"
   homeassistant: 2024.12.0
   manual: https://juju35.github.io/ha-energy-hub/
-  keywords: "solar photovoltaïque photovoltaic pv panneaux solaires onduleur inverter batterie battery cellules cells bms écrêtage clipping ombrage shading encrassement soiling pertes losses autoconsommation self-consumption rendement amortissement payback enphase huawei solaredge fronius sma solax solarman victron powerwall opendtu anker solix ecoflow zendure marstek indevolt hoymiles zlinky linky denky tasmota teleinfo solcast forecast.solar comparateur offres tarif edf tempo zen week-end zen flex heures creuses rte tempo irradiance ensoleillement météo weather nébulosité ecowitt weatherflow indevolt denky hoymiles s-miles hibattery gros consommateurs large consumers borne de recharge ev charger wallbox pompe à chaleur heat pump climatisation chauffe-eau water heater compteur séparé separate meter second tarif foxess modbus fusionsolar fusionsolarplus strings chaînes orientation azimut azimuth inclinaison tilt kwc kwp capacité capacity prix de revente export price spot injection surplus système systems plusieurs installations multi-system coût par système téléphone mobile phone sans panneaux without solar veille standby budget facture bill ecowatt compteur eau water gaz gas"
+  keywords: "solar photovoltaïque photovoltaic pv panneaux solaires onduleur inverter batterie battery cellules cells bms écrêtage clipping ombrage shading encrassement soiling pertes losses autoconsommation self-consumption rendement amortissement payback enphase huawei solaredge fronius sma solax solarman victron powerwall opendtu anker solix ecoflow zendure marstek indevolt hoymiles zlinky linky denky tasmota teleinfo solcast forecast.solar comparateur offres tarif edf tempo zen week-end zen flex heures creuses rte tempo irradiance ensoleillement météo weather nébulosité ecowitt weatherflow indevolt denky hoymiles s-miles hibattery gros consommateurs large consumers borne de recharge ev charger wallbox pompe à chaleur heat pump climatisation chauffe-eau water heater compteur séparé separate meter second tarif foxess modbus fusionsolar fusionsolarplus strings chaînes orientation azimut azimuth inclinaison tilt kwc kwp capacité capacity prix de revente export price spot injection surplus système systems plusieurs installations multi-system coût par système téléphone mobile phone sans panneaux without solar veille standby budget facture bill ecowatt compteur eau water gaz gas fuite leak chauffage heating dju degree days cuve fioul oil granulés pellets propane douche shower bain bath repas meal lave-linge washing machine lave-vaisselle dishwasher sèche-linge dryer usages planificateur planner simulateur simulator surplus puissance souscrite subscribed power"
   worksWith:
   - slug: ha-energy-card
     why: "The live power flow on a dashboard"
@@ -1755,6 +1764,10 @@ projects:
     dark: dark-settings.png
     caption: Settings · Sources
     group: Panel
+  - src: light-settings-modules.png
+    dark: dark-settings-modules.png
+    caption: Settings · Modules
+    group: Panel
   - src: light-settings-installation.png
     dark: dark-settings-installation.png
     caption: Settings · DC/AC layout
@@ -1790,6 +1803,30 @@ projects:
   - src: light-home-meters.png
     dark: dark-home-meters.png
     caption: Meters
+    group: Without solar panels
+  - src: light-home-planner.png
+    dark: dark-home-planner.png
+    caption: Planner
+    group: Without solar panels
+  - src: light-home-heating.png
+    dark: dark-home-heating.png
+    caption: Heating
+    group: Without solar panels
+  - src: light-home-usages.png
+    dark: dark-home-usages.png
+    caption: Uses · Journal
+    group: Without solar panels
+  - src: light-home-machines.png
+    dark: dark-home-machines.png
+    caption: Uses · Machines
+    group: Without solar panels
+  - src: light-home-simulator.png
+    dark: dark-home-simulator.png
+    caption: Budget · Simulator
+    group: Without solar panels
+  - src: light-home-settings-tariffs.png
+    dark: dark-home-settings-tariffs.png
+    caption: Settings · Prices and budgets
     group: Without solar panels
 - slug: ha-zlinky-card
   title: ZLinky Card
