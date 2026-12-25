@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { frontMatter, links, summary } from "../src/lib/manual-pages.mjs";
+import { anchor, anchors, bodyOf, frontMatter, links, manualUrl, summary } from "../src/lib/manual-pages.mjs";
 
 const PAGE = `---
 title: "Alerts: when and why"
@@ -31,4 +31,15 @@ test("the summary is its first paragraph", () => {
 
 test("links to the other pages, once each", () => {
   assert.deepEqual(links(PAGE), ["panel.md", "yaml.md", "getting-started.md"]);
+});
+
+test("anchors of the sections, code blocks left out", () => {
+  assert.equal(anchor("Roof &amp; <em>tariff</em>, step 2"), "roof-tariff-step-2");
+  assert.deepEqual([...anchors("## The `panel`\n\n```yaml\n## not a title\n```\n### See [the tabs](panel.md)\n")], ["the-panel", "see-the-tabs"]);
+});
+
+test("a chapter keeps its address on the site, without its front matter", () => {
+  assert.equal(manualUrl("ha-x", "alerts"), "/projects/ha-x/manual/alerts/");
+  assert.equal(manualUrl("ha-x"), "/projects/ha-x/manual/");
+  assert.match(bodyOf(PAGE), /^\s*> \[!SUMMARY\]/);
 });

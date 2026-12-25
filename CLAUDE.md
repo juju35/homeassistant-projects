@@ -51,9 +51,11 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
 - `src/pages/get-started.astro` — **Get started**, the three ways in, on a lawn: Starter (`StarterPromo.astro`), the packs
   (`Packs.astro`, cardboard boxes, also on the catalog, hidden while searching or filtering) and the AI assistant (`AskAI.astro`). The home page only links
   to it (rocket, « Where to start? »); the languages are the flags hung in the house's attic (`Flags.astro`).
-- `src/lib/manual.ts` — **the user manuals** (`manual` of `projects.yaml`): summary and chapters read at build time from `docs/content/*.md`
-  of the repository, link by link from its welcome page. Shown as an open book on the project's page (`ManualBook.astro`) and as covers on Get
-  started (`ManualShelf.astro`). The manual itself stays on its own site: a wrong title or subtitle is fixed in the project's repository.
+- `src/lib/manual.ts` — **the user manuals** (`manual` of `projects.yaml`): their chapters are read at build time from `docs/content/*.md` of the
+  repository, link by link from the welcome page, and **published on this site** by `src/pages/projects/[slug]/manual/[...page].astro`
+  (`/projects/<slug>/manual/<chapter>/`): the open book of the project's page (`ManualBook.astro`), under the banner and the menu, so the
+  visitor never leaves the site. Covers on Get started (`ManualShelf.astro`). Every link to `juju35.github.io/ha-*/` is turned to these pages.
+  The text belongs to the project: a wrong word or link is fixed in its repository, never here.
 - `src/pages/brands.astro` — **the brands**, on shelves by aisle (`src/lib/brand-shelves.mjs` sorts them from the categories of their
   projects); a brand opens its drawer (also from `/brands/#<id>`), and « My home » is a crate of the visitor's own brands, kept in their browser.
 - `src/pages/news.astro` — **the news** (menu entry « News »): the projects created this week with their capture (« Just arrived »),

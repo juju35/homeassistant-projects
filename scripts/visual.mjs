@@ -21,6 +21,7 @@ const PAGES = [
   ["stats", "/stats/"],
   ["weather-card", "/projects/ha-weather-card/"],
   ["tapo", "/projects/ha-tapo/"],
+  ["manual", "/projects/ha-energy-hub/manual/panel-tour/"],
   ["404", "/404.html"],
 ];
 const VIEWPORTS = [

@@ -3,6 +3,7 @@
 import { Marked } from "marked";
 import { gfmHeadingId, resetHeadings } from "marked-gfm-heading-id";
 import { OWNER, hasGallery, icon, projects, repoUrl, type Project } from "./projects";
+import { manualUrl } from "./manual-pages.mjs";
 import { readme } from "./readme";
 import { idsOf, resolveAnchors, sanitizeReadme } from "./readme-html";
 
@@ -69,10 +70,10 @@ export const fixHtml = (html: string, slug: string) =>
     .replace(/<a href="(https?:)/g, '<a target="_blank" rel="noopener" href="$1');
 
 // GitHub alerts: "> [!NOTE]" becomes a titled callout instead of showing the marker.
-const ALERTS: Record<string, string> = { note: "Note", tip: "Tip", important: "Important", warning: "Warning", caution: "Caution" };
+const ALERTS: Record<string, string> = { note: "Note", tip: "Tip", important: "Important", warning: "Warning", caution: "Caution", example: "Example", summary: "In short" };
 export const alerts = (html: string) =>
   html.replace(
-    /<blockquote>\s*<p>\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*(?:<br\s*\/?>)?\s*(<\/p>\s*)?/gi,
+    /<blockquote>\s*<p>\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION|EXAMPLE|SUMMARY)\]\s*(?:<br\s*\/?>)?\s*(<\/p>\s*)?/gi,
     (_m, type: string, closed?: string) => {
       const t = type.toLowerCase();
       const head = `<blockquote class="alert alert-${t}">\n<p class="alert-title">${ALERTS[t]}</p>\n`;
@@ -106,7 +107,7 @@ const dropScreenshots = (html: string) => {
 // my.home-assistant.io badges: shown as in the READMEs (loaded from my.home-assistant.io), 40px high so they line
 // up with the page's buttons; a copy in public/badges/ takes over if that host can't be reached.
 const BADGE_RATIO: Record<string, number> = { hacs_repository: 850 / 96, config_flow_start: 583 / 96 };
-const haButtons = (html: string) =>
+export const haButtons = (html: string) =>
   html.replace(
     /<a\b[^>]*\bhref="(https:\/\/my\.home-assistant\.io\/redirect\/[^"]*)"[^>]*>\s*<img\b[^>]*\bsrc="https:\/\/my\.home-assistant\.io\/badges\/([a-z_]+)\.svg"[^>]*>\s*<\/a>/gi,
     (m, href: string, badge: string) => {
@@ -138,7 +139,7 @@ const strip = (html: string) => html.replace(/<[^>]+>/g, "").replace(/\s+/g, " "
 const attr = (text: string) => text.replace(/"/g, "&quot;");
 
 // Tables: each cell carries its column header, shown as a label when rows stack as cards on phones.
-const tableLabels = (html: string) =>
+export const tableLabels = (html: string) =>
   html.replace(/<table>([\s\S]*?)<\/table>/gi, (m, inner: string) => {
     const head = /<thead>([\s\S]*?)<\/thead>/i.exec(inner);
     if (!head) return m;
@@ -155,13 +156,21 @@ const tableLabels = (html: string) =>
 const svg = (name: string, cls: string) =>
   `<svg class="${cls}" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="${icon(name)}"></path></svg>`;
 const COPY_BTN = `<button class="icon-btn doc-copy" type="button" aria-label="Copy code" title="Copy">${svg("mdiContentCopy", "i-copy")}${svg("mdiCheck", "i-done")}</button>`;
-const codeCopy = (html: string) => html.replace(/<pre\b[\s\S]*?<\/pre>/gi, (m) => `<div class="code-block">${m}${COPY_BTN}</div>`);
+export const codeCopy = (html: string) => html.replace(/<pre\b[\s\S]*?<\/pre>/gi, (m) => `<div class="code-block">${m}${COPY_BTN}</div>`);
 
 // Links to another project's repository (root or #readme) go to its page on this site, in the same tab;
 // links to files in a repository keep going to GitHub. ha-iptv is never linked.
 const SLUGS = new Set(projects.map((p) => p.slug));
+const MANUALS = new Set(projects.filter((p) => p.manual).map((p) => p.slug));
 export const siteLinks = (html: string, self: string) =>
   html
+    // The user manuals are read on this site (src/pages/projects/[slug]/manual/)
+    .replace(/<a\b([^>]*?)\bhref="https:\/\/juju35\.github\.io\/(ha-[\w-]+)\/(?:([\w-]+)\.html)?(?:#[\w-]+)?"([^>]*)>/gi,
+      (m, before: string, slug: string, page: string | undefined, after: string) => {
+        if (!MANUALS.has(slug)) return m;
+        const rest = `${before} ${after}`.replace(/\s(target|rel)="[^"]*"/gi, "").replace(/\s+/g, " ").trim();
+        return `<a href="${manualUrl(slug, page === "index" ? "" : page)}"${rest ? " " + rest : ""}>`;
+      })
     .replace(/<a\b[^>]*\bhref="https:\/\/github\.com\/juju35\/ha-iptv\b[^"]*"[^>]*>([\s\S]*?)<\/a>/gi, "$1")
     .replace(
       /<a\b([^>]*?)\bhref="https:\/\/github\.com\/juju35\/([\w.-]+?)\/?(?:#readme)?"([^>]*)>/gi,
