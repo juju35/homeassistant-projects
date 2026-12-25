@@ -61,14 +61,17 @@ const { place } = Astro.props;
   @keyframes float { 0%, 100% { transform: none; } 50% { transform: translateY(-6px); } }
   @media (prefers-reduced-motion: reduce) { .tl-sky { animation: none; } }
 
-  .tl-row { max-width: 420px; margin: 16px auto 0; }
-  .tl-row a { display: flex; align-items: center; gap: 16px; padding: 8px; border-radius: 16px; background: var(--card-background-color); box-shadow: 0 10px 20px -12px rgb(10 20 50 / .6); }
+  .tl-row a { height: 100%; box-sizing: border-box; display: flex; align-items: center; gap: 16px; padding: 8px; border-radius: 16px; background: var(--card-background-color); box-shadow: 0 10px 20px -12px rgb(10 20 50 / .6); }
   .tl-row .screen { flex: none; width: 150px; border-radius: 10px; }
   .tl-row .play { width: 40px; height: 40px; }
   .tl-row .play svg { width: 26px; height: 26px; }
   .tl-row .label { flex-direction: column; align-items: flex-start; gap: 2px; font-size: 14px; color: var(--secondary-text-color); }
   .tl-row .label b { font-size: 18px; color: var(--primary-text-color); }
-  @media (min-width: 1100px) { .tl-row { display: none; } }
+  @media (max-width: 760px) {
+    .tl-row a { flex-direction: column; align-items: stretch; gap: 8px; }
+    .tl-row .screen { width: 100%; }
+    .tl-row .label { padding: 0 6px 6px; font-size: 13px; } .tl-row .label b { font-size: 16px; }
+  }
 
   /* On the TV: a layer the size of the room's picture, the screen at its place */
   .tl-tv { position: absolute; inset: auto 0 0; aspect-ratio: 1092 / 280; z-index: 1; pointer-events: none; }

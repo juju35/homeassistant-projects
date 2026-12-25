@@ -1,0 +1,102 @@
+---
+// "Start with a pack" (`packs` of projects.yaml): one cardboard box per pack, its projects sticking out. A box opens on
+// the list of its projects, right under its row. On the catalog and on Get started (`open`: the first box is open).
+import Icon from "./Icon.astro";
+import ProjectLogo from "./ProjectLogo.astro";
+import { packs, projects, kindLabel } from "../lib/projects";
+
+interface Props {
+  open?: boolean;
+}
+const { open = false } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const boxes = (packs ?? []).map((k) => ({ ...k, items: k.projects.map((slug) => projects.find((p) => p.slug === slug)!) }));
+---
+
+{boxes.length > 0 && (
+  <section class="packs" id="packs" aria-labelledby="packs-title">
+    <h2 id="packs-title">Start with a pack</h2>
+    <p class="lead">Projects that go well together, boxed by need. Open one.</p>
+    <ul class="boxes">
+      {boxes.map((k, i) => (
+        <>
+          <li class="box" style={`--c:${k.accent}`}>
+            <button type="button" aria-expanded={String(open && !i)} aria-controls={`pack-${k.id}`}>
+              <span class="art" aria-hidden="true">
+                <svg viewBox="0 0 180 150">
+                  <ellipse cx="90" cy="143" rx="84" ry="6" fill="#000" opacity=".22" />
+                  {/* Inside and back flaps */}
+                  <path d="M22 62h136v20H22z" fill="#7d5628" /><path d="M22 62L34 42h112l12 20z" fill="#c99a5b" /><path d="M34 42h112" stroke="#e6bd80" stroke-width="2" />
+                </svg>
+                <span class="out">{k.items.slice(0, 4).map((p) => <span style={`--c:${p.accent}`}><Icon name={p.icon} /></span>)}</span>
+                <svg viewBox="0 0 180 150">
+                  <path d="M22 62h136v78a3 3 0 0 1 -3 3H25a3 3 0 0 1 -3 -3z" fill="#d6a564" /><path d="M140 62h18v78a3 3 0 0 1 -3 3h-15z" fill="#000" opacity=".08" />
+                  <path d="M22 62L2 84l8 5l22 -20zM158 62l20 22l-8 5l-22 -20z" fill="#e3b577" /><path d="M22 62L2 84M158 62l20 22" stroke="#b98440" stroke-width="1.5" />
+                  <path d="M22 64h136" stroke="#a87436" stroke-width="3" /><path d="M22 68h136" stroke="#f0cd97" stroke-width="1.2" opacity=".7" />
+                  <path d="M80 62h20v22l-3.3 -3l-3.3 3l-3.4 -3l-3.3 3l-3.4 -3l-3.3 3z" fill={k.accent} opacity=".85" />
+                  <path d="M30 76v58M151 74v62" stroke="#c08c49" stroke-dasharray="3 6" />
+                  {/* This way up */}
+                  <path d="M134 134v-11m-4 4l4 -4l4 4M146 134v-11m-4 4l4 -4l4 4M129 137h22" stroke="#7d5628" stroke-width="1.6" fill="none" />
+                </svg>
+                <span class="mark"><Icon name={k.icon} /></span>
+              </span>
+              <b>{k.label}</b>
+              <small>{k.items.length} projects</small>
+            </button>
+          </li>
+          <li class="tray" id={`pack-${k.id}`} style={`--c:${k.accent}`} hidden={!(open && !i)}>
+            <p>{k.blurb}</p>
+            <ul>
+              {k.items.map((p) => <li><a href={`${base}projects/${p.slug}/`} style={`--c:${p.accent}`}><ProjectLogo project={p} size="sm" /><span>{p.title}<small>{kindLabel(p)}</small></span></a></li>)}
+            </ul>
+          </li>
+        </>
+      ))}
+    </ul>
+  </section>
+)}
+
+<script>
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>(".packs .box button")];
+  for (const b of buttons)
+    b.addEventListener("click", () => {
+      const open = b.getAttribute("aria-expanded") !== "true";
+      for (const x of buttons) {
+        const on = x === b && open;
+        x.setAttribute("aria-expanded", String(on));
+        document.getElementById(x.getAttribute("aria-controls")!)!.hidden = !on;
+      }
+    });
+</script>
+
+<style>
+  .packs { scroll-margin-top: 150px; }
+  h2 { margin: 0; font-size: 24px; line-height: 1.2; font-weight: 700; }
+  .lead { margin: 6px 0 0; font-size: 16px; line-height: 1.45; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  /* The list of a box takes the row under it; the next boxes fill the row it left (dense) */
+  .boxes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-flow: row dense; gap: 0 14px; margin-top: 10px; }
+  .box button { all: unset; cursor: pointer; display: flex; flex-direction: column; align-items: center; width: 100%; height: 100%; box-sizing: border-box; padding: 6px 0 14px; border-radius: 14px; text-align: center; }
+  .box button:focus-visible { outline: 3px solid var(--focus-color); }
+  .art { position: relative; display: block; width: 100%; max-width: 190px; aspect-ratio: 180 / 172; margin-bottom: 6px; }
+  .art > svg { position: absolute; inset: auto 0 0; display: block; width: 100%;  }
+  .out { position: absolute; left: 17%; right: 17%; top: 9%; display: flex; justify-content: center; transition: translate .25s ease; }
+  .out > span { flex: none; width: 30%; aspect-ratio: 3 / 5; margin: 0 -2%; box-sizing: border-box; padding-top: 5%; border-radius: 6px; display: flex; justify-content: center; color: #fff; background: color-mix(in srgb, var(--c) 82%, #101828); box-shadow: inset 0 0 0 2px rgb(255 255 255 / .75), 0 2px 5px rgb(40 20 0 / .4); }
+  .out > span:nth-child(odd) { rotate: -7deg; translate: 0 8%; } .out > span:nth-child(3) { rotate: 5deg; } .out > span:nth-child(4) { rotate: 11deg; translate: 0 12%; }
+  .out :global(svg) { width: 58%; height: auto; align-self: flex-start; }
+  .mark { position: absolute; left: 50%; bottom: 13%; width: 25%; aspect-ratio: 1; margin-left: -12.5%; display: grid; place-items: center; border-radius: 50%; color: #fff; background: color-mix(in srgb, var(--c) 82%, #101828); }
+  .mark :global(svg) { width: 64%; height: 64%; }
+  .box button:hover .out, .box button[aria-expanded="true"] .out { translate: 0 -9%; }
+  .box button[aria-expanded="true"] { background: light-dark(#fff, #1d2b50); border-radius: 14px 14px 0 0; }
+  .box b { padding: 0 8px; font-size: 16px; line-height: 1.25; font-weight: 700; } .box small { margin-top: 2px; font-size: 14px; }
+  .tray { grid-column: 1 / -1; margin-bottom: 10px; padding: 16px 18px 18px; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--divider-color); color: var(--primary-text-color); background: light-dark(#fff, #1d2b50); }
+  .tray[hidden] { display: none; } .tray > p { margin: 0 0 12px; font-size: 16px; }
+  .tray > ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .tray a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; font-size: 16px; font-weight: 500; line-height: 1.25; color: inherit; background: var(--secondary-background-color); }
+  .tray a:hover { background: color-mix(in srgb, var(--c) 16%, var(--secondary-background-color)); }
+  .tray a span:last-child { display: flex; flex-direction: column; } .tray a small { font-size: 14px; font-weight: 400; color: var(--secondary-text-color); }
+  @media (max-width: 1000px) { .boxes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 760px) { .tray > ul { grid-template-columns: minmax(0, 1fr); } .tray { padding: 14px 12px; } }
+  @media (max-width: 480px) { .boxes { grid-template-columns: repeat(2, minmax(0, 1fr)); } .art { max-width: 150px; } }
+  @media (prefers-reduced-motion: reduce) { .out { transition: none; } }
+</style>

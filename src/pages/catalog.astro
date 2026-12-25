@@ -4,6 +4,7 @@ import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import PageHead from "../components/PageHead.astro";
 import ProjectCard from "../components/ProjectCard.astro";
+import Packs from "../components/Packs.astro";
 import Scene from "../components/Scene.astro";
 import { categories, projects } from "../lib/projects";
 import { kindCounts } from "../lib/kinds";
@@ -84,6 +85,8 @@ const groups = categories
     <span><b class="kind-line kind-withcard">Integration + card</b> both, the card ships with it</span>
     <span><b class="kind-line kind-theme">Theme</b> changes the look of Home Assistant</span>
   </p>
+
+  <div class="wrap packs-slot" id="packs-slot"><Packs /></div>
 
   <div class="wrap">
     <!-- One card per category: its illustrated header folds and unfolds it (chevron right folded, down unfolded) -->
@@ -172,6 +175,7 @@ const groups = categories
       document.getElementById("empty")!.hidden = any;
       // A search hides the legend, so the results come right under the filters
       document.body.classList.toggle("searching", !!term);
+      document.getElementById("packs-slot")!.hidden = !!term || kind !== "all";
       clearQ.hidden = !term;
       for (const b of examples) b.setAttribute("aria-pressed", String(b.dataset.example!.toLowerCase() === term));
       // Shareable: ?kind=card&q=nas (replaceState, so typing doesn't flood the history)
@@ -283,6 +287,7 @@ const groups = categories
 <style>
   /* Filters stay under the top bar while scrolling */
   /* Kinds of projects, explained once under the filters */
+  .packs-slot { margin-block: 24px 20px; }
   .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: 13px; }
   .legend b { font-weight: 500; margin-right: 4px; }
   .sticky {

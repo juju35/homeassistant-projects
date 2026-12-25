@@ -1,18 +1,16 @@
 ---
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
-import Languages from "../components/Languages.astro";
-import Support from "../components/Support.astro";
-import AskAI from "../components/AskAI.astro";
+import BrandShelf from "../components/BrandShelf.astro";
 import Banner from "../components/Banner.astro";
 import TourDialog from "../components/TourDialog.astro";
+import StarterLink from "../components/StarterLink.astro";
 import TourLink from "../components/TourLink.astro";
 import House from "../components/House.astro";
-import StarterPromo from "../components/StarterPromo.astro";
-import { categories, packs, projects } from "../lib/projects";
+import { categories, projects } from "../lib/projects";
 import { kindCounts } from "../lib/kinds";
 import { brands } from "../lib/brands";
-import { SEARCH_EXAMPLES } from "../lib/search-examples";
+import { EXAMPLE_CATEGORIES, SEARCH_EXAMPLES } from "../lib/search-examples";
 
 const { card: cards, integration: integrations, theme: themes } = kindCounts(projects);
 const base = import.meta.env.BASE_URL;
@@ -37,7 +35,11 @@ const topBrands = [...allBrands].sort((a, b) => b.projects.length - a.projects.l
     const q = new URLSearchParams(location.search);
     if (["q", "kind", "sort"].some((k) => q.has(k)) || places.includes(location.hash.slice(1)))
       location.replace(`${base}catalog/${location.search}${location.hash}`);
-    else if (location.hash === "#contributing") location.replace(`${base}contributing/`);
+    else {
+      // Sections that moved to a page of their own
+      const moved = { "#contributing": "contributing/", "#support": "contributing/#coffee", "#packs": "get-started/#packs", "#ask-ai": "get-started/#ask-ai" }[location.hash];
+      if (moved) location.replace(base + moved);
+    }
   </script>
 
   <House>
@@ -54,66 +56,35 @@ const topBrands = [...allBrands].sort((a, b) => b.projects.length - a.projects.l
       </div>
       <div class="examples" role="group" aria-label="Search examples">
         <span>Try</span>
-        {SEARCH_EXAMPLES.map((e) => <a class="example" href={`${base}catalog/?q=${encodeURIComponent(e)}`}>{e}</a>)}
+        {SEARCH_EXAMPLES.map((e) => <a class="example" style={`--c:${categories.find((c) => c.id === EXAMPLE_CATEGORIES[e])?.accent ?? "var(--primary-color)"}`} href={`${base}catalog/?q=${encodeURIComponent(e)}`}>{e}</a>)}
       </div>
     </form>
-    <TourLink place="row" />
+    <div class="firsts"><TourLink place="row" /><StarterLink place="row" /></div>
+    {topBrands.length > 0 && (
+      <section class="brands" slot="shelf" aria-labelledby="brands-title">
+        <h2 id="brands-title">Works with {allBrands.length} brands &amp; integrations</h2>
+        <BrandShelf brands={topBrands.map((b) => ({ src: b.src, name: b.name, href: `${base}brands/#${b.id}`, title: `${b.name}: ${b.projects.length} projects` }))} />
+        <a class="all" href={`${base}brands/`}>Find yours on the shelves <Icon name="mdiArrowRight" /></a>
+      </section>
+    )}
   </House>
   <TourDialog />
 
-  <StarterPromo />
-
-  {topBrands.length > 0 && (
-    <section class="wrap bteaser" aria-labelledby="brands-title">
-      <div class="ha-card bt-card">
-        <div class="bt-head">
-          <span class="logo" style="--c:var(--primary-color)"><Icon name="mdiTagMultipleOutline" /></span>
-          <div>
-            <h2 class="bt-title" id="brands-title">Works with {allBrands.length} brands &amp; integrations</h2>
-            <p class="muted bt-sub">Find the cards and integrations for your devices</p>
-          </div>
-          <a class="btn bt-all" href={`${base}brands/`}>All brands <Icon name="mdiArrowRight" /></a>
-        </div>
-        <ul class="bt-row">
-          {topBrands.map((b) => (
-            <li><a class="bt-logo" href={`${base}brands/#${b.id}`} title={`${b.name}: ${b.projects.length} projects`}>
-              <img src={b.src} alt="" loading="lazy" decoding="async" />
-              <span>{b.name}</span>
-            </a></li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  )}
-
-  <div class="wrap support-slot"><Support /></div>
-
-  {packs.length > 0 && (
-    <section class="wrap packs" aria-labelledby="packs-title">
-      <h2 class="section-title" id="packs-title"><Icon name="mdiPackageVariant" />Start with a pack</h2>
-      <ul class="pack-list">
-        {packs.map((k) => (
-          <li class="tile pack" style={`--c:${k.accent}`}>
-            <div class="pack-head">
-              <span class="logo sm"><Icon name={k.icon} /></span>
-              <div>
-                <h3 class="pack-name">{k.label}</h3>
-                <p class="muted pack-blurb">{k.blurb}</p>
-              </div>
-            </div>
-            <ul class="pack-items">
-              {k.projects.map((slug) => projects.find((p) => p.slug === slug)!).map((p) => (
-                <li><a class="chip pack-chip" style={`--c:${p.accent}`} href={`${base}projects/${p.slug}/`}><Icon name={p.icon} />{p.title}</a></li>
-              ))}
-            </ul>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )}
-
-  <div class="wrap"><AskAI /></div>
-  <div class="wrap"><Languages /></div>
+  <div class="wrap">
+    <a class="begin" href={`${base}get-started/`}>
+      <svg viewBox="-34 -56 68 100" aria-hidden="true">
+        <path d="M-15 6q-17 10 -15 34l16 -9zM15 6q17 10 15 34l-16 -9z" fill="#e2452a" />
+        <path d="M-15 6q-17 10 -15 34l6 -3.500q0 -18 9 -24z" fill="#b8321a" />
+        <path d="M0 -52q20 20 18 54q-1 18 -7 32h-22q-6 -14 -7 -32q-2 -34 18 -54z" fill="#fff" />
+        <path d="M0 -52q20 20 18 54q-1 18 -7 32h-9q12 -40 -2 -86z" fill="#d3deea" />
+        <path d="M0 -52q11 11 15.500 27h-31q4.500 -16 15.500 -27z" fill="#e2452a" />
+        <circle cy="-6" r="10.500" fill="#40597c" /><circle cy="-6" r="7.500" fill="#5ec8ff" /><path d="M-5 -8a6 6 0 0 1 5 -4" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" />
+        <rect x="-11" y="31" width="22" height="6" rx="2" fill="#40597c" />
+      </svg>
+      <span><b>Where to start?</b><span>Let Starter choose, take a ready-made pack, or ask an AI assistant to build your dashboards.</span></span>
+      <Icon name="mdiArrowRight" />
+    </a>
+  </div>
 </Base>
 
 <script>
@@ -134,7 +105,7 @@ const topBrands = [...allBrands].sort((a, b) => b.projects.length - a.projects.l
   .find-row .search { flex: 1; min-width: 0; }
   .browse {
     flex: none; display: flex; align-items: center; gap: 12px; height: 54px; box-sizing: border-box; padding: 0 24px 0 20px; border-radius: 27px;
-    background: var(--primary-color); color: light-dark(#fff, #0b1a44); font-size: 16px; font-weight: 500; line-height: 1.2;
+    background: #2563eb; color: #fff; font-size: 16px; font-weight: 500; line-height: 1.2;
     box-shadow: 0 10px 20px -10px light-dark(rgb(20 60 160 / .7), rgb(0 0 0 / .8)); transition: transform .2s ease, filter .2s ease;
   }
   .browse span { display: flex; flex-direction: column; }
@@ -163,60 +134,31 @@ const topBrands = [...allBrands].sort((a, b) => b.projects.length - a.projects.l
   .go:hover { background: color-mix(in srgb, var(--primary-color) 24%, transparent); }
   .go:focus-visible, .example:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 2px; }
   .examples { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; font-size: 13px; color: light-dark(#062464, #d5e2ff); }
+  /* The pills of the brands page's aisles */
   .example {
-    padding: 5px 12px; border-radius: 14px; font-weight: 500; color: var(--primary-text-color);
-    background: color-mix(in srgb, var(--card-background-color) 80%, transparent);
+    padding: 7px 13px 5px; border-radius: 14px; border-bottom: 3px solid light-dark(var(--c), color-mix(in srgb, var(--c), #fff 30%));
+    font-size: 14px; font-weight: 500; white-space: nowrap; color: var(--primary-text-color); background: light-dark(#fff, #22325e);
   }
-  .example:hover { background: var(--card-background-color); }
+  .example:hover { background: color-mix(in srgb, var(--c) 12%, light-dark(#fff, #22325e)); }
 
-  /* Brands teaser: the most supported brands, each opening its entry of the brands page */
-  .bteaser { margin-top: 16px; }
-  /* Support sits right under the brands teaser, spaced like the sections above it */
-  .support-slot :global(.support) { margin-top: 16px; }
-  .bt-card { padding: 16px 20px; }
-  .bt-head { display: flex; align-items: center; gap: 14px; }
-  .bt-head .logo { flex: none; }
-  .bt-head > div { flex: 1; min-width: 0; }
-  .bt-title { margin: 0; font-size: 16px; font-weight: 500; }
-  .bt-sub { margin: 2px 0 0; font-size: 13px; }
-  .bt-all {
-    margin-left: auto; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; flex: none;
-    padding: 8px 16px; border-radius: 18px; font-size: 14px; font-weight: 500;
-    background: var(--primary-color); color: var(--card-background-color); transition: filter .2s ease;
-  }
-  .bt-all:hover { filter: brightness(1.08); }
-  .bt-all :global(svg) { width: 18px; height: 18px; }
-  .bt-row { list-style: none; margin: 14px 0 0; padding: 0; display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; }
-  .bt-row::-webkit-scrollbar { display: none; }
-  .bt-logo {
-    flex: none; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 80px; padding: 6px 2px;
-    border-radius: 12px; font-size: 12px; line-height: 1.25; color: var(--secondary-text-color); text-align: center;
-    transition: background-color .2s ease;
-  }
-  .bt-logo:hover { background: var(--secondary-background-color); color: var(--primary-text-color); }
-  /* On a white chip, so dark logos stay readable in the dark theme */
-  .bt-logo img { width: 72px; height: 44px; object-fit: contain; padding: 6px; box-sizing: border-box; background: #fff; border-radius: 10px; }
-  @media (max-width: 600px) {
-    .bt-card { padding: 14px 16px; }
-    .bt-head { flex-wrap: wrap; }
-    .bt-all { margin-left: 0; width: 100%; justify-content: center; order: 3; box-sizing: border-box; }
-    .bt-row { mask-image: linear-gradient(90deg, #000 85%, transparent); padding-right: 24px; }
-  }
+  /* Narrower screens: the video and Starter side by side; on wide ones they are in the sky */
+  .firsts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 820px; margin: 16px auto 0; }
+  @media (min-width: 1100px) { .firsts { display: none; } }
 
-  /* Packs: a few projects that go together for one need */
-  .packs { margin-top: 24px; }
-  .pack-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  .pack { display: flex; flex-direction: column; gap: 10px; padding: 14px; }
-  .pack-head { display: flex; gap: 12px; align-items: flex-start; }
-  .pack-head .logo { flex: none; }
-  .pack-name { margin: 0; font-size: 15px; font-weight: 500; }
-  .pack-blurb { margin: 2px 0 0; font-size: 13px; line-height: 1.45; }
-  .pack-items { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-  .pack-chip { text-decoration: none; font-size: 12.5px; }
-  .pack-chip :global(svg) { width: 14px; height: 14px; }
-  .pack-chip:hover { background: color-mix(in srgb, var(--c) 22%, transparent); }
-  @media (max-width: 900px) { .pack-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 600px) { .pack-list { grid-template-columns: minmax(0, 1fr); } }
+  /* Under the house, a shelf of the brands page: the most supported brands */
+  .brands { margin-top: 48px; }
+  .brands h2 { margin: 0; font-size: 28px; line-height: 1.2; font-weight: 700; }
+  .brands .all { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 10px 20px; border-radius: 22px; font-size: 16px; font-weight: 500; color: #2b1d08; background: #fff3d9; }
+  .brands .all :global(svg) { width: 20px; height: 20px; } .brands .all:hover { background: #fff; }
+  .brands a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 8px; }
+  @media (max-width: 600px) { .brands { margin-top: 36px; } .brands h2 { font-size: 24px; } }
+
+  /* Where to start: the three ways in, on their page */
+  .begin { display: flex; align-items: center; gap: 22px; margin-top: 16px; padding: 14px 28px; border-radius: 16px; color: #fff; background: #1d4fa8; }
+  .begin > svg { flex: none; width: 50px; height: 74px; rotate: 24deg; overflow: visible; } .begin > :global(svg:last-child) { width: 28px; height: 28px; rotate: none; margin-left: auto; transition: translate .2s ease; }
+  .begin > span { display: flex; flex-direction: column; gap: 4px; font-size: 16px; line-height: 1.45; } .begin b { font-size: 22px; line-height: 1.2; }
+  .begin:hover > :global(svg:last-child) { translate: 6px; } .begin:focus-visible { outline: 3px solid var(--focus-color); outline-offset: 3px; }
+  @media (max-width: 600px) { .begin { gap: 14px; padding: 16px; } .begin > svg { width: 38px; height: 56px; } }
   @media (max-width: 600px) {
     .find-row { flex-direction: column; gap: 10px; }
     .find-row .search { flex: none; }
@@ -225,7 +167,6 @@ const topBrands = [...allBrands].sort((a, b) => b.projects.length - a.projects.l
     .examples { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; }
     .examples::-webkit-scrollbar { display: none; }
     .examples > * { flex: none; }
-    .example { padding-block: 8px; }
     .search input { font-size: 16px; }
   }
 </style>

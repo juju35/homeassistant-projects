@@ -1,0 +1,30 @@
+---
+// Brand logos on wooden shelves, like tins with their name on the edge of the board: the home page's most supported
+// brands, and the ones a project supports.
+interface Props {
+  brands: { src: string; name: string; href: string; title: string }[];
+}
+const { brands } = Astro.props;
+---
+
+<ul class="tins">
+  {brands.map((b) => (
+    <li><a href={b.href} title={b.title}><span class="tin"><img src={b.src} alt="" loading="lazy" decoding="async" /></span><span class="tag">{b.name}</span></a></li>
+  ))}
+</ul>
+
+<style>
+  /* One board per row of tins, across the whole width */
+  .tins {
+    --top: 72px; list-style: none; margin: 20px 0 0; padding: 0 10px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: 106px; gap: 22px 10px;
+    background: repeating-linear-gradient(transparent 0 var(--top), light-dark(#e6b377, #b98247) var(--top) 80px, light-dark(#a9743c, #7d5429) 80px 106px, transparent 106px 128px);
+  }
+  a { display: flex; flex-direction: column; align-items: center; color: #fff; }
+  .tin { width: 100%; max-width: 88px; height: 66px; margin-top: 6px; box-sizing: border-box; padding: 10px; border-radius: 8px 8px 3px 3px; display: grid; place-items: center; background: linear-gradient(90deg, #dfe5ec, #fff 22% 78%, #d3dae3); box-shadow: inset 0 5px 0 #b3bdc9, inset 0 0 0 1px rgb(40 50 70 / .12); transition: translate .2s ease; }
+  a:hover .tin { translate: 0 -5px; }
+  .tin img { max-width: 100%; max-height: 42px; object-fit: contain; }
+  .tag { box-sizing: border-box; width: 100%; height: 34px; padding: 8px 2px 0; line-height: 26px; font-size: 14px; font-weight: 500; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 2px rgb(40 20 0 / .8); }
+  a:focus-visible { outline: 3px solid var(--focus-color); outline-offset: 2px; border-radius: 8px; }
+  @media (max-width: 1000px) { .tins { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .tins { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 8px; padding-inline: 8px; } .tag { font-size: 13px; } }
+</style>
