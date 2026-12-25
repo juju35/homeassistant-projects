@@ -38,7 +38,7 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
   `src/components/House.astro`: a house cut in half, one floor per theme with two real animated cards each (chosen in its
   `floors` list), the ground explaining cards / integrations / themes, and the doors to the catalog's categories. The rooms
   are drawn by `scripts/house.py` → `src/assets/house/*.svg` (edit the room's function and run it, never the SVG by hand).
-  Its light switch is the theme switch.
+  The sun beside its roof (the moon at night) is the theme switch.
 - `src/pages/catalog.astro` — **every project**, by category, with search, filters and sort. Old home page addresses
   (`/?q=`, `/?kind=`, `/#energy`) are sent there by the home page.
 - `src/pages/contributing.astro` — how to help and who already did (`contributors` of `projects.yaml`).

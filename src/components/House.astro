@@ -1,7 +1,7 @@
 ---
 // The home page's presentation: a house cut in half, from the roof down to the cellar. Each floor hangs real cards (the
 // animations of the projects' repositories) over the things they draw; the ground tells cards, integrations and themes
-// apart; the brass plate leads to the catalog. The light switch is the site's theme switch: everything follows it.
+// apart; the brass plate leads to the catalog. The sun (the moon at night) is the site's theme switch: everything follows it.
 // The rooms are drawn by scripts/house.py and inlined, so they follow the theme and move. The slot (banner, search) sits
 // in the sky above the roof.
 import Icon from "./Icon.astro";
@@ -71,6 +71,22 @@ const panels = [0, 62, 124, 186];
     <div class="wrap h-top"><slot /></div>
     <div class="wrap">
       <div class="h-build">
+        {/* The site's theme switch: the sun by day, the moon by night */}
+        <button class="h-orb" type="button" id="day-night">
+          <svg class="h-day" viewBox="0 0 100 100" aria-hidden="true">
+            <defs><radialGradient id="orb-sun" cx=".38" cy=".34"><stop offset="0" stop-color="#ffe27a" /><stop offset="1" stop-color="#ffb300" /></radialGradient></defs>
+            <g class="h-rays">{Array.from({ length: 12 }, (_, i) => <rect x="47" y={i % 2 ? 7 : 2} width="6" height={i % 2 ? 11 : 16} rx="3" fill="#ffbf1f" transform={`rotate(${i * 30} 50 50)`} />)}</g>
+            <circle cx="50" cy="50" r="27" fill="url(#orb-sun)" />
+          </svg>
+          <svg class="h-night" viewBox="0 0 100 100" aria-hidden="true">
+            <defs><radialGradient id="orb-moon" cx=".4" cy=".35"><stop offset="0" stop-color="#fffbe6" /><stop offset="1" stop-color="#f1dc9c" /></radialGradient></defs>
+            <circle cx="50" cy="50" r="46" fill="#fff4c9" opacity=".1" /><circle cx="50" cy="50" r="38" fill="#fff4c9" opacity=".12" />
+            <path d="M62 21a31 31 0 1 0 17 44a25 25 0 0 1 -17 -44z" fill="url(#orb-moon)" />
+            <circle cx="38" cy="46" r="3.500" fill="#d9c27e" opacity=".6" /><circle cx="46" cy="64" r="4.500" fill="#d9c27e" opacity=".6" /><circle cx="33" cy="58" r="2" fill="#d9c27e" opacity=".6" />
+            <path d="M80 24l2 5l5 2l-5 2l-2 5l-2 -5l-5 -2l5 -2z" fill="#fff" />
+          </svg>
+          <span class="h-orb-label"><span class="h-day">See it at night</span><span class="h-night">See it by day</span></span>
+        </button>
         <div class="h-roof">
           {/* Shared by the two roofs: a hidden drawing would hide its own patterns */}
           <svg class="h-defs" width="0" height="0" aria-hidden="true">
@@ -80,15 +96,19 @@ const panels = [0, 62, 124, 186];
               <pattern id="roof-bricks" width="26" height="20" patternUnits="userSpaceOnUse"><path d="M0 0h26M0 10h26M8 0v10M21 10v10" stroke="#fff" stroke-opacity=".22" stroke-width="1.5" /></pattern>
             </defs>
           </svg>
-          <svg class="h-gable" viewBox="0 0 1208 452" aria-hidden="true">
-            <g class="h-smoke"><circle cx="918" cy="30" r="13" /><circle cx="932" cy="6" r="17" /><circle cx="954" cy="-20" r="21" /></g>
-            <path d="M880 66h78v190l-78 -58z" fill="url(#roof-brick)" /><path d="M880 66h78v190l-78 -58z" fill="url(#roof-bricks)" />
-            <rect x="870" y="52" width="98" height="18" rx="4" fill="#8d99a6" /><rect x="886" y="38" width="24" height="16" rx="3" fill="#c8674a" /><rect x="926" y="38" width="24" height="16" rx="3" fill="#c8674a" />
-            <path class="h-r1" d="M604 6L1208 452H0Z" /><path d="M604 6L1208 452H0Z" fill="url(#roof-tiles)" />
-            <path class="h-r2" d="M604 58L1138 452H70Z" />
-            <path d="M604 58L1138 452H70Z" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="6" />
+          <svg class="h-gable" viewBox="0 0 1208 320" aria-hidden="true">
+            <path class="h-r1" d="M604 6L1208 320H0Z" /><path d="M604 6L1208 320H0Z" fill="url(#roof-tiles)" />
+            <path class="h-r2" d="M604 40L1132 320H76Z" />
+            <path d="M604 40L1132 320H76Z" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="6" />
+            {/* Through the tiles, its foot and its flashing along the slope */}
+            <g class="h-smoke"><circle cx="820" cy="-6" r="10" /><circle cx="832" cy="-24" r="13" /><circle cx="850" cy="-42" r="16" /></g>
+            <path d="M786 24h72v132l-72 -37.400z" fill="url(#roof-brick)" /><path d="M786 24h72v132l-72 -37.400z" fill="url(#roof-bricks)" />
+            <path d="M786 34h72v7h-72z" fill="#000" opacity=".22" />
+            <rect x="776" y="16" width="92" height="16" rx="4" fill="#9aa6b2" /><rect x="776" y="27" width="92" height="5" rx="2" fill="#6d7985" />
+            <path d="M792 16l3 -17h20l3 17zM826 16l3 -17h20l3 17z" fill="#c8674a" /><path d="M793 1h24M827 1h24" stroke="#8f3d27" stroke-width="4" stroke-linecap="round" />
+            <path d="M776 105l10 5.200v8.400l72 37.400v-8.400l12 6.200v14l-94 -48.800z" fill="#87929d" /><path d="M776 119l94 48.800" stroke="#4e5963" stroke-width="2.500" />
             {[false, true].map((flip) => (
-              <g transform={`${flip ? "translate(1208 0) scale(-1 1) " : ""}translate(104 360) rotate(-36.4)`}>
+              <g transform={`${flip ? "translate(1208 0) scale(-1 1) " : ""}translate(108 249) rotate(-27.5)`}>
                 <path d="M-6 43H250" stroke="#66737f" stroke-width="5" />
                 {panels.map((x) => (
                   <g transform={`translate(${x} 0)`}>
@@ -101,18 +121,16 @@ const panels = [0, 62, 124, 186];
             ))}
           </svg>
           <svg class="h-small" viewBox="0 0 374 118" aria-hidden="true">
-            <rect x="262" y="8" width="34" height="70" fill="url(#roof-brick)" /><rect x="262" y="8" width="34" height="70" fill="url(#roof-bricks)" /><rect x="256" y="4" width="46" height="10" rx="3" fill="#8d99a6" />
             <path class="h-r1" d="M187 6L374 118H0Z" /><path d="M187 6L374 118H0Z" fill="url(#roof-tiles)" /><path class="h-r2" d="M187 22L346 118H28Z" />
+            <path d="M250 2h30v65l-30 -18z" fill="url(#roof-brick)" /><path d="M250 2h30v65l-30 -18z" fill="url(#roof-bricks)" />
+            <rect x="245" y="-3" width="40" height="8" rx="2" fill="#9aa6b2" /><path d="M253 -3l1 -8h8l1 8zM267 -3l1 -8h8l1 8z" fill="#c8674a" />
+            <path d="M245 41.500l5 3v4.500l30 18v-4.500l6 3.600v7l-41 -24.600z" fill="#87929d" />
             <circle cx="187" cy="82" r="23" fill="#8c5526" /><circle cx="187" cy="82" r="18" class="h-pane" /><path d="M187 64v36M169 82h36" stroke="#8c5526" stroke-width="3" />
             <g transform="translate(34 90) rotate(-31)">{[0, 27, 54].map((x) => <><rect x={x} width="25" height="18" rx="2" fill="#163a86" stroke="#c3ccd6" stroke-width="1.2" /><path d={`M${x + 8.5} 1v16M${x + 16.5} 1v16M${x + 1} 9h23`} stroke="#7fa8f0" /></>)}</g>
           </svg>
           <div class="h-intro">
             <h1>Home Assistant cards that draw what your home is doing</h1>
             <p>When the shutter closes, the card closes it too. This is the house of juju35: {projects.length} projects for Home Assistant, free and open source.</p>
-            <button class="h-switch" type="button" id="light-switch">
-              <span class="h-plate" aria-hidden="true"><span></span></span>
-              <span class="h-off">Turn off the lights</span><span class="h-on">Turn the lights back on</span>
-            </button>
           </div>
         </div>
         <div class="h-slab" aria-hidden="true"></div>
@@ -155,7 +173,7 @@ const panels = [0, 62, 124, 186];
 </div>
 
 <script>
-  document.getElementById("light-switch")!.addEventListener("click", () => {
+  document.getElementById("day-night")!.addEventListener("click", () => {
     const chosen = document.documentElement.dataset.theme;
     const dark = chosen ? chosen === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
     dispatchEvent(new CustomEvent("set-theme", { detail: dark ? "light" : "dark" }));
@@ -174,13 +192,13 @@ const panels = [0, 62, 124, 186];
     margin-bottom: 32px;
   }
   :root[data-theme="dark"] .house { --glow: 1; --dim: .72; }
-  .h-night, .h-on { display: none; }
-  :root[data-theme="dark"] :is(.h-night, .h-on) { display: inline; }
-  :root[data-theme="dark"] :is(.h-day, .h-off) { display: none; }
+  .h-night { display: none; }
+  :root[data-theme="dark"] .h-night { display: inline; }
+  :root[data-theme="dark"] .h-day { display: none; }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) .house { --glow: 1; --dim: .72; }
-    :root:not([data-theme="light"]) :is(.h-night, .h-on) { display: inline; }
-    :root:not([data-theme="light"]) :is(.h-day, .h-off) { display: none; }
+    :root:not([data-theme="light"]) .h-night { display: inline; }
+    :root:not([data-theme="light"]) .h-day { display: none; }
   }
   .h-above { background: linear-gradient(var(--sky) 0 0); overflow-x: clip; }
   .h-top { padding-top: 16px; }
@@ -203,19 +221,42 @@ const panels = [0, 62, 124, 186];
   .h-smoke circle:nth-child(2) { animation-delay: -1.700s; } .h-smoke circle:nth-child(3) { animation-delay: -3.400s; }
   .h-intro { color: #fff; background: var(--roof2); padding: 20px 20px 24px; }
   .h-intro h1 { margin: 0; font-size: 29px; line-height: 1.14; font-weight: 700; }
-  .h-intro p { margin: 12px 0 16px; font-size: 16px; line-height: 1.5; max-width: 62ch; }
+  .h-intro p { margin: 12px 0 0; font-size: 16px; line-height: 1.5; max-width: 62ch; }
+  /* From tablets on, the wide low roof; the text starts on its gable, and holds in it on wide screens */
+  @media (min-width: 701px) {
+    .h-gable { display: block; } .h-small { display: none; }
+    .h-intro {
+      margin-top: -72px; padding: 0 20px 26px; background: linear-gradient(transparent 72px, var(--roof2) 72px);
+      display: flex; flex-direction: column; align-items: center; text-align: center; position: relative;
+    }
+    .h-intro h1 { width: 420px; font-size: 30px; }
+    .h-intro p { width: 600px; max-width: 100%; }
+  }
   @media (min-width: 1100px) {
     .h-roof { position: relative; margin-inline: calc(-1 * min(44px, (100vw - 100%) / 2)); }
-    .h-gable { display: block; } .h-small { display: none; }
-    .h-intro { position: absolute; inset: auto 0 22px; padding: 0; background: none; display: flex; flex-direction: column; align-items: center; text-align: center; }
-    .h-intro h1 { width: 500px; font-size: 36px; }
-    .h-intro p { width: 620px; margin: 12px 0; font-size: 17px; }
+    .h-intro { position: absolute; inset: auto 0 20px; margin: 0; padding: 0; background: none; }
+    .h-intro h1 { width: 460px; font-size: 33px; }
+    .h-intro p { width: 620px; margin-top: 10px; font-size: 17px; }
   }
-  .h-switch { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 14px; padding: 4px; font: 500 16px/1.2 var(--font); color: #fff; border-radius: 12px; }
-  .h-switch:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-  .h-switch:hover :is(.h-off, .h-on) { text-decoration: underline; text-underline-offset: 4px; }
-  .h-plate { box-sizing: border-box; width: 44px; height: 60px; padding: 8px; border-radius: 9px; background: #f4f1ea; box-shadow: 0 3px 8px rgb(0 0 0 / .35); }
-  .h-plate span { display: block; height: 100%; box-sizing: border-box; border: 1px solid #cfc8ba; border-radius: 5px; background: linear-gradient(light-dark(#fffdf8, #d9d2c4), light-dark(#d9d2c4, #fffdf8)); }
+  /* The sun and the moon, in the sky on the left of the roof */
+  .h-orb {
+    all: unset; cursor: pointer; position: absolute; z-index: 2; left: 4px; top: -6px;
+    display: flex; flex-direction: column; align-items: center; gap: 4px; border-radius: 16px;
+  }
+  .h-orb svg { width: 56px; height: 56px; overflow: visible; transition: transform .3s ease; }
+  .h-orb:hover svg { transform: scale(1.08); }
+  .h-orb:focus-visible { outline: 3px solid light-dark(#062464, #fff); outline-offset: 4px; }
+  .h-orb-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .h-rays { transform-origin: 50px 50px; animation: h-spin 40s linear infinite; }
+  @media (min-width: 701px) {
+    .h-orb { left: 3%; top: 0; } .h-orb svg { width: 84px; height: 84px; }
+    .h-orb-label {
+      position: static; width: auto; height: auto; clip: auto; padding: 5px 12px; border-radius: 14px; font-size: 13px; font-weight: 500;
+      color: light-dark(#062464, #fff); background: light-dark(rgb(255 255 255 / .7), rgb(255 255 255 / .14));
+    }
+    .h-orb:hover .h-orb-label { background: light-dark(#fff, rgb(255 255 255 / .24)); }
+  }
+  @media (min-width: 1100px) { .h-orb { left: 12px; top: -10px; } .h-orb svg { width: 108px; height: 108px; } }
 
   /* Floors */
   .h-floor {
@@ -266,7 +307,7 @@ const panels = [0, 62, 124, 186];
   @keyframes h-shutter { 0%, 25%, 100% { transform: none; } 50%, 75% { transform: translateY(-82px); } }
   @keyframes h-head { to { transform: translateX(14px); } }
   @keyframes h-smoke { 0% { transform: translateY(16px); opacity: 0; } 30% { opacity: .55; } 100% { transform: translateY(-22px); opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { :is(.h-heat, .h-led, .h-spin, .h-robot, .h-shutter, .h-head, .h-smoke circle) { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { :is(.h-heat, .h-led, .h-spin, .h-robot, .h-shutter, .h-head, .h-smoke circle, .h-rays) { animation: none; } }
 
   /* Underground */
   .h-ground {

@@ -154,7 +154,7 @@ const ld = jsonLd && !noindex
         };
         apply(read());
         toggle.addEventListener("click", () => apply(MODES[(MODES.indexOf(read()) + 1) % MODES.length]));
-        // The light switch of the home page's house
+        // The sun and the moon of the home page's house
         addEventListener("set-theme", (e) => apply(e.detail));
         // Back to top, once the page has been scrolled for two screens
         const up = document.getElementById("to-top");
