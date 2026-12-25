@@ -3,12 +3,15 @@
 //   GITHUB_TOKEN=… node scripts/garden-data.mjs [out.json]
 //
 // - days: pull requests of juju35 merged each day of the last 53 weeks, and `merged`, all of them;
-// - stars: the stars of all his public repositories, added up at the end of each week (the date of each star).
-// GraphQL, a dozen requests in all. deploy.yml runs it before each build; if it fails, the committed snapshot is used.
-import { writeFile } from "node:fs/promises";
+// - stars: the stars of all his public repositories, week after week. The workflows' token reads the totals of the day but
+//   may be refused the date of each star: the dates are asked once (`dated`), and from then on each run adds the total of
+//   the day to the history the site itself serves (garden/data.json), so nothing is committed.
+// deploy.yml runs it before each build; if it fails, the committed snapshot is used.
+import { readFile, writeFile } from "node:fs/promises";
 
 const OWNER = "juju35";
 const OUT = process.argv[2] ?? "src/data/garden.json";
+const SERVED = "https://juju35.github.io/homeassistant-projects/garden/data.json";
 const DAY = 864e5;
 const iso = (t) => new Date(t).toISOString().slice(0, 10);
 
@@ -36,32 +39,46 @@ for (let from = start; from <= today; from += 50 * DAY) {
   dates.forEach((d, i) => { if (data[`d${i}`].issueCount) days[d] = data[`d${i}`].issueCount; });
 }
 
-// The date of every star
-const PAGE = "pageInfo { hasNextPage endCursor }";
-const starred = [];
+// The stars of the day, repository by repository
+const repos = [];
 for (let after = null, more = true; more; ) {
   const { repositories: r } = (await query(
-    `query($after: String) { user(login: "${OWNER}") { repositories(first: 50, after: $after, ownerAffiliations: OWNER, privacy: PUBLIC) {
-      ${PAGE} nodes { name stargazers(first: 100) { ${PAGE} edges { starredAt } } } } } }`, { after })).user;
-  for (const repo of r.nodes) {
-    let s = repo.stargazers;
-    starred.push(...s.edges);
-    while (s.pageInfo.hasNextPage) {
-      s = (await query(`query($name: String!, $after: String) { repository(owner: "${OWNER}", name: $name) { stargazers(first: 100, after: $after) { ${PAGE} edges { starredAt } } } }`,
-        { name: repo.name, after: s.pageInfo.endCursor })).repository.stargazers;
-      starred.push(...s.edges);
-    }
-  }
+    `query($after: String) { user(login: "${OWNER}") { repositories(first: 100, after: $after, ownerAffiliations: OWNER, privacy: PUBLIC) {
+      pageInfo { hasNextPage endCursor } nodes { name stargazerCount } } } }`, { after })).user;
+  repos.push(...r.nodes.filter((n) => n.stargazerCount));
   ({ hasNextPage: more, endCursor: after } = r.pageInfo);
 }
-const dates = starred.map((e) => e.starredAt.slice(0, 10)).sort();
-const stars = [];
-for (let t = start + 6 * DAY; t < today + 7 * DAY; t += 7 * DAY) {
-  const date = iso(Math.min(t, today));
-  const total = dates.filter((d) => d <= date).length;
-  if (total) stars.push({ date, total });
-}
+const total = repos.reduce((n, r) => n + r.stargazerCount, 0);
+if (!merged || !total) throw new Error("nothing found: the snapshot is kept");
 
-if (!merged || !stars.length) throw new Error("nothing found: the snapshot is kept");
-await writeFile(OUT, `${JSON.stringify({ generated: iso(today), merged, stars, days }, null, 1)}\n`);
-console.log(`${merged} merged pull requests, ${dates.length} stars since ${dates[0]}; stars by week: ${stars.map((s) => s.total).join(" ")}`);
+// The history already served by the site, or the snapshot
+const known = (d) => Array.isArray(d?.stars) && d.stars.every((x) => /^\d{4}-\d\d-\d\d$/.test(x.date) && Number.isInteger(x.total));
+const served = await fetch(SERVED).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+const past = known(served) ? served : JSON.parse(await readFile("src/data/garden.json", "utf8"));
+let { stars, dated = false } = past;
+
+// Once: the date of every star, when the token may read them
+if (!dated) {
+  try {
+    const dates = [];
+    for (const r of repos)
+      for (let page = 1, more = true; more; page++) {
+        const res = await fetch(`${process.env.GITHUB_API_URL ?? "https://api.github.com"}/repos/${OWNER}/${r.name}/stargazers?per_page=100&page=${page}`, {
+          headers: { Authorization: `Bearer ${process.env.GITHUB_TOKEN}`, Accept: "application/vnd.github.star+json", "User-Agent": "homeassistant-projects" },
+        });
+        if (!res.ok) throw new Error(`${r.name}: ${res.status} ${(await res.text()).slice(0, 120)}`);
+        const list = await res.json();
+        dates.push(...list.map((x) => x.starred_at.slice(0, 10)));
+        more = list.length === 100;
+      }
+    stars = [];
+    for (let t = start + 6 * DAY; t < today; t += 7 * DAY) stars.push({ date: iso(t), total: dates.filter((d) => d <= iso(t)).length });
+    dated = true;
+  } catch (e) {
+    console.log(`no date of the stars (${e.message}): the history grows from the day's total`);
+  }
+}
+stars = [...stars.filter((x) => x.total && x.date >= iso(start) && x.date < iso(today)), { date: iso(today), total }];
+
+await writeFile(OUT, `${JSON.stringify({ generated: iso(today), merged, dated, stars, days }, null, 1)}\n`);
+console.log(`${merged} merged pull requests, ${total} stars, history of ${stars.length} points: ${stars.map((x) => x.total).join(" ")}`);
