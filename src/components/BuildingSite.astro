@@ -1,0 +1,39 @@
+---
+// The top of the house being built on the roadmap: its bare rafters, half tiled, and the crane (the mast goes down beside the
+// house, roadmap.astro). Decoration only.
+const web = (x: number) => 300 - (x < 545 ? x - 90 : 1000 - x) * 0.374;
+const posts = [210, 330, 450, 640, 760, 880];
+---
+<svg viewBox="0 0 1000 312" aria-hidden="true" class="top">
+  <defs>
+    <pattern id="bs-tiles" width="24" height="18" patternUnits="userSpaceOnUse"><path d="M0 0v5a12 10 0 0 0 24 0V0M-12 9v5a12 10 0 0 0 24 0v-5M12 9v5a12 10 0 0 0 24 0v-5" fill="none" stroke="#000" stroke-opacity=".17" stroke-width="1.6" /></pattern>
+    <linearGradient id="bs-wood" x2="0" y2="1"><stop stop-color="#e0a765" /><stop offset="1" stop-color="#b87b3f" /></linearGradient>
+    <clipPath id="bs-done"><path d="M0 0H372V312H0z" /></clipPath>
+  </defs>
+  <g class="crane">
+    <path d="M22 312V34M58 312V34M22 300l36 -30l-36 -30l36 -30l-36 -30l36 -30l-36 -30l36 -30l-36 -30M4 34H985M58 14H960M58 14l24 20l24 -20l24 20l24 -20l24 20l24 -20l24 20l24 -20l24 20l24 -20l24 20l24 -20l24 20l24 -20l24 20l24 -20l24 20l24 -20l24 20l24 -20l24 20l24 -20l24 20l24 -20l24 20l24 -20l24 20l24 -20l24 20l24 -20l24 20l24 -20l24 20l24 -20l24 20l24 -20l24 20l24 -20l24 20l24 -20M960 14l25 20" fill="none" stroke="#e8a200" stroke-width="5" stroke-linejoin="round" />
+    <path d="M62 38h40v30l-8 10H62z" fill="#f7b500" stroke="#b77d00" stroke-width="2" /><path d="M68 44h28v20H68z" fill="#bfe3f8" /><path d="M72 62l10 -16h8l-10 16z" fill="#fff" opacity=".6" /><path d="M0 34h22v34H0z" fill="#6b7480" />
+    <g class="trolley"><path d="M-16 30h32v9h-32z" fill="#4a5360" /><path d="M-9 39v44M9 39v44" stroke="#4a5360" stroke-width="2" /><path d="M-8 83h16v8h-16zM0 91v7" fill="#d3281a" stroke="#4a5360" stroke-width="2" />
+      <path d="M0 97L-34 116M0 97L34 116" stroke="#4a5360" stroke-width="2" /><path d="M-38 116h76v24h-76z" fill="#d9501f" /><path d="M-38 124h76M-38 132h76M-26 116v24M-13 116v24M0 116v24M13 116v24M26 116v24" stroke="#8f2f10" stroke-width="1.4" /><path d="M-42 140h84v5h-84zM-38 145h10v5h-10zM-5 145h10v5h-10zM28 145h10v5h-10z" fill="#c0894f" /></g>
+  </g>
+  <g class="frame">
+    {posts.map((x) => <path d={`M${x - 5} 300V${web(x) + 6}h10V300z`} fill="url(#bs-wood)" />)}
+    <path d="M539 300V136h12V300z" fill="url(#bs-wood)" />
+    <path d="M210 298L330 214M330 298L450 170M545 298L450 174M545 298L640 174M760 214L880 298M640 170L760 298" stroke="#c48a4a" stroke-width="8" />
+    <path d="M94 306L545 137L996 306" fill="none" stroke="#a86c33" stroke-width="17" stroke-linejoin="round" /><path d="M94 303L545 134L996 303" fill="none" stroke="#dba05d" stroke-width="10" stroke-linejoin="round" />
+    {[0.12, 0.24, 0.36, 0.48, 0.6, 0.72, 0.84].map((t) => <path d={`M${545 + 451 * t - 10} ${137 + 169 * t - 14}l20 7.5`} stroke="#8a5628" stroke-width="7" />)}
+    <path d="M70 299L545 121V143L94 312H40z" fill="#e4521f" clip-path="url(#bs-done)" /><path d="M70 299L545 121V143L94 312H40z" fill="url(#bs-tiles)" clip-path="url(#bs-done)" />
+    <path d="M84 300h922v12H84z" fill="url(#bs-wood)" /><path d="M84 300h922v2.5H84z" fill="#fff" opacity=".3" />
+    <!-- The little tree of the finished frame -->
+    <path d="M543 136V104h5v32z" fill="#7a4a22" /><path d="M545.5 62l17 26h-9l13 18h-42l13 -18h-9z" fill="#3f9448" /><path d="M545.5 62l17 26h-9l13 18h-21z" fill="#2f7a3a" /><circle cx="537" cy="98" r="3" fill="#d3281a" /><circle cx="552" cy="86" r="3" fill="#ffd23f" /><circle cx="556" cy="101" r="3" fill="#1d6fe0" />
+  </g>
+</svg>
+<style>
+  .top { display: block; width: 100%; height: auto; overflow: visible; }
+  .trolley { animation: bs-trolley 26s ease-in-out infinite; }
+  @keyframes bs-trolley { 0%, 8% { transform: translateX(300px); } 45%, 58% { transform: translateX(830px); } 95%, 100% { transform: translateX(300px); } }
+  :global(:root[data-theme="dark"]) .top { filter: brightness(.62) saturate(.9); }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .top { filter: brightness(.62) saturate(.9); } }
+  @media (max-width: 760px) { .crane { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .trolley { animation: none; transform: translateX(700px); } }
+</style>

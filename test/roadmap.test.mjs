@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { load } from "js-yaml";
-import { loadRoadmap, roadmapMarkdown, ROADMAP_STATUSES, ROADMAP_TYPES } from "../src/lib/roadmap.mjs";
+import { loadRoadmap, place, roadmapMarkdown, splitRelease, ROADMAP_STATUSES, ROADMAP_TYPES } from "../src/lib/roadmap.mjs";
 
 const { categories, projects } = load(readFileSync(new URL("../src/data/projects.yaml", import.meta.url), "utf8"));
 const slugs = new Set(projects.map((p) => p.slug));
@@ -37,4 +37,14 @@ test("a new project is not on the site yet, an improvement points to a project o
 test("ROADMAP.md is generated from roadmap.yaml (node scripts/roadmap.mjs)", () => {
   const md = readFileSync(new URL("../ROADMAP.md", import.meta.url), "utf8");
   assert.equal(md, roadmapMarkdown(items, categories));
+});
+
+test("the status of an idea places it on the page", () => {
+  assert.deepEqual(ROADMAP_STATUSES.map(place), ["plot", "plot", "drawing", "building"]);
+});
+
+test("the release a summary starts with is told apart from its text", () => {
+  assert.deepEqual(splitRelease("Energy Hub 3.0: a leak alert at night"), { release: "Energy Hub 3.0", text: "A leak alert at night" });
+  const plain = "The mains voltage over 30 days: lowest and highest";
+  assert.deepEqual(splitRelease(plain), { release: null, text: plain });
 });
