@@ -1,121 +1,211 @@
 ---
-// The roadmap: ideas not built yet (src/data/roadmap.yaml), one card per category like the home page
-// (« Rayons illustrés »), new projects first, then the improvements of existing projects with a link to them.
+// The roadmap: ideas not built yet (src/data/roadmap.yaml), as the building site of the house. Where an idea is tells how far
+// it got: « in progress » on the scaffolding, « priority » and « planned » on their plot of land, staked out, « to validate »
+// a drawing on the architect's table. Nothing to draw for a new idea: the YAML places it.
+import Banner from "../components/Banner.astro";
 import Base from "../layouts/Base.astro";
+import BuildingSite from "../components/BuildingSite.astro";
 import Community from "../components/Community.astro";
-import { categoryUrl } from "../lib/community";
 import Icon from "../components/Icon.astro";
-import PageHead from "../components/PageHead.astro";
 import ProjectLogo from "../components/ProjectLogo.astro";
-import Scene from "../components/Scene.astro";
-import { categories, projects, type Project } from "../lib/projects";
-import { parseRoadmap, STATUS_LABEL as STATUS } from "../lib/roadmap.mjs";
+import { categoryUrl } from "../lib/community";
+import { categories, projects } from "../lib/projects";
+import { parseRoadmap, place, splitRelease, STATUS_LABEL as STATUS } from "../lib/roadmap.mjs";
 import raw from "../data/roadmap.yaml?raw";
 
 const base = import.meta.env.BASE_URL;
 const bySlug = new Map(projects.map((p) => [p.slug, p]));
-const items = parseRoadmap(raw);
+const order = new Map(categories.map((c, i) => [c.id, i]));
+const items = parseRoadmap(raw)
+  .map((i) => ({ ...i, ...splitRelease(i.summary), target: i.project ? bySlug.get(i.project) : undefined, category: categories.find((c) => c.id === i.category)! }))
+  .sort((a, b) => Number(b.status === "priority") - Number(a.status === "priority") || Number(b.type === "new") - Number(a.type === "new") || order.get(a.category.id)! - order.get(b.category.id)!);
+type Item = (typeof items)[number];
+const at = (where: string): Item[] => items.filter((i) => place(i.status) === where);
+const [building, plots, drawings] = [at("building"), at("plot"), at("drawing")];
+// The free plot fills the end of the last row (a new project takes two of the three places)
+const rest = 3 - ((plots.length + plots.filter((i) => i.type === "new").length) % 3);
 const news = items.filter((i) => i.type === "new").length;
-const improvements = items.length - news;
-const groups = categories
-  .map((c) => ({
-    ...c,
-    items: items
-      .filter((i) => i.category === c.id)
-      .sort((a, b) => (a.type === b.type ? a.title.localeCompare(b.title) : a.type === "new" ? -1 : 1)),
-  }))
-  .filter((g) => g.items.length);
-const plural = (n: number, w: string) => `${n} ${w}${n > 1 ? "s" : ""}`;
-const counts = [news && plural(news, "new project"), improvements && plural(improvements, "improvement")].filter(Boolean);
-const next = items.length
-  ? `What comes next: ${counts.join(" and ")}`
-  : "Every idea planned so far is built";
+const plural = (n: number, w: string, ws = `${w}s`) => `${n} ${n === 1 ? w : ws}`;
+const stops = [
+  { id: "building", n: building.length, icon: "mdiCrane", label: "being built" },
+  { id: "next", n: plots.length, icon: "mdiSignRealEstate", label: "coming next" },
+  { id: "drawings", n: drawings.length, icon: "mdiRulerSquareCompass", label: "to validate" },
+].filter((s) => s.n);
+const upgrades = items.length - news;
+const what = [news && plural(news, "new project"), upgrades && plural(upgrades, "improvement")].filter(Boolean).join(" and ");
+const vars = ["light", "dark"].map((t) => `--sky-${t[0]}:url(${base}scenes/street/sky-${t}.svg);--garden-${t[0]}:url(${base}scenes/street/garden-${t}.svg);--edge-${t[0]}:url(${base}scenes/street/edge-${t}.svg)`).join(";");
 ---
 
-<Base navInBanner title="Roadmap" description={items.length ? `${next}${improvements ? " of" : " for"} the Home Assistant projects.` : `${next}. Suggest the next one for the Home Assistant projects.`}>
-  <section class="wrap head">
-    <PageHead icon="mdiMapMarkerPath" title="Roadmap">
-      <p class="muted lead">{next}{items.length ? `${improvements ? " of existing ones" : ""}, not built yet` : ""}. Have an idea? Share it in the <a href={categoryUrl("ideas")} target="_blank" rel="noopener">discussions</a>.</p>
-      {groups.length > 0 && (
-        <nav class="jump" aria-label="Categories">
-          {groups.map((g) => <a class="chip neutral" href={`#${g.id}`}><Icon name={g.icon} />{g.label}</a>)}
-        </nav>
-      )}
-    </PageHead>
-  </section>
+<Base navInBanner title="Roadmap" description={items.length ? `What comes next for the Home Assistant projects: ${what}, from the drawing to the building site.` : "Every idea planned so far is built. Suggest the next one for the Home Assistant projects."}>
+  <div class="wrap road" style={vars}>
+    <div class="ha-card banner-card"><Banner /></div>
 
-  <div class="wrap">
-    {groups.map((g) => (
-      <section class="ha-card group" id={g.id} style={`--c:${g.accent}`}>
-        <h2 class="group-h">
-          <Scene place={g.id}>
-            <span class="logo"><Icon name={g.icon} /></span>
-            <span class="titles">
-              <span class="group-name">{g.label}</span>
-              <span class="sub kind-line" style={`--k:${g.accent}`}>{plural(g.items.length, "idea")}</span>
-            </span>
-          </Scene>
-        </h2>
-        <ul class="grid">
-          {g.items.map((i) => {
-            const target = i.project ? (bySlug.get(i.project) as Project) : null;
-            return (
-              <li class:list={["tile", i.type]} style={target ? `--c:${target.accent}` : undefined}>
-                {target ? <ProjectLogo project={target} /> : <span class="logo"><Icon name="mdiCardPlusOutline" /></span>}
-                <span class="t-body">
-                  <span class="t-name">{i.title}</span>
-                  {target ? (
-                    <a class="t-in" href={`${base}projects/${target.slug}/`}>in {target.title}</a>
-                  ) : (
-                    <code class="t-in">{i.id}</code>
-                  )}
-                  <span class="t-sum muted">{i.summary}</span>
-                  <span class="t-chips">
-                    <span class:list={["chip", i.type === "new" ? "c-new" : "c-imp"]}>
-                      <Icon name={i.type === "new" ? "mdiCreation" : "mdiArrowUpBoldCircleOutline"} />
-                      {i.type === "new" ? "New project" : "Improvement"}
-                    </span>
-                    <span class="chip neutral"><span class="dot"></span>{STATUS[i.status]}</span>
-                  </span>
-                </span>
-              </li>
-            );
-          })}
+    <section class="scene" id="building" aria-labelledby="title">
+      <header>
+        <h1 id="title">Roadmap: the house is growing</h1>
+        <p>{items.length ? `${what} on the way.` : "Every idea planned so far is built."}</p>
+        {stops.length > 1 && <nav aria-label="On this page">{stops.map((s) => <a href={`#${s.id}`}><Icon name={s.icon} /><b>{s.n}</b> {s.label}</a>)}</nav>}
+      </header>
+
+      {building.length > 0 && (
+        <div class="house">
+          <div class="mast" aria-hidden="true"></div>
+          <BuildingSite />
+          <div class="works">
+            <div class="ladder" aria-hidden="true"></div>
+            <ul>
+              {building.map((i) => (
+                <li style={`--c:${i.target?.accent ?? i.category.accent}`}>
+                  <article>
+                    <p class="who">{i.target ? <ProjectLogo project={i.target} accent /> : <span class="logo"><Icon name={i.category.icon} /></span>}
+                      {i.target ? <a href={`${base}projects/${i.target.slug}/`}>{i.release ?? i.target.title}</a> : <span>New project</span>}</p>
+                    <h2>{i.title}</h2>
+                    <p class="sum">{i.text}</p>
+                  </article>
+                </li>
+              ))}
+            </ul>
+            <div class="brace" aria-hidden="true"></div>
+          </div>
+        </div>
+      )}
+
+      <div class="yard" aria-hidden="true">
+        <svg viewBox="0 0 1100 120" class="gear">
+          <ellipse cx="180" cy="112" rx="120" ry="7" fill="#000" opacity=".16" /><ellipse cx="905" cy="112" rx="150" ry="7" fill="#000" opacity=".16" />
+          <path d="M128 110l16 -44h44l18 44h-9l-15 -36h-30l-14 36z" fill="#4a5360" /><circle cx="140" cy="103" r="9" fill="#20262e" /><circle cx="140" cy="103" r="3.5" fill="#aab4bf" />
+          <g transform="rotate(-24 166 52)"><path d="M136 34h34l26 10v18l-26 10h-34q-10 -19 0 -38z" fill="#f28a1c" /><path d="M136 34h34l26 10v5h-64q1 -8 4 -15z" fill="#ffb14d" /><path d="M196 42h7v22h-7z" fill="#c96a0c" /><g class="drum"><path d="M146 34v38M158 34v38" stroke="#c96a0c" stroke-width="4" /></g></g>
+          <path d="M216 110v-9h74v9zM216 98h74v3h-74z" fill="#b98046" /><path d="M220 56h66v42h-66z" fill="#cf6a47" /><path d="M220 66.5h66M220 77h66M220 87.5h66M236 56v10.5M253 56v10.5M270 56v10.5M228 66.5v10.5M245 66.5v10.5M262 66.5v10.5M278 66.5v10.5M236 77v10.5M253 77v10.5M270 77v10.5M228 87.5v10.5M245 87.5v10.5M262 87.5v10.5M278 87.5v10.5" stroke="#f0d2c2" stroke-width="1.8" /><path d="M232 46h22v10h-22zM256 46h22v10h-22z" fill="#b85636" />
+          {[330, 1010].map((x) => <g transform={`translate(${x} 0)`}><path d="M-18 110h36v-5h-36z" fill="#c4410c" /><path d="M-13 105L-3 66h6L13 105z" fill="#f4661b" /><path d="M-9.5 91.5l2.5 -10h14l2.5 10zM-5.5 76l1.5 -6h8l1.5 6z" fill="#fff" /></g>)}
+          <g transform="translate(770 0)"><path d="M0 110l8 -56h7l-7 56zM112 110l-8 -56h-7l7 56z" fill="#68727e" /><path d="M-4 58h120v20H-4z" fill="#fff" /><path d="M-4 58h12l-12 13zM22 58h16L20 78H4zM52 58h16L50 78H34zM82 58h16L80 78H64zM112 58h4v14l-6 6H94z" fill="#d3281a" /><circle class="beacon" cx="12" cy="48" r="7" fill="#ffb300" /><circle class="beacon two" cx="100" cy="48" r="7" fill="#ffb300" /></g>
+          <g transform="translate(905 0)"><path d="M8 62h62l-12 32H24z" fill="#1d6fe0" /><path d="M8 62h62l-2 6H10z" fill="#0f4fb0" /><path d="M14 62q12 -18 26 -15t24 15z" fill="#c9a878" /><path d="M60 88l36 -30M24 94l-6 16M54 94l6 16" stroke="#4a5360" stroke-width="5" stroke-linecap="round" /><circle cx="22" cy="100" r="10" fill="#20262e" /><circle cx="22" cy="100" r="4" fill="#aab4bf" /></g>
+        </svg>
+        <span class="dog"><img class="shot-light" src={`${base}scenes/street/retriever-light.svg`} alt="" width="156" height="144" /><img class="shot-dark" src={`${base}scenes/street/retriever-dark.svg`} alt="" width="156" height="144" /></span>
+      </div>
+    </section>
+
+    <section class="field" id="next" aria-labelledby="next-h">
+      <h2 class="sign-h" id="next-h">Coming next</h2>
+      <ul>
+        {plots.map((i) => (
+          <li style={`--c:${i.target?.accent ?? i.category.accent}`} class:list={{ first: i.type === "new" }}>
+            <article>
+              {(i.type === "new" || i.status === "priority") && <p class="flag">{[i.type === "new" && "New project", i.status === "priority" && STATUS.priority].filter(Boolean).join(", ")}</p>}
+              <p class="who">{i.target ? <ProjectLogo project={i.target} accent /> : <span class="logo"><Icon name={i.category.icon} /></span>}
+                {i.target ? <a href={`${base}projects/${i.target.slug}/`}>{i.release ?? i.target.title}</a> : <span>{i.category.label}</span>}</p>
+              <h3>{i.title}</h3>
+              <p class="sum">{i.text}</p>
+            </article>
+            <svg viewBox="0 0 300 74" class="stakes" aria-hidden="true"><path d="M46 24h208l38 42H8z" class="earth" /><path d="M46 14h208l38 38H8z" fill="none" stroke="#ff7a1a" stroke-width="2" />{[[46, 8], [254, 8], [292, 44], [8, 44]].map(([x, y]) => <path d={`M${x - 3} ${y}h6v22l-3 6l-3 -6z`} fill="#b98046" stroke="#8a5628" stroke-width="1" />)}</svg>
+          </li>
+        ))}
+        <li class="free" style={`--rest:${rest}`}>
+          <article>
+            <h3>This plot is free</h3>
+            <p class="sum">A card, an integration or something missing in a project you use: tell me what should be built here.</p>
+            <a class="go" href={categoryUrl("ideas")} target="_blank" rel="noopener">Suggest an idea</a>
+          </article>
+          <svg viewBox="0 0 300 74" class="stakes" aria-hidden="true"><path d="M46 14h208l38 38H8z" fill="none" stroke="#ff7a1a" stroke-width="2" stroke-dasharray="7 7" />{[[46, 8], [254, 8], [292, 44], [8, 44]].map(([x, y]) => <path d={`M${x - 3} ${y}h6v22l-3 6l-3 -6z`} fill="#b98046" stroke="#8a5628" stroke-width="1" />)}</svg>
+        </li>
+      </ul>
+    </section>
+
+    {drawings.length > 0 && (
+      <section class="table" id="drawings" aria-labelledby="drawings-h">
+        <header><h2 id="drawings-h">On the drawing board</h2><p>Not decided yet. Would you use it? Your opinion counts.</p></header>
+        <ul>
+          {drawings.map((i) => (
+            <li>
+              <article>
+                <div class="plan" aria-hidden="true">
+                  <svg viewBox="0 0 260 150"><path d="M58 18v104M202 18v104M46 122h168M46 18h168M58 134h144M58 129v10M202 129v10M222 18v104M217 18h10M217 122h10" /><path d="M58 18L202 122M202 18L58 122" stroke-dasharray="3 6" opacity=".5" /><circle cx="130" cy="70" r="50" stroke-dasharray="9 5" /></svg>
+                  <Icon name={i.target?.icon ?? i.category.icon} />
+                </div>
+                <div>
+                  <p class="who">{i.target ? <a href={`${base}projects/${i.target.slug}/`}>{i.target.title}</a> : <span>New project, {i.category.label}</span>}</p>
+                  <h3>{i.title}</h3>
+                  <p class="sum">{i.text}</p>
+                  <a class="go" href="#community">Say what you think</a>
+                </div>
+              </article>
+            </li>
+          ))}
         </ul>
+        <svg class="pencil" viewBox="0 0 220 26" aria-hidden="true"><path d="M30 4h150v18H30z" fill="#f2b21b" /><path d="M30 10h150v6H30z" fill="#ffd45e" /><path d="M30 4L4 13l26 9z" fill="#edcfa0" /><path d="M12 10L4 13l8 3z" fill="#2b2f36" /><path d="M180 4h12v18h-12z" fill="#b9c2cc" /><path d="M192 4h16q6 9 0 18h-16z" fill="#e8747c" /></svg>
       </section>
-    ))}
+    )}
     <Community term="roadmap" lead="An idea for a new card or integration, or for one that exists? Vote and comment below, or open it in the discussions." />
   </div>
 </Base>
 
 <style>
-  .head { padding-top: 16px; padding-bottom: 16px; }
-  @media (max-width: 600px) { .head { padding-top: 12px; } }
-  .jump { display: flex; gap: 8px; margin-top: 14px; overflow-x: auto; scrollbar-width: none; }
-  .jump::-webkit-scrollbar { display: none; }
-  .jump .chip { flex: none; padding: 4px 12px; font-size: 13px; }
-  .group { margin-top: 16px; scroll-margin-top: 90px; overflow: hidden; }
-  .group-h { margin: 0; font: inherit; }
-  .group-name { display: block; font-size: 18px; font-weight: 500; line-height: 1.25; }
-  .group-h .sub { font-size: 13px; }
-  .grid {
-    list-style: none; margin: 0; padding: 16px;
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px;
+  .road { padding-top: 16px; --ink: light-dark(#10234f, #fff); --paper: light-dark(#fffdf6, #22336a); --words: light-dark(#1d2330, #f2f5fc); --soft: light-dark(#49505e, #ccd6ee); --sky: var(--sky-l); --garden: var(--garden-l); --edge: var(--edge-l); }
+  :global(:root[data-theme="dark"]) .road { --sky: var(--sky-d); --garden: var(--garden-d); --edge: var(--edge-d); }
+  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .road { --sky: var(--sky-d); --garden: var(--garden-d); --edge: var(--edge-d); } }
+  ul { list-style: none; margin: 0; padding: 0; } h1, h2, h3 { margin: 0; line-height: 1.2; text-wrap: balance; } article p { margin: 0; }
+  [id] { scroll-margin-top: 80px; }
+  .who { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; color: var(--soft); } .who a { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 3px; } .who a:hover { text-decoration-color: currentColor; }
+  .who :global(.logo) { width: 30px; height: 30px; flex: none; } .who :global(.logo svg) { width: 19px; height: 19px; }
+  .sum { font-size: 15px; line-height: 1.5; color: var(--soft); }
+  .go { display: inline-block; font-size: 15px; font-weight: 700; color: light-dark(#1546a0, #a9ccff); text-decoration: underline; text-underline-offset: 3px; }
+  .road a:focus-visible { outline: 3px solid var(--focus-color); outline-offset: 3px; border-radius: 3px; }
+
+  /* The building site */
+  .scene { position: relative; margin-top: 16px; padding-top: 30px; overflow: hidden; border-radius: 12px 12px 0 0; background: var(--sky) 50% calc(100% - 78px) / 1600px 300px repeat-x, light-dark(#5fb0ee, #0a1230); }
+  .scene header { position: relative; z-index: 2; text-align: center; color: var(--ink); padding: 0 16px; }
+  .scene h1 { font-size: 38px; font-weight: 700; } .scene header p { margin: 6px 0 0; font-size: 18px; }
+  .scene nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; } .scene nav a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 20px; font-size: 15px; font-weight: 500; color: var(--ink); background: light-dark(#fff, #20356f); box-shadow: 0 3px 8px rgb(10 30 70 / .2); } .scene nav a:hover { background: light-dark(#eaf3ff, #2b4488); } .scene nav svg { width: 20px; height: 20px; }
+  .house { position: relative; z-index: 1; max-width: 980px; margin: 14px auto 0; padding: 0 34px; }
+  .mast { position: absolute; left: calc(34px + (100% - 68px) * .022); top: 200px; bottom: -30px; width: calc((100% - 68px) * .036); border-inline: 5px solid #e8a200; background: linear-gradient(to top right, transparent 46%, #e8a200 46% 54%, transparent 54%) 0 0 / 100% 56px, linear-gradient(to bottom right, transparent 46%, #e8a200 46% 54%, transparent 54%) 0 28px / 100% 56px; }
+  .works { position: relative; display: grid; grid-template-columns: 27px minmax(0, 1fr) 58px; margin: -2px 0 0 calc(100% * .084 - 27px); }
+  .works ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: solid light-dark(#8d99a8, #51608a); border-width: 0 8px; }
+  .works li { position: relative; display: flex; padding: 20px 20px 34px; --m: light-dark(rgb(255 255 255 / .5), rgb(255 255 255 / .12)); }
+  /* Walls not finished yet: bricks, insulation, studs, plaster */
+  .works li:nth-child(4n + 1) { background: linear-gradient(var(--m) 3px, transparent 3px) 0 0 / 52px 20px, linear-gradient(90deg, var(--m) 3px, transparent 3px) 0 0 / 52px 40px, linear-gradient(90deg, var(--m) 3px, transparent 3px) 26px 20px / 52px 40px, light-dark(#d47a57, #6f3d30); background-size: 52px 20px, 52px 40px, 52px 40px, auto; }
+  .works li:nth-child(4n + 2) { background: repeating-linear-gradient(90deg, light-dark(#c9935a, #7a5533) 0 12px, transparent 12px 92px), radial-gradient(light-dark(#fff3a8, #8d7c3a) 5px, transparent 6px) 0 0 / 22px 22px, light-dark(#f6d95f, #6e6130); }
+  .works li:nth-child(4n + 3) { background: repeating-linear-gradient(90deg, light-dark(#c9935a, #7a5533) 0 12px, transparent 12px 92px), linear-gradient(light-dark(#c9935a, #7a5533) 10px, transparent 10px) 0 60px / 100% 130px, light-dark(#ecdcc4, #453a3c); }
+  .works li:nth-child(4n) { background: linear-gradient(90deg, light-dark(#c3cbd6, #56638a) 3px, transparent 3px) 0 0 / 120px 100%, radial-gradient(light-dark(#aab3bf, #6d7aa3) 2.5px, transparent 3px) 12px 10px / 120px 34px, light-dark(#e6eaef, #3b4870); }
+  /* The planks of the scaffolding, and its middle pole */
+  .works li::after { content: ""; position: absolute; inset: auto 0 0; height: 15px; background: repeating-linear-gradient(90deg, light-dark(#8a5628, #4f3520) 0 2px, transparent 2px 150px), linear-gradient(light-dark(#e3b176, #92683f) 4px, light-dark(#c98f50, #75502f) 4px); box-shadow: 0 5px 8px rgb(0 0 0 / .25); }
+  .works li:nth-child(odd):not(:last-child) { border-right: 8px solid light-dark(#8d99a8, #51608a); } .works li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .works article { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 18px 20px 20px; border-radius: 4px; color: var(--words); background: var(--paper); box-shadow: 0 6px 14px rgb(30 15 0 / .32); border-top: 5px solid var(--c); }
+  .works h2 { font-size: 20px; font-weight: 700; }
+  .ladder, .brace { position: relative; border: solid light-dark(#8d99a8, #51608a); }
+  .ladder { border-width: 0; background: linear-gradient(90deg, light-dark(#b87b3f, #7d5833) 4px, transparent 4px 20px, light-dark(#b87b3f, #7d5833) 20px 24px, transparent 24px), linear-gradient(transparent 18px, light-dark(#d79d5b, #94693d) 18px 22px, transparent 22px) 0 0 / 24px 24px repeat-y; }
+  .brace { border-width: 0 8px 0 0; background: linear-gradient(to top right, transparent 48%, light-dark(#9aa6b5, #5b6b96) 48% 52%, transparent 52%) 0 0 / 100% 150px, linear-gradient(to bottom right, transparent 48%, light-dark(#9aa6b5, #5b6b96) 48% 52%, transparent 52%) 0 0 / 100% 150px; }
+  .yard { position: relative; z-index: 2; height: 96px; margin-top: -18px; } .yard::before { content: ""; position: absolute; inset: 18px 0 0; background: radial-gradient(light-dark(#a57a4e, #3f2e25) 2px, transparent 3px) 0 0 / 46px 22px, linear-gradient(light-dark(#d2a878, #5d4636), light-dark(#bf915f, #4a372b)); }
+  .gear { position: absolute; left: 50%; bottom: 22px; width: 1100px; height: 120px; translate: -50% 0; } .dog { position: absolute; right: calc(50% - 250px); bottom: 14px; } .dog img { width: 78px; height: auto; }
+  .beacon { animation: beacon 1.6s steps(1) infinite; } .beacon.two { animation-delay: .8s; } @keyframes beacon { 50% { opacity: .3; } }
+
+  /* The plots of land */
+  .field { position: relative; padding: 34px 28px 30px; background: var(--garden) 0 0 / 900px 340px, light-dark(#8ed26c, #284d31); }
+  .field::before { content: ""; position: absolute; inset: -13px 0 auto; height: 26px; background: var(--edge) 0 0 / 400px 26px repeat-x; z-index: 3; }
+  .sign-h { width: fit-content; margin: 0 auto 26px; padding: 10px 28px 12px; border-radius: 8px; font-size: 24px; font-weight: 700; color: #fff; background: #1d4fa8; box-shadow: 0 4px 8px rgb(0 0 0 / .3), inset 0 0 0 3px #1d4fa8, inset 0 0 0 5px #fff; }
+  .field ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 28px; }
+  .field li { display: flex; flex-direction: column; } .field li.first { grid-column: span 2; }
+  .field article { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 18px 20px 20px; border: 6px solid light-dark(#b98046, #7a5533); border-radius: 8px; color: var(--words); background: var(--paper); box-shadow: 0 8px 14px -4px rgb(0 0 0 / .35); }
+  .field h3 { font-size: 19px; font-weight: 700; } .field .first h3 { font-size: 26px; } .field .first .sum { font-size: 17px; }
+  .flag { align-self: flex-start; margin: -4px 0 2px !important; padding: 5px 20px 5px 12px; font-size: 15px; font-weight: 700; color: #fff; background: #c2321f; clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 50%, 100% 100%, 0 100%); }
+  .stakes { display: block; width: 100%; height: 88px; margin-top: 0; padding-top: 14px; box-sizing: border-box; background: linear-gradient(90deg, light-dark(#a86c33, #6b4a2c), light-dark(#8a5628, #523821)) 24% 0 / 12px 48px no-repeat, linear-gradient(90deg, light-dark(#a86c33, #6b4a2c), light-dark(#8a5628, #523821)) 76% 0 / 12px 48px no-repeat; } .earth { fill: light-dark(#c39a6a, #4d3a2c); opacity: .85; }
+  .field li.free { grid-column: span var(--rest); }
+  .free article { border-style: dashed; background: color-mix(in srgb, var(--paper) 90%, transparent); }
+
+  /* The architect's table */
+  .table { position: relative; padding: 22px 30px 44px; border-radius: 0 0 12px 12px; background: repeating-linear-gradient(light-dark(#c98f55, #5d4030) 0 110px, light-dark(#a86f3a, #452e22) 110px 112px); }
+  .table header { margin-bottom: 20px; color: light-dark(#2a1804, #fff); } .table h2 { font-size: 26px; font-weight: 700; } .table header p { margin: 4px 0 0; font-size: 17px; }
+  .table ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 430px), 1fr)); gap: 26px; }
+  .table article { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 22px; height: 100%; box-sizing: border-box; padding: 24px; color: #fff; --soft: #dbe8ff; background: linear-gradient(rgb(255 255 255 / .13) 1px, transparent 1px) 0 0 / 20px 20px, linear-gradient(90deg, rgb(255 255 255 / .13) 1px, transparent 1px) 0 0 / 20px 20px, light-dark(#1c57b5, #153f88); box-shadow: 0 12px 20px -6px rgb(30 15 0 / .55); }
+  .table li:nth-child(odd) { rotate: -.5deg; } .table li:nth-child(even) { rotate: .6deg; }
+  .table h3 { margin: 4px 0 8px; font-size: 21px; font-weight: 700; } .table .go { margin-top: 12px; color: #fff; }
+  .plan { position: relative; align-self: center; } .plan > svg:first-child { display: block; width: 100%; fill: none; stroke: #fff; stroke-width: 1.6; } .plan > :global(svg:last-child) { position: absolute; left: 50%; top: 47%; width: 74px; height: 74px; translate: -50% -50%; fill: rgb(255 255 255 / .12); stroke: #fff; stroke-width: .5; }
+  .pencil { position: absolute; right: 60px; bottom: 10px; width: 190px; rotate: -4deg; filter: drop-shadow(0 5px 4px rgb(30 15 0 / .45)); }
+
+  @media (max-width: 900px) { .field ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } .field li.free { grid-column: auto; } }
+  @media (max-width: 760px) {
+    .house { padding: 0 10px; } .mast { display: none; } .works { grid-template-columns: 14px minmax(0, 1fr) 14px; margin: -2px 0 0; } .ladder { background: none; } .brace { background: none; } .works ul { grid-template-columns: minmax(0, 1fr); border-width: 0 6px; } .works li { padding: 14px 12px 28px; } .works li:nth-child(odd):not(:last-child) { border-right: 0; }
+    .scene h1 { font-size: 30px; } .scene header p { font-size: 17px; } .gear { width: 760px; height: 83px; } .dog { right: 12px; bottom: 8px; } .dog img { width: 62px; }
+    .field { padding: 30px 14px 20px; } .field ul { grid-template-columns: minmax(0, 1fr); gap: 14px; } .field li.first, .field li.free { grid-column: auto; } .field .first h3 { font-size: 22px; } .field .first .sum { font-size: 15px; }
+    .table { padding: 22px 14px 48px; } .table article { grid-template-columns: minmax(0, 1fr); padding: 18px; gap: 12px; } .plan { width: 180px; }
   }
-  .tile {
-    display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 10px;
-    background: var(--secondary-background-color);
-  }
-  .tile.new { --c: var(--primary-color); }
-  .t-body { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-  .t-name { font-size: 15px; font-weight: 500; line-height: 1.25; }
-  .t-in { font-size: 12px; color: var(--secondary-text-color); overflow-wrap: anywhere; }
-  a.t-in { color: color-mix(in srgb, var(--c), var(--ink) var(--ink-amt)); font-weight: 500; }
-  a.t-in:hover { text-decoration: underline; }
-  code.t-in { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-  .t-sum { font-size: 13px; line-height: 1.45; margin-top: 2px; }
-  .t-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-  .c-new { --c: #7c3aed; }
-  .c-imp { --c: #0d9488; }
-  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; padding: 12px; } }
+  @media (prefers-reduced-motion: reduce) { .beacon { animation: none; } }
 </style>

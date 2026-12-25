@@ -41,3 +41,12 @@ export function roadmapMarkdown(items, categories) {
   if (!items.length) lines.push("", "Every idea planned so far is built.");
   return lines.join("\n") + "\n";
 }
+
+/** Where the page shows an idea, from its status: on the building, on its plot of land or on the drawing board. */
+export const place = (status) => ({ "in-progress": "building", validation: "drawing" })[status] ?? "plot";
+
+/** « Energy Hub 3.0: a leak alert… » → the version it comes with, and the text that stands without it. */
+export function splitRelease(summary) {
+  const m = /^([^:.]{2,40} \d+\.\d+): (.+)$/s.exec(summary);
+  return m ? { release: m[1], text: m[2][0].toUpperCase() + m[2].slice(1) } : { release: null, text: summary };
+}

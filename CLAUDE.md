@@ -25,7 +25,7 @@ node scripts/check-links.mjs dist      # internal links and #anchors of the buil
 node scripts/visual.mjs dist           # WebKit renders to visual/ (BROWSER=chromium BROWSER_PATH=… locally)
 node scripts/check-captures.mjs        # every capture of projects.yaml answers 200 (also weekly in CI)
 ```
-On a PR, the **Rendering** workflow renders the home, catalog and contributions pages, two project pages and the 404 in WebKit (light/dark,
+On a PR, the **Rendering** workflow renders the home, catalog, contributions and roadmap pages, two project pages and the 404 in WebKit (light/dark,
 desktop/phone) and attaches the captures as the `webkit-captures` artifact: look at them for Safari.
 The build takes ~10 min the first time (every capture is fetched and re-encoded to WebP); run it in the
 background. It fails on a duplicate id or any **IPTV** mention in the pages (`src/lib/dist-check.mjs`).
@@ -74,7 +74,7 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
 - `src/lib/projects.ts` — `CUSTOM_ICONS` for icons MDI lacks (e.g. `matterLogo`); check an MDI name exists
   in `node_modules/@mdi/js/mdi.js` before using it.
 - `scripts/scenes.py` → `public/scenes/<place>-{light,dark}.svg` — the **illustrated headers**, one place per category
-  (weather station, solar house, server room, school…), by day and by night: catalog, project pages, roadmap, 404 (`lost`)
+  (weather station, solar house, server room, school…), by day and by night: catalog, project pages, 404 (`lost`)
   and the category scenes of the presentation video. Edit the place's function and run `python3 scripts/scenes.py`, never the SVG by hand. A new
   category needs its place there and its entry in `src/lib/scenes.ts` (sky or room, ground bar, subject shown on a phone);
   `test/projects-data.test.mjs` checks both.
@@ -87,6 +87,9 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
 - `src/data/code-stats.json` — line counts of the stats page (`/stats/`, linked from the top bar and the catalog's
   category bar), written by `scripts/code-stats.mjs` (git + cloc); `deploy.yml` recounts before each build and falls
   back to the committed snapshot. See « Keeping the stats current » below.
+- `src/pages/roadmap.astro` — **the roadmap**, as the building site of the house: the `status` of an idea places it (`place()` in
+  `src/lib/roadmap.mjs`): `in-progress` on the building (`BuildingSite.astro` draws its roof and the crane), `priority` and `planned`
+  on a staked plot, `validation` as a blueprint on the drawing board. A summary starting with « Energy Hub 3.0: » shows that release by the title.
 - `src/data/roadmap.yaml` — ideas not built yet (`new` projects and `improvement`s of a listed project); `ROADMAP.md`
   is generated from it (`node scripts/roadmap.mjs`, checked by `test/roadmap.test.mjs`). When a roadmap project ships,
   remove its entry in the same PR that adds it to `projects.yaml` (the test fails otherwise).

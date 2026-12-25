@@ -18,6 +18,7 @@ const PAGES = [
   ["news", "/news/"],
   ["brands", "/brands/"],
   ["contributing", "/contributing/"],
+  ["roadmap", "/roadmap/"],
   ["stats", "/stats/"],
   ["weather-card", "/projects/ha-weather-card/"],
   ["tapo", "/projects/ha-tapo/"],
