@@ -17,7 +17,7 @@ the project concerned.
 
 | Idea | What | Status |
 |---|---|---|
-| **Local events (France)** `ha-sorties-france` | What is on near you from French open data, filtered by age, price and distance, as a calendar that Calendar Card and the Family panel can show | To validate |
+| **Local events (France)** `ha-sorties-france` | What is on near you from French open data, filtered by age, price and distance, as a calendar that Calendar Card and the Family panel can show | In progress |
 
 ## Improvements of existing projects
 
@@ -25,23 +25,23 @@ the project concerned.
 
 | Idea | What | Status |
 |---|---|---|
-| **Voltage quality** — [ha-zlinky-card](https://github.com/juju35/ha-zlinky-card) | The mains voltage over 30 days, with its lowest and highest and the dips and surges outside the limits, to show your grid operator | Planned |
+| **Voltage quality** — [ha-zlinky-card](https://github.com/juju35/ha-zlinky-card) | The mains voltage over 30 days, with its lowest and highest and the dips and surges outside the limits, to show your grid operator | In progress |
 
 ### Home control
 
 | Idea | What | Status |
 |---|---|---|
-| **Noise level** — [ha-room-card](https://github.com/juju35/ha-room-card) | A noise tile in the environment cards, with its last 24 hours and the peaks of the night | Planned |
+| **Noise level** — [ha-room-card](https://github.com/juju35/ha-room-card) | A noise tile in the environment cards, with its last 24 hours and the peaks of the night | In progress |
 
 ### Appliances & media
 
 | Idea | What | Status |
 |---|---|---|
-| **Window cleaning robots** — [ha-vacuum-card](https://github.com/juju35/ha-vacuum-card) | Window robots drawn as they are, with their own states: on the glass, cleaning, returning, cleaning mode and battery | To validate |
+| **Window cleaning robots** — [ha-vacuum-card](https://github.com/juju35/ha-vacuum-card) | Window robots drawn as they are, with their own states: on the glass, cleaning, returning, cleaning mode and battery | In progress |
 
 ### Family & school
 
 | Idea | What | Status |
 |---|---|---|
-| **Trip details** — [ha-countdown-card](https://github.com/juju35/ha-countdown-card) | For a trip, the packing list ticked off from a to-do list and the weather at the destination | Planned |
-| **Family votes** — [ha-family-panel](https://github.com/juju35/ha-family-panel) | A question for the family in the Today tab, such as tonight's film or Sunday's outing, with one vote per person | Planned |
+| **Trip details** — [ha-countdown-card](https://github.com/juju35/ha-countdown-card) | For a trip, the packing list ticked off from a to-do list and the weather at the destination | In progress |
+| **Family votes** — [ha-family-panel](https://github.com/juju35/ha-family-panel) | A question for the family in the Today tab, such as tonight's film or Sunday's outing, with one vote per person | In progress |
