@@ -457,6 +457,10 @@ ha-family-day-card:
   entities: [calendar, person]
   country: FR
   card: {type: family-day-card, scope: home}
+ha-sorties-france:
+  entities: [person]
+  country: FR
+  domain: sorties_france
 ha-school-canteen:
   entities: [person]
   country: FR
