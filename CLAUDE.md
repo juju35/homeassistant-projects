@@ -84,7 +84,7 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
   `ProjectRoom.astro`), the hero capture hung in a tablet; then what it does, the gallery on the same wallpaper, the installation as an assembly
   leaflet, the brands on a shelf (`BrandShelf.astro`, also on the home page), the README and changelog, and the two doors to the next projects.
   The rooms' colours and animations are in `src/styles/rooms.css`, shared with the house. A new category needs its room in `rooms.ts`.
-- `src/pages/stats.astro` — the **stats page**, as a library: a tower of wooden blocks drawn to scale beside a door
+- `src/pages/stats.astro` — the **stats page**: the garden of the profile README (the same pictures), then a library: a tower of wooden blocks drawn to scale beside a door
   (one per 25,000 lines, two to a row of 5 cm; no paper, the owner found it wasteful), every project a book as wide as its code, then the table. All computed from:
 - `src/data/code-stats.json` — line counts of the stats page (`/stats/`, linked from the top bar),
   written by `scripts/code-stats.mjs` (git + cloc); `deploy.yml` recounts before each build and falls

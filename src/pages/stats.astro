@@ -1,5 +1,5 @@
 ---
-// The code statistics, as the library of the house: a tower of wooden blocks drawn to scale beside a door, every project
+// The statistics: the garden of the profile README (the year on GitHub), then the library of the house: a tower of wooden blocks drawn to scale beside a door, every project
 // a book as thick as its code, then the table. Counted by scripts/code-stats.mjs.
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
@@ -9,6 +9,7 @@ import { categories, projects, kindLabel, type Project } from "../lib/projects";
 import { CATEGORIES, ownCode, totals } from "../lib/code-stats.mjs";
 import { scene } from "../lib/street";
 import stats from "../data/code-stats.json";
+import garden from "../data/garden.json";
 
 const base = import.meta.env.BASE_URL;
 const bySlug = new Map(projects.map((p) => [p.slug, p]));
@@ -64,18 +65,31 @@ const median = sorted[Math.floor(sorted.length / 2)].own;
 const langs = Object.entries(t.languages).sort((a, b) => b[1] - a[1]);
 const shelves = categories.map((c) => ({ ...c, books: sorted.filter((r) => r.p.category === c.id) })).filter((c) => c.books.length);
 const thick = (n: number) => { const v = n / 1000; return v < 1 ? "less than 1 mm" : v < 10 ? `${v.toFixed(0)} mm` : `${(v / 10).toFixed(1)} cm`; };
+// The garden, the very pictures of the README of juju35/juju35 (garden/[name].svg.ts)
+const gardens = [{ kind: "wide", width: 1720, height: 860 }, { kind: "phone", width: 880, height: 1010 }];
+const gardenAlt = `The year on GitHub: ${fmt(garden.merged)} pull requests merged, a flower per week, and ${fmt(garden.stars.at(-1)?.total ?? 0)} stars received`;
 /** Rows of the table before « Show all ». */
 const SHOWN = 10;
 ---
 
-<Base navInBanner title="Code statistics" description={`${short(own)} lines of code, ${short(t.tests)} of tests: the size of the ${rows.length} Home Assistant projects.`}>
+<Base navInBanner title="Statistics" description={`${short(own)} lines of code, ${short(t.tests)} of tests: the size of the ${rows.length} Home Assistant projects.`}>
   <section class="wrap head">
-    <PageHead icon="mdiChartBar" title="Code statistics">
-      <p class="muted lead">The size of the {rows.length} projects, counted on {date}. Blank lines and comments are left out, and so are third-party and generated files.</p>
+    <PageHead icon="mdiChartBar" title="Statistics">
+      <p class="muted lead">The year on GitHub, then the size of the {rows.length} projects, counted on {date}. Blank lines and comments are left out, and so are third-party and generated files.</p>
     </PageHead>
   </section>
 
   <div class="wrap">
+    <section class="garden" aria-labelledby="garden">
+      <h2 id="garden">A year in the garden</h2>
+      <p>A flower per week: the more pull requests merged, the taller it grows and the more it blooms. Every month has its own species. Above them, the stars you gave, added up week after week. Thank you!</p>
+      <div class="has-dark">
+        {gardens.map((g) => ["light", "dark"].map((theme) => (
+          <span class={`g-${g.kind}`}><img class={`shot-${theme}`} src={`${base}garden/${g.kind}-${theme}.svg`} alt={gardenAlt} width={g.width} height={g.height} loading="lazy" decoding="async" /></span>
+        )))}
+      </div>
+    </section>
+
     <section class="room" aria-labelledby="pile">
       <div class="stage" aria-hidden="true">
         <svg viewBox="0 0 1168 480" width="1168" height="480">
@@ -313,6 +327,13 @@ const SHOWN = 10;
   .block-title :global(svg) { width: 20px; height: 20px; color: var(--secondary-text-color); }
   th :global(.logo.sm) { width: 24px; height: 24px; flex: none; }
   th :global(.logo.sm svg) { width: 14px; height: 14px; }
+
+  /* The garden: the wide picture, the upright one on a phone */
+  .garden { margin-top: 20px; }
+  .garden h2 { margin: 0; font-size: 26px; line-height: 1.2; } .garden p { margin: 4px 0 14px; font-size: 16px; line-height: 1.45; }
+  .garden img { width: 100%; height: auto; border-radius: 16px; }
+  .garden span { display: contents; } .garden .g-phone { display: none; }
+  @media (max-width: 700px) { .garden .g-wide { display: none; } .garden .g-phone { display: contents; } }
 
   /* The hall: the tower of blocks beside the door, drawn at one scale */
   .room { position: relative; height: 480px; margin-top: 20px; border-radius: 16px; overflow: hidden; color: light-dark(#3a2412, #fff); background: light-dark(#f7e8cf, #26345f); }
