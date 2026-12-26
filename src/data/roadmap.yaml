@@ -24,7 +24,7 @@ items:
     project: ha-vacuum-card
     title: Window cleaning robots
     category: appliances
-    status: in-progress
+    status: validation
     summary: "Window robots drawn as they are, with their own states: on the glass, cleaning, returning, cleaning mode and battery"
   - id: zlinky-voltage-quality
     type: improvement
