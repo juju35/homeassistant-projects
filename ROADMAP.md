@@ -37,7 +37,7 @@ the project concerned.
 
 | Idea | What | Status |
 |---|---|---|
-| **Window cleaning robots** — [ha-vacuum-card](https://github.com/juju35/ha-vacuum-card) | Window robots drawn as they are, with their own states: on the glass, cleaning, returning, cleaning mode and battery | In progress |
+| **Window cleaning robots** — [ha-vacuum-card](https://github.com/juju35/ha-vacuum-card) | Window robots drawn as they are, with their own states: on the glass, cleaning, returning, cleaning mode and battery | To validate |
 
 ### Family & school
 
