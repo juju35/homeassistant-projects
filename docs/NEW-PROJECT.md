@@ -468,6 +468,15 @@ alarm, calendar, to-do, House Rules…) and the dashboard banners of `ha-dashboa
   survive a restart (unload, set up again, the stored state is read back) and the edge cases of §7 (warning while
   working, short loss of connection, restart gap). Cover who may do what: each protected action, command and view is
   called by a user without rights (refused), an administrator and an automation (`Context()`).
+- **Home Assistant's own constraints** — both test jobs install with the `package_constraints.txt` of the Core release
+  they test (`pip install … -c`). `pytest-homeassistant-custom-component` pins `homeassistant` but not what it depends
+  on: without the constraints pip takes the latest release of the rest, and every test fails before it starts (e.g.
+  `habluetooth.util does not have the attribute 'recover_adapter'`). Locally too. Model: `validate.yml` of
+  `ha-cinema-showtimes`.
+  - Latest HA (Python 3.14): `pip install --dry-run --report` finds the version the test package resolves to, then
+    `https://raw.githubusercontent.com/home-assistant/core/<version>/homeassistant/package_constraints.txt` is applied.
+  - Minimum HA: the test package that pins the version of `hacs.json` (`0.13.269` for `2025.8.0`, Python 3.13), with the
+    constraints of that version, and `"pycares<5"`.
 - **Integrations with a panel** — also `node --test test/*.test.mjs` on the assembled panel, in its own **Panel tests**
   job of `validate.yml` (build the frontend first): every tab renders, no `undefined` / `NaN`, forms kept on update.
 - Tests must not depend on the current date or time (freeze it).
