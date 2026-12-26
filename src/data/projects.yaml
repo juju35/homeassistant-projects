@@ -1266,8 +1266,10 @@ projects:
   - "Solar production told apart from the consumption, with a chip of its own"
   - "Your own indicators on the tiles of the overview"
   - "A garage with its door at its real position in the picture"
+  - "Last night's noise in the bedrooms: one line after a quiet night, its loudest peaks after a restless one"
+  - "The last 24 hours of noise of every room, a band each"
   homeassistant: 2024.8.0
-  keywords: "room area leak door window motion presence lights plugs switch environment co2 humidity scenes philips hue pièce room card area zone thermostat climate volets covers media lecteur électroménager appliances lave-linge washer indicateurs indicators serrure lock nuki verrou photo picture image icône icon hide_status volet roulant roller shutter radiateur radiator climatiseur split pompe à chaleur heat pump sans fenêtre no window étage floor group_by puissance pièce room power pression atmosphérique air pressure baromètre barometer tuiles tiles ordre order tri sort réorganiser reorder"
+  keywords: "room area leak door window motion presence lights plugs switch environment co2 humidity scenes philips hue pièce room card area zone thermostat climate volets covers media lecteur électroménager appliances lave-linge washer indicateurs indicators serrure lock nuki verrou photo picture image icône icon hide_status volet roulant roller shutter radiateur radiator climatiseur split pompe à chaleur heat pump sans fenêtre no window étage floor group_by puissance pièce room power pression atmosphérique air pressure baromètre barometer tuiles tiles ordre order tri sort réorganiser reorder noise bruit décibels decibels db nuit night sommeil sleep"
   worksWith:
   - slug: ha-opening-card
     why: "Each door and window drawn, with its lock, handle and today's openings"
@@ -1466,6 +1468,18 @@ projects:
   - src: switch-groups-open.png
     caption: "A group unfolded"
     group: Plugs
+  - src: environment-night-restless.png
+    caption: "A restless night"
+    group: Environment
+  - src: environment-night-calm.png
+    caption: "A quiet night"
+    group: Environment
+  - src: environment-night-mini.png
+    caption: "Mini after a restless night"
+    group: Environment
+  - src: environment-overview-noise.png
+    caption: "Noise of every room"
+    group: Environment
   animations:
   - src: sensors-blink.gif
     dark: sensors-blink-dark.gif
@@ -1852,8 +1866,9 @@ projects:
   - "A Linky drawn as it is, its screens scrolled with a tap; meter size and power unit label of your choice"
   - "Illustrated header with the Linky meter in its technical panel, its screen live and its LED blinking"
   - "Off-peak share of the month, and any long-term statistics in the D-1 mode, MyElectricalData's included"
+  - "Voltage over 30 days, a bar per day against the limits, with each peak and dip and a record to copy for your grid operator"
   homeassistant: 2024.8.0
-  keywords: "linky lixee ha-linky enedis zha zigbee2mqtt esphome teleinfo energy electricity tic meter power tempo zen flex tarif edf cost myelectricaldata"
+  keywords: "linky lixee ha-linky enedis zha zigbee2mqtt esphome teleinfo energy electricity tic meter power tempo zen flex tarif edf cost myelectricaldata voltage tension surtension sous-tension surge dip volts"
   worksWith:
   - slug: ha-energy-card
     why: "Solar production and home batteries"
@@ -1898,6 +1913,15 @@ projects:
   - src: card-statistics.png
     caption: "From long-term statistics"
     group: Card
+  - src: card-voltage.png
+    caption: "Voltage over 30 days"
+    group: Card
+  - src: card-voltage-day.png
+    caption: "Voltage of a day"
+    group: Card
+  - src: mini-voltage.png
+    caption: "The latest voltage peak"
+    group: Mini card
   animations:
   - src: live.gif
     dark: live-dark.gif
@@ -6517,6 +6541,8 @@ projects:
     why: "The days left to the next birthday or trip"
   - slug: ha-subscriptions-card
     why: "The subscriptions kept in a calendar"
+  - slug: ha-sorties-france
+    why: "The events around home as a calendar"
   cardTypes:
   - calendar-agenda-card
   - calendar-agenda-mini-card
@@ -8388,6 +8414,66 @@ projects:
   animations:
   - src: steam.gif
     caption: "Steam"
+- slug: ha-sorties-france
+  title: Sorties France
+  kind: integration
+  withCard: true
+  category: family
+  icon: mdiTicketConfirmation
+  accent: '#7952cf'
+  tagline: "What to do this weekend in France: the public events around home, with cards and a calendar."
+  summary: "The public events around a place in France, read from the open data of OpenAgenda without any account: markets, shows, workshops, concerts and walks, day by day with the hour, the place, the distance and the ages. They come as a calendar, two sensors and two cards, and an outing goes into your own calendar in one tap."
+  highlights:
+  - "The outings of the weekend or of the coming days, day by day, a column per day on a wide card"
+  - "Filters in one tap: this weekend, for children, types of outings, how far"
+  - "Your interests, from a list or in your own words, and the types of outings you like"
+  - "An outing added to your calendar in one tap, a tick showing those already in it"
+  - "The details of an outing: what it is about, the ages, the conditions and its page"
+  - "A calendar entity for your dashboards and automations, exhibitions left out"
+  - "Sensors for the outings left today and this weekend"
+  - "Several places followed, up to 60 km around each"
+  - "No account and no key, the place sent rounded to about a kilometre"
+  - "Mini card with the next outing, unfolding to the full card"
+  - "Illustrated header: a village square with its bandstand and market, the next date on its notice board"
+  homeassistant: 2025.8.0
+  keywords: "sorties week-end weekend outings events événements agenda openagenda open data marché market spectacle show atelier workshop concert musique music exposition exhibition brocante fête visite nature enfants children famille family que faire autour de moi near me france calendrier calendar"
+  worksWith:
+  - slug: ha-family-panel
+    why: "The weekend's outings on its Today tab, put to the family's vote"
+  - slug: ha-calendar-card
+    why: "The outings beside the family's own calendars"
+  cardTypes:
+  - sorties-card
+  - sorties-mini-card
+  hero:
+    src: card.png
+    caption: "This weekend"
+    group: Card
+  screenshots:
+  - src: card-detail.png
+    caption: "An outing"
+    group: Card
+  - src: card-types.png
+    caption: "Types of outings"
+    group: Card
+  - src: card-wide.png
+    caption: "A column per day"
+    group: Card
+  - src: card-days.png
+    caption: "The coming days"
+    group: Card
+  - src: card-classic.png
+    caption: "Classic header, for children"
+    group: Card
+  - src: mini-card.png
+    caption: "Mini card"
+    group: Mini card
+  - src: mini-card-zoom.png
+    caption: "Mini card opened"
+    group: Mini card
+  animations:
+  - src: banner.gif
+    caption: "Village square"
 - slug: ha-family-day-card
   title: Family Day Card
   kind: card
@@ -12210,13 +12296,18 @@ projects:
   - "Illustrated header: bunting, balloons that sway and confetti on the day itself"
   - "Ages and years from a year in the event's title or description, or from a list of birth years (Google contacts birthdays)"
   - "The header takes the setting of the next event: a birthday table, the beach, a departure hall or a table for two, with confetti on the day itself"
+  - "A trip has its boarding pass: the days before departure, the return and the length of the stay"
+  - "The weather at the destination for the days of the trip, and the temperature on arrival"
+  - "The packing list ticked off in the card, from a to-do list, opened a week before the departure"
   homeassistant: 2024.8.0
-  keywords: "countdown compte à rebours anniversaire birthday vacances holidays voyage trip anniversaire de mariage anniversaries calendrier calendar jours restants âge age année de naissance birth year google contacts"
+  keywords: "countdown compte à rebours anniversaire birthday vacances holidays voyage trip anniversaire de mariage anniversaries calendrier calendar jours restants âge age année de naissance birth year google contacts valise suitcase packing list bagages boarding pass carte d'embarquement météo weather destination départ"
   worksWith:
   - slug: ha-calendar-card
     why: "The full agenda behind the countdown"
   - slug: ha-family-day-card
     why: "School days and holidays"
+  - slug: ha-todo-card
+    why: "The packing list with your other lists"
   cardTypes:
   - countdown-card
   - countdown-mini-card
@@ -12245,6 +12336,15 @@ projects:
     group: Mini card
   - src: cd-mini-zoom.png
     caption: "Zoomed in"
+    group: Mini card
+  - src: cd-trip.png
+    caption: "A trip, its weather and suitcase"
+    group: Card
+  - src: cd-packed.png
+    caption: "Everything packed"
+    group: Card
+  - src: cd-mini-trip.png
+    caption: "A trip"
     group: Mini card
   animations:
   - src: cd-soon.gif
@@ -13044,8 +13144,10 @@ projects:
   - "Dates, school, events, meals, shopping, chores and screen time open in the panel itself, lunch and dinner side by side"
   - "Family Link rules changed from the panel by administrators, after a confirmation"
   - "An illustrated header per tab: the school's front, the library bus, tonight's dish, a star chart per person and the hourglass of the screen time left"
+  - "Family vote: a question with two or three choices, one vote per person from their phone or the shared tablet, and the winner"
+  - "This weekend's outings around home, put to the family's vote or added to a calendar in one tap (with Sorties France)"
   homeassistant: 2026.11.0
-  keywords: "family famille panel panneau enfants children school école pronote ent one educartable skolengo family link temps d'écran screen time mealie bring donetick courses shopping repas meals tâches ménagères chores agenda calendrier calendar poubelles bins saint du jour notes grades moyenne de classe cantine menu présence presence anniversaires birthdays compte à rebours countdown localiser locate ecoledirecte école directe vacances scolaires school holidays jours fériés pont library bibliothèque médiathèque livres books loans prêts emprunts omnis bibliotheek danske biblioteker"
+  keywords: "family famille panel panneau enfants children school école pronote ent one educartable skolengo family link temps d'écran screen time mealie bring donetick courses shopping repas meals tâches ménagères chores agenda calendrier calendar poubelles bins saint du jour notes grades moyenne de classe cantine menu présence presence anniversaires birthdays compte à rebours countdown localiser locate ecoledirecte école directe vacances scolaires school holidays jours fériés pont library bibliothèque médiathèque livres books loans prêts emprunts omnis bibliotheek danske biblioteker vote sondage poll question sorties week-end outings weekend"
   worksWith:
   - slug: ha-pronote-card
     why: "Each child's lessons, homework and averages"
@@ -13071,6 +13173,8 @@ projects:
     why: "The data breaches of the family's addresses"
   - slug: ha-baby-care-card
     why: "The day of the baby: feedings, changes and naps"
+  - slug: ha-sorties-france
+    why: "The weekend's outings on the Today tab"
   hero:
     src: panel-today.png
     caption: "Today tab"
@@ -13124,6 +13228,21 @@ projects:
   - src: panel-settings.png
     caption: "Settings"
     group: Panel
+  - src: panel-outings.png
+    caption: "This weekend's outings"
+    group: Vote and outings
+  - src: panel-outings-vote.png
+    caption: "Outings put to a vote"
+    group: Vote and outings
+  - src: panel-vote.png
+    caption: "Family vote"
+    group: Vote and outings
+  - src: panel-vote-tablet.png
+    caption: "Vote on a shared tablet"
+    group: Vote and outings
+  - src: panel-vote-result.png
+    caption: "The winner"
+    group: Vote and outings
 - slug: ha-vehicle-panel
   title: Vehicle Panel
   kind: integration
