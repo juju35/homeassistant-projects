@@ -197,6 +197,38 @@ visual references.
   hidden entities and config/diagnostic entities skipped.
 - Custom images (`image:` option) are shown **in the card body only**, never in the illustrated header.
 
+### Redraws and scroll position
+
+Home Assistant sends a new `hass` several times a second. A card redrawn each time, or emptied for an instant, makes the
+whole dashboard jump back up, worst in Safari: Chromium's scroll anchoring often hides it.
+
+- **Keep the same `<ha-card>`** from one draw to the next: write it once, then change its class and its content (or patch
+  the DOM in place), never `shadowRoot.innerHTML = "<style>…<ha-card>…"` again. `<ha-card>` renders its slot a moment
+  after it is created: a layout read before that (`getBoundingClientRect`, `offsetHeight`… when the status pill is
+  placed) finds an empty card and a shorter page, and the browser moves the scroll position. Models: `_fill()` of
+  `ha-heating-cost-card`, `_render()` of the cards of `ha-proxmox`.
+
+  ```js
+  _fill(className, html) {
+    const card = this.shadowRoot.querySelector("ha-card");
+    if (!card) {
+      this.shadowRoot.innerHTML = `<style>${STYLES}</style><ha-card class="${className}">${html}</ha-card>`;
+      return;
+    }
+    card.className = className;
+    card.innerHTML = html;
+  }
+  ```
+
+  Listeners go on the content, written again at each draw, or once on the shadow root: added to `<ha-card>` at each
+  draw, they would pile up.
+- **Compare what is shown, not what is computed**: the parts that decide of a redraw hold the values as drawn (rounded,
+  or the text itself). What follows the clock changes at every update otherwise: a share of a period, a projection, the
+  end of a run under way, an elapsed time in milliseconds.
+- **Time that goes by** (« 5 min ago », a countdown) is redrawn at the pace of its display, every minute or every second,
+  by a timer cleared when the card leaves the page.
+- **Focus** given back after a redraw uses `focus({ preventScroll: true })`.
+
 ## 6. Illustrated headers
 
 Every card has an illustrated header (style « flight / train board »):
@@ -420,6 +452,11 @@ alarm, calendar, to-do, House Rules…) and the dashboard banners of `ha-dashboa
   picker (`pickerDefine`, stub config), and the ones `ha-room-card` carries:
   - `css-syntax` — every style sheet of the bundle parses;
   - `layout-shift` (Chromium) — ten `hass` updates neither rebuild the nodes nor change the card height (no page jump);
+  - `redraw` — with the clock moving on 160 ms at a time (`load({ now: () => now })`), a hundred updates of the same
+    states draw nothing (in `cards.test.mjs`);
+  - `scroll` (Chromium) — the page scrolled to its end stays there when the card is drawn again, full card and mini, with
+    `overflow-anchor: none`. The `<ha-card>` stand-in of the harness must render its slot in a microtask, like the real
+    one: rendered at once, it hides the bug. Model: `test/scroll.test.mjs` of `ha-heating-cost-card`;
   - `i18n-race` — a card drawn in English while its language loads is redrawn once it is in, a failing language file
     is retried with a growing delay, the editor too;
   - `plurals` — plural forms of the languages that have several (Serbian 2–4, Polish, Russian…);
@@ -741,6 +778,8 @@ titles verbatim (this site and the Marketplace read them).
       day/night from the theme, light + dark, checked in WebKit
 - [ ] Headers: detailed scene for each state (and each tab of a panel), day and night, looked at in real size; people and
       animals checked enlarged (shoulders, elbows, knees, hands, feet)
+- [ ] Redraws: the same `<ha-card>` kept, nothing drawn while the card shows the same, scroll position kept (§5, `redraw` and
+      `scroll` tests)
 - [ ] Mini card + detail button, visual editor (« both » / « YAML only »), `pickerDefine()` previews
 - [ ] Integration: manifest `categories` from HA's list, `VERSION` in `const.py`, brand icon in the common style, min HA
       and latest HA tested, no deprecated registry calls, restart-proof state
