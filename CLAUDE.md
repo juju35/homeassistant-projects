@@ -43,7 +43,7 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
   `house.py`, `scenes.py` and `banner.py`.
   The sun beside its roof (the moon at night) is the theme switch. The rocket beside it
   leads to Get started (`StarterLink.astro`), the airship's screen and the living room's TV to the video tour (`TourLink.astro`).
-- **Visual hierarchy**, on every page: one thin bar at the top (`Base.astro`: name, menu in words, theme, the yellow Buy me a coffee; a menu
+- **Visual hierarchy**, on every page: one thin bar at the top (`Base.astro`: name, menu in words, theme, GitHub, the yellow Buy me a coffee; a menu
   button under 1060 px), never a picture above the page's title. **Three text sizes**: 32 px for the page's title, 20 px for section titles
   and the line under the title, 15 px for the rest (smaller only for labels inside pictures and chips). **One filled button per screen**
   (blue on the home page, the Marketplace's cyan on a project's page), the other actions are underlined links, except beside the badge of a project's
