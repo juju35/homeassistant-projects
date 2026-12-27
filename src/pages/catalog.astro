@@ -92,7 +92,7 @@ const kinds = [
         <div class="kinds" role="group" aria-label="Type">
           {kinds.map((k, i) => <button type="button" data-filter={k.id} data-says={k.says} aria-pressed={String(!i)}>{k.label} <span class="n">{drawers[0].items.filter((p) => k.id === "all" || p.kind === k.id).length}</span></button>)}
         </div>
-        <label class="sort">Sort <select id="sort"><option value="popular">Popular</option><option value="newest">Newest</option><option value="az">A to Z</option></select></label>
+        <label class="sort">Sort <select id="sort" autocomplete="off"><option value="popular">Popular</option><option value="newest">Newest</option><option value="az">A to Z</option></select></label>
       </div>
       <p class="says" id="says" hidden></p>
       <div class="grid" id="grid">
@@ -120,6 +120,9 @@ const kinds = [
   const ids = buttons.map((b) => b.dataset.drawer!);
   const labels = new Map([...pick.options].map((o) => [o.value, o.text]));
   const own = (id: string) => (id === "popular" ? "popular" : id === "new" ? "newest" : "az");
+  /** The order the visitor chose: kept from one drawer to the next. « Most popular » and « Just added » open in their own. */
+  let chosen = "";
+  const sortOf = (id: string) => (id === "popular" || id === "new" ? own(id) : chosen || own(id));
   let drawer = "popular", before = "popular", kind = "all", term = "";
 
   const num = (c: HTMLElement, k: string) => Number(c.dataset[k] ?? 0);
@@ -189,7 +192,7 @@ const kinds = [
   const toTray = () => tray.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
   const open = (id: string, go = true) => {
     drawer = id;
-    sort.value = own(id);
+    sort.value = sortOf(id);
     order();
     apply();
     if (go) toTray();
@@ -201,13 +204,13 @@ const kinds = [
   pick.addEventListener("change", () => open(pick.value));
   $("next").addEventListener("click", () => { open(ids[(ids.indexOf(drawer) + 1) % ids.length]); $("tray-title").focus({ preventScroll: true }); });
   for (const b of kindButtons) b.addEventListener("click", () => { kind = b.dataset.filter!; apply(); });
-  sort.addEventListener("change", () => { order(); apply(); });
+  sort.addEventListener("change", () => { chosen = sort.value; order(); apply(); });
   // A search starts in every drawer; once cleared, the one that was open opens again
   const setQuery = (v: string) => { q.value = v; search(); };
   const search = () => {
     const had = !!term, has = !!q.value.trim();
     if (has && !had) { before = drawer; drawer = "all"; }
-    if (!has && had) { drawer = before; sort.value = own(drawer); order(); }
+    if (!has && had) { drawer = before; sort.value = sortOf(drawer); order(); }
     apply();
     if (has && tray.getBoundingClientRect().top < 0) tray.scrollIntoView({ behavior: "instant", block: "start" });
   };
@@ -227,7 +230,8 @@ const kinds = [
   if (kindButtons.some((b) => b.dataset.filter === params.get("kind"))) kind = params.get("kind")!;
   q.value = params.get("q") ?? "";
   drawer = asked || (q.value || kind !== "all" ? "all" : "popular");
-  sort.value = ["az", "popular", "newest"].includes(params.get("sort") ?? "") ? params.get("sort")! : own(drawer);
+  if (["az", "popular", "newest"].includes(params.get("sort") ?? "")) chosen = params.get("sort")!;
+  sort.value = chosen || own(drawer);
   order();
   apply();
   if (asked || term) tray.scrollIntoView({ behavior: "instant", block: "start" });

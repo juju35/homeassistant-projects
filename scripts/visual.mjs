@@ -105,6 +105,16 @@ for (const [vpName, vp] of VIEWPORTS) {
         });
         if (over > 0) problems.push(`${where}: the cabinet covers the packs by ${over}px`);
         await page.setViewportSize(vp.viewport);
+        // The order chosen in a drawer stays in the next one, and really sorts it
+        await page.locator('[data-drawer="energy"]').click();
+        await page.locator("#sort").selectOption("popular");
+        await page.locator("#next").click();
+        const kept = await page.evaluate(() => {
+          const n = [...document.querySelectorAll(".project")].filter((x) => !x.hidden).map((x) => Number(x.dataset.dl));
+          return document.querySelector("#sort").value === "popular" && n.every((x, i) => !i || n[i - 1] >= x);
+        });
+        if (!kept) problems.push(`${where}: the popular order is lost from one drawer to the next`);
+        await page.goto(origin + BASE + path, { waitUntil: "load" });
       }
       const { scroll, width, height } = await page.evaluate(() => ({
         scroll: document.documentElement.scrollWidth,
