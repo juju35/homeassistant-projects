@@ -42,7 +42,7 @@ categories:
   - slug: ha-alarm-card
     anim: armed.gif
   - slug: ha-doorbell-card
-    anim: mini-ringing.gif
+    anim: mini-ringing-light.gif
   appliances:
   - slug: ha-smart-appliance-card
     anim: washer-running.gif
@@ -161,7 +161,7 @@ focus:
   - panel-overview.png
   - panel-activity.png
   tour:
-  - {shot: panel-climate.png, icon: mdiHomeThermometerOutline, hold: 5, head: 132, bottom: 766}
+  - {shot: panel-climate.png, icon: mdiHomeThermometerOutline, hold: 5, head: 132, bottom: 690}
   - {shot: panel-overview.png, icon: mdiGaugeLow}
   - {shot: panel-room.png, icon: mdiSofaOutline}
   - {shot: panel-outdoors.png, icon: mdiTreeOutline}
