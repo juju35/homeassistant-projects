@@ -64,10 +64,10 @@ const repo = await repoInfo(p);
     </h3>
     <p class="tagline">{p.tagline}</p>
     <div class="foot">
+      {p.kind !== "card" && <span class="kind">{kindLabel(p)}</span>}
       <span class="facts">
-        {p.kind !== "card" && <span>{kindLabel(p)}</span>}
         {repo && repo.downloads > 0 && <span title={`${repo.downloads.toLocaleString("en-US")} downloads of its releases`}>{compact(repo.downloads)} downloads</span>}
-        {repo && repo.stars > 0 && <span title={`${repo.stars} star${repo.stars > 1 ? "s" : ""} on GitHub`}><Icon name="mdiStarOutline" />{repo.stars}<span class="sr-only"> stars</span></span>}
+        {repo && repo.stars > 0 && <span class="stars" title={`${repo.stars} star${repo.stars > 1 ? "s" : ""} on GitHub`}><Icon name="mdiStarOutline" />{repo.stars}<span class="sr-only"> stars</span></span>}
       </span>
       <MarketplaceBadge project={p} height={28} class="card-cta" />
     </div>
@@ -132,8 +132,9 @@ const repo = await repoInfo(p);
     background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--c) 14%, transparent), transparent 70%), var(--primary-background-color);
   }
   .tagline { margin-block: 0; font-size: 15px; line-height: 1.45; flex: 1; }
-  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-top: 4px; }
-  .facts { display: flex; flex-wrap: wrap; gap: 0 9px; white-space: nowrap; font-size: 15px; color: var(--secondary-text-color); }
+  /* The same lines on every card: the downloads on the left, the stars on the right, the badge under them */
+  .foot { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 4px; font-size: 15px; color: var(--secondary-text-color); }
+  .facts { align-self: stretch; display: flex; align-items: center; gap: 9px; min-height: 22px; white-space: nowrap; } .stars { margin-left: auto; }
   .facts > span { display: inline-flex; align-items: center; gap: 3px; }
   .facts :global(svg) { width: 16px; height: 16px; }
   /* The badge stays clickable above the title's link */
