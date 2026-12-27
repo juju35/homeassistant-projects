@@ -1284,18 +1284,18 @@
   {
    "slug": "ha-system-hub",
    "files": 666,
-   "lines": 232159,
-   "comments": 9761,
-   "frontend": 28841,
-   "python": 32093,
+   "lines": 232329,
+   "comments": 9792,
+   "frontend": 28865,
+   "python": 32123,
    "shared": 0,
-   "i18n": 130569,
-   "tests": 32954,
-   "docs": 3114,
-   "config": 4588,
+   "i18n": 130615,
+   "tests": 33013,
+   "docs": 3122,
+   "config": 4591,
    "languages": {
-    "JavaScript": 28455,
-    "Python": 32093,
+    "JavaScript": 28479,
+    "Python": 32123,
     "CSS": 283,
     "Astro": 103
    }
@@ -1349,6 +1349,23 @@
    "languages": {
     "JavaScript": 2004,
     "Python": 1067
+   }
+  },
+  {
+   "slug": "ha-cinema-showtimes",
+   "files": 127,
+   "lines": 9595,
+   "comments": 586,
+   "frontend": 1996,
+   "python": 719,
+   "shared": 0,
+   "i18n": 4234,
+   "tests": 1510,
+   "docs": 376,
+   "config": 760,
+   "languages": {
+    "JavaScript": 1996,
+    "Python": 719
    }
   },
   {
@@ -3026,6 +3043,23 @@
    }
   },
   {
+   "slug": "ha-load-shedding-card",
+   "files": 84,
+   "lines": 5242,
+   "comments": 475,
+   "frontend": 2025,
+   "python": 39,
+   "shared": 0,
+   "i18n": 1300,
+   "tests": 836,
+   "docs": 426,
+   "config": 616,
+   "languages": {
+    "JavaScript": 2025,
+    "Python": 39
+   }
+  },
+  {
    "slug": "ha-hubeau",
    "files": 78,
    "lines": 7268,
@@ -3334,17 +3368,17 @@
   {
    "slug": "ha-epaper",
    "files": 110,
-   "lines": 11949,
-   "comments": 395,
+   "lines": 11995,
+   "comments": 400,
    "frontend": 21,
-   "python": 3691,
+   "python": 3700,
    "shared": 0,
    "i18n": 4444,
-   "tests": 529,
-   "docs": 369,
+   "tests": 562,
+   "docs": 373,
    "config": 2895,
    "languages": {
-    "Python": 3691,
+    "Python": 3700,
     "JavaScript": 21
    }
   }
