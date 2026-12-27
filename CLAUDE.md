@@ -58,7 +58,7 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
   « Most popular » (downloads, then stars; open on arrival) and « Just added », both worked out at build time. One drawer is open at a
   time (`catalog/#energy` opens it), its projects show beside it (`ProjectCard.astro`); a search looks in every drawer. Old home page addresses
   (`/?q=`, `/?kind=`, `/#energy`) are sent there by the home page.
-- `src/pages/get-started.astro` — **Get started**, the three ways in, on a lawn: Starter (`StarterPromo.astro`), the packs
+- `src/pages/get-started.astro` — **Get started**, the three ways in, on a lawn: Starter (`StarterPromo.astro`: its three steps and its panel in a tablet, never the profile's banner), the packs
   (`Packs.astro`, cardboard boxes, also on the catalog, hidden while searching or filtering) and the AI assistant (`AskAI.astro`). The home page only links
   to it (rocket, « Where to start? »); the languages are the flags hung in the house's attic (`Flags.astro`).
 - `src/lib/manual.ts` — **the user manuals** (`manual` of `projects.yaml`): their chapters are read at build time from `docs/content/*.md` of the

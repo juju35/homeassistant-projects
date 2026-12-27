@@ -112,7 +112,7 @@ const ways = [
     </nav>
   </div>
 
-  <div id="starter" class="way"><StarterPromo /></div>
+  <div id="starter" class="wrap way"><StarterPromo /></div>
   <div class="wrap way"><div class="shelf"><Packs open /></div></div>
   <div class="wrap way"><AskAI /></div>
   <div class="wrap way"><ManualShelf /></div>
@@ -162,8 +162,7 @@ const ways = [
   .lawn::after { content: ""; position: absolute; inset: 14px 0 0; background: var(--garden) 0 -90px; }
   .pet { position: absolute; z-index: 2; left: 33.6%; bottom: 14px; width: 62px; height: 57px; }
 
-  .way { margin-top: 24px; scroll-margin-top: 80px; } .way :global(.starter-promo), .way :global(.askai) { margin-top: 0; }
-  .way :global(.sp-text) { font-size: 15px; }
+  .way { margin-top: 24px; scroll-margin-top: 80px; } .way :global(.askai) { margin-top: 0; }
   .shelf { padding: 20px 22px 22px; border-radius: 16px; background: light-dark(#efe3cd, #16244a); }
   .else { margin: 24px auto 0; text-align: center; font-size: 15px; } .else a { font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
   @media (max-width: 860px) {
