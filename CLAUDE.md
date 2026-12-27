@@ -55,7 +55,7 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
   flower per week (merged pull requests), the stars added up, the counters. Redrawn at each deployment from `src/data/garden.json`, refreshed by
   `scripts/garden-data.mjs` (GraphQL; on failure the committed snapshot is used). Never rename these pictures: the README links them.
 - `src/pages/catalog.astro` — **every project**, in a card cabinet at the side of the page (a list on phones): a drawer per category, plus
-  « Most popular » (downloads, then stars; open on arrival) and « Just added », both worked out at build time. One drawer is open at a
+  « Most popular » (stars, then downloads, which grow with each release; open on arrival) and « Just added », both worked out at build time. One drawer is open at a
   time (`catalog/#energy` opens it), its projects show beside it (`ProjectCard.astro`); a search looks in every drawer. Old home page addresses
   (`/?q=`, `/?kind=`, `/#energy`) are sent there by the home page.
 - `src/pages/get-started.astro` — **Get started**, the three ways in, on a lawn: Starter (`StarterPromo.astro`: its three steps and its panel in a tablet, never the profile's banner), the packs

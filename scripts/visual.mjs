@@ -110,7 +110,7 @@ for (const [vpName, vp] of VIEWPORTS) {
         await page.locator("#sort").selectOption("popular");
         await page.locator("#next").click();
         const kept = await page.evaluate(() => {
-          const n = [...document.querySelectorAll(".project")].filter((x) => !x.hidden).map((x) => Number(x.dataset.dl));
+          const n = [...document.querySelectorAll(".project")].filter((x) => !x.hidden).map((x) => x.dataset.stars * 1e9 + Number(x.dataset.dl));
           return document.querySelector("#sort").value === "popular" && n.every((x, i) => !i || n[i - 1] >= x);
         });
         if (!kept) problems.push(`${where}: the popular order is lost from one drawer to the next`);

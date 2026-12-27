@@ -15,7 +15,8 @@ const byTitle = (a: Project, b: Project) => a.title.localeCompare(b.title, "en",
 const all = [...projects].sort(byTitle);
 const info = new Map(await Promise.all(all.map(async (p) => [p.slug, await repoInfo(p)] as const)));
 const top = (n: number, of: (p: Project) => number) => new Set([...all].sort((a, b) => of(b) - of(a)).slice(0, n).map((p) => p.slug));
-const popular = top(12, (p) => (info.get(p.slug)?.downloads ?? 0) * 1000 + (info.get(p.slug)?.stars ?? 0));
+// Stars first: the downloads add up those of every release, so they mostly tell which projects are updated often
+const popular = top(12, (p) => (info.get(p.slug)?.stars ?? 0) * 1e9 + (info.get(p.slug)?.downloads ?? 0));
 const latest = top(12, (p) => Date.parse(info.get(p.slug)?.created ?? "") || 0);
 const drawersOf = (p: Project) => [p.category, popular.has(p.slug) && "popular", latest.has(p.slug) && "new"].filter(Boolean) as string[];
 const drawers = [
@@ -129,7 +130,7 @@ const kinds = [
   const order = () => {
     const cmp: Record<string, (a: HTMLElement, b: HTMLElement) => number> = {
       az: () => 0,
-      popular: (a, b) => num(b, "dl") - num(a, "dl") || num(b, "stars") - num(a, "stars"),
+      popular: (a, b) => num(b, "stars") - num(a, "stars") || num(b, "dl") - num(a, "dl"),
       newest: (a, b) => num(b, "created") - num(a, "created"),
     };
     // `cards` is A to Z and the sort is stable
