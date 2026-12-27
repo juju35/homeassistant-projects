@@ -45,7 +45,8 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
 - **Visual hierarchy**, on every page: one thin bar at the top (`Base.astro`: name, menu in words, theme, the yellow Buy me a coffee; a menu
   button under 1060 px), never a picture above the page's title. **Three text sizes**: 32 px for the page's title, 20 px for section titles
   and the line under the title, 15 px for the rest (smaller only for labels inside pictures and chips). **One filled button per screen**
-  (blue on the home page, the Marketplace's cyan on a project's page), the other actions are underlined links; yellow is for the support button only. The Add to Marketplace badge
+  (blue on the home page, the Marketplace's cyan on a project's page), the other actions are underlined links, except beside the badge of a project's
+  page, where User manual, GitHub and Share are white pills with their icon; yellow is for the support button only. The Add to Marketplace badge
   (`MarketplaceBadge.astro`) looks the same everywhere, cards included: never restyle it, nor turn it into a link. Check a
   new page by blurring its first screen (10 px): its title and its main action must still stand out.
 - `scripts/banner.py` → `public/banner/{readme,phone}-{light,dark}.svg` — **the banner** of the README of `juju35/juju35`, which shows it

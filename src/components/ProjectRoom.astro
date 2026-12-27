@@ -39,9 +39,9 @@ const art = import.meta.glob<string>("../assets/house/*.svg", { query: "?raw", i
     {project.wip && <WipBanner project={project} />}
     <div class="actions">
       <MarketplaceBadge project={project} height={42} class="head-cta" />
-      {project.manual && <a class="act" href="#manual">User manual</a>}
-      <a class="act" href={repoUrl(project)} target="_blank" rel="noopener">GitHub</a>
-      <button class="act share" type="button" data-title={project.title}><span class="share-l">Share</span></button>
+      {project.manual && <a class="act" href="#manual"><Icon name="mdiBookOpenVariant" /> User manual</a>}
+      <a class="act" href={repoUrl(project)} target="_blank" rel="noopener"><Icon name="mdiGithub" /> GitHub</a>
+      <button class="act share" type="button" data-title={project.title}><Icon name="mdiShareVariantOutline" /> <span class="share-l">Share</span></button>
     </div>
     <p class="facts">
       {release && <a href={release.url} target="_blank" rel="noopener" title="Latest release and its changelog">{release.tag}, {formatDate(release.date)}</a>}
@@ -83,10 +83,13 @@ const art = import.meta.glob<string>("../assets/house/*.svg", { query: "?raw", i
   .kind { margin: 6px 0 0; font-size: 15px; } .kind a { text-decoration: underline; text-underline-offset: 3px; }
   .lead { margin: 20px 0 0; font-size: 20px; line-height: 1.4; font-weight: 400; }
   .summary { margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: var(--room-sub); }
-  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 26px; }
-  /* One filled button; the rest are links */
-  .act { all: unset; cursor: pointer; display: inline-flex; align-items: center; height: 44px; font-size: 15px; color: var(--room-text); text-decoration: underline; text-underline-offset: 4px; }
-  .act:hover { text-decoration-thickness: 2px; } .act:focus-visible { outline: 3px solid var(--room-text); outline-offset: 2px; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 22px; }
+  .act {
+    all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; height: 42px; box-sizing: border-box; padding: 0 14px; border-radius: 21px; font-size: 15px; font-weight: 500;
+    color: light-dark(#1c1e21, #fff); background: light-dark(#fff, #1d2b50); box-shadow: 0 4px 10px -4px rgb(10 20 50 / .45); transition: translate .2s ease;
+  }
+  .act:hover { translate: 0 -2px; } .act:focus-visible { outline: 3px solid var(--room-text); outline-offset: 2px; }
+  .act :global(svg) { width: 20px; height: 20px; }
   .facts { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 16px 0 0; font-size: 15px; color: var(--room-sub); } .facts a { color: var(--room-text); text-decoration: underline; text-underline-offset: 3px; }
 
   /* The capture, in a tablet screwed to the wall */
@@ -107,5 +110,5 @@ const art = import.meta.glob<string>("../assets/house/*.svg", { query: "?raw", i
     .p-room :global(.h-pics) { right: auto; width: calc(1092 / var(--vw) * 100%); left: calc(var(--vx) / var(--vw) * -100%); }
     h1 { font-size: 32px; } .lead { font-size: 20px; } .screen { max-height: 400px; } .tablet { padding: 8px; border-radius: 18px; } .hint { right: 16px; bottom: 16px; }
   }
-  @media (prefers-reduced-motion: reduce) { .tablet { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .tablet, .act { transition: none; } }
 </style>
