@@ -10,7 +10,7 @@ items:
     type: new
     title: House card
     category: home
-    status: planned
+    status: in-progress
     summary: "Your home cut in half on the dashboard, a floor and a room per area: lights that light up, shutters that move, open windows, and a tap to open a room"
   # Improvements of existing projects
   - id: vacuum-window-robots
