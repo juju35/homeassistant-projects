@@ -62,7 +62,8 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
 - `src/lib/manual.ts` — **the user manuals** (`manual` of `projects.yaml`): their chapters are read at build time from `docs/content/*.md` of the
   repository, link by link from the welcome page, and **published on this site** by `src/pages/projects/[slug]/manual/[...page].astro`
   (`/projects/<slug>/manual/<chapter>/`): the open book of the project's page (`ManualBook.astro`), under the same menu, so the
-  visitor never leaves the site. Covers on Get started (`ManualShelf.astro`). Every link to `juju35.github.io/ha-*/` is turned to these pages.
+  visitor never leaves the site. Its pages follow the same hierarchy: no table or cover around them, the title first, the chapter's sections under it in the contents
+  (folded beyond 14), one blue button (the manual's own « Get started » if it has one, then « Next chapter »). Covers on Get started (`ManualShelf.astro`). Every link to `juju35.github.io/ha-*/` is turned to these pages.
   The text belongs to the project: a wrong word or link is fixed in its repository, never here.
 - `src/pages/brands.astro` — **the brands**, on shelves by aisle (`src/lib/brand-shelves.mjs` sorts them from the categories of their
   projects); a brand opens its drawer (also from `/brands/#<id>`), and « My home » is a crate of the visitor's own brands, kept in their browser.
