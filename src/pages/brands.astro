@@ -40,9 +40,9 @@ const data = Object.fromEntries(
 const json = JSON.stringify({ base: import.meta.env.BASE_URL, projects: data }).replace(/</g, "\\u003c");
 ---
 
-<Base navInBanner title="Brands" description={`The ${list.length} brands and integrations the Home Assistant projects work with: pick yours and get the projects for your home.`}>
+<Base title="Brands" description={`The ${list.length} brands and integrations the Home Assistant projects work with: pick yours and get the projects for your home.`}>
   <section class="wrap head">
-    <PageHead icon="mdiTagMultipleOutline" title="Brands & integrations">
+    <PageHead title="Brands & integrations">
       <p class="muted lead">Open a box to see its projects. Add what you own to your home, and get the projects that go with it.</p>
     </PageHead>
     <div class="tools">
@@ -349,23 +349,23 @@ const json = JSON.stringify({ base: import.meta.env.BASE_URL, projects: data }).
   }
   .tools .search svg { flex: none; color: var(--primary-color); }
   .tools .search input::placeholder { color: var(--secondary-text-color); opacity: 1; }
-  .tools .search input { all: unset; flex: 1; min-width: 0; font-size: 16px; color: var(--primary-text-color); }
+  .tools .search input { all: unset; flex: 1; min-width: 0; font-size: 15px; color: var(--primary-text-color); }
   .tools .search:focus-within { outline: 2px solid var(--focus-color); outline-offset: 2px; }
   .segmented { display: inline-flex; gap: 4px; padding: 5px; border-radius: 26px; background: var(--card-background-color); border: 1px solid var(--divider-color); }
-  .seg { all: unset; cursor: pointer; padding: 10px 14px; border-radius: 20px; font-size: 14px; line-height: 20px; font-weight: 500; color: light-dark(var(--secondary-text-color), #cdd8f0); white-space: nowrap; }
+  .seg { all: unset; cursor: pointer; padding: 10px 14px; border-radius: 20px; font-size: 15px; line-height: 20px; font-weight: 500; color: light-dark(var(--secondary-text-color), #cdd8f0); white-space: nowrap; }
   .seg span { font-weight: 400; }
   .seg:hover { color: var(--primary-text-color); }
   .seg.active { color: color-mix(in srgb, var(--primary-color), var(--ink) var(--ink-amt)); background: color-mix(in srgb, var(--primary-color) 14%, transparent); }
   .seg:focus-visible, .box:focus-visible, .more:focus-visible, .crate-open:focus-visible, .mine button:focus-visible, .pj:focus-visible { outline: 3px solid var(--focus-color); outline-offset: 2px; }
   .aisle-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 14px; }
-  .aisle-nav a { padding: 7px 13px 5px; border-radius: 14px; border-bottom: 3px solid light-dark(var(--c), color-mix(in srgb, var(--c), #fff 30%)); font-size: 14px; font-weight: 500; white-space: nowrap; background: light-dark(#fff, #22325e); }
+  .aisle-nav a { padding: 7px 13px 5px; border-radius: 14px; border-bottom: 3px solid light-dark(var(--c), color-mix(in srgb, var(--c), #fff 30%)); font-size: 15px; font-weight: 500; white-space: nowrap; background: light-dark(#fff, #22325e); }
   .aisle-nav a:hover { background: color-mix(in srgb, var(--c) 12%, var(--card-background-color)); }
   .filtering .aisle-nav { display: none; }
 
   .aisle { margin-top: 20px; overflow: hidden; scroll-margin-top: 72px; }
   .aisle[hidden] { display: none; }
-  .aisle h2 { margin: 0; font-size: 18px; font-weight: 500; line-height: 1.3; }
-  .aisle .sub { font-size: 14px; color: light-dark(var(--secondary-text-color), #cdd8f0); }
+  .aisle h2 { margin: 0; font-size: 20px; font-weight: 500; line-height: 1.3; }
+  .aisle .sub { font-size: 15px; color: light-dark(var(--secondary-text-color), #cdd8f0); }
   .aisle h2 { font-weight: 700; }
   /* The aisle's icon, readable on the night sky */
   .aisle .illus-row > .logo { color: light-dark(var(--c), color-mix(in srgb, var(--c), #fff 55%)); }
@@ -392,7 +392,7 @@ const json = JSON.stringify({ base: import.meta.env.BASE_URL, projects: data }).
   /* Logos with a white ground of their own melt into the box */
   .face img { width: 100%; height: 46px; object-fit: contain; mix-blend-mode: multiply; }
   .tag {
-    position: relative; top: 5px; box-sizing: border-box; max-width: 100%; padding: 1px 7px; border-radius: 3px; font-size: 13px; line-height: 19px; font-weight: 500;
+    position: relative; top: 5px; box-sizing: border-box; max-width: 100%; padding: 1px 7px; border-radius: 3px; font-size: 15px; line-height: 19px; font-weight: 500;
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #2b1d08; background: light-dark(#fffdf5, #fff3d9); border: 1px solid light-dark(#d9c7a3, #e2c48d);
   }
   .box:hover .face { transform: translateY(-5px); }
@@ -407,7 +407,7 @@ const json = JSON.stringify({ base: import.meta.env.BASE_URL, projects: data }).
   .mine > .add::before { content: "✓"; font-size: 15px; font-weight: 700; }
   @media (hover: hover) { .shelves > li:not(:hover, .mine, .open) > .add { opacity: 0; } }
   .more {
-    all: unset; cursor: pointer; display: block; width: max-content; margin: 28px auto 0; padding: 9px 20px; border-radius: 20px; font-size: 14px; font-weight: 500;
+    all: unset; cursor: pointer; display: block; width: max-content; margin: 28px auto 0; padding: 9px 20px; border-radius: 20px; font-size: 15px; font-weight: 500;
     color: var(--primary-text-color); background: var(--card-background-color); border: 1px solid var(--divider-color);
   }
   .more[hidden] { display: none; }
@@ -418,7 +418,7 @@ const json = JSON.stringify({ base: import.meta.env.BASE_URL, projects: data }).
   }
   .drawer::before { content: ""; position: absolute; top: -9px; left: calc(var(--at) - 30px); border: 10px solid transparent; border-top: 0; border-bottom-color: light-dark(#fff, #141f3f); }
   .drawer-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 12px; }
-  .drawer-head p { margin: 0; font-size: 16px; }
+  .drawer-head p { margin: 0; font-size: 15px; }
   .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
   .pj { display: flex; align-items: center; gap: 12px; min-width: 0; padding-right: 10px; border-radius: 10px; overflow: hidden; background: light-dark(var(--secondary-background-color), #26376a); transition: background-color .2s ease; }
   .pj:hover { background: color-mix(in srgb, var(--c) 14%, var(--secondary-background-color)); }
@@ -430,7 +430,7 @@ const json = JSON.stringify({ base: import.meta.env.BASE_URL, projects: data }).
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pj-pic .night { display: block; } :root:not([data-theme="light"]) .pj-pic .day { display: none; } }
   .pj-text { min-width: 0; padding: 6px 0; }
   .pj b { display: block; font-size: 15px; font-weight: 500; line-height: 1.3; }
-  .pj small { display: block; margin-top: 2px; font-size: 13px; line-height: 1.35; color: light-dark(var(--secondary-text-color), #cdd8f0); }
+  .pj small { display: block; margin-top: 2px; font-size: 15px; line-height: 1.35; color: light-dark(var(--secondary-text-color), #cdd8f0); }
 
   /* The crate, at the bottom of the screen */
   .crate { position: fixed; z-index: 8; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); width: min(430px, calc(100vw - 24px)); transform: translateX(-50%); }
@@ -450,8 +450,8 @@ const json = JSON.stringify({ base: import.meta.env.BASE_URL, projects: data }).
     box-shadow: 0 12px 26px -6px rgb(0 0 0 / .55);
   }
   .crate-name { padding: 5px 12px; border-radius: 4px; display: flex; flex-direction: column; line-height: 1.2; color: #2b1d08; background: light-dark(#fffdf5, #fff3d9); }
-  .crate-name b { font-size: 16px; } .crate-name span { font-size: 12px; }
-  .crate-go { display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px 0 16px; border-radius: 20px; font-size: 14px; font-weight: 500; white-space: nowrap; color: #fff; background: #1d4fd7; }
+  .crate-name b { font-size: 15px; } .crate-name span { font-size: 12px; }
+  .crate-go { display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px 0 16px; border-radius: 20px; font-size: 15px; font-weight: 500; white-space: nowrap; color: #fff; background: #1d4fd7; }
   .crate-go svg { width: 20px; height: 20px; }
   .crate-open:hover .crate-go { background: #1a43b5; }
   .has-crate main { padding-bottom: 110px; }
@@ -460,13 +460,13 @@ const json = JSON.stringify({ base: import.meta.env.BASE_URL, projects: data }).
   .home { width: min(860px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 48px); box-sizing: border-box; padding: 20px; border: 0; border-radius: 18px; overflow: auto; color: var(--primary-text-color); background: var(--card-background-color); box-shadow: 0 30px 80px rgb(0 0 0 / .5); }
   .home::backdrop { background: rgb(4 10 30 / .6); }
   .home-head { display: flex; align-items: center; justify-content: space-between; }
-  .home h2 { margin: 0; font-size: 24px; font-weight: 700; }
-  .home h3 { margin: 20px 0 10px; font-size: 16px; font-weight: 500; }
+  .home h2 { margin: 0; font-size: 20px; font-weight: 700; }
+  .home h3 { margin: 20px 0 10px; font-size: 15px; font-weight: 500; }
   .home .mine { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  .home .mine button { all: unset; cursor: pointer; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px 0 4px; border-radius: 10px; font-size: 14px; border: 1px solid var(--divider-color); }
+  .home .mine button { all: unset; cursor: pointer; display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px 0 4px; border-radius: 10px; font-size: 15px; border: 1px solid var(--divider-color); }
   .home .mine button:hover { background: var(--secondary-background-color); }
   .home .mine img { width: 44px; height: 32px; padding: 4px; box-sizing: border-box; border-radius: 7px; object-fit: contain; background: #fff; }
-  .home .mine .x { font-size: 18px; color: var(--secondary-text-color); }
+  .home .mine .x { font-size: 20px; color: var(--secondary-text-color); }
   #home-clear { margin-top: 18px; }
   .sr { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip: rect(0 0 0 0); }
   .empty { padding: 40px 0; text-align: center; }

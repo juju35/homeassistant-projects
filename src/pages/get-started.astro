@@ -19,9 +19,9 @@ const ways = [
 ];
 ---
 
-<Base navInBanner title="Get started" description="Three ways to start with the juju35 projects for Home Assistant: let Starter choose, take a pack, or ask an AI assistant to build your dashboards.">
+<Base title="Get started" description="Three ways to start with the juju35 projects for Home Assistant: let Starter choose, take a pack, or ask an AI assistant to build your dashboards.">
   <section class="wrap head">
-    <PageHead icon="mdiRocketLaunchOutline" title="Get started">
+    <PageHead title="Get started">
       <p class="muted lead">{projects.length} projects is a lot. Here are three ways to find yours.</p>
     </PageHead>
   </section>
@@ -148,8 +148,8 @@ const ways = [
     width: 100%; box-sizing: border-box; padding: 16px 20px 18px; border: 9px solid #9c6a40; border-radius: 8px; display: flex; flex-direction: column; flex: 1;
     color: light-dark(#2b1d08, #fff); background: light-dark(#fffdf6, #16244a); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .3), 0 12px 18px -10px rgb(20 20 0 / .6);
   }
-  .board b { font-size: 22px; line-height: 1.2; } .board > span { margin-top: 6px; font-size: 16px; line-height: 1.45; }
-  .board em { margin-top: auto; padding-top: 12px; display: flex; align-items: center; gap: 6px; font-style: normal; font-size: 16px; font-weight: 700; color: light-dark(#1546a0, #a9c8ff); }
+  .board b { font-size: 20px; line-height: 1.2; } .board > span { margin-top: 6px; font-size: 15px; line-height: 1.45; }
+  .board em { margin-top: auto; padding-top: 12px; display: flex; align-items: center; gap: 6px; font-style: normal; font-size: 15px; font-weight: 700; color: light-dark(#1546a0, #a9c8ff); }
   .board em :global(svg) { width: 20px; height: 20px; transition: translate .2s ease; }
   .cross a:hover em :global(svg) { translate: 0 4px; }
   .art { display: block; width: 100%; max-width: 330px; margin: 18px 0 24px; }
@@ -165,10 +165,10 @@ const ways = [
   .way { margin-top: 24px; scroll-margin-top: 80px; } .way :global(.starter-promo), .way :global(.askai) { margin-top: 0; }
   .way :global(.sp-text) { font-size: 15px; }
   .shelf { padding: 20px 22px 22px; border-radius: 16px; background: light-dark(#efe3cd, #16244a); }
-  .else { margin: 24px auto 0; text-align: center; font-size: 16px; } .else a { font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+  .else { margin: 24px auto 0; text-align: center; font-size: 15px; } .else a { font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
   @media (max-width: 860px) {
     .cross ul { grid-template-columns: minmax(0, 1fr); gap: 8px; } .cross { padding: 16px 14px 0; background: var(--sky) -340px calc(100% - 44px) / 1600px 300px repeat-x, var(--top); }
-    .cross a { flex-direction: row; gap: 12px; } .board { padding: 12px 14px; border-width: 7px; } .board b { font-size: 19px; }
+    .cross a { flex-direction: row; gap: 12px; } .board { padding: 12px 14px; border-width: 7px; } .board b { font-size: 20px; }
     .art { flex: none; width: 34%; margin: 0; align-self: flex-end; } .cross li:last-child { margin-bottom: 30px; } .pet { display: none; }
     .shelf { padding: 16px 12px; }
   }

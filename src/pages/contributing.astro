@@ -40,12 +40,11 @@ const homes = plots(neighbours.map((c) => c.chips.length));
 ---
 
 <Base
-  navInBanner
   title="Contributions"
   description="How to help the Home Assistant projects: translate, report a bug, suggest an idea, and the people who already contributed."
 >
   <section class="wrap head">
-    <PageHead icon="mdiHandHeartOutline" title="Contributions">
+    <PageHead title="Contributions">
       <p class="muted lead">Every project is free and open source. A translation, a bug report or an idea makes it better for everyone.</p>
     </PageHead>
   </section>
@@ -142,7 +141,7 @@ const homes = plots(neighbours.map((c) => c.chips.length));
     background: radial-gradient(rgb(0 0 0 / .07) 1.5px, transparent 2px) 0 0 / 13px 11px, light-dark(#dcb27a, #5b432c);
     box-shadow: inset 0 3px 8px rgb(0 0 0 / .3), 0 12px 22px -12px rgb(40 25 0 / .6);
   }
-  .board h2 { margin: 0 0 24px; text-align: center; font-size: 22px; line-height: 1.2; }
+  .board h2 { margin: 0 0 24px; text-align: center; font-size: 20px; line-height: 1.2; }
   .board h2 span { display: inline-block; padding: 9px 24px 11px; border-radius: 0 0 10px 10px; color: #fff; background: #1d4fa8; box-shadow: 0 3px 6px rgb(0 0 0 / .3); }
   .board ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
   .board li {
@@ -153,7 +152,7 @@ const homes = plots(neighbours.map((c) => c.chips.length));
   .board li:hover { rotate: 0deg; translate: 0 -3px; }
   /* The pin */
   .board li::before { content: ""; position: absolute; top: 8px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ff9d8f, #d3281a 60%); box-shadow: 0 4px 4px rgb(0 0 0 / .35); }
-  .board h3 { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 700; }
+  .board h3 { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 700; }
   .board h3 :global(svg) { width: 24px; height: 24px; flex: none; color: #1d4fa8; }
   .board p { margin: 8px 0 0; font-size: 15px; line-height: 1.45; }
   .board .go { margin-top: auto; padding-top: 12px; display: flex; flex-wrap: wrap; gap: 4px 16px; }
@@ -184,8 +183,8 @@ const homes = plots(neighbours.map((c) => c.chips.length));
     box-shadow: inset 0 0 0 2px rgb(0 0 0 / .35), 0 14px 22px -10px rgb(20 20 0 / .6);
   }
   .slate h2 { margin: 0; font: 400 40px/1 "Cookie", cursive; color: #ffdd00; }
-  .slate p { margin: 10px 0 0; font-size: 16px; line-height: 1.5; }
-  .slate dl { margin: 14px 0 0; font-size: 16px; }
+  .slate p { margin: 10px 0 0; font-size: 15px; line-height: 1.5; }
+  .slate dl { margin: 14px 0 0; font-size: 15px; }
   .slate dl div { display: flex; align-items: baseline; gap: 8px; padding: 3px 0; }
   .slate dt { font-weight: 700; }
   .slate dt { flex: none; } .slate dd { margin: 0; flex: 1; display: flex; gap: 8px; align-items: baseline; justify-content: flex-end; text-align: right; }
@@ -199,8 +198,8 @@ const homes = plots(neighbours.map((c) => c.chips.length));
   .bmc:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 
   .sign { position: relative; padding: 30px 24px 18px; text-align: center; color: #fff; background: linear-gradient(light-dark(#2f86cf, #050a1c), var(--top)); }
-  .sign h2 { margin: 0; font-size: 28px; line-height: 1.2; font-weight: 700; }
-  .sign p { margin: 8px auto 0; max-width: 60ch; font-size: 17px; line-height: 1.5; }
+  .sign h2 { margin: 0; font-size: 20px; line-height: 1.2; font-weight: 700; }
+  .sign p { margin: 8px auto 0; max-width: 60ch; font-size: 15px; line-height: 1.5; }
   .moon { position: absolute; z-index: 2; right: 7%; top: 26px; width: 96px; height: 96px; }
   .street { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); }
   .street li { position: relative; display: flex; flex-direction: column; min-width: 0; }
@@ -222,11 +221,11 @@ const homes = plots(neighbours.map((c) => c.chips.length));
   .login:hover { background: #163f88; }
   .free .login { padding: 9px 18px; }
   .name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .avatar { position: relative; flex: none; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; font-size: 18px; color: #1d4fa8; background: #dcecff; }
+  .avatar { position: relative; flex: none; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; font-size: 20px; color: #1d4fa8; background: #dcecff; }
   .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .text { padding: 4px 10px; border-radius: 10px; font-size: 14px; line-height: 1.4; color: var(--primary-text-color); background: var(--plate); box-shadow: 0 1px 3px rgb(20 50 10 / .35); }
+  .text { padding: 4px 10px; border-radius: 10px; font-size: 15px; line-height: 1.4; color: var(--primary-text-color); background: var(--plate); box-shadow: 0 1px 3px rgb(20 50 10 / .35); }
   .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
-  .pchip { padding: 3px 10px; border-radius: 12px; font-size: 14px; line-height: 19px; font-weight: 500; color: var(--primary-text-color); background: var(--plate); box-shadow: 0 1px 3px rgb(20 50 10 / .35); }
+  .pchip { padding: 3px 10px; border-radius: 12px; font-size: 15px; line-height: 19px; font-weight: 500; color: var(--primary-text-color); background: var(--plate); box-shadow: 0 1px 3px rgb(20 50 10 / .35); }
   .pchip:hover { background: light-dark(#dcecff, #274379); }
   .login:focus-visible, .pchip:focus-visible, .board a:focus-visible { outline: 3px solid light-dark(#062464, #fff); outline-offset: 3px; }
   .more { display: flex; justify-content: center; margin: 20px 0 0; }
@@ -244,7 +243,7 @@ const homes = plots(neighbours.map((c) => c.chips.length));
     .street { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .plot .left, .plot .right { scale: .8; transform-origin: bottom; }
     .garden { padding-inline: 6px; }
-    .login { font-size: 14px; }
+    .login { font-size: 15px; }
   }
   @media (prefers-reduced-motion: reduce) { .board li { transition: none; } }
 </style>

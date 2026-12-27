@@ -1,7 +1,6 @@
 ---
 // Every project, filed in a card cabinet: one drawer per category, plus the most popular and the latest ones. One drawer is
 // open at a time (#energy opens it), its projects laid out below. A search (?q=, also from the home page) looks in all of them.
-import Banner from "../components/Banner.astro";
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import Packs from "../components/Packs.astro";
@@ -9,10 +8,8 @@ import ProjectCard from "../components/ProjectCard.astro";
 import { categories, projects, type Project } from "../lib/projects";
 import { kindCounts } from "../lib/kinds";
 import { repoInfo } from "../lib/repo";
-import { PLACES } from "../lib/scenes";
 import { SEARCH_EXAMPLES } from "../lib/search-examples";
 
-const base = import.meta.env.BASE_URL;
 const counts = kindCounts(projects);
 const byTitle = (a: Project, b: Project) => a.title.localeCompare(b.title, "en", { sensitivity: "base", numeric: true });
 const all = [...projects].sort(byTitle);
@@ -22,14 +19,10 @@ const popular = top(12, (p) => (info.get(p.slug)?.downloads ?? 0) * 1000 + (info
 const latest = top(12, (p) => Date.parse(info.get(p.slug)?.created ?? "") || 0);
 const drawersOf = (p: Project) => [p.category, popular.has(p.slug) && "popular", latest.has(p.slug) && "new"].filter(Boolean) as string[];
 const drawers = [
-  { id: "popular", label: "Most popular", accent: "#d99a00", place: "", items: all.filter((p) => popular.has(p.slug)) },
-  { id: "new", label: "Just added", accent: "#1d6fe0", place: "post", items: all.filter((p) => latest.has(p.slug)) },
-  ...categories.map((c) => ({ id: c.id, label: c.label, accent: c.accent, place: c.id, items: all.filter((p) => p.category === c.id) })).filter((d) => d.items.length),
+  { id: "popular", label: "Most popular", items: all.filter((p) => popular.has(p.slug)) },
+  { id: "new", label: "Just added", items: all.filter((p) => latest.has(p.slug)) },
+  ...categories.map((c) => ({ id: c.id, label: c.label, items: all.filter((p) => p.category === c.id) })).filter((d) => d.items.length),
 ];
-const art = (place: string) => {
-  const p = PLACES[place];
-  return p ? `--l:url(${base}scenes/${place}-light.svg);--d:url(${base}scenes/${place}-dark.svg);--x:${(584 - p.focus) * 0.8}px` : "";
-};
 const kinds = [
   { id: "all", label: "All", n: counts.all, says: "" },
   { id: "card", label: "Cards", n: counts.card, says: "Lovelace card: a tile you add to a dashboard." },
@@ -39,14 +32,11 @@ const kinds = [
 ---
 
 <Base
-  navInBanner
   title="Catalog"
   description={`Every Home Assistant project by category: ${counts.card} Lovelace cards, ${counts.integration} integrations and ${counts.theme} ${counts.theme === 1 ? "theme" : "themes"}, with search and filters.`}
 >
   <noscript><style is:inline>.project[hidden] { display: flex !important; } .tools { display: none !important; }</style></noscript>
   <div class="wrap cat">
-    <div class="ha-card banner-card"><Banner /></div>
-
     <section class="room" aria-labelledby="title">
       <header>
         <h1 id="title">Catalog</h1>
@@ -70,22 +60,14 @@ const kinds = [
       <div class="cabinet">
         <ul>
           {drawers.map((d, i) => (
-            <li class:list={["drawer", { open: !i }]} style={`--c:${d.accent}`}>
-              <span class="inside" aria-hidden="true">{d.items.slice(0, 7).map((p) => <i style={`--k:${p.accent}`}></i>)}</span>
+            <li class:list={["drawer", { open: !i }]}>
               <button type="button" data-drawer={d.id} aria-pressed={String(!i)} aria-controls="tray">
-                <span class:list={["pic", d.place && (PLACES[d.place].outdoor ? "out" : "in")]} style={art(d.place)} aria-hidden="true">
-                  {!d.place && <svg viewBox="0 0 200 72"><path d="M0 60h200v12H0z" fill="#8a5a2c" /><path d="M0 60h200v3H0z" fill="#c08a4e" />
-                    <path d="M82 12h36v14q0 18 -18 20q-18 -2 -18 -20z" fill="#f4b91f" /><path d="M82 12h10v14q0 14 12 19q-22 1 -22 -19z" fill="#ffdc70" /><path d="M82 16h-11q0 16 14 18M118 16h11q0 16 -14 18" fill="none" stroke="#d99a00" stroke-width="4" /><path d="M96 45h8v7h-8z" fill="#d99a00" /><path d="M86 52h28v8H86z" fill="#5a3a1c" /><path d="M100 18l2.6 5.4l5.9 .8l-4.3 4.1l1 5.9l-5.2 -2.8l-5.2 2.8l1 -5.9l-4.3 -4.1l5.9 -.8z" fill="#fff" />
-                    {[38, 162].map((x) => <g transform={`translate(${x} 0)`}><path d="M-8 34l-6 24l8 -4l5 6l3 -20zM8 34l6 24l-8 -4l-5 6l-3 -20z" fill="#c2321f" /><circle cy="28" r="15" fill="#e5533d" /><circle cy="28" r="10" fill="#fff4dc" /><path d="M0 21l2.1 4.4l4.8 .6l-3.5 3.3l.9 4.7l-4.3 -2.3l-4.3 2.3l.9 -4.7l-3.5 -3.3l4.8 -.6z" fill="#f4b91f" /></g>)}</svg>}
-                </span>
                 <span class="label"><b>{d.label}</b><span class="n" data-n>{d.items.length}</span></span>
-                <span class="pull" aria-hidden="true"></span>
               </button>
             </li>
           ))}
         </ul>
       </div>
-      <div class="floor" aria-hidden="true"></div>
     </section>
 
     <section class="tray" id="tray" aria-labelledby="tray-title">
@@ -257,7 +239,7 @@ const kinds = [
     if (e.key === "Escape" && q.value) setQuery("");
     if (e.key === "Enter") { if (touch.matches) q.blur(); if (term) toTray(); }
   });
-  // The field lives on the wall, and over the open drawer while that place is out of sight. Moving it drops its focus: on a
+  // The field lives at the top, and over the open drawer while that place is out of sight. Moving it drops its focus: on a
   // phone it stays where it is until the typing ends
   const field = q.closest<HTMLElement>(".search")!;
   let homeSeen = true;
@@ -273,80 +255,72 @@ const kinds = [
 </script>
 
 <style>
+  /* The cabinet at the side, the open drawer's projects at first sight. Pale wood: the projects stay the strongest thing */
   .cat {
-    padding-top: 16px; --wood: light-dark(#b9773a, #6a4629); --wood-hi: light-dark(#d29453, #835a36); --wood-lo: light-dark(#8f5626, #4a2f1b); --brass: light-dark(#d9a93a, #b48a35);
-    --words: light-dark(#1d2330, #f2f5fc); --paper: light-dark(#fffaf0, #22315f); --grain: repeating-linear-gradient(91deg, rgb(60 25 0 / .07) 0 1px, transparent 1px 9px, rgb(255 230 190 / .05) 9px 11px, transparent 11px 23px);
+    display: grid; grid-template-columns: 264px minmax(0, 1fr); grid-template-rows: auto 1fr auto; gap: 18px 32px; align-items: start; padding-top: 28px;
+    --title: light-dark(#062464, #fff); --wood: light-dark(#e6cfa8, #2b2430); --drawer: light-dark(#f8ecd6, #3b3140); --drawer-text: light-dark(#3a2208, #f6e9d6);
   }
-  h1, h2 { margin: 0; line-height: 1.2; }
+  h1, h2 { margin: 0; line-height: 1.2; font-weight: 700; color: var(--title); }
   .cat :is(button, select):focus-visible { outline: 3px solid var(--focus-color); outline-offset: 2px; }
+  .room { display: contents; }
 
-  /* The room */
-  .room { position: relative; margin-top: 16px; padding: 28px 28px 0; border-radius: 12px 12px 0 0; overflow: hidden; background: repeating-linear-gradient(90deg, light-dark(rgb(255 255 255 / .38), rgb(255 255 255 / .03)) 0 26px, transparent 26px 52px) light-dark(#cfe0ee, #1d2c5c); }
-  .room header { max-width: 720px; margin: 0 auto 26px; text-align: center; color: light-dark(#10234f, #fff); }
-  .at { position: absolute; top: 0; scroll-margin-top: 61px; }
+  /* What this page is, and the search */
+  .room header { grid-column: 2; grid-row: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); align-items: center; gap: 0 24px; color: var(--title); }
+  .room header > * { grid-column: 1; } .room header [role="search"] { grid-column: 2; grid-row: 1 / span 3; }
+  .room h1 { font-size: 20px; } .room header p { margin: 0; font-size: 15px; }
   #see { all: unset; cursor: pointer; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; } #see[hidden] { display: none; } #see:focus-visible { outline: 3px solid var(--focus-color); outline-offset: 2px; }
-  .room h1 { font-size: 38px; font-weight: 700; } .room header p { margin: 4px 0 16px; font-size: 18px; }
-  .search { display: flex; align-items: center; gap: 10px; height: 44px; box-sizing: border-box; padding: 0 16px; border-radius: 27px; color: var(--secondary-text-color); background: var(--card-background-color); border: 2px solid var(--primary-color); cursor: text; }
+  .search { display: flex; align-items: center; gap: 10px; height: 48px; box-sizing: border-box; padding: 0 16px; border-radius: 24px; color: var(--secondary-text-color); background: var(--card-background-color); border: 2px solid var(--primary-color); cursor: text; }
   .search :global(svg) { width: 22px; height: 22px; flex: none; color: var(--primary-color); }
   .search input { all: unset; flex: 1; min-width: 0; font-size: 16px; text-align: left; color: var(--primary-text-color); text-overflow: ellipsis; } .search input::placeholder { color: var(--secondary-text-color); opacity: 1; } .search input::-webkit-search-cancel-button { display: none; }
   .search:focus-within { border-color: var(--focus-color); outline: 2px solid var(--focus-color); outline-offset: 1px; }
-  .q-home { height: 54px; } .q-home .search { height: 54px; box-shadow: 0 6px 16px rgb(10 30 70 / .18); } .q-home input { font-size: 17px; }
+  .q-home { height: 48px; }
   .search-clear { all: unset; cursor: pointer; flex: none; width: 36px; height: 36px; margin-right: -8px; border-radius: 50%; display: grid; place-items: center; } .search-clear[hidden] { display: none; } .search-clear:hover { background: var(--secondary-background-color); }
   .kbd { flex: none; font: 500 12px/1 var(--font); padding: 4px 8px; border-radius: 6px; border: 1px solid var(--divider-color); } .search:focus-within .kbd { display: none; } @media (hover: none) { .kbd { display: none; } }
-  .examples { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin-top: 14px; font-size: 15px; }
-  .examples button { border: 0; cursor: pointer; font: 500 15px/1.4 var(--font); padding: 6px 14px; border-radius: 16px; color: light-dark(#10234f, #fff); background: light-dark(#fff, #2f4583); } .examples button:hover { background: light-dark(#eaf3ff, #3b549a); } .examples button[aria-pressed="true"] { color: #fff; background: #1d4fa8; }
+  .examples { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; margin-top: 6px; font-size: 15px; }
+  .examples button { all: unset; cursor: pointer; padding: 6px 4px; text-decoration: underline; text-underline-offset: 3px; } .examples button[aria-pressed="true"] { font-weight: 700; }
 
   /* The cabinet */
-  .cabinet { position: relative; z-index: 1; padding: 22px 20px 24px; border-radius: 6px 6px 0 0; background: var(--grain), linear-gradient(var(--wood-hi), var(--wood)); box-shadow: 0 0 0 1px var(--wood-lo), 0 18px 30px -8px rgb(20 10 0 / .5); }
-  .cabinet::before { content: ""; position: absolute; inset: -9px -10px auto; height: 18px; border-radius: 5px; background: var(--grain), linear-gradient(light-dark(#e2ab6c, #966a42), var(--wood)); box-shadow: 0 4px 6px rgb(20 10 0 / .35); }
-  .cabinet::after { content: ""; position: absolute; inset: auto 0 -20px; height: 20px; background: linear-gradient(90deg, var(--wood-lo) 34px, transparent 34px calc(100% - 34px), var(--wood-lo) calc(100% - 34px)); }
-  .cabinet ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
-  .floor { height: 58px; margin: 0 -28px; border-top: 12px solid light-dark(#fff, #33467f); background: repeating-linear-gradient(90deg, rgb(0 0 0 / .16) 0 2px, transparent 2px 170px), light-dark(#c9a071, #4b3a30); box-shadow: inset 0 14px 16px -8px rgb(20 10 0 / .4); }
-  .drawer { position: relative; display: flex; border-radius: 5px; background: #2b1809; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .4), inset 0 10px 14px rgb(0 0 0 / .6); }
-  .drawer button { all: unset; box-sizing: border-box; position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 9px 9px 0; border-radius: 5px; cursor: pointer; background: var(--grain), linear-gradient(var(--wood-hi), var(--wood) 70%, var(--wood-lo)); box-shadow: inset 0 0 0 1px rgb(255 225 180 / .28), 0 2px 3px rgb(0 0 0 / .4); transition: transform .28s cubic-bezier(.2, .8, .3, 1), box-shadow .28s; }
-  .drawer button:hover { transform: translateY(4px); }
-  .drawer.ajar button { transform: translateY(8px); }
-  .drawer.open { z-index: 2; } .drawer.open button { transform: translateY(19px) scale(1.035); box-shadow: inset 0 0 0 1px rgb(255 225 180 / .4), 0 14px 20px rgb(0 0 0 / .5); }
-  .drawer.none { opacity: .5; }
-  /* The cards inside, seen once the drawer is pulled */
-  .inside { position: absolute; inset: 5px 12px auto; height: 40px; display: flex; gap: 2px; } .inside i { flex: 1; border-radius: 4px 4px 0 0; background: linear-gradient(var(--k) 7px, light-dark(#fff8ea, #cbd5ee) 7px); } .inside i:nth-child(even) { margin-top: 4px; }
-  .pic { display: block; height: 72px; overflow: hidden; border-radius: 4px 4px 0 0; box-shadow: 0 0 0 3px var(--brass); }
-  .pic.out { background: var(--art) calc(50% + var(--x)) 0 / 934px 72px no-repeat, linear-gradient(light-dark(#8fcbfb, #14224a), light-dark(#d8efff, #2a3d78)); } .pic.in { background: var(--art) calc(50% + var(--x)) 0 / 934px 72px no-repeat, color-mix(in srgb, var(--c) 24%, light-dark(#fff, #17244c)); }
-  .pic { --art: var(--l); background: light-dark(#ffe9b8, #3a3358); } .pic svg { display: block; width: 100%; height: 100%; }
-  :global(:root[data-theme="dark"]) .pic { --art: var(--d); }
-  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .pic { --art: var(--d); } }
-  .label { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 44px; padding: 4px 9px; font-size: 15px; line-height: 1.2; color: var(--words); background: var(--paper); border-radius: 0 0 4px 4px; box-shadow: 0 0 0 3px var(--brass); }
-  .label b { font-weight: 700; } .label .n { font-variant-numeric: tabular-nums; }
-  .open .label { color: #fff; background: #1d4fa8; }
-  .pull { align-self: center; width: 52px; height: 15px; margin: 11px 0 9px; border-radius: 4px 4px 26px 26px; background: linear-gradient(light-dark(#ffe08a, #dcb35a), var(--brass) 45%, light-dark(#9a701a, #6d5220)); box-shadow: 0 3px 3px rgb(20 10 0 / .45); }
+  .cabinet { grid-column: 1; grid-row: 1 / span 2; padding: 10px; border-radius: 8px; background: var(--wood); }
+  @media (min-height: 861px) { .cabinet { position: sticky; top: 76px; } }
+  .cabinet ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+  .drawer { display: flex; }
+  .drawer button { all: unset; box-sizing: border-box; flex: 1; min-width: 0; cursor: pointer; border-radius: 5px; color: var(--drawer-text); background: var(--drawer); transition: transform .2s ease; }
+  .drawer button:hover { transform: translateX(4px); }
+  .drawer.open button { margin-right: -22px; padding-right: 22px; font-weight: 700; color: light-dark(#fff, #062464); background: light-dark(#062464, #dce8ff); } .drawer.open button:hover { transform: none; }
+  .drawer.ajar button { font-weight: 700; } .drawer.none { opacity: .5; }
+  .label { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 44px; padding: 0 14px; font-size: 15px; line-height: 1.2; } .label b { font-weight: inherit; } .label .n { font-variant-numeric: tabular-nums; }
 
-  /* The open drawer, seen from above */
-  .tray { position: relative; padding: 0 22px 26px; scroll-margin-top: 61px; border: solid var(--wood); border-width: 0 14px 16px; border-radius: 0 0 12px 12px; background: light-dark(#ead9bf, #18203f); box-shadow: inset 0 16px 18px -10px rgb(20 10 0 / .35); }
-  .tools { position: sticky; top: 61px; z-index: 5; display: flex; justify-content: space-between; gap: 14px; margin: 0 -22px; padding: 10px 22px; background: var(--grain), linear-gradient(var(--wood-hi), var(--wood)); box-shadow: 0 5px 9px -2px rgb(20 10 0 / .4); }
-  .pick { display: flex; align-items: center; gap: 6px; } .cat select { height: 44px; padding: 0 12px; border: 0; border-radius: 8px; font: 700 16px var(--font); color: var(--words); background: var(--paper); cursor: pointer; }
-  .step { all: unset; box-sizing: border-box; cursor: pointer; width: 44px; height: 44px; border-radius: 8px; display: grid; place-items: center; color: var(--words); background: var(--paper); } .step:hover { background: light-dark(#fff, #30437c); } .step :global(svg) { width: 26px; height: 26px; }
-  .q-dock { flex: 1; max-width: 420px; }
-  .tray-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 20px 0 16px; color: var(--words); }
-  .tray h2 { flex: 1 1 260px; font-size: 27px; font-weight: 700; outline: none; overflow-wrap: anywhere; }
-  .kinds { display: flex; flex-wrap: wrap; gap: 6px; } .kinds button { all: unset; box-sizing: border-box; cursor: pointer; min-height: 40px; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; border-radius: 20px; font-size: 15px; font-weight: 500; } .kinds button[hidden] { display: none; } .kinds button:hover { background: light-dark(rgb(255 255 255 / .6), rgb(255 255 255 / .1)); } .kinds button[aria-pressed="true"] { color: #fff; background: #1d4fa8; }
-  .sort { display: flex; align-items: center; gap: 8px; font-size: 15px; } .cat .sort select { height: 40px; font-size: 15px; font-weight: 500; }
-  .says { margin: -6px 0 16px; font-size: 15px; color: var(--words); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 22px 18px; }
-  .empty { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 44px 0; text-align: center; font-size: 18px; color: var(--words); } .empty[hidden] { display: none; } .empty p { margin: 0; }
-  .next { all: unset; box-sizing: border-box; cursor: pointer; display: flex; width: fit-content; min-height: 48px; margin: 26px auto 0; align-items: center; gap: 6px; padding: 0 16px 0 22px; border-radius: 8px; font-size: 16px; color: var(--words); background: var(--paper); box-shadow: 0 0 0 3px var(--brass), 0 5px 10px rgb(20 10 0 / .3); } .next[hidden] { display: none; } .next:hover { background: light-dark(#fff, #30437c); } .next :global(svg) { width: 24px; height: 24px; }
-  .packs-slot { margin-block: 34px 20px; }
+  /* The open drawer */
+  .tray { grid-column: 2; grid-row: 2; position: relative; min-width: 0; scroll-margin-top: 230px; } .at { position: absolute; top: 0; scroll-margin-top: 230px; }
+  .tools { position: sticky; top: 60px; z-index: 5; display: flex; justify-content: space-between; gap: 14px; margin: 0 0 12px; padding: 8px 0; background: var(--primary-background-color); } .tools:has(.q-dock:empty) { display: none; }
+  .pick { display: none; align-items: center; gap: 6px; } .cat select { height: 44px; padding: 0 12px; border: 0; border-radius: 8px; font: 700 15px var(--font); color: var(--primary-text-color); background: var(--card-background-color); cursor: pointer; }
+  .step { all: unset; box-sizing: border-box; cursor: pointer; width: 44px; height: 44px; border-radius: 8px; display: grid; place-items: center; background: var(--card-background-color); } .step :global(svg) { width: 26px; height: 26px; }
+  .q-dock { flex: 1; max-width: 420px; margin-left: auto; }
+  .tray-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; padding: 0 0 16px; }
+  .tray h2 { flex: 1 1 260px; font-size: 32px; outline: none; overflow-wrap: anywhere; }
+  .kinds { display: flex; flex-wrap: wrap; gap: 0 18px; } .kinds button { all: unset; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; font-size: 15px; color: var(--secondary-text-color); text-underline-offset: 6px; } .kinds button[hidden] { display: none; } .kinds button:hover { text-decoration: underline; }
+  .kinds button[aria-pressed="true"] { color: var(--title); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; }
+  .sort { display: flex; align-items: center; gap: 8px; font-size: 15px; } .cat .sort select { font-weight: 500; background: none; } .cat .sort option { background: var(--card-background-color); }
+  .says { margin: -6px 0 16px; font-size: 15px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 24px; }
+  .empty { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 44px 0; text-align: center; font-size: 20px; } .empty[hidden] { display: none; } .empty p { margin: 0; }
+  .next { all: unset; box-sizing: border-box; cursor: pointer; display: flex; width: fit-content; min-height: 48px; margin: 26px auto 0; align-items: center; gap: 6px; font-size: 15px; color: var(--title); text-decoration: underline; text-underline-offset: 4px; } .next[hidden] { display: none; } .next :global(svg) { width: 24px; height: 24px; }
+  .packs-slot { grid-column: 1 / -1; margin-block: 34px 20px; }
 
-  @media (max-width: 1000px) { .cabinet ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @media (max-width: 760px) {
-    .room { padding: 22px 12px 0; } .room h1 { font-size: 30px; } .room header p { font-size: 16px; } .floor { margin: 0 -12px; height: 44px; }
-    .cabinet { padding: 18px 10px 18px; } .cabinet ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; } .drawer:first-child { grid-column: 1 / -1; } .cabinet::before { inset-inline: -5px; }
-    .drawer button { padding: 7px 7px 0; } .pic { height: 48px; } .pic.out, .pic.in { background-size: 623px 48px, auto; background-position: calc(50% + var(--x) * .667) 0, 0 0; } .label { font-size: 14px; min-height: 42px; padding: 3px 8px; } .pull { width: 40px; height: 9px; margin: 7px 0 6px; } .drawer.open button { transform: translateY(13px) scale(1.02); }
-    .tray { padding: 0 10px 20px; border-width: 0 6px 10px; } .tools { margin: 0 -10px; padding: 8px 10px; gap: 8px; } .step { display: none; } .pick, .q-dock { flex: 1 1 0; min-width: 0; } .pick select { width: 100%; } .tools:has(.q-dock :focus) .pick { display: none; } .q-dock .search { padding: 0 12px; } .q-dock:empty { display: none; }
-    .tray h2 { flex-basis: 100%; font-size: 23px; } .tray-head { gap: 10px; padding-top: 16px; } .kinds { gap: 2px; } .kinds button { padding: 0 10px; } .sort { width: 100%; }
-    .grid { gap: 18px; }
+  /* Tablets and phones: a list to pick the drawer, no cabinet */
+  @media (max-width: 899px) {
+    .cat { display: block; padding-top: 20px; }
+    .room header { display: block; } .room header p { margin: 2px 0 12px; }
+    .cabinet { display: none; }
+    .tray { margin-top: 12px; } .tray, .at { scroll-margin-top: 60px; }
+    .tools:has(.q-dock:empty) { display: flex; } .q-dock:empty { display: none; }
+    .pick { display: flex; flex: 1; min-width: 0; } .pick select { flex: 1; min-width: 0; }
+  }
+  @media (max-width: 600px) {
+    .step { display: none; } .q-dock { flex: 1 1 0; min-width: 0; } .q-dock .search { padding: 0 12px; } .tools:has(.q-dock :focus) .pick { display: none; }
+    .tray h2 { flex-basis: 100%; } .sort { width: 100%; }
   }
   /* minmax(0, 1fr), not 1fr (= minmax(auto, 1fr)): the column must not grow to a card's min-content width (316px at 320px) */
-  @media (max-width: 380px) { .grid { grid-template-columns: minmax(0, 1fr); } }
-  @media (max-width: 760px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 600px) { .grid { grid-template-columns: minmax(0, 1fr); } }
   @media (prefers-reduced-motion: reduce) { .drawer button { transition: none; } }
 </style>

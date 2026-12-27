@@ -34,30 +34,34 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
 (`watch-releases.yml`): nothing to trigger by hand.
 
 ## Where things live
-- `src/pages/index.astro` — the **home page**: banner, search (it opens the catalog with `?q=`), then the presentation,
+- `src/pages/index.astro` — the **home page**: its one sentence, the search (it opens the catalog with `?q=`), then the presentation,
   `src/components/House.astro`: a house cut in half, one floor per theme with two real animated cards each (chosen in its
   `floors` list), the ground explaining cards / integrations / themes, the workshop (`MadeIn.astro`, « behind the projects ») and the doors to the catalog's categories. The rooms
   are drawn by `scripts/house.py` → `src/assets/house/*.svg` (edit the room's function and run it, never the SVG by hand).
-  The green car is the owner's, drawn once in `scripts/car.py` for the garage, the banner and the « car » category: change it there and run
+  The green car is the owner's, drawn once in `scripts/car.py` for the garage, the profile's banner and the « car » category: change it there and run
   `house.py`, `scenes.py` and `banner.py`.
-  The sun beside its roof (the moon at night), those of the banner, is the theme switch. The rocket beside it
+  The sun beside its roof (the moon at night) is the theme switch. The rocket beside it
   leads to Get started (`StarterLink.astro`), the airship's screen and the living room's TV to the video tour (`TourLink.astro`).
-- `scripts/banner.py` → `public/banner/{site,readme,phone}-{light,dark}.svg` — **the banner**: the home page's house, cut in half, beside
-  the name, with the ground bar of the illustrated headers. `Banner.astro` shows it at the top of **every page** (menu under it), and the README of
-  `juju35/juju35` shows it from the site's address: change the script and run it, never the SVGs, and both follow.
+- **Visual hierarchy**, on every page: one thin bar at the top (`Base.astro`: name, menu in words, theme, the yellow Buy me a coffee; a menu
+  button under 1060 px), never a picture above the page's title. **Three text sizes**: 32 px for the page's title, 20 px for section titles
+  and the line under the title, 15 px for the rest (smaller only for labels inside pictures and chips). **One filled button per screen**
+  (blue on the home page, the Marketplace's cyan on a project's page), the other actions are underlined links; yellow is for the support button only. Check a
+  new page by blurring its first screen (10 px): its title and its main action must still stand out.
+- `scripts/banner.py` → `public/banner/{readme,phone}-{light,dark}.svg` — **the banner** of the README of `juju35/juju35`, which shows it
+  from the site's address (the site itself no longer does): the home page's house, cut in half, beside the name. Change the script and run it, never the SVGs.
 - `src/lib/garden.mjs` + `src/pages/garden/[name].svg.ts` → `garden/{wide,phone}-{light,dark}.svg` — **the garden** at the end of that README: a
   flower per week (merged pull requests), the stars added up, the counters. Redrawn at each deployment from `src/data/garden.json`, refreshed by
   `scripts/garden-data.mjs` (GraphQL; on failure the committed snapshot is used). Never rename these pictures: the README links them.
-- `src/pages/catalog.astro` — **every project**, in a card cabinet: a drawer per category (its front shows the category's scene), plus
+- `src/pages/catalog.astro` — **every project**, in a card cabinet at the side of the page (a list on phones): a drawer per category, plus
   « Most popular » (downloads, then stars; open on arrival) and « Just added », both worked out at build time. One drawer is open at a
-  time (`catalog/#energy` opens it), its projects are index cards (`ProjectCard.astro`); a search looks in every drawer. Old home page addresses
+  time (`catalog/#energy` opens it), its projects show beside it (`ProjectCard.astro`); a search looks in every drawer. Old home page addresses
   (`/?q=`, `/?kind=`, `/#energy`) are sent there by the home page.
 - `src/pages/get-started.astro` — **Get started**, the three ways in, on a lawn: Starter (`StarterPromo.astro`), the packs
   (`Packs.astro`, cardboard boxes, also on the catalog, hidden while searching or filtering) and the AI assistant (`AskAI.astro`). The home page only links
   to it (rocket, « Where to start? »); the languages are the flags hung in the house's attic (`Flags.astro`).
 - `src/lib/manual.ts` — **the user manuals** (`manual` of `projects.yaml`): their chapters are read at build time from `docs/content/*.md` of the
   repository, link by link from the welcome page, and **published on this site** by `src/pages/projects/[slug]/manual/[...page].astro`
-  (`/projects/<slug>/manual/<chapter>/`): the open book of the project's page (`ManualBook.astro`), under the banner and the menu, so the
+  (`/projects/<slug>/manual/<chapter>/`): the open book of the project's page (`ManualBook.astro`), under the same menu, so the
   visitor never leaves the site. Covers on Get started (`ManualShelf.astro`). Every link to `juju35.github.io/ha-*/` is turned to these pages.
   The text belongs to the project: a wrong word or link is fixed in its repository, never here.
 - `src/pages/brands.astro` — **the brands**, on shelves by aisle (`src/lib/brand-shelves.mjs` sorts them from the categories of their
@@ -78,7 +82,7 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
 - `src/lib/projects.ts` — `CUSTOM_ICONS` for icons MDI lacks (e.g. `matterLogo`); check an MDI name exists
   in `node_modules/@mdi/js/mdi.js` before using it.
 - `scripts/scenes.py` → `public/scenes/<place>-{light,dark}.svg` — the **illustrated headers**, one place per category
-  (weather station, solar house, server room, school…), by day and by night: the drawers of the catalog, project pages, 404 (`lost`)
+  (weather station, solar house, server room, school…), by day and by night: the doors of the home page, 404 (`lost`)
   and the category scenes of the presentation video. Edit the place's function and run `python3 scripts/scenes.py`, never the SVG by hand. A new
   category needs its place there and its entry in `src/lib/scenes.ts` (sky or room, ground bar, subject shown on a phone);
   `test/projects-data.test.mjs` checks both.

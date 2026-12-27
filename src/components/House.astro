@@ -2,7 +2,7 @@
 // The home page's presentation: a house cut in half, from the roof down to the cellar. Each floor hangs real cards (the
 // animations of the projects' repositories) over the things they draw; the ground tells cards, integrations and themes
 // apart; the brass plate leads to the catalog. The sun (the moon at night) is the site's theme switch: everything follows it.
-// The rooms are drawn by scripts/house.py and inlined, so they follow the theme and move. The slot (banner, search) sits
+// The rooms are drawn by scripts/house.py and inlined, so they follow the theme and move. The slot (title, search) sits
 // in the sky above the roof; the slot « shelf » (the brands) under the house, before the catalog.
 import moon from "../assets/garden/moon.svg?raw";
 import Icon from "./Icon.astro";
@@ -106,7 +106,7 @@ const panels = [0, 62, 124, 186];
               <pattern id="roof-bricks" width="26" height="20" patternUnits="userSpaceOnUse"><path d="M0 0h26M0 10h26M8 0v10M21 10v10" stroke="#fff" stroke-opacity=".22" stroke-width="1.5" /></pattern>
             </defs>
           </svg>
-          <svg class="h-gable" viewBox="0 0 1208 320" aria-hidden="true">
+          <svg class="h-gable" preserveAspectRatio="none" viewBox="0 0 1208 320" aria-hidden="true">
             <path class="h-r1" d="M604 6L1208 320H0Z" /><path d="M604 6L1208 320H0Z" fill="url(#roof-tiles)" />
             <path class="h-r2" d="M604 40L1132 320H76Z" />
             <path d="M604 40L1132 320H76Z" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="6" />
@@ -138,10 +138,6 @@ const panels = [0, 62, 124, 186];
             <circle cx="187" cy="82" r="23" fill="#8c5526" /><circle cx="187" cy="82" r="18" class="h-pane" /><path d="M187 64v36M169 82h36" stroke="#8c5526" stroke-width="3" />
             <g transform="translate(34 90) rotate(-31)">{[0, 27, 54].map((x) => <><rect x={x} width="25" height="18" rx="2" fill="#163a86" stroke="#c3ccd6" stroke-width="1.2" /><path d={`M${x + 8.5} 1v16M${x + 16.5} 1v16M${x + 1} 9h23`} stroke="#7fa8f0" /></>)}</g>
           </svg>
-          <div class="h-intro">
-            <h1>Home Assistant cards that draw what your home is doing</h1>
-            <p>When the shutter closes, the card closes it too. This is the house of juju35: {projects.length} projects for Home Assistant, free and open source.</p>
-          </div>
         </div>
         <div class="h-slab" aria-hidden="true"></div>
         <Flags />
@@ -228,27 +224,17 @@ const panels = [0, 62, 124, 186];
   .h-r1 { fill: var(--roof); } .h-r2 { fill: var(--roof2); } .h-pane { fill: #ffd45e; }
   .h-defs { position: absolute; }
   .h-gable, .h-small { display: block; width: 100%; height: auto; overflow: visible; }
-  .h-gable { display: none; }
+  /* Lower than it is drawn, so that the attic shows on the first screen */
+  .h-gable { display: none; aspect-ratio: 1208 / 262; }
   .h-smoke circle { fill: #fff; opacity: .5; animation: h-smoke 5s ease-out infinite; }
   .h-smoke circle:nth-child(2) { animation-delay: -1.700s; } .h-smoke circle:nth-child(3) { animation-delay: -3.400s; }
-  .h-intro { color: #fff; background: var(--roof2); padding: 20px 20px 24px; }
-  .h-intro h1 { margin: 0; font-size: 29px; line-height: 1.14; font-weight: 700; }
-  .h-intro p { margin: 12px 0 0; font-size: 16px; line-height: 1.5; max-width: 62ch; }
   /* From tablets on, the wide low roof; the text starts on its gable, and holds in it on wide screens */
   @media (min-width: 701px) {
+    .h-build:not(.h-dug) { margin-top: 56px; }
     .h-gable { display: block; } .h-small { display: none; }
-    .h-intro {
-      margin-top: -72px; padding: 0 20px 26px; background: linear-gradient(transparent 72px, var(--roof2) 72px);
-      display: flex; flex-direction: column; align-items: center; text-align: center; position: relative;
-    }
-    .h-intro h1 { width: 420px; font-size: 30px; }
-    .h-intro p { width: 600px; max-width: 100%; }
   }
   @media (min-width: 1100px) {
     .h-roof { position: relative; margin-inline: calc(-1 * min(44px, (100vw - 100%) / 2)); }
-    .h-intro { position: absolute; inset: auto 0 20px; margin: 0; padding: 0; background: none; }
-    .h-intro h1 { width: 460px; font-size: 33px; }
-    .h-intro p { width: 620px; margin-top: 10px; font-size: 17px; }
   }
   /* The sun and the moon, in the sky on the left of the roof */
   .h-orb {
@@ -264,7 +250,7 @@ const panels = [0, 62, 124, 186];
   @media (min-width: 701px) {
     .h-orb { left: 3%; top: 0; } .h-orb svg { width: 84px; height: 84px; }
     .h-orb-label {
-      position: relative; width: auto; height: auto; clip: auto; padding: 5px 12px; border-radius: 14px; font-size: 13px; font-weight: 500;
+      position: relative; width: auto; height: auto; clip: auto; padding: 5px 12px; border-radius: 14px; font-size: 15px; font-weight: 500;
       color: light-dark(#062464, #fff); background: light-dark(rgb(255 255 255 / .7), rgb(255 255 255 / .14));
     }
     .h-orb:hover .h-orb-label { background: light-dark(#fff, rgb(255 255 255 / .24)); }
@@ -280,8 +266,8 @@ const panels = [0, 62, 124, 186];
     content-visibility: auto; contain-intrinsic-size: auto 600px;
   }
   .h-text, .h-tab { position: relative; z-index: 1; }
-  .h-text h2, .h-under h2 { margin: 0; font-size: 28px; line-height: 1.2; font-weight: 700; }
-  .h-text p { margin: 10px 0 0; font-size: 16px; line-height: 1.55; color: var(--room-sub); max-width: 34ch; }
+  .h-text h2, .h-under h2 { margin: 0; font-size: 20px; line-height: 1.2; font-weight: 700; }
+  .h-text p { margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: var(--room-sub); max-width: 34ch; }
   .h-text ul { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 18px; font-size: 15px; }
   .h-text a { display: inline-flex; align-items: center; min-height: 34px; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
   .h-text a:hover { text-decoration-thickness: 2px; }
@@ -304,9 +290,9 @@ const panels = [0, 62, 124, 186];
   .h-mats li { display: flex; gap: 16px; align-items: flex-start; }
   .h-mats svg { flex: none; }
   .h-mats h3 { margin: 0; font-size: 20px; font-weight: 700; }
-  .h-mats p { margin: 6px 0 0; font-size: 16px; line-height: 1.5; color: #efe3d8; }
+  .h-mats p { margin: 6px 0 0; font-size: 15px; line-height: 1.5; color: #efe3d8; }
   .h-doors { margin-top: 48px; padding: 28px; border-radius: 16px; color: light-dark(#2c2411, #fff); background: linear-gradient(light-dark(#e9d9ae, #34477c), light-dark(#cdb77f, #2a3a68)); box-shadow: 0 16px 30px -14px rgb(0 0 0 / .6); }
-  .h-doors > p { margin: 6px 0 20px; font-size: 16px; }
+  .h-doors > p { margin: 6px 0 20px; font-size: 15px; }
   .h-doors ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
   .h-doors li a { display: block; height: 100%; border-radius: 12px; overflow: hidden; background: light-dark(#fff, #1d2b50); color: light-dark(#1c1e21, #fff); box-shadow: 0 8px 16px -10px rgb(40 25 0 / .7); transition: transform .2s ease; }
   .h-doors li a:hover { transform: translateY(-3px); }
@@ -321,8 +307,8 @@ const panels = [0, 62, 124, 186];
   .h-door > span { flex: 1; } .h-door small { font-size: 15px; font-weight: 400; color: var(--secondary-text-color); }
   .h-all { grid-column: span 3; }
   .h-doors .h-all a { position: relative; display: flex; align-items: center; min-height: 138px; background: #062464; color: #fff; }
-  .h-all-text { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 6px; padding: 18px 28px; font-size: 16px; }
-  .h-all-text b { font-size: 24px; line-height: 1.2; font-weight: 700; }
+  .h-all-text { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 6px; padding: 18px 28px; font-size: 15px; }
+  .h-all-text b { font-size: 20px; line-height: 1.2; font-weight: 700; }
   .h-all-text svg { width: 28px; height: 28px; transition: transform .2s ease; }
   .h-all a:hover svg { transform: translateX(6px); }
   .h-fan { position: absolute; inset: 0 24px 0 auto; width: 420px; }
@@ -344,12 +330,12 @@ const panels = [0, 62, 124, 186];
     .h-floor { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 26px 16px calc((100vw - 32px) * 280 / var(--vw) + 16px); }
     .h-tab { width: 100%; } .h-tab ~ .h-tab { display: none; }
     .h-pics { right: auto; width: calc(1092 / var(--vw) * 100%); left: calc(var(--vx) / var(--vw) * -100%); }
-    .h-text h2, .h-under h2 { font-size: 24px; } .h-text p { margin-top: 8px; }
+    .h-text h2, .h-under h2 { font-size: 20px; } .h-text p { margin-top: 8px; }
     .h-under { padding: 28px 10px 34px; }
     .h-doors { margin-top: 36px; padding: 20px 14px; } .h-doors > p { margin-bottom: 16px; }
     .h-doors ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .h-all { order: -1; grid-column: 1 / -1; } .h-doors li:nth-last-child(2) { grid-column: 1 / -1; }
     .h-all-text { padding: 18px; } .h-all-text b { font-size: 20px; max-width: 9em; } .h-all-text > span { max-width: 11em; } .h-fan { width: 120px; }
-    .h-door { padding: 0 10px; gap: 8px; font-size: 14px; } .h-door small { font-size: 14px; }
+    .h-door { padding: 0 10px; gap: 8px; font-size: 15px; } .h-door small { font-size: 15px; }
   }
 </style>

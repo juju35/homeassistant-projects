@@ -2,7 +2,6 @@
 // A chapter of a project's user manual, read as an open book like on the project's page (ManualBook.astro): the contents on the
 // left page, the chapter on the right one. The text stays in the project's repository, docs/content/ (lib/manual.ts).
 import Base from "../../../../layouts/Base.astro";
-import Banner from "../../../../components/Banner.astro";
 import Icon from "../../../../components/Icon.astro";
 import ProjectLogo from "../../../../components/ProjectLogo.astro";
 import { categoryOf, projects, repoUrl, type Project } from "../../../../lib/projects";
@@ -31,9 +30,8 @@ const TOC_SHOWN = 9;
 const here = `${base}projects/${project.slug}/`;
 ---
 
-<Base navInBanner title={at ? `${chapter.title} · ${project.title} manual` : `${project.title} user manual`} description={`${chapter.subtitle}. ${project.title} for Home Assistant, the user manual.`} image={`og/${project.slug}.png`}>
+<Base title={at ? `${chapter.title} · ${project.title} manual` : `${project.title} user manual`} description={`${chapter.subtitle}. ${project.title} for Home Assistant, the user manual.`} image={`og/${project.slug}.png`}>
   <div class="wrap reader" style={`--c:${project.accent}`}>
-    <div class="ha-card banner-card"><Banner /></div>
     <nav class="crumbs" aria-label="Breadcrumb">
       <a href={`${base}catalog/`}>Catalog</a><Icon name="mdiChevronRight" /><a href={`${base}catalog/#${category.id}`}>{category.label}</a><Icon name="mdiChevronRight" /><a href={here}>{project.title}</a><Icon name="mdiChevronRight" />{at ? <a href={manual.url}>User manual</a> : <span>User manual</span>}
     </nav>
@@ -101,11 +99,11 @@ const here = `${base}projects/${project.slug}/`;
 
   .contents { position: sticky; top: 78px; max-height: calc(100vh - 96px); overflow-y: auto; scrollbar-width: thin; }
   .contents summary { display: flex; align-items: center; gap: 12px; padding: 2px 4px 14px; } summary { list-style: none; } summary::-webkit-details-marker { display: none; }
-  summary span { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; } summary b { font-size: 18px; font-weight: 700; } summary small { font-size: 14px; color: var(--soft); }
+  summary span { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; } summary b { font-size: 20px; font-weight: 700; } summary small { font-size: 15px; color: var(--soft); }
   summary :global(.fold) { display: none; width: 24px; height: 24px; margin-left: auto; transition: rotate .2s ease; }
   ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
   li a { position: relative; display: flex; align-items: center; gap: 10px; padding: 9px 6px; border-bottom: 1px dotted var(--rule); font-size: 15px; line-height: 1.3; }
-  li a :global(svg) { flex: none; width: 21px; height: 21px; color: var(--tint); } li span { flex: 1; min-width: 0; } li i { flex: none; font-style: normal; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--soft); }
+  li a :global(svg) { flex: none; width: 21px; height: 21px; color: var(--tint); } li span { flex: 1; min-width: 0; } li i { flex: none; font-style: normal; font-size: 15px; font-variant-numeric: tabular-nums; color: var(--soft); }
   li a:hover { background: color-mix(in srgb, var(--c) 12%, transparent); }
   /* The bookmark: a ribbon at the chapter being read */
   li a[aria-current] { font-weight: 700; background: color-mix(in srgb, var(--c) 17%, transparent); }
@@ -114,25 +112,25 @@ const here = `${base}projects/${project.slug}/`;
 
   header { padding-bottom: 18px; border-bottom: 2px solid var(--rule); }
   .num { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 15px; font-weight: 500; color: var(--tint); } .num svg { width: 22px; height: 22px; }
-  h1 { margin: 8px 0 0; font-size: 34px; line-height: 1.15; font-weight: 700; text-wrap: balance; }
-  .lead { margin: 8px 0 0; font-size: 18px; line-height: 1.5; color: var(--soft); }
+  h1 { margin: 8px 0 0; font-size: 32px; line-height: 1.15; font-weight: 700; text-wrap: balance; }
+  .lead { margin: 8px 0 0; font-size: 20px; line-height: 1.5; color: var(--soft); }
   .toc { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 16px; } .toc a { font-size: 15px; font-weight: 500; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 4px; } .toc a:hover { text-decoration-color: currentColor; }
 
   .long { margin-top: 16px; } .long summary { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 18px; font-size: 15px; font-weight: 500; cursor: pointer; background: color-mix(in srgb, var(--c) 15%, transparent); } .long summary svg { width: 20px; height: 20px; } .long[open] summary svg { rotate: 180deg; }
 
-  .text { font-size: 16.5px; line-height: 1.68; }
+  .text { font-size: 15px; line-height: 1.68; }
   .text :global(:is(h2, h3)) { scroll-margin-top: 84px; line-height: 1.25; font-weight: 700; text-wrap: balance; }
-  .text :global(h2) { margin: 38px 0 10px; font-size: 24px; } .text :global(h3) { margin: 28px 0 8px; font-size: 19px; } .text :global(h4) { margin: 22px 0 6px; font-size: 16.5px; }
+  .text :global(h2) { margin: 38px 0 10px; font-size: 20px; } .text :global(h3) { margin: 28px 0 8px; font-size: 20px; } .text :global(h4) { margin: 22px 0 6px; font-size: 15px; }
   .text :global(:is(p, ul, ol)) { margin: 12px 0; max-width: 74ch; } .text :global(:is(ul, ol)) { padding-left: 24px; } .text :global(li) { margin: 6px 0; } .text :global(li::marker) { color: var(--tint); font-weight: 700; }
   .text :global(strong) { font-weight: 700; }
   .text :global(a:not(.btn, .hl, .ha-badge)) { font-weight: 500; color: var(--tint); text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 3px; } .text :global(a:not(.btn, .hl):hover) { text-decoration-color: currentColor; }
   .text :global(a.hl) { margin-left: 8px; font-weight: 400; color: var(--soft); opacity: 0; transition: opacity .15s; } .text :global(:is(h2, h3):hover a.hl), .text :global(a.hl:focus-visible) { opacity: 1; }
   .text :global(hr) { margin: 28px 0; border: 0; border-top: 1px solid var(--rule); }
   .text :global(code) { font-size: .87em; } .text :global(:not(pre) > code) { padding: 1px 6px; border-radius: 5px; background: light-dark(#f1e8d2, #2a3b6e); overflow-wrap: anywhere; }
-  .text :global(.code-block) { position: relative; margin: 16px 0; } .text :global(pre) { margin: 0; padding: 14px 48px 14px 16px; overflow-x: auto; border-radius: 8px; font-size: 14px; line-height: 1.55; background: light-dark(#f5edda, #12203f); }
+  .text :global(.code-block) { position: relative; margin: 16px 0; } .text :global(pre) { margin: 0; padding: 14px 48px 14px 16px; overflow-x: auto; border-radius: 8px; font-size: 15px; line-height: 1.55; background: light-dark(#f5edda, #12203f); }
   .text :global(.doc-copy) { position: absolute; top: 6px; right: 6px; } .text :global(.doc-copy .i-done), .text :global(.doc-copy.done .i-copy) { display: none; } .text :global(.doc-copy.done .i-done) { display: block; }
   .text :global(.btn-row) { display: flex; flex-wrap: wrap; gap: 10px; }
-  .text :global(a.btn) { height: 44px; padding: 0 20px; border-radius: 22px; font-size: 16px; color: #fff; background: #1d4fa8; } .text :global(a.btn.ghost) { color: var(--words); background: color-mix(in srgb, var(--c) 18%, transparent); }
+  .text :global(a.btn) { height: 44px; padding: 0 20px; border-radius: 22px; font-size: 15px; color: #fff; background: #1d4fa8; } .text :global(a.btn.ghost) { color: var(--words); background: color-mix(in srgb, var(--c) 18%, transparent); }
   .text :global(a.ha-badge) { display: inline-flex; vertical-align: middle; } .text :global(a.ha-badge img) { max-width: 100%; height: auto; border-radius: 20px; }
 
   /* The captures, stuck on the page */
@@ -140,15 +138,15 @@ const here = `${base}projects/${project.slug}/`;
 
   /* Notes in the margin's colours: in short, an example, a tip… */
   .text :global(blockquote) { --a: var(--c); margin: 18px 0; padding: 12px 18px; border-left: 4px solid var(--a); border-radius: 4px 8px 8px 4px; background: color-mix(in srgb, var(--a) 11%, transparent); } .text :global(blockquote p) { margin: 5px 0; }
-  .text :global(.alert-summary) { font-size: 17.5px; } .text :global(.alert-example) { --a: #1e88e5; } .text :global(.alert-tip) { --a: #2e9e55; } .text :global(.alert-note) { --a: #6d7fa8; } .text :global(.alert-important) { --a: #8e24aa; } .text :global(.alert-warning) { --a: #e07b00; }
+  .text :global(.alert-summary) { font-size: 15px; } .text :global(.alert-example) { --a: #1e88e5; } .text :global(.alert-tip) { --a: #2e9e55; } .text :global(.alert-note) { --a: #6d7fa8; } .text :global(.alert-important) { --a: #8e24aa; } .text :global(.alert-warning) { --a: #e07b00; }
   .text :global(.alert-title) { font-size: 15px; font-weight: 700; color: color-mix(in srgb, var(--a), light-dark(#000, #fff) 42%); }
 
-  .text :global(table) { width: 100%; margin: 18px 0; border-collapse: collapse; font-size: 15.5px; line-height: 1.5; } .text :global(th) { padding: 8px 12px; text-align: left; font-weight: 700; border-bottom: 2px solid var(--rule); } .text :global(td) { padding: 9px 12px; vertical-align: top; border-bottom: 1px solid var(--rule); }
+  .text :global(table) { width: 100%; margin: 18px 0; border-collapse: collapse; font-size: 15px; line-height: 1.5; } .text :global(th) { padding: 8px 12px; text-align: left; font-weight: 700; border-bottom: 2px solid var(--rule); } .text :global(td) { padding: 9px 12px; vertical-align: top; border-bottom: 1px solid var(--rule); }
 
   footer { margin-top: 38px; padding-top: 20px; border-top: 2px solid var(--rule); }
-  .turn { display: flex; flex-wrap: wrap; gap: 12px; } .turn a { display: flex; align-items: center; gap: 12px; max-width: 100%; padding: 10px 18px; border-radius: 10px; font-size: 17px; font-weight: 700; line-height: 1.3; background: color-mix(in srgb, var(--c) 15%, transparent); } .turn a:hover { background: color-mix(in srgb, var(--c) 25%, transparent); } .turn .next { margin-left: auto; text-align: right; }
-  .turn span { display: flex; flex-direction: column; } .turn small { font-size: 14px; font-weight: 400; color: var(--soft); } .turn svg { flex: none; width: 22px; height: 22px; }
-  .fix { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; font-size: 14px; color: var(--soft); } .fix:hover { text-decoration: underline; } .fix svg { width: 17px; height: 17px; }
+  .turn { display: flex; flex-wrap: wrap; gap: 12px; } .turn a { display: flex; align-items: center; gap: 12px; max-width: 100%; padding: 10px 18px; border-radius: 10px; font-size: 15px; font-weight: 700; line-height: 1.3; background: color-mix(in srgb, var(--c) 15%, transparent); } .turn a:hover { background: color-mix(in srgb, var(--c) 25%, transparent); } .turn .next { margin-left: auto; text-align: right; }
+  .turn span { display: flex; flex-direction: column; } .turn small { font-size: 15px; font-weight: 400; color: var(--soft); } .turn svg { flex: none; width: 22px; height: 22px; }
+  .fix { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; font-size: 15px; color: var(--soft); } .fix:hover { text-decoration: underline; } .fix svg { width: 17px; height: 17px; }
   .reader :global(a:focus-visible), summary:focus-visible { outline: 3px solid var(--focus-color); outline-offset: 2px; border-radius: 6px; }
 
   @media (min-width: 901px) { .contents summary { pointer-events: none; } }
@@ -156,7 +154,7 @@ const here = `${base}projects/${project.slug}/`;
     .desk { padding: 12px 10px 20px; margin-inline: -6px; } .book { grid-template-columns: minmax(0, 1fr); padding: 7px; }
     .left { padding: 14px 16px; border-radius: 5px 5px 0 0; box-shadow: none; } .right { padding: 24px 18px; border-radius: 0 0 5px 5px; box-shadow: inset 0 22px 22px -20px rgb(40 20 0 / .35); }
     .contents { position: static; max-height: none; } .contents summary { padding: 2px 0; cursor: pointer; } .contents[open] summary { padding-bottom: 12px; } summary :global(.fold) { display: block; } .contents[open] summary :global(.fold) { rotate: 180deg; }
-    li a[aria-current]::before { left: -16px; } h1 { font-size: 28px; } .lead { font-size: 17px; } .text :global(h2) { font-size: 22px; }
+    li a[aria-current]::before { left: -16px; } h1 { font-size: 32px; } .lead { font-size: 15px; } .text :global(h2) { font-size: 20px; }
   }
   /* Phones: each row of a table becomes a small card, each cell labelled with its column */
   @media (max-width: 640px) {
