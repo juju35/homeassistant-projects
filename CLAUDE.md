@@ -29,7 +29,7 @@ On a PR, the **Rendering** workflow renders the home, catalog, contributions and
 desktop/phone) and attaches the captures as the `webkit-captures` artifact: look at them for Safari.
 The build takes 10 to 20 min the first time (every capture is fetched and re-encoded to WebP), then under a minute: only what
 changed in the repositories is fetched (`src/lib/trees.ts`, `build-cache.ts`; kept in `node_modules/.cache/hp-images`). Run it in the
-background. It fails on a duplicate id or any **IPTV** mention in the pages (`src/lib/dist-check.mjs`).
+background. Read a repository's file with `fetchText` / `fetchFile` (`src/lib/files.ts`), never with `fetch`: they get through GitHub's outages (503). It fails on a duplicate id or any **IPTV** mention in the pages (`src/lib/dist-check.mjs`).
 
 Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 min of any project release
 (`watch-releases.yml`): nothing to trigger by hand.

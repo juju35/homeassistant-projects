@@ -16,7 +16,7 @@ test("a file is found at the commit listed, a missing one is null, and each repo
   let asked = 0;
   const treeOf = async () => (asked++, { commit: "c0ffee", files: new Map([["images/a b.png", A]]) });
   assert.deepEqual(await blobOf(raw("ha-x", "images/a%20b.png"), treeOf), {
-    hash: A, url: "https://raw.githubusercontent.com/juju35/ha-x/c0ffee/images/a%20b.png",
+    hash: A, slug: "ha-x", url: "https://raw.githubusercontent.com/juju35/ha-x/c0ffee/images/a%20b.png",
   });
   assert.equal(await blobOf(raw("ha-x", "images/none.png"), treeOf), null);
   assert.equal(asked, 1);

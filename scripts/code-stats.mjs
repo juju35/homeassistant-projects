@@ -6,7 +6,8 @@
 // (sparse checkout), then cloc counts the lines of every file, blank lines and comments excluded. Third-party and
 // generated files are left out: node_modules, dist, build, vendor, the Leaflet/MapLibre copies, *.min.js, lockfiles.
 // A repo whose last commit was already counted, with the same rules, isn't cloned again: its row comes from
-// node_modules/.cache/hp-images/code-stats.json, which deploy.yml keeps between runs.
+// node_modules/.cache/hp-images/code-stats.json, which deploy.yml keeps between runs. A repo that GitHub doesn't give
+// after a few tries keeps its last known row.
 // Archived repos are never listed in projects.yaml, so they are never counted.
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -39,6 +40,21 @@ async function row(slug, root) {
   const known = before[slug]?.key === key ? before[slug].row : await count(slug, root);
   counted[slug] = { key, row: known };
   return known;
+}
+
+async function steady(slug, root) {
+  for (let i = 0; ; i++) {
+    try {
+      return await row(slug, root);
+    } catch (e) {
+      if (i < 3) await new Promise((r) => setTimeout(r, 2000 * 2 ** i));
+      else if (before[slug]) {
+        console.warn(`\n${slug}: ${String(e.message).split("\n")[0]}, its last count is kept`);
+        counted[slug] = before[slug];
+        return before[slug].row;
+      } else throw e;
+    }
+  }
 }
 
 async function count(slug, root) {
@@ -78,7 +94,7 @@ await Promise.all(
   Array.from({ length: JOBS }, async () => {
     while (next < slugs.length) {
       const slug = slugs[next++];
-      rows.push(await row(slug, root).catch(() => row(slug, root)));
+      rows.push(await steady(slug, root));
       process.stdout.write(".");
     }
   }),

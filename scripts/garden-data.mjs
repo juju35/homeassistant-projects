@@ -16,7 +16,19 @@ const SERVED = "https://juju35.github.io/homeassistant-projects/garden/data.json
 const DAY = 864e5;
 const iso = (t) => new Date(t).toISOString().slice(0, 10);
 
+// GitHub's passing failures (503, a cut connection): a few tries before giving up
 async function query(q, variables = {}) {
+  for (let i = 0; ; i++) {
+    try {
+      return await ask(q, variables);
+    } catch (e) {
+      if (i >= 3) throw e;
+      await new Promise((r) => setTimeout(r, 2000 * 2 ** i));
+    }
+  }
+}
+
+async function ask(q, variables) {
   const res = await fetch(process.env.GITHUB_GRAPHQL_URL ?? "https://api.github.com/graphql", {
     method: "POST",
     headers: { Authorization: `Bearer ${process.env.GITHUB_TOKEN}`, "Content-Type": "application/json", "User-Agent": "homeassistant-projects" },

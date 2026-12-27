@@ -5,6 +5,7 @@
 // The list of the repository's files (trees.ts) says which captures exist and, for those a former build has measured,
 // spares the request.
 import { recall, remember } from "./build-cache";
+import { fetchFile } from "./files";
 import { fetchSource, tolerant } from "./sources";
 import { blobOf } from "./trees";
 export interface Size {
@@ -12,6 +13,7 @@ export interface Size {
   h: number;
 }
 
+const FIRST_BYTES = { headers: { Range: "bytes=0-65535" } };
 const cache = new Map<string, Promise<Size | null>>();
 
 export function imageSize(url: string): Promise<Size | null> {
@@ -24,20 +26,16 @@ async function probe(url: string): Promise<Size | null> {
   if (blob === null) return null;
   const known = blob && recall<[number, number]>(`size/${blob.hash}`);
   if (known) return { w: known[0], h: known[1] };
-  const size = await measure(blob?.url ?? url);
+  const opts = { what: "screenshot", optional: true, tolerant: import.meta.env.DEV || tolerant() };
+  let bytes: Uint8Array | null;
+  if (blob) bytes = await fetchFile(url, { ...opts, init: FIRST_BYTES });
+  else {
+    const res = await fetchSource(url, { ...opts, init: FIRST_BYTES });
+    bytes = res && new Uint8Array(await res.arrayBuffer());
+  }
+  const size = bytes && parse(bytes);
   if (blob && size) remember(`size/${blob.hash}`, [size.w, size.h]);
   return size;
-}
-
-async function measure(url: string): Promise<Size | null> {
-  const res = await fetchSource(url, {
-    what: "screenshot",
-    optional: true,
-    init: { headers: { Range: "bytes=0-65535" } },
-    tolerant: import.meta.env.DEV || tolerant(),
-  });
-  if (!res) return null;
-  return parse(new Uint8Array(await res.arrayBuffer()));
 }
 
 function parse(b: Uint8Array): Size | null {
