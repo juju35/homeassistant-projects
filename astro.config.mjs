@@ -1,5 +1,5 @@
 import { defineConfig } from "astro/config";
-import { copyFile, mkdir, readdir, rm } from "node:fs/promises";
+import { copyFile, mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { checkDist } from "./src/lib/dist-check.mjs";
@@ -11,13 +11,15 @@ const optimizedImages = {
   name: "optimized-images",
   hooks: {
     "astro:build:done": async ({ dir, logger }) => {
-      const used = globalThis.__hpImages ?? new Set();
+      // Filled by src/lib/build-cache.ts
+      const { used, kept, index } = globalThis.__hpCache ?? { used: new Set() };
       if (!used.size) return;
       const out = join(fileURLToPath(dir), "img");
       await mkdir(out, { recursive: true });
       await Promise.all([...used].map((f) => copyFile(join(CACHE_DIR, f), join(out, f))));
       // Forget the encodings of captures that changed or left the site
-      for (const f of await readdir(CACHE_DIR)) if (!used.has(f)) await rm(join(CACHE_DIR, f), { force: true });
+      for (const f of await readdir(CACHE_DIR)) if (/\.(webp|png|tmp)$/.test(f) && !used.has(f) && !kept.has(f)) await rm(join(CACHE_DIR, f), { force: true });
+      await writeFile(join(CACHE_DIR, "index.json"), JSON.stringify(index));
       logger.info(`${used.size} optimized images copied to img/`);
     },
   },
@@ -78,6 +80,8 @@ export default defineConfig({
   site: "https://juju35.github.io",
   base: "/homeassistant-projects",
   trailingSlash: "always",
+  // Pages wait for the network more than they compute: a few at a time
+  build: { concurrency: 4 },
   redirects: Object.fromEntries(Object.entries(renamed).map(([o, n]) => [`/projects/${o}/`, `/homeassistant-projects/projects/${n}/`])),
   integrations: [optimizedImages, svgSprite, distChecks],
 });

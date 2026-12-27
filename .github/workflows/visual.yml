@@ -32,16 +32,15 @@ jobs:
           restore-keys: |
             hp-images-${{ hashFiles('src/data/projects.yaml', 'src/lib/optimize.ts') }}-
             hp-images-
-      - name: Garden data
-        continue-on-error: true
-        run: node scripts/garden-data.mjs
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-      - run: npm run build
+      # WebKit is installed while the site builds. The garden is drawn from the committed snapshot (src/data/garden.json).
+      - name: Build the site and install WebKit
+        run: |
+          npx playwright install --with-deps webkit > webkit.log 2>&1 & webkit=$!
+          npm run build
+          wait "$webkit" || { cat webkit.log; exit 1; }
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - run: node scripts/check-links.mjs dist
-      - run: npx playwright install --with-deps webkit
       - run: node scripts/visual.mjs dist
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

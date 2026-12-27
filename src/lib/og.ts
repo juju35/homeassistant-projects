@@ -1,14 +1,19 @@
 // Share pictures (Open Graph, 1200×630) and home screen icons, drawn at build time from the projects' data with
 // satori (layout → SVG) and resvg (SVG → PNG), so they follow every new project, icon or accent by themselves.
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { createHash } from "node:crypto";
+import { join } from "node:path";
 import satori from "satori";
 import sharp from "sharp";
 import { Resvg } from "@resvg/resvg-js";
 import { icon, kindLabel, categories, projects, shotUrl, type Project } from "./projects";
 import { kindCounts } from "./kinds";
 import { roomOf } from "./rooms";
+import { CACHE_DIR, cached, kept } from "./build-cache";
+import { source } from "./optimize";
+import { blobOf } from "./trees";
 
 const require = createRequire(import.meta.url);
 const font = (w: number) => readFileSync(require.resolve(`@fontsource/roboto/files/roboto-latin-${w}-normal.woff`));
@@ -54,9 +59,8 @@ const png = async (node: Node, width: number, height: number) => {
 async function hero(p: Project) {
   if (!p.hero) return null;
   try {
-    const res = await fetch(shotUrl(p, p.hero.src), { signal: AbortSignal.timeout(30_000) });
-    if (!res.ok) return null;
-    const buf = Buffer.from(await res.arrayBuffer());
+    const buf = await source(shotUrl(p, p.hero.src));
+    if (!buf) return null;
     // PNG: width and height are in the IHDR chunk; GIF: in the logical screen descriptor
     const [w, ht] = buf.toString("ascii", 1, 4) === "PNG" ? [buf.readUInt32BE(16), buf.readUInt32BE(20)]
       : buf.toString("ascii", 0, 3) === "GIF" ? [buf.readUInt16LE(6), buf.readUInt16LE(8)] : [0, 0];
@@ -193,7 +197,37 @@ const once = (key: string, draw: () => Promise<Buffer>) => {
   return drawn.get(key)!;
 };
 export const homeImage = () => once("home", drawHome);
-export const projectImage = (p: Project) => once(p.slug, () => drawProject(p));
+export const projectImage = (p: Project) => once(p.slug, () => fromCache(p));
+
+// Everything a project's picture is drawn from beside its own data: this code, the rooms, the lettering, the fonts and
+// the libraries. A change to any of them draws all the pictures again.
+let recipe: string | undefined;
+function recipeHash() {
+  if (!recipe) {
+    const hash = createHash("sha256");
+    const house = readdirSync("src/assets/house").filter((f) => f.endsWith(".svg")).sort().map((f) => `src/assets/house/${f}`);
+    for (const f of ["src/lib/og.ts", "src/lib/rooms.ts", "src/lib/projects.ts", "src/assets/banner-name.svg", "package-lock.json", ...house]) hash.update(f).update(readFileSync(f));
+    recipe = hash.digest("hex");
+  }
+  return recipe;
+}
+
+/** The picture of a former build when nothing it shows has changed: drawing one takes about half a second. */
+async function fromCache(p: Project): Promise<Buffer> {
+  const capture = p.hero && !import.meta.env.DEV ? await blobOf(shotUrl(p, p.hero.src)) : null;
+  // Whether the capture has changed isn't known
+  if (capture === undefined || import.meta.env.DEV) return drawProject(p);
+  const data = [p.title, p.tagline, p.kind, p.icon, p.accent, kindLabel(p), categories.find((c) => c.id === p.category), capture?.hash];
+  const file = `og-${createHash("sha256").update(recipeHash()).update(JSON.stringify(data)).digest("hex").slice(0, 20)}.png`;
+  kept.add(file);
+  if (cached(file)) return readFile(join(CACHE_DIR, file));
+  const drawn = await drawProject(p);
+  // Drawn without its capture because it couldn't be fetched: not a picture to keep
+  if (capture && !(await source(shotUrl(p, p.hero!.src)))) return drawn;
+  await mkdir(CACHE_DIR, { recursive: true });
+  await writeFile(join(CACHE_DIR, file), drawn);
+  return drawn;
+}
 
 /** The share picture's path under the site's base with `?v=` and a hash of its bytes (og.png or og/<slug>.png). */
 export async function versionedImage(path: string) {
