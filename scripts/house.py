@@ -12,7 +12,7 @@ The floor line is y = 280. On a phone only a part of each room shows (`view` in 
 """
 from pathlib import Path
 
-from car import PAINT, RIM, car, place
+from car import car, place
 
 OUT = Path(__file__).resolve().parent.parent / "src" / "assets" / "house"
 G = 280
@@ -20,10 +20,8 @@ GRAD = dict(wood=("#d09552", "#8c5526"), wood2=("#a9683a", "#6b3c1c"), pale=("#f
             steel=("#b4bfca", "#66737f"), dark=("#465365", "#1a212c"), purple=("#a862dc", "#672a99"), plum=("#8641b8", "#4f1f78"),
             pot=("#ff9450", "#cc4c17"), leaf=("#86d650", "#3a8729"), leaf2=("#5fae3c", "#2a6a22"), blue=("#5b98f7", "#2152b8"), navy=("#33507d", "#182a4a"),
             lamp=("#ffe894", "#f5a300"), red=("#ff7453", "#c42f12"), teal=("#38d9c3", "#0d8579"), copper=("#f4ae7c", "#ab5825"),
-            oven=("#ffc15c", "#dd5518"), kraft=("#d3a066", "#a87440"), glass=("#d9f0fd", "#9dcdf0"), green=("#5cc27f", "#23754a"),
-            paint=PAINT, rim=RIM)
+            oven=("#ffc15c", "#dd5518"), kraft=("#d3a066", "#a87440"), glass=("#d9f0fd", "#9dcdf0"), green=("#5cc27f", "#23754a"))
 
-MID = '<stop offset=".48" stop-color="{}"/>'
 
 
 class Room:
@@ -229,7 +227,7 @@ def kitchen(r):
     a(R(612, -6, 20, 288, "#40597c", 0, 'class="h-wall"'), R(604, -14, 36, 10, u("wood"), 3), "".join(R(612, i * 20, 20, 1.500, "#000", 0, 'opacity=".18"') + R(612 + (10 if i % 2 else 4), i * 20, 1.500, 20, "#000", 0, 'opacity=".14"') for i in range(14)))
     # garage: sectional door, tool board, shelf, bike
     a(R(650, 58, 300, 222, "#8d9aa6", 3), "".join(R(655, 63 + i * 43, 290, 40, "#dfe5ea" if i else "#cfd8e0", 2) + "".join(R(661 + k * 57, 69 + i * 43, 50, 28, "#000", 3, 'opacity=".05"') for k in range(5)) for i in range(5)), "".join(R(662 + k * 57, 71, 48, 24, "#aedafe", 3, 'class="h-sky"') + P(f"M{666+k*57} 93l14 -20h7l-14 20z", "#fff", 'opacity=".4"') for k in range(5)), R(780, 166, 40, 6, "#66737f", 3), R(640, 50, 320, 9, u("steel"), 3))
-    a(sh(821, 156, 279), place(664, 279, .72, "".join(car(u("paint"), u("rim")))))
+    a(sh(821, 156, 279), place(664, 279, .72, "".join(car(f"{r.p}-car-"))))
     a(R(1008, 126, 52, 76, u("white"), 11), R(1015, 135, 38, 24, "#121a24", 4), P("M1036 164l-10 17h8l-3 13l13 -18h-8z", "#2f9e5b"), R(1030, 202, 10, 8, "#465365", 2), L("M1035 208q4 58 -24 56q-16 -3 -22 -17q-4 -11 -14 -11", "#1a212c", 5), R(967, 230, 12, 11, "#1a212c", 3))
     l(T(1034, 151, "68 %", 10, "#3ddc84", 700, 'class="h-led"'), C(974, 235.500, 2.500, "#3ddc84", 'class="h-led"'))
     a(R(970, 40, 112, 66, u("pale"), 3), "".join(C(980 + i * 13, 50 + j * 13, 1.200, "#9c7440") for i in range(8) for j in range(4)), L("M986 56v30", "#8b97a3", 4), P("M980 50h12v8h-12z", "#66737f"), L("M1006 54l10 34", "#8b97a3", 4), C(1005, 52, 5, "none", 'stroke="#8b97a3" stroke-width="3.500"'), R(1026, 52, 7, 18, u("red"), 2), L("M1029.500 70v16", "#8b97a3", 2.500), R(1040, 52, 7, 18, u("lamp"), 2), L("M1043.500 70v16", "#8b97a3", 2.500), P("M1056 54h20l-4 10h-12zM1062 64h6v22h-6z", u("copper")))
@@ -331,7 +329,7 @@ def workshop(r):
 
 
 def svg(r, body, lit):
-    defs = "".join(f'<linearGradient id="{r.p}-{k}" x1="0" y1="0" x2=".15" y2="1"><stop offset="0" stop-color="{c[0]}"/>{MID.format(c[1]) if len(c) > 2 else ""}<stop offset="1" stop-color="{c[-1]}"/></linearGradient>' for k, c in GRAD.items() if f"{r.p}-{k})" in body)
+    defs = "".join(f'<linearGradient id="{r.p}-{k}" x1="0" y1="0" x2=".15" y2="1"><stop offset="0" stop-color="{c[0]}"/><stop offset="1" stop-color="{c[1]}"/></linearGradient>' for k, c in GRAD.items() if f"{r.p}-{k})" in body)
     if f"{r.p}-glow)" in body: defs += f'<radialGradient id="{r.p}-glow"><stop offset="0" stop-color="#ffd76a" stop-opacity=".85"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient>'
     if lit: defs, body = defs.replace(f'id="{r.p}-', f'id="{r.p}l-'), body.replace(f"url(#{r.p}-", f"url(#{r.p}l-").replace(f'id="{r.p}-tv"', f'id="{r.p}l-tv"')
     out = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1092 280" aria-hidden="true" class="h-art{" h-lit" if lit else ""}"><defs>{defs}</defs>{body}</svg>'

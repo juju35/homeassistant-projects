@@ -12,7 +12,7 @@ The ground line is y = 82; keep the main subject between x = 700 and x = 1090 (t
 import re
 from pathlib import Path
 
-from car import PAINT, RIM, car as green_car, place
+from car import car as green_car, place
 
 OUT = Path(__file__).resolve().parent.parent / "public" / "scenes"
 
@@ -262,9 +262,8 @@ def car(s):
     s.a(R(716,34,96,8,'#e5484d',2)+R(716,40,96,3,'#fff')+R(728,43,5,39,'#cbd4dd')+R(796,43,5,39,'#cbd4dd')+R(750,52,20,30,'#fff',2,'stroke="#c3ccd6" stroke-width="1"')+R(753,55,14,8,'#1c2430',1)+Ln('M770 58q9 0 8 10t5 4','#26303d',2)); s.l(R(755,57,10,4,'#ffcf4d'))
     s.a(R(826,28,30,54,'#3b5bdb',3)+R(826,28,30,12,'#e5484d',3)+''.join(R(830,43+i*11,22,8,'#1c2430',1) for i in range(3))); s.l(*[R(833,45+i*11,16,4,'#ffcf4d' if i<2 else '#34d27b',.5) for i in range(3)])
     # car at the charger
-    gr=lambda i,*c: f'<linearGradient id="{i}" x2="0" y2="1">'+''.join(f'<stop offset="{o}" stop-color="{h}"/>' for o,h in c)+'</linearGradient>'
-    body,lamps=green_car('url(#paint)','url(#rim)')
-    s.a('<defs>'+gr('paint',*zip(('0','.48','1'),PAINT))+gr('rim',*zip('01',RIM))+'</defs>',place(895,84,.22,body)); s.l(place(895,84,.22,lamps))
+    body,lamps=green_car('car-')
+    s.a(place(895,84,.22,body)); s.l(place(895,84,.22,lamps))
     s.a(R(1010,44,17,38,'#fff',4,'stroke="#c3ccd6" stroke-width="1"')+R(1013,48,11,9,'#1c2430',1.5)+Ln('M1010 64q-10 16-21 7','#26303d',2.4)); s.l(P('M1020 60l-5 7h4l-1 6 5-7h-4z','#34d27b'),R(1015,50,7,5,'#34d27b',.5))
     s.a(tree(1072,1),bush(1112,.9))
 def family(s):
