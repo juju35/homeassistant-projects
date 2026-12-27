@@ -38,7 +38,7 @@ const art = import.meta.glob<string>("../assets/house/*.svg", { query: "?raw", i
     <p class="summary">{project.summary}</p>
     {project.wip && <WipBanner project={project} />}
     <div class="actions">
-      <MarketplaceBadge project={project} height={56} class="head-cta" />
+      <MarketplaceBadge project={project} height={42} class="head-cta" />
       {project.manual && <a class="act" href="#manual">User manual</a>}
       <a class="act" href={repoUrl(project)} target="_blank" rel="noopener">GitHub</a>
       <button class="act share" type="button" data-title={project.title}><span class="share-l">Share</span></button>
@@ -83,9 +83,8 @@ const art = import.meta.glob<string>("../assets/house/*.svg", { query: "?raw", i
   .kind { margin: 6px 0 0; font-size: 15px; } .kind a { text-decoration: underline; text-underline-offset: 3px; }
   .lead { margin: 20px 0 0; font-size: 20px; line-height: 1.4; font-weight: 400; }
   .summary { margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: var(--room-sub); }
-  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 26px; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 26px; }
   /* One filled button; the rest are links */
-  .actions :global(.head-cta) { padding-inline: 26px 12px; color: #04183f; font: 700 15px/1 var(--font); letter-spacing: 0; text-transform: none; }
   .act { all: unset; cursor: pointer; display: inline-flex; align-items: center; height: 44px; font-size: 15px; color: var(--room-text); text-decoration: underline; text-underline-offset: 4px; }
   .act:hover { text-decoration-thickness: 2px; } .act:focus-visible { outline: 3px solid var(--room-text); outline-offset: 2px; }
   .facts { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 16px 0 0; font-size: 15px; color: var(--room-sub); } .facts a { color: var(--room-text); text-decoration: underline; text-underline-offset: 3px; }

@@ -40,7 +40,7 @@ const fresh = (await newSlugs()).has(p.slug);
 const repo = await repoInfo(p);
 ---
 
-<!-- A project in the catalog's drawers: the whole card opens it (its title link covers it), the Add to Marketplace link sits on
+<!-- A project in the catalog's drawers: the whole card opens it (its title link covers it), the Add to Marketplace badge sits on
      top. The kind is written only when it is not a card, like most -->
 <article
   class:list={["project", { wip: p.wip }]}
@@ -131,11 +131,10 @@ const repo = await repoInfo(p);
     background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--c) 14%, transparent), transparent 70%), var(--primary-background-color);
   }
   .tagline { margin-block: 0; font-size: 15px; line-height: 1.45; flex: 1; }
-  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; margin-top: 4px; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-top: 4px; }
   .facts { display: flex; flex-wrap: wrap; gap: 0 9px; white-space: nowrap; font-size: 15px; color: var(--secondary-text-color); }
   .facts > span { display: inline-flex; align-items: center; gap: 3px; }
   .facts :global(svg) { width: 16px; height: 16px; }
-  /* In a list the button is a plain link: the filled one is the call of the project's page. Clickable above the title's link */
-  .project :global(.card-cta) { position: relative; z-index: 2; height: 44px; padding: 0; background: none; color: light-dark(#062464, #cfe0ff); font: 500 15px/1 var(--font); letter-spacing: 0; text-transform: none; text-decoration: underline; text-underline-offset: 3px; }
-  .project :global(.card-cta .my) { display: none; }
+  /* The badge stays clickable above the title's link */
+  .project :global(.card-cta) { position: relative; z-index: 2; }
 </style>
