@@ -210,13 +210,17 @@ whole dashboard jump back up, worst in Safari: Chromium's scroll anchoring often
 
   ```js
   _fill(className, html) {
+    const content = `${className}\n${html}`;
+    if (content === this._content) return false; // the same again: nothing to write, nor to bind
+    this._content = content;
     const card = this.shadowRoot.querySelector("ha-card");
     if (!card) {
       this.shadowRoot.innerHTML = `<style>${STYLES}</style><ha-card class="${className}">${html}</ha-card>`;
-      return;
+      return true;
     }
     card.className = className;
     card.innerHTML = html;
+    return true;
   }
   ```
 
@@ -225,6 +229,18 @@ whole dashboard jump back up, worst in Safari: Chromium's scroll anchoring often
 - **Compare what is shown, not what is computed**: the parts that decide of a redraw hold the values as drawn (rounded,
   or the text itself). What follows the clock changes at every update otherwise: a share of a period, a projection, the
   end of a run under way, an elapsed time in milliseconds.
+- **Never write the same content twice**: a sensor's last decimals change all the time without changing what the card
+  shows, and writing the card again costs a layout (3 to 5 ms an update, against less than 1 ms when it is skipped). As a
+  safety net under the comparison above, `_fill()` compares the class and the HTML with the last ones and returns `false`
+  when they are the same; the caller then binds nothing and does not place the status pill again. Models: `ha-frost-card`,
+  and `ha-sleep-card` for the cards built on `scene-card.js`. What goes with it:
+  - `setConfig()` sets `this._content = null`, and so does **anything that changes the DOM outside `_fill()`** (a timer's
+    text, a popup's body, the end of a drag): the next draw must write;
+  - what is added after the card is written (`insertAdjacentHTML`, `textContent`) goes into the HTML given to `_fill()`;
+  - a listener reads the **live** model (`this._items`) when it is called, not the one of the draw that bound it: the
+    content can stay while the model moves on;
+  - the HTML holds nothing that changes by itself: SVG coordinates rounded (`toFixed(1)`), no `Date.now()`, ids made once
+    per card.
 - **Time that goes by** (« 5 min ago », a countdown) is redrawn at the pace of its display, every minute or every second,
   by a timer cleared when the card leaves the page.
 - **Focus** given back after a redraw uses `focus({ preventScroll: true })`.
@@ -457,6 +473,9 @@ alarm, calendar, to-do, House Rules…) and the dashboard banners of `ha-dashboa
   - `scroll` (Chromium) — the page scrolled to its end stays there when the card is drawn again, full card and mini, with
     `overflow-anchor: none`. The `<ha-card>` stand-in of the harness must render its slot in a microtask, like the real
     one: rendered at once, it hides the bug. Model: `test/scroll.test.mjs` of `ha-heating-cost-card`;
+  - `same content` (Chromium) — an update that moves every number by an invisible decimal (`1e-5`) leaves the same nodes in
+    place, and a visible change still writes the card. Check that it fails without the comparison of `_fill()`. Model:
+    `test/scroll.test.mjs` of `ha-frost-card`;
   - `i18n-race` — a card drawn in English while its language loads is redrawn once it is in, a failing language file
     is retried with a growing delay, the editor too;
   - `plurals` — plural forms of the languages that have several (Serbian 2–4, Polish, Russian…);
@@ -787,8 +806,8 @@ titles verbatim (this site and the Marketplace read them).
       day/night from the theme, light + dark, checked in WebKit
 - [ ] Headers: detailed scene for each state (and each tab of a panel), day and night, looked at in real size; people and
       animals checked enlarged (shoulders, elbows, knees, hands, feet)
-- [ ] Redraws: the same `<ha-card>` kept, nothing drawn while the card shows the same, scroll position kept (§5, `redraw` and
-      `scroll` tests)
+- [ ] Redraws: the same `<ha-card>` kept, nothing written while the card shows the same (invisible decimals
+      included), scroll position kept (§5, `redraw`, `scroll` and `same content` tests)
 - [ ] Mini card + detail button, visual editor (« both » / « YAML only »), `pickerDefine()` previews
 - [ ] Integration: manifest `categories` from HA's list, `VERSION` in `const.py`, brand icon in the common style, min HA
       and latest HA tested, no deprecated registry calls, restart-proof state
