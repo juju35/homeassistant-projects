@@ -89,6 +89,23 @@ for (const [vpName, vp] of VIEWPORTS) {
         await prompt.locator("summary").click();
       }
       await page.evaluate(() => document.fonts.ready);
+      // The cabinet follows the scroll beside the projects, never over the packs under them (WebKit and sticky grid items)
+      if (name === "catalog" && vpName === "desktop") {
+        await page.setViewportSize({ width: 1280, height: 1000 });
+        const over = await page.evaluate(async () => {
+          const box = (s) => document.querySelector(s).getBoundingClientRect();
+          let over = 0;
+          for (let y = 0; y < document.documentElement.scrollHeight; y += 100) {
+            scrollTo({ top: y, behavior: "instant" });
+            await new Promise((r) => requestAnimationFrame(r));
+            over = Math.max(over, box(".cabinet").bottom - box(".packs").top);
+          }
+          scrollTo({ top: 0, behavior: "instant" });
+          return Math.round(over);
+        });
+        if (over > 0) problems.push(`${where}: the cabinet covers the packs by ${over}px`);
+        await page.setViewportSize(vp.viewport);
+      }
       const { scroll, width, height } = await page.evaluate(() => ({
         scroll: document.documentElement.scrollWidth,
         width: window.innerWidth,
