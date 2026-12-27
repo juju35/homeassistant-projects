@@ -2,7 +2,11 @@
 // so pages reserve their space (no layout shift) and very tall captures can be framed differently.
 // A 404 is an answer (twins.ts probes for `-dark` captures that may not exist); a capture that can't be reached
 // stops the build like the other sources (sources.ts).
+// The list of the repository's files (trees.ts) says which captures exist and, for those a former build has measured,
+// spares the request.
+import { recall, remember } from "./build-cache";
 import { fetchSource, tolerant } from "./sources";
+import { blobOf } from "./trees";
 export interface Size {
   w: number;
   h: number;
@@ -16,6 +20,16 @@ export function imageSize(url: string): Promise<Size | null> {
 }
 
 async function probe(url: string): Promise<Size | null> {
+  const blob = import.meta.env.DEV ? undefined : await blobOf(url);
+  if (blob === null) return null;
+  const known = blob && recall<[number, number]>(`size/${blob.hash}`);
+  if (known) return { w: known[0], h: known[1] };
+  const size = await measure(blob?.url ?? url);
+  if (blob && size) remember(`size/${blob.hash}`, [size.w, size.h]);
+  return size;
+}
+
+async function measure(url: string): Promise<Size | null> {
   const res = await fetchSource(url, {
     what: "screenshot",
     optional: true,

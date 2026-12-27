@@ -27,7 +27,8 @@ node scripts/check-captures.mjs        # every capture of projects.yaml answers 
 ```
 On a PR, the **Rendering** workflow renders the home, catalog, contributions and roadmap pages, two project pages and the 404 in WebKit (light/dark,
 desktop/phone) and attaches the captures as the `webkit-captures` artifact: look at them for Safari.
-The build takes ~10 min the first time (every capture is fetched and re-encoded to WebP); run it in the
+The build takes 10 to 20 min the first time (every capture is fetched and re-encoded to WebP), then under a minute: only what
+changed in the repositories is fetched (`src/lib/trees.ts`, `build-cache.ts`; kept in `node_modules/.cache/hp-images`). Run it in the
 background. It fails on a duplicate id or any **IPTV** mention in the pages (`src/lib/dist-check.mjs`).
 
 Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 min of any project release
@@ -218,10 +219,10 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
 
 ## Keeping the stats current
 The stats page must always count **exactly the projects of the site**, and recently.
-- **Every deploy recounts**: the « Code statistics » step of `deploy.yml` overwrites the snapshot before the build. It
+- **Every deploy recounts**: the « Code statistics and garden data » step of `deploy.yml` overwrites the snapshot before the build. It
   is `continue-on-error`, so a failure does not stop the deploy but silently publishes the **committed snapshot**:
   when touching the site, check the date shown on `/stats/` (« counted on … », `generated` in the JSON). If it is
-  older than the last deploy, open the « Code statistics » step of the last `deploy.yml` run, fix the cause (cloc
+  older than the last deploy, open the « Code statistics and garden data » step of the last `deploy.yml` run, fix the cause (cloc
   install, a clone that fails, a renamed repo) and refresh the snapshot.
 - **Refresh the committed snapshot** (`node scripts/code-stats.mjs`, needs `cloc`: `npm i -g cloc` or apt) in the same
   PR as any change to the list of projects — new project, archived project removed, repo renamed (new slug). The

@@ -55,8 +55,9 @@ const browser = await pw[engine].launch(
 await mkdir(out, { recursive: true });
 const problems = [];
 
-for (const [vpName, vp] of VIEWPORTS) {
-  for (const scheme of ["light", "dark"]) {
+// Each screen and theme in a context of its own, side by side
+await Promise.all(VIEWPORTS.flatMap(([vpName, vp]) =>
+  ["light", "dark"].map(async (scheme) => {
     const context = await browser.newContext({ ...vp, colorScheme: scheme });
     for (const [name, path] of PAGES) {
       const page = await context.newPage();
@@ -132,8 +133,8 @@ for (const [vpName, vp] of VIEWPORTS) {
       await page.close();
     }
     await context.close();
-  }
-}
+  }),
+));
 
 await browser.close();
 server.close();

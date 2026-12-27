@@ -1,5 +1,5 @@
-// Build-time optimisation of the hot-linked screenshots. Each capture on raw.githubusercontent.com is fetched once
-// per build (with retries) and re-encoded with sharp into WebP at the few widths the pages need; animated GIFs
+// Build-time optimisation of the hot-linked screenshots. Each capture on raw.githubusercontent.com is fetched when
+// it is new or has changed (trees.ts), with retries, and re-encoded with sharp into WebP at the few widths the pages need; animated GIFs
 // become animated WebP (every frame kept). The files are written to a cache folder (reused by the next build when
 // the capture hasn't changed) and copied to `dist/img/` at the end of the build by the integration declared in
 // `astro.config.mjs`.
@@ -7,10 +7,11 @@
 // download fails the whole build. Here, a capture that can't be fetched or processed keeps its original URL.
 // In `astro dev`, the original URLs are used.
 import { createHash } from "node:crypto";
-import { existsSync } from "node:fs";
 import { mkdir, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { CACHE_DIR, cached, recall, remember, used } from "./build-cache";
 import { imageSize, type Size } from "./imgsize";
+import { blobOf } from "./trees";
 
 export interface OptimizedSet {
   src: string;
@@ -33,16 +34,13 @@ const FULL_WIDTH = 1600;
 const VERSION = 1;
 const QUALITY = 80;
 
-export const CACHE_DIR = join(process.cwd(), "node_modules", ".cache", "hp-images");
-/** Files used by this build, copied to `dist/img/` by the integration. */
-const used: Set<string> = ((globalThis as any).__hpImages ??= new Set<string>());
 const OUT = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}img/`;
 const enabled = !import.meta.env.DEV;
 
 // ---------- Sources: downloaded once ----------
 const sources = new Map<string, Promise<Buffer | null>>();
-function source(url: string): Promise<Buffer | null> {
-  if (!sources.has(url)) sources.set(url, download(url));
+export function source(url: string): Promise<Buffer | null> {
+  if (!sources.has(url)) sources.set(url, blobOf(url).then((blob) => (blob === null ? null : download(blob?.url ?? url))));
   return sources.get(url)!;
 }
 async function download(url: string): Promise<Buffer | null> {
@@ -90,18 +88,27 @@ export function optimizedUrl(url: string, width: number, still = false): Promise
 
 async function encode(url: string, width: number, still = false): Promise<string> {
   try {
-    const [size, buf] = await Promise.all([imageSize(url), source(url)]);
-    if (!size || !buf) return url;
+    const [size, blob] = await Promise.all([imageSize(url), blobOf(url)]);
+    if (!size) return url;
     const w = Math.min(width, size.w);
-    const hash = createHash("sha1").update(buf).update(`${VERSION}/${QUALITY}/${w}${still ? "/still" : ""}`).digest("hex").slice(0, 10);
     const stem = (url.split("/").pop() ?? "img").replace(/\.\w+$/, "").replace(/[^\w-]/g, "_");
+    // Already encoded by a former build, from the same content: nothing to download
+    const key = blob && `webp/${blob.hash}/${stem}/${VERSION}/${QUALITY}/${w}${still ? "/still" : ""}`;
+    const known = key ? recall<string>(key) : undefined;
+    if (known && cached(known)) {
+      used.add(known);
+      return OUT + known;
+    }
+    const buf = await source(url);
+    if (!buf) return url;
+    const hash = createHash("sha1").update(buf).update(`${VERSION}/${QUALITY}/${w}${still ? "/still" : ""}`).digest("hex").slice(0, 10);
     const name = `${stem}-${w}${still ? "-still" : ""}-${hash}.webp`;
     const file = join(CACHE_DIR, name);
     // Several requested widths can clamp to the same file (e.g. 1600 and 984 for a 984px capture): encode it once
     if (!files.has(name)) {
       files.set(
         name,
-        existsSync(file)
+        cached(name)
           ? Promise.resolve()
           : limited(async () => {
               sharp ??= (await import("sharp")).default;
@@ -118,6 +125,7 @@ async function encode(url: string, width: number, still = false): Promise<string
     }
     await files.get(name);
     used.add(name);
+    if (key) remember(key, name);
     return OUT + name;
   } catch (e) {
     console.warn(`[optimize] could not process ${url} at ${width}px (${e}), the original URL is used`);

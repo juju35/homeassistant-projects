@@ -30,30 +30,29 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      # Optimised screenshots, reused across builds (npm ci empties node_modules). One cache entry per day and
-      # list of projects at most, instead of one per run.
+      # Optimised screenshots, reused across builds (npm ci empties node_modules). One cache entry per six
+      # hours and list of projects at most, instead of one per run: what changed since is fetched again by each build.
       - name: Cache key
         id: cache-key
-        run: echo "day=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+        run: echo "slot=$(date -u +%Y-%m-%d)-$(( 10#$(date -u +%H) / 6 ))" >> "$GITHUB_OUTPUT"
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: node_modules/.cache/hp-images
-          key: hp-images-${{ hashFiles('src/data/projects.yaml', 'src/lib/optimize.ts') }}-${{ steps.cache-key.outputs.day }}
+          key: hp-images-${{ hashFiles('src/data/projects.yaml', 'src/lib/optimize.ts') }}-${{ steps.cache-key.outputs.slot }}
           restore-keys: |
             hp-images-${{ hashFiles('src/data/projects.yaml', 'src/lib/optimize.ts') }}-
             hp-images-
-      # Code statistics page: recount the lines of every project (scripts/code-stats.mjs). If the count fails, the
-      # snapshot committed in src/data/code-stats.json is used.
-      - name: Code statistics
+      # Side by side, as both mostly wait for GitHub. Code statistics page: recount the lines of the projects that changed
+      # (scripts/code-stats.mjs). The garden of the profile README: merged pull requests and stars (scripts/garden-data.mjs).
+      # If one fails, its snapshot committed in src/data/ is used.
+      - name: Code statistics and garden data
         continue-on-error: true
         run: |
-          sudo apt-get update -q && sudo apt-get install -y -q cloc
-          node scripts/code-stats.mjs
-      # The garden of the profile README: merged pull requests and stars (scripts/garden-data.mjs). If GitHub doesn't
-      # answer, the snapshot committed in src/data/garden.json is used.
-      - name: Garden data
-        continue-on-error: true
-        run: node scripts/garden-data.mjs
+          node scripts/garden-data.mjs & garden=$!
+          failed=0
+          { sudo apt-get update -q && sudo apt-get install -y -q cloc && node scripts/code-stats.mjs; } || failed=1
+          wait "$garden" || failed=1
+          exit "$failed"
         env:
           GITHUB_TOKEN: ${{ github.token }}
       # A README, CHANGELOG or release that can't be fetched fails the build (src/lib/sources.ts), as does a page
