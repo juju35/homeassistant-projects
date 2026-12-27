@@ -12,13 +12,18 @@ The floor line is y = 280. On a phone only a part of each room shows (`view` in 
 """
 from pathlib import Path
 
+from car import PAINT, RIM, car, place
+
 OUT = Path(__file__).resolve().parent.parent / "src" / "assets" / "house"
 G = 280
 GRAD = dict(wood=("#d09552", "#8c5526"), wood2=("#a9683a", "#6b3c1c"), pale=("#f0d3a4", "#cfa468"), white=("#ffffff", "#cdd5de"),
             steel=("#b4bfca", "#66737f"), dark=("#465365", "#1a212c"), purple=("#a862dc", "#672a99"), plum=("#8641b8", "#4f1f78"),
             pot=("#ff9450", "#cc4c17"), leaf=("#86d650", "#3a8729"), leaf2=("#5fae3c", "#2a6a22"), blue=("#5b98f7", "#2152b8"), navy=("#33507d", "#182a4a"),
             lamp=("#ffe894", "#f5a300"), red=("#ff7453", "#c42f12"), teal=("#38d9c3", "#0d8579"), copper=("#f4ae7c", "#ab5825"),
-            oven=("#ffc15c", "#dd5518"), kraft=("#d3a066", "#a87440"), glass=("#d9f0fd", "#9dcdf0"), green=("#5cc27f", "#23754a"))
+            oven=("#ffc15c", "#dd5518"), kraft=("#d3a066", "#a87440"), glass=("#d9f0fd", "#9dcdf0"), green=("#5cc27f", "#23754a"),
+            paint=PAINT, rim=RIM)
+
+MID = '<stop offset=".48" stop-color="{}"/>'
 
 
 class Room:
@@ -224,12 +229,9 @@ def kitchen(r):
     a(R(612, -6, 20, 288, "#40597c", 0, 'class="h-wall"'), R(604, -14, 36, 10, u("wood"), 3), "".join(R(612, i * 20, 20, 1.500, "#000", 0, 'opacity=".18"') + R(612 + (10 if i % 2 else 4), i * 20, 1.500, 20, "#000", 0, 'opacity=".14"') for i in range(14)))
     # garage: sectional door, tool board, shelf, bike
     a(R(650, 58, 300, 222, "#8d9aa6", 3), "".join(R(655, 63 + i * 43, 290, 40, "#dfe5ea" if i else "#cfd8e0", 2) + "".join(R(661 + k * 57, 69 + i * 43, 50, 28, "#000", 3, 'opacity=".05"') for k in range(5)) for i in range(5)), "".join(R(662 + k * 57, 71, 48, 24, "#aedafe", 3, 'class="h-sky"') + P(f"M{666+k*57} 93l14 -20h7l-14 20z", "#fff", 'opacity=".4"') for k in range(5)), R(780, 166, 40, 6, "#66737f", 3), R(640, 50, 320, 9, u("steel"), 3))
-    a(sh(806, 148, 279), P("M664 256q-5 -28 6 -38l52 -14q42 -44 86 -44h26q48 0 86 46q42 4 54 20q8 14 2 30z", u("blue")), P("M722 204q42 -44 86 -44h26q48 0 86 46l-10 1q-36 -36 -76 -37h-24q-38 2 -72 36z", "#1d479f"), P("M738 206q32 -30 66 -31v32z", "#15263f"), P("M812 175h18q36 2 64 31l-82 1z", "#15263f"), P("M752 202l24 -20h12l-24 20zM830 202l14 -24h10l-12 24z", "#fff", 'opacity=".3"'))
-    a(L("M808 172v74M738 208q-6 20 2 38M902 208q4 20 -6 38M740 246h156", "#17408f", 1.600), R(822, 216, 22, 4.500, "#dbe7ff", 2), R(752, 216, 22, 4.500, "#dbe7ff", 2), P("M888 200q12 -6 16 2v7h-16z", "#1d479f"), L("M670 222q120 -12 298 2", "#a9c7ff", 2, 'opacity=".7"'), R(664, 246, 316, 10, "#122238", 4), P("M962 220q14 0 16 12l-20 2q-6 -10 4 -14z", "#fff6d2"), P("M664 224h12v14h-14z", "#e2452a"), R(960, 238, 20, 6, "#0c1828", 2))
-    for x in (722, 906):
-        a(C(x, 252, 27, "#0f1720"), C(x, 252, 26, "#222b36"), C(x, 252, 18, u("steel")), "".join(g(x, 252, P("M-2.500 -3l-2 -13h9l-2 13z", "#465365"), 1, k * 72) for k in range(5)), C(x, 252, 4.500, "#1a212c"), C(x, 252, 17, "none", 'stroke="#fff" stroke-width="1" opacity=".5"'))
-    a(R(1008, 126, 52, 76, u("white"), 11), R(1015, 135, 38, 24, "#121a24", 4), P("M1036 164l-10 17h8l-3 13l13 -18h-8z", "#2f9e5b"), R(1030, 202, 10, 8, "#465365", 2), L("M1035 208q4 58 -24 56q-20 -4 -26 -24q-4 -10 -16 -10", "#1a212c", 5), R(962, 224, 12, 11, "#1a212c", 3))
-    l(T(1034, 151, "68 %", 10, "#3ddc84", 700, 'class="h-led"'), C(971, 229, 2.500, "#3ddc84", 'class="h-led"'))
+    a(sh(821, 156, 279), place(664, 279, .72, "".join(car(u("paint"), u("rim")))))
+    a(R(1008, 126, 52, 76, u("white"), 11), R(1015, 135, 38, 24, "#121a24", 4), P("M1036 164l-10 17h8l-3 13l13 -18h-8z", "#2f9e5b"), R(1030, 202, 10, 8, "#465365", 2), L("M1035 208q4 58 -24 56q-16 -3 -22 -17q-4 -11 -14 -11", "#1a212c", 5), R(967, 230, 12, 11, "#1a212c", 3))
+    l(T(1034, 151, "68 %", 10, "#3ddc84", 700, 'class="h-led"'), C(974, 235.500, 2.500, "#3ddc84", 'class="h-led"'))
     a(R(970, 40, 112, 66, u("pale"), 3), "".join(C(980 + i * 13, 50 + j * 13, 1.200, "#9c7440") for i in range(8) for j in range(4)), L("M986 56v30", "#8b97a3", 4), P("M980 50h12v8h-12z", "#66737f"), L("M1006 54l10 34", "#8b97a3", 4), C(1005, 52, 5, "none", 'stroke="#8b97a3" stroke-width="3.500"'), R(1026, 52, 7, 18, u("red"), 2), L("M1029.500 70v16", "#8b97a3", 2.500), R(1040, 52, 7, 18, u("lamp"), 2), L("M1043.500 70v16", "#8b97a3", 2.500), P("M1056 54h20l-4 10h-12zM1062 64h6v22h-6z", u("copper")))
     a(sh(1064, 24), "".join(E(1066, 270 - i * 14, 24, 9, "#1c242e") + E(1066, 267 - i * 14, 24, 8, "#2f3b48") + E(1066, 267 - i * 14, 11, 3.500, "#8b97a3") for i in range(3)))
 
@@ -329,7 +331,7 @@ def workshop(r):
 
 
 def svg(r, body, lit):
-    defs = "".join(f'<linearGradient id="{r.p}-{k}" x1="0" y1="0" x2=".15" y2="1"><stop offset="0" stop-color="{c[0]}"/><stop offset="1" stop-color="{c[1]}"/></linearGradient>' for k, c in GRAD.items() if f"{r.p}-{k})" in body)
+    defs = "".join(f'<linearGradient id="{r.p}-{k}" x1="0" y1="0" x2=".15" y2="1"><stop offset="0" stop-color="{c[0]}"/>{MID.format(c[1]) if len(c) > 2 else ""}<stop offset="1" stop-color="{c[-1]}"/></linearGradient>' for k, c in GRAD.items() if f"{r.p}-{k})" in body)
     if f"{r.p}-glow)" in body: defs += f'<radialGradient id="{r.p}-glow"><stop offset="0" stop-color="#ffd76a" stop-opacity=".85"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient>'
     if lit: defs, body = defs.replace(f'id="{r.p}-', f'id="{r.p}l-'), body.replace(f"url(#{r.p}-", f"url(#{r.p}l-").replace(f'id="{r.p}-tv"', f'id="{r.p}l-tv"')
     out = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1092 280" aria-hidden="true" class="h-art{" h-lit" if lit else ""}"><defs>{defs}</defs>{body}</svg>'

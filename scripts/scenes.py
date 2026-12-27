@@ -12,6 +12,8 @@ The ground line is y = 82; keep the main subject between x = 700 and x = 1090 (t
 import re
 from pathlib import Path
 
+from car import PAINT, RIM, car as green_car, place
+
 OUT = Path(__file__).resolve().parent.parent / "public" / "scenes"
 
 class S:
@@ -260,8 +262,10 @@ def car(s):
     s.a(R(716,34,96,8,'#e5484d',2)+R(716,40,96,3,'#fff')+R(728,43,5,39,'#cbd4dd')+R(796,43,5,39,'#cbd4dd')+R(750,52,20,30,'#fff',2,'stroke="#c3ccd6" stroke-width="1"')+R(753,55,14,8,'#1c2430',1)+Ln('M770 58q9 0 8 10t5 4','#26303d',2)); s.l(R(755,57,10,4,'#ffcf4d'))
     s.a(R(826,28,30,54,'#3b5bdb',3)+R(826,28,30,12,'#e5484d',3)+''.join(R(830,43+i*11,22,8,'#1c2430',1) for i in range(3))); s.l(*[R(833,45+i*11,16,4,'#ffcf4d' if i<2 else '#34d27b',.5) for i in range(3)])
     # car at the charger
-    s.a(g(938,82,1.12,P('M-38-7q-1-9 8-11l8-1 11-9q3-2 7-2h15q5 0 9 3l9 8 10 2q8 2 8 9v4h-85z','#3b5bdb')+P('M-17-19l9-7q2-1 4-1h4v8zM3-19v-8h9q4 0 6 2l7 6z','#cfe6ff')+R(-38,-9,85,3,'#2f49b3')+C(-20,-5,7,'#1c2430')+C(-20,-5,3.2,'#aebac7')+C(27,-5,7,'#1c2430')+C(27,-5,3.2,'#aebac7'))); s.l(R(983,68,5,4,'#ffe9a8',1.5),R(895,67,4,4,'#ff5a4d',1))
-    s.a(R(1010,44,17,38,'#fff',4,'stroke="#c3ccd6" stroke-width="1"')+R(1013,48,11,9,'#1c2430',1.5)+Ln('M1010 64q-14 14-22 2','#26303d',2.4)); s.l(P('M1020 60l-5 7h4l-1 6 5-7h-4z','#34d27b'),R(1015,50,7,5,'#34d27b',.5))
+    gr=lambda i,*c: f'<linearGradient id="{i}" x2="0" y2="1">'+''.join(f'<stop offset="{o}" stop-color="{h}"/>' for o,h in c)+'</linearGradient>'
+    body,lamps=green_car('url(#paint)','url(#rim)')
+    s.a('<defs>'+gr('paint',*zip(('0','.48','1'),PAINT))+gr('rim',*zip('01',RIM))+'</defs>',place(895,84,.22,body)); s.l(place(895,84,.22,lamps))
+    s.a(R(1010,44,17,38,'#fff',4,'stroke="#c3ccd6" stroke-width="1"')+R(1013,48,11,9,'#1c2430',1.5)+Ln('M1010 64q-10 16-21 7','#26303d',2.4)); s.l(P('M1020 60l-5 7h4l-1 6 5-7h-4z','#34d27b'),R(1015,50,7,5,'#34d27b',.5))
     s.a(tree(1072,1),bush(1112,.9))
 def family(s):
     stars(s,[(560,14,1),(640,26,.8),(1080,12,1)]);hills(s);suns(s,560,22,10)
