@@ -1896,6 +1896,8 @@ projects:
     why: "The electricity offers priced on the meter's year"
   - slug: ha-peak-offpeak-card
     why: "Whether the Peak / Off-peak plan saves money, and what to move off-peak"
+  - slug: ha-load-shedding-card
+    why: "What is shed when the power nears the limit"
   cardTypes:
   - zlinky-card
   - zlinky-mini-card
@@ -2347,6 +2349,8 @@ projects:
     why: "The month's spending against its budget"
   - slug: ha-tariff-card
     why: "Whether Tempo is the cheapest offer for your home"
+  - slug: ha-load-shedding-card
+    why: "What is shed on a red day"
   cardTypes:
   - tempo-card
   - tempo-mini-card
@@ -8529,6 +8533,8 @@ projects:
     why: "The weekend's outings on its Today tab, put to the family's vote"
   - slug: ha-calendar-card
     why: "The outings beside the family's own calendars"
+  - slug: ha-cinema-showtimes
+    why: "What is on at the cinema, beside the other outings"
   cardTypes:
   - sorties-card
   - sorties-mini-card
@@ -8561,6 +8567,60 @@ projects:
   animations:
   - src: banner.gif
     caption: "Village square"
+- slug: ha-cinema-showtimes
+  title: Cinema Showtimes
+  kind: integration
+  withCard: true
+  category: family
+  icon: mdiMovieOpenPlay
+  accent: '#7247b9'
+  tagline: "What is on at the cinema: the films and the showtimes of the cinemas you choose in France, with cards."
+  summary: "The films and the showtimes of the cinemas you choose in mainland France, without any account: what starts next, day by day and cinema by cinema, and every film on the whole screen with its ratings and its showings. The listings come from the public pages of AlloCiné and La Bobine, which have no official interface and may change; the project is linked to neither."
+  highlights:
+  - "The films by their next showing: the one that starts first on top, with the time left and when it ends"
+  - "Several cinemas, a tab each, your favourites first on all your devices"
+  - "Four days ahead, a showing after midnight kept with its evening"
+  - "A film on the whole screen: its picture, its ratings, what it is about and its showings in all your cinemas"
+  - "To the booking page in one tap, where the cinema has one"
+  - "French version, original version with or without subtitles, told apart on every showing"
+  - "Five sensors per cinema: films and showings left today, next film, next showing, last update"
+  - "Cinemas found around home, by town or by name, the position of your home sent to nobody"
+  - "Mini card with the next three films, unfolding to the full card"
+  - "Illustrated header: the front of a cinema whose sign tells the next showing, lit up at night"
+  - "No account, no key, 22 languages"
+  homeassistant: 2025.8.0
+  keywords: "cinéma cinema film films movie movies showtimes horaires séances seances programme allociné allocine la bobine pathé pathe gaumont cinéville cineville ugc vf vost vo affiche poster bande-annonce trailer sortie outing france"
+  worksWith:
+  - slug: ha-family-panel
+    why: "The films of the day on its Outings tab, put to the family's vote"
+  - slug: ha-sorties-france
+    why: "The other outings of the weekend"
+  cardTypes:
+  - cinema-showtimes-card
+  - cinema-showtimes-mini-card
+  hero:
+    src: card.png
+    caption: "The films of the evening"
+    group: Card
+  screenshots:
+  - src: film.png
+    caption: "A film on the whole screen"
+    group: Card
+  - src: film-phone.png
+    caption: "A film on a phone"
+    group: Card
+  - src: card-classic.png
+    caption: "Classic header, without the posters"
+    group: Card
+  - src: mini-card.png
+    caption: "Mini card"
+    group: Mini card
+  - src: mini-card-zoom.png
+    caption: "Mini card opened"
+    group: Mini card
+  animations:
+  - src: banner.gif
+    caption: "Front of the cinema"
 - slug: ha-family-day-card
   title: Family Day Card
   kind: card
@@ -9898,6 +9958,8 @@ projects:
     why: "The appliances it powers back on"
   - slug: ha-freezer-card
     why: "Detailed freezer temperature, door openings and 30-day excursion log"
+  - slug: ha-load-shedding-card
+    why: "What is shed, why, and when it resumes, on a dashboard"
   cardTypes:
   - house-rules-card
   - house-rules-mini-card
@@ -13283,6 +13345,8 @@ projects:
     why: "The day of the baby: feedings, changes and naps"
   - slug: ha-sorties-france
     why: "The weekend's outings on the Today tab"
+  - slug: ha-cinema-showtimes
+    why: "The films of the day on the Outings tab"
   hero:
     src: panel-today.png
     caption: "Today tab"
@@ -16455,6 +16519,71 @@ projects:
   animations:
   - src: tariff-offers.gif
     caption: "Offers"
+- slug: ha-load-shedding-card
+  title: Load Shedding Card
+  kind: card
+  category: energy
+  icon: loadSheddingLogo
+  accent: '#b3541e'
+  tagline: "Load shedding made readable: what is limited or shed, why, and when it resumes."
+  summary: "Read-only cards for the decisions of your energy coordinator: the loads in the order they are shed, each normal, limited, shed or waiting to resume, with the reason, the resume condition and the delay when they are given. They read the load shedding rules of House Rules by themselves, or any integration or automation that gives its decisions as entities."
+  highlights:
+  - "A tile per load, the first one shed at the top: its power and its state"
+  - "The reason, the resume condition and the delay, an estimate always said as one"
+  - "What is not known is said, never shown as a zero"
+  - "The margin before the limit, with the power the loads resume under"
+  - "Manual overrides in effect, with their end when it is known"
+  - "Decision timeline of the last hours, folded"
+  - "House Rules found by itself, or any other coordinator with its loads listed in YAML"
+  - "Read-only: the cards show decisions, they never switch anything"
+  - "Illustrated header: a house cut open, the room of a shed load goes dark and its cable is cut"
+  - "Mini card with the house at a glance, unfolding to the full card"
+  homeassistant: 2026.11.0
+  keywords: "délestage load shedding délester puissance souscrite subscribed power marge margin coordinateur coordinator priorité priority borne ev charger chauffe-eau water heater pompe à chaleur heat pump disjoncteur dépassement kva house rules tempo"
+  worksWith:
+  - slug: ha-house-rules
+    why: "The load shedding rules whose decisions it shows"
+  - slug: ha-zlinky-card
+    why: "The Linky meter and its subscribed power"
+  - slug: ha-tempo-card
+    why: "The red days when the loads are shed"
+  cardTypes:
+  - load-shedding-card
+  - load-shedding-mini-card
+  hero:
+    src: card.png
+    caption: "Every state"
+    group: Card
+  screenshots:
+  - src: card-timeline.png
+    caption: "Decision timeline"
+    group: Card
+  - src: card-house-rules.png
+    caption: "A rule of House Rules"
+    group: Card
+  - src: card-normal.png
+    caption: "Nothing shed"
+    group: Card
+  - src: card-classic.png
+    caption: "Classic header"
+    group: Card
+  - src: mini-card.png
+    caption: "Every state"
+    group: Mini card
+  - src: mini-card-normal.png
+    caption: "Nothing shed"
+    group: Mini card
+  - src: mini-card-shed.png
+    caption: "Every load shed"
+    group: Mini card
+  - src: mini-card-unknown.png
+    caption: "Coordinator unavailable"
+    group: Mini card
+  animations:
+  - src: banner.gif
+    caption: "Loads shed"
+  - src: banner-normal.gif
+    caption: "Every load normal"
 - slug: ha-hubeau
   title: "Hub'Eau"
   kind: integration

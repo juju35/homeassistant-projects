@@ -9,6 +9,7 @@ const CUSTOM_ICONS = {
   familyLinkLogo: "mdi:account-child-circle",
   immichLogo: "mdi:image-multiple",
   matterLogo: "mdi:hexagon-multiple-outline",
+  loadSheddingLogo: "mdi:transmission-tower-off",
 };
 
 /** mdiFloorPlan → mdi:floor-plan; digits keep their own segment (mdiNumeric1Box → mdi:numeric-1-box). */

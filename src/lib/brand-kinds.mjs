@@ -15,7 +15,7 @@ export const INTEGRATIONS = new Set([
   "frigate", "gardena-bluetooth", "garmin-connect", "gazpar", "glances", "google-air-quality", "google-calendar", "google-cast",
   "google-family-link", "google-find-my-device", "google-generative-ai", "google-health", "google-tasks", "grocy", "ha-linky",
   "ha-chauffage", "habitica", "hass-agent", "headscale", "healthchecks-io", "healthsync", "heos", "holiday", "home-assistant",
-  "home-assistant-app", "home-assistant-calendars", "home-assistant-companion-app", "home-assistant-energy", "homekit", "homekit-device",
+  "home-assistant-app", "home-assistant-calendars", "home-assistant-companion-app", "home-assistant-energy", "homekit", "homekit-device", "house-rules",
   "huawei-solar", "hunter-hydrawise", "husqvarna-automower", "ibeacon", "icloud", "immich", "input-boolean", "intervals-icu", "iperf3",
   "iss-spotter", "iss-tracker",
   "jellyfin", "jellyha", "jma-weather", "kitchenowl", "knx", "kodi", "kubernetes", "landroid-cloud", "lg-webos-tv", "lidarr", "linky-tic",

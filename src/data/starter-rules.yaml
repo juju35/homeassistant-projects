@@ -87,6 +87,9 @@ ha-house-rules:
   entities: ['switch:outlet', vacuum, 'binary_sensor:moisture']
   min: 2
   domain: house_rules
+ha-load-shedding-card:
+  entity_ids: ['^sensor\..*load_shedding.*$']
+  card: {type: load-shedding-card, scope: home}
 ha-notify-hub:
   integrations: [mobile_app]
   domain: notify_hub
@@ -461,6 +464,10 @@ ha-sorties-france:
   entities: [person]
   country: FR
   domain: sorties_france
+ha-cinema-showtimes:
+  entities: [person]
+  country: FR
+  domain: cinema_showtimes
 ha-school-canteen:
   entities: [person]
   country: FR
