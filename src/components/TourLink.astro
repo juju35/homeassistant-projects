@@ -38,7 +38,7 @@ const { place } = Astro.props;
   .screen img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .play {
     position: absolute; inset: 0; margin: auto; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center;
-    color: #fff; background: #e02d1b; box-shadow: 0 0 0 4px rgb(255 255 255 / .9), 0 6px 16px rgb(0 0 0 / .45); transition: transform .2s ease;
+    color: #062464; background: #fff; box-shadow: 0 4px 12px rgb(0 0 0 / .4); transition: transform .2s ease;
   }
   .play svg { width: 34px; height: 34px; }
   a:hover .play { transform: scale(1.12); }
@@ -53,7 +53,7 @@ const { place } = Astro.props;
     .ship { display: block; width: 100%; margin-bottom: -2px; overflow: visible; }
     .tl-sky .screen { border: 5px solid #26303d; border-radius: 9px; box-shadow: 0 14px 24px -10px rgb(10 20 50 / .6); }
     .tl-sky .label {
-      position: relative; width: max-content; margin: -15px auto 0; padding: 5px 14px; border-radius: 16px; font-size: 14px;
+      position: relative; width: max-content; margin: -15px auto 0; padding: 5px 14px; border-radius: 16px; font-size: 15px;
       color: #062464; background: #fff; box-shadow: 0 4px 10px rgb(10 20 50 / .3);
     }
   }
@@ -65,12 +65,12 @@ const { place } = Astro.props;
   .tl-row .screen { flex: none; width: 150px; border-radius: 10px; }
   .tl-row .play { width: 40px; height: 40px; }
   .tl-row .play svg { width: 26px; height: 26px; }
-  .tl-row .label { flex-direction: column; align-items: flex-start; gap: 2px; font-size: 14px; color: var(--secondary-text-color); }
-  .tl-row .label b { font-size: 18px; color: var(--primary-text-color); }
+  .tl-row .label { flex-direction: column; align-items: flex-start; gap: 2px; font-size: 15px; color: var(--secondary-text-color); }
+  .tl-row .label b { font-size: 20px; color: var(--primary-text-color); }
   @media (max-width: 760px) {
     .tl-row a { flex-direction: column; align-items: stretch; gap: 8px; }
     .tl-row .screen { width: 100%; }
-    .tl-row .label { padding: 0 6px 6px; font-size: 13px; } .tl-row .label b { font-size: 16px; }
+    .tl-row .label { padding: 0 6px 6px; font-size: 15px; } .tl-row .label b { font-size: 15px; }
   }
 
   /* On the TV: a layer the size of the room's picture, the screen at its place */
@@ -78,10 +78,10 @@ const { place } = Astro.props;
   .tl-tv a { position: absolute; left: calc(566% / 10.92); top: 30%; width: calc(212% / 10.92); pointer-events: auto; }
   .tl-tv .screen { border-radius: 3px; }
   .tl-tv .label {
-    position: absolute; inset: auto 0 0; padding: 6px 4px; font-size: 14px; color: #fff; background: rgb(6 20 60 / .86); border-radius: 0 0 3px 3px;
+    position: absolute; inset: auto 0 0; padding: 6px 4px; font-size: 15px; color: #fff; background: rgb(6 20 60 / .86); border-radius: 0 0 3px 3px;
   }
   .tl-tv .play { bottom: 30px; }
-  @media (max-width: 1099px) { .tl-tv .play { width: 40px; height: 40px; } .tl-tv .play svg { width: 26px; height: 26px; } .tl-tv .label { padding: 3px; font-size: 13px; } }
+  @media (max-width: 1099px) { .tl-tv .play { width: 40px; height: 40px; } .tl-tv .play svg { width: 26px; height: 26px; } .tl-tv .label { padding: 3px; font-size: 15px; } }
   @media (max-width: 1099px) and (min-width: 701px) { .tl-tv .label span { display: none; } }
   @media (max-width: 700px) { .tl-tv { right: auto; width: calc(1092 / var(--vw) * 100%); left: calc(var(--vx) / var(--vw) * -100%); } }
 </style>

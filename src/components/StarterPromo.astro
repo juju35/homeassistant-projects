@@ -1,57 +1,51 @@
 ---
-// The Starter banner of the Get started page: the same pictures as the owner's GitHub profile
-// (juju35/juju35, starter-banner-light.png / -dark.png), with one line on what Starter does, its Marketplace button and
-// its project page and its repository.
+// "Let Starter choose", the first way in of the Get started page: what Starter does in three steps beside its panel, in a tablet
+// like on a project's page, with its Marketplace badge, its page and its repository.
 import Icon from "./Icon.astro";
 import MarketplaceBadge from "./MarketplaceBadge.astro";
-import { OWNER, type Project } from "../lib/projects";
-import { optimizedSet } from "../lib/optimize";
+import Shot from "./Shot.astro";
+import { projects, repoUrl } from "../lib/projects";
 
-const repo = `https://github.com/${OWNER}/ha-starter`;
+const starter = projects.find((p) => p.slug === "ha-starter")!;
 const page = `${import.meta.env.BASE_URL}projects/ha-starter/`;
-const starter = { slug: "ha-starter", kind: "integration", title: "Starter" } as Project;
-const widths = [800, 1200, 1600, 2172];
-const [light, dark] = await Promise.all([
-  optimizedSet(`https://raw.githubusercontent.com/${OWNER}/${OWNER}/main/starter-banner-light.png`, { widths }),
-  optimizedSet(`https://raw.githubusercontent.com/${OWNER}/${OWNER}/main/starter-banner-dark.png`, { widths }),
-]);
-const alt = "New: Starter — which ha-* projects fit your home? It scans your home, installs your pick and builds your dashboard";
+const steps = [
+  { title: "It looks at your home", text: "Your rooms, devices and integrations." },
+  { title: "You pick", text: "The projects that fit, each with the reason why." },
+  { title: "It sets everything up", text: "Installed through the Marketplace, on a new dashboard. Yours are never touched." },
+];
 ---
 
-<section class="wrap starter-promo" aria-labelledby="starter-promo-title">
-  <div class="ha-card sp-card">
-    <h2 class="sr-only" id="starter-promo-title">New: Starter</h2>
-    <a class="sp-banner has-dark" href={page}>
-      {[light, dark].map((set, i) => (
-        <img
-          class:list={[i ? "shot-dark" : "shot-light", "sp-img"]}
-          src={set.src}
-          srcset={set.srcset}
-          sizes="(max-width: 1200px) calc(100vw - 32px), 1168px"
-          alt={alt}
-          width={set.width ?? 2172}
-          height={set.height ?? 560}
-          loading="lazy"
-          decoding="async"
-        />
-      ))}
-    </a>
-    <div class="sp-row">
-      <p class="sp-text"><b>Not sure where to start?</b> Starter looks at your devices, picks the projects that fit your home, installs them through the Marketplace and builds your dashboard.</p>
-      <MarketplaceBadge project={starter} height={36} />
-      <a class="btn ghost sp-more" href={repo} target="_blank" rel="noopener"><Icon name="mdiGithub" /> GitHub</a>
-      <a class="btn ghost sp-more" href={page}>Learn more <Icon name="mdiArrowRight" /></a>
+<section class="starter" aria-labelledby="starter-title">
+  <div class="words">
+    <h2 id="starter-title">Let Starter choose</h2>
+    <p class="lead">Not sure where to start? This integration finds the projects made for your home.</p>
+    <ol>{steps.map((s) => <li><span><b>{s.title}</b>{s.text}</span></li>)}</ol>
+    <div class="actions">
+      <MarketplaceBadge project={starter} height={42} />
+      <a class="act" href={page}>Learn more <Icon name="mdiArrowRight" /></a>
+      <a class="act" href={repoUrl(starter)} target="_blank" rel="noopener"><Icon name="mdiGithub" /> GitHub</a>
     </div>
   </div>
+  {starter.hero && <a class="tablet" href={page} tabindex="-1" aria-hidden="true"><span class="screen"><Shot project={starter} shot={starter.hero} sizes="(max-width: 860px) calc(100vw - 80px), 600px" widths={[480, 800, 1200]} /></span></a>}
 </section>
 
 <style>
-  .starter-promo { margin-top: 16px; }
-  .sp-card { overflow: hidden; }
-  .sp-banner { display: block; border-bottom: 1px solid var(--divider-color); }
-  .sp-img { width: 100%; height: auto; }
-  .sp-row { display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap; padding: 14px 20px; }
-  .sp-text { flex: 1 1 320px; margin: 0; color: var(--secondary-text-color); font-size: 14px; line-height: 1.5; }
-  .sp-text b { color: var(--primary-text-color); }
-  .sp-more { flex: none; }
+  .starter { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 36px; padding: 20px 22px 24px; border-radius: 16px; background: light-dark(#d9efe6, #16244a); }
+  h2 { margin: 0; font-size: 20px; line-height: 1.2; font-weight: 700; }
+  .lead { margin: 6px 0 0; font-size: 15px; line-height: 1.45; text-wrap: pretty; }
+  ol { list-style: none; counter-reset: step; margin: 20px 0 0; padding: 0; display: grid; gap: 14px; }
+  li { counter-increment: step; display: flex; gap: 14px; font-size: 15px; line-height: 1.45; }
+  li::before { content: counter(step); flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; font-weight: 700; color: light-dark(#0b5a48, #d5f5ea); background: light-dark(#fff, #24406b); }
+  li span { min-width: 0; } li b { display: block; font-weight: 700; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 22px; }
+  .act {
+    display: inline-flex; align-items: center; gap: 7px; height: 42px; box-sizing: border-box; padding: 0 14px; border-radius: 21px; font-size: 15px; font-weight: 500;
+    color: light-dark(#1c1e21, #fff); background: light-dark(#fff, #24406b); transition: translate .2s ease;
+  }
+  .act:hover { translate: 0 -2px; } .act:focus-visible { outline: 3px solid var(--focus-color); outline-offset: 2px; } .act :global(svg) { width: 20px; height: 20px; }
+  .tablet { display: block; padding: 10px; border-radius: 20px; background: light-dark(#fff, #3d5185); box-shadow: 0 16px 26px -14px rgb(10 20 50 / .5), 0 0 0 1px rgb(10 20 50 / .1); transition: translate .25s ease; }
+  .tablet:hover { translate: 0 -3px; }
+  .screen { display: block; max-height: 320px; overflow: hidden; border-radius: 12px; } .screen :global(img) { width: 100%; height: auto; }
+  @media (max-width: 860px) { .starter { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 16px 14px 18px; } .tablet { padding: 8px; border-radius: 18px; } .screen { max-height: 240px; } }
+  @media (prefers-reduced-motion: reduce) { .act, .tablet { transition: none; } }
 </style>

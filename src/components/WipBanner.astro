@@ -40,11 +40,11 @@ const { project } = Astro.props;
   .battery::after { content: ""; position: absolute; right: -5px; top: 2px; width: 3px; height: 4px; border-radius: 1px; background: #633806; }
   .battery i { position: absolute; left: 1px; top: 1px; bottom: 1px; width: 10%; border-radius: 1px; background: #639922; animation: wip-charge 4s ease-in-out infinite; }
   @keyframes wip-charge { 70%, 100% { width: calc(100% - 2px); } }
-  .title { margin: 4px 0 2px; font-size: 17px; font-weight: 700; }
-  .note { margin: 0; font-size: 13.5px; color: #633806; max-width: 62ch; }
+  .title { margin: 4px 0 2px; font-size: 15px; font-weight: 700; }
+  .note { margin: 0; font-size: 15px; color: #633806; max-width: 62ch; }
   .report {
     display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; padding: 4px 12px; border-radius: 16px;
-    font-size: 13px; font-weight: 600; color: #412402; background: rgba(239, 159, 39, .28);
+    font-size: 15px; font-weight: 600; color: #412402; background: rgba(239, 159, 39, .28);
   }
   .report :global(svg) { width: 16px; height: 16px; }
   .report:hover { background: rgba(239, 159, 39, .45); }

@@ -22,7 +22,7 @@ const books = await Promise.all(projects.filter((p) => p.manual).map(async (p) =
 
 <style>
   .manuals { padding: 22px 26px 0; border-radius: 16px; overflow: hidden; background: light-dark(#e4ecf7, #16244a); scroll-margin-top: 80px; }
-  h2 { margin: 0; font-size: 24px; line-height: 1.2; font-weight: 700; } p { margin: 6px 0 0; font-size: 16px; line-height: 1.45; }
+  h2 { margin: 0; font-size: 20px; line-height: 1.2; font-weight: 700; } p { margin: 6px 0 0; font-size: 15px; line-height: 1.45; }
   ul { list-style: none; margin: 22px -26px 0; padding: 0 26px 20px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 24px 16px; background: linear-gradient(transparent calc(100% - 20px), light-dark(#e0ab66, #b98247) 0 calc(100% - 14px), light-dark(#a9743c, #7d5429) 0); }
   a { display: block; height: 100%; }
   .cover {
@@ -31,7 +31,7 @@ const books = await Promise.all(projects.filter((p) => p.manual).map(async (p) =
     box-shadow: inset -3px 0 0 rgb(255 255 255 / .85), 4px 0 8px -2px rgb(20 20 40 / .45); transition: translate .2s ease;
   }
   a:hover .cover { translate: 0 -8px; } a:focus-visible { outline: 3px solid var(--focus-color); outline-offset: 3px; }
-  .cover b { font-size: 18px; line-height: 1.2; font-weight: 700; } .cover small, .cover > span:last-child { font-size: 14px; }
+  .cover b { font-size: 20px; line-height: 1.2; font-weight: 700; } .cover small, .cover > span:last-child { font-size: 15px; }
   .cover :global(.logo) { background-color: #fff; } .cover :global(.logo.has-img) { background: none; }
   @media (max-width: 1000px) { ul { grid-template-columns: repeat(4, minmax(0, 1fr)); padding-bottom: 20px; } }
   @media (max-width: 600px) { .manuals { padding: 18px 14px 0; } ul { display: flex; gap: 12px; margin-inline: -14px; padding-inline: 14px; overflow-x: auto; padding-top: 10px; margin-top: 12px; scrollbar-width: none; } li { flex: none; width: 132px; } .cover { height: 190px; } }

@@ -1,28 +1,21 @@
 ---
-// Head of the Catalog, News, Brands, Stats, Roadmap and Contributions pages: the home page's banner and menu, with the page's title under them in
-// the same card. Extra lines (a category row) go in the slot.
-import Banner from "./Banner.astro";
-import Icon from "./Icon.astro";
+// Head of the Catalog, News, Brands, Stats, Roadmap and Contributions pages: the page's title and its line. Extra lines (a category row) go in the slot.
 
 interface Props {
-  icon: string;
   title: string;
 }
-const { icon, title } = Astro.props;
+const { title } = Astro.props;
 ---
 
 <div class="page-card">
-  <Banner />
   <div class="page-text">
-    <h1 class="section-title"><Icon name={icon} />{title}</h1>
+    <h1>{title}</h1>
     <slot />
   </div>
 </div>
 
 <style>
-  h1.section-title { font-size: 22px; margin: 0; }
-  .page-text > :global(.lead) { margin: 6px 0 0; font-size: 15px; }
-  .page-card { background: var(--card-background-color); border: 1px solid var(--divider-color); border-radius: var(--radius); overflow: hidden; }
-  .page-text { padding: 16px 20px 18px; }
-  @media (max-width: 600px) { .page-text { padding: 12px 16px 14px; } }
+  h1 { margin: 0; font-size: 32px; line-height: 1.2; font-weight: 700; color: light-dark(#062464, #fff); }
+  .page-card { padding: 24px 0 8px; }
+  .page-text > :global(.lead) { margin: 8px 0 0; font-size: 20px; line-height: 1.4; max-width: 62ch; }
 </style>

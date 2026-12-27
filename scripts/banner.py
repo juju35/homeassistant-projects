@@ -5,9 +5,8 @@
     git clone --depth 1 https://github.com/juju35/ha-seasons ../ha-seasons
     python3 scripts/banner.py ../ha-seasons
 
-site-*    top of every page (src/components/Banner.astro)
 readme-*  the README of juju35/juju35, which shows them from the site's address
-phone-*   both, on phones
+phone-*   the same, on phones
 
 The rooms are the ones of the home page (src/assets/house/, drawn by scripts/house.py), the trees, the dog, the sun and
 the moon those of juju35/ha-seasons. The lettering is traced, so the pictures need no font. Edit this file and run it,
@@ -119,33 +118,33 @@ def cut_house(dark):
   o+=slabr(-6,yr,W+12)
   return o
 def banner(dark, kind):
-  ph=kind=='phone';wide=kind=='site';dx,hx=(80,230) if wide else (0,0)
-  W,Ht=(800,500) if ph else (1900 if wide else 1600,440);G=Ht-34
+  ph=kind=='phone'
+  W,Ht=(800,500) if ph else (1600,440);G=Ht-34
   o='<defs>'+(lg('sk','#0a1535','#2c4a86') if dark else lg('sk','#7cc4f9','#e2f3ff'))+lg('gr','#1f4a3c' if dark else '#b2e196','#12302c' if dark else '#a3d986')+'</defs>'+f'<style>{room_css(dark)}</style>'+R(0,0,W,Ht,'url(#sk)')
   if dark:o+=stars(W,G-90,100 if not ph else 60,4)
-  o+=sun(*((706,82,1) if ph else (742+dx*1.7,92,1.2)),dark)
-  o+=cloud(*((650,150,.6) if ph else (560+dx,28,.8)),dark)+cloud(*((20,186,.6) if ph else (1420+hx,84,.95)),dark,'dr2')
+  o+=sun(*((706,82,1) if ph else (742,92,1.2)),dark)
+  o+=cloud(*((650,150,.6) if ph else (560,28,.8)),dark)+cloud(*((20,186,.6) if ph else (1420,84,.95)),dark,'dr2')
   o+=hills(W,G+6,dark)
   tr=lambda nme,x,k:H.art(nme,x,G+2,k,dark)
-  o+=(tr('pine',62,.62)+tr('pine-left',752,.5)) if ph else (tr('pine',790+hx,.85)+tr('pine-left',1580+hx,.75))
+  o+=(tr('pine',62,.62)+tr('pine-left',752,.5)) if ph else (tr('pine',790,.85)+tr('pine-left',1580,.75))
   o+=P(f'M0 {Ht}V{G-3}Q{W*.3} {G-14} {W*.55} {G-3}T{W} {G-5}V{Ht}z','url(#gr)')
-  o+=f'<g transform="translate({108 if ph else 842+hx} {G+4}) scale({.8 if ph else 1})">{cut_house(dark)}</g>'
+  o+=f'<g transform="translate({108 if ph else 842} {G+4}) scale({.8 if ph else 1})">{cut_house(dark)}</g>'
   r=random.Random(8)
   for _ in range(120 if not ph else 60):
-    x=r.uniform(0,W);y=r.uniform(G+14,Ht-1) if x>(100 if ph else 830+hx) else r.uniform(G+2,Ht-1);k=r.choice(['#ffffff','#ff8fb3','#ffd23f','#a78bfa',0,0,0])
+    x=r.uniform(0,W);y=r.uniform(G+14,Ht-1) if x>(100 if ph else 830) else r.uniform(G+2,Ht-1);k=r.choice(['#ffffff','#ff8fb3','#ffd23f','#a78bfa',0,0,0])
     o+=P(f'M{x:.0f} {y:.0f}q-1 -8 -4 -11M{x:.0f} {y:.0f}q0 -9 1 -14M{x:.0f} {y:.0f}q1 -7 5 -10','none',f'stroke="{"#2c6b52" if dark else "#4a9a4a"}" stroke-width="1.6" stroke-linecap="round"')+(f'<circle cx="{x+1:.0f}" cy="{y-14:.0f}" r="2.8" fill="{mix(k,"#0d1b3e",.4) if dark else k}"/>' if k else '')
-  if not ph:o+=H.art('retriever',806+hx,G+16,.42,dark)
+  if not ph:o+=H.art('retriever',806,G+16,.42,dark)
   ink,sub=('#ffffff','#b9d3f5') if dark else ('#07256b','#24508f')
   if ph:o+=logo(40,24,.72)+T('juju35',126,88,78,ink,('sora',800),track=-2)+T('Home Assistant projects',44,146,27,sub,('sora',600))
-  else:o+=logo(84+dx,104,1.22)+T('juju35',226+dx,218,140,ink,('sora',800),track=-4)+T('Home Assistant projects',88+dx,310,42,sub,('sora',600))
+  else:o+=logo(84,104,1.22)+T('juju35',226,218,140,ink,('sora',800),track=-4)+T('Home Assistant projects',88,310,42,sub,('sora',600))
   # The ground bar of the illustrated headers (global.css, .ground-grass), about 9 px high at the size the banner is shown,
   # a little darker by day to stand out from the lawn
-  bar=21 if ph else 15 if wide else 17;u=bar/9.5;a,b=(mix('#6bb548','#000000',.26),mix('#5aa53a','#000000',.26)) if dark else ('#5fae3d','#468f2b')
+  bar=21 if ph else 17;u=bar/9.5;a,b=(mix('#6bb548','#000000',.26),mix('#5aa53a','#000000',.26)) if dark else ('#5fae3d','#468f2b')
   o+=R(0,Ht,W,bar,b)+''.join(R(x,Ht,18*u,bar,a) for x in (k*36*u for k in range(int(W/(36*u))+1)))+R(0,Ht,W,1.6*u,'#000000',0,'opacity=".16"')
-  return svg(W,Ht+bar,o,0 if wide else 22)
+  return svg(W,Ht+bar,o,22)
 
 OUT.mkdir(parents=True, exist_ok=True)
-for kind in ("site", "readme", "phone"):
+for kind in ("readme", "phone"):
     for dark in (False, True):
         s = re.sub(r"(\d\.\d\d)\d+", r"\1", banner(dark, kind))
         (OUT / f"{kind}-{'dark' if dark else 'light'}.svg").write_text(s + "\n")

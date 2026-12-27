@@ -106,7 +106,7 @@ code, pre { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, mon
 /* Header row of a card: tinted round icon, title and subtitle, status chip at the right */
 .header { display: flex; align-items: center; gap: 12px; }
 .titles { flex: 1; min-width: 0; }
-.name { font-size: 16px; font-weight: 500; line-height: 1.25; }
+.name { font-size: 15px; font-weight: 500; line-height: 1.25; }
 .sub { font-size: 12px; color: var(--secondary-text-color); }
 
 /* Tinted round icon: 40px, 32px in compact places. Colour from the inherited --c (project accent). */
@@ -145,7 +145,7 @@ code, pre { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, mon
 .section-title {
   display: flex; align-items: center; gap: 10px;
   margin: 0 0 12px;
-  font-size: 16px; font-weight: 500; line-height: 1.25;
+  font-size: 15px; font-weight: 500; line-height: 1.25;
   color: var(--primary-text-color);
 }
 .section-title svg { width: 18px; height: 18px; }
@@ -164,10 +164,6 @@ code, pre { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, mon
 
 /* Coloured state line under a name: the kind of project, in its own colour (contrasted like the chips) */
 .kind-line { color: color-mix(in srgb, var(--k, var(--primary-color)), var(--ink) var(--ink-amt)); font-weight: 500; }
-.kind-card { --k: #2563eb; }
-.kind-integration { --k: #2f8a4c; }
-.kind-withcard { --k: #7048e8; }
-.kind-theme { --k: #c2387f; }
 
 /* Illustrated header, 90 px like the cards': a sky or a wall tinted by --c, the place drawn by scripts/scenes.py (day in
    the light theme, night in the dark one) and a ground bar at the bottom; the header's own row sits on top */
@@ -202,9 +198,6 @@ code, pre { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, mon
   }
 }
 @media (max-width: 480px) { .illus-row > .titles { max-width: 58%; } .illus-row > .fold-btn { margin-left: auto; } }
-/* The banner in a card of its own: home, project pages, 404 (the other pages have it in PageHead.astro) */
-.banner-card { overflow: hidden; }
-.nf > .banner-card { margin-bottom: 16px; }
 .ground { position: absolute; inset: auto 0 0; height: 8px; }
 :root[data-theme="dark"] .ground { filter: brightness(.74); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ground { filter: brightness(.74); } }
@@ -230,7 +223,7 @@ code, pre { font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, mon
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   height: 40px; padding: 0 16px;
   border: 0; border-radius: 20px;
-  font: 500 14px/1 var(--font);
+  font: 500 15px/1 var(--font);
   color: color-mix(in srgb, var(--c), var(--ink) var(--ink-amt));
   background: color-mix(in srgb, var(--c) 14%, transparent);
   cursor: pointer;
@@ -275,3 +268,5 @@ details.fold[open] > summary .chev { transform: rotate(90deg); }
 
 /* Hidden wins over the display of every component (scoped styles would otherwise show filtered items). */
 [hidden] { display: none !important; }
+
+main > .wrap { padding-top: 16px; }

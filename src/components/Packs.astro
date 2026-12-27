@@ -78,8 +78,8 @@ const boxes = (packs ?? []).map((k) => ({ ...k, items: k.projects.map((slug) => 
 
 <style>
   .packs { scroll-margin-top: 150px; }
-  h2 { margin: 0; font-size: 24px; line-height: 1.2; font-weight: 700; }
-  .lead { margin: 6px 0 0; font-size: 16px; line-height: 1.45; }
+  h2 { margin: 0; font-size: 20px; line-height: 1.2; font-weight: 700; }
+  .lead { margin: 6px 0 0; font-size: 15px; line-height: 1.45; }
   ul { list-style: none; margin: 0; padding: 0; }
   /* The list of a box takes the row under it; the next boxes fill the row it left (dense) */
   .boxes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-flow: row dense; gap: 0 14px; margin-top: 10px; }
@@ -95,13 +95,13 @@ const boxes = (packs ?? []).map((k) => ({ ...k, items: k.projects.map((slug) => 
   .mark :global(svg) { width: 64%; height: 64%; }
   .box button:hover .out, .box button[aria-expanded="true"] .out { translate: 0 -9%; }
   .box button[aria-expanded="true"] { background: light-dark(#fff, #1d2b50); border-radius: 14px 14px 0 0; }
-  .box b { padding: 0 8px; font-size: 16px; line-height: 1.25; font-weight: 700; } .box small { margin-top: 2px; font-size: 14px; }
+  .box b { padding: 0 8px; font-size: 15px; line-height: 1.25; font-weight: 700; } .box small { margin-top: 2px; font-size: 15px; }
   .tray { grid-column: 1 / -1; margin-bottom: 10px; padding: 16px 18px 18px; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--divider-color); color: var(--primary-text-color); background: light-dark(#fff, #1d2b50); }
-  .tray[hidden] { display: none; } .tray > p { margin: 0 0 12px; font-size: 16px; }
+  .tray[hidden] { display: none; } .tray > p { margin: 0 0 12px; font-size: 15px; }
   .tray > ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-  .tray a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; font-size: 16px; font-weight: 500; line-height: 1.25; color: inherit; background: var(--secondary-background-color); }
+  .tray a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; font-size: 15px; font-weight: 500; line-height: 1.25; color: inherit; background: var(--secondary-background-color); }
   .tray a:hover { background: color-mix(in srgb, var(--c) 16%, var(--secondary-background-color)); }
-  .tray a span:last-child { display: flex; flex-direction: column; } .tray a small { font-size: 14px; font-weight: 400; color: var(--secondary-text-color); }
+  .tray a span:last-child { display: flex; flex-direction: column; } .tray a small { font-size: 15px; font-weight: 400; color: var(--secondary-text-color); }
   @media (max-width: 1000px) { .boxes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 760px) { .tray > ul { grid-template-columns: minmax(0, 1fr); } .tray { padding: 14px 12px; } }
   @media (max-width: 480px) { .boxes { grid-template-columns: repeat(2, minmax(0, 1fr)); } .art { max-width: 150px; } }

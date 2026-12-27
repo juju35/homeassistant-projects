@@ -143,8 +143,4 @@ export const caption = (s: Shot) =>
     .replace(/-/g, " ")
     .replace(/^\w/, (c) => c.toUpperCase());
 
-// Class of the coloured state line under a project's name (global.css .kind-*)
-export const kindClass = (p: Project) =>
-  p.kind === "integration" && p.withCard ? "kind-withcard" : `kind-${p.kind}`;
-
 export const categoryOf = (p: Project) => categories.find((c) => c.id === p.category)!;

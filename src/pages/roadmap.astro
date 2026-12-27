@@ -2,7 +2,6 @@
 // The roadmap: ideas not built yet (src/data/roadmap.yaml), as the building site of the house. Where an idea is tells how far
 // it got: « in progress » on the scaffolding, « priority » and « planned » on their plot of land, staked out, « to validate »
 // a drawing on the architect's table. Nothing to draw for a new idea: the YAML places it.
-import Banner from "../components/Banner.astro";
 import Base from "../layouts/Base.astro";
 import BuildingSite from "../components/BuildingSite.astro";
 import Community from "../components/Community.astro";
@@ -36,10 +35,8 @@ const what = [news && plural(news, "new project"), upgrades && plural(upgrades, 
 const vars = ["light", "dark"].map((t) => `--sky-${t[0]}:url(${base}scenes/street/sky-${t}.svg);--garden-${t[0]}:url(${base}scenes/street/garden-${t}.svg);--edge-${t[0]}:url(${base}scenes/street/edge-${t}.svg)`).join(";");
 ---
 
-<Base navInBanner title="Roadmap" description={items.length ? `What comes next for the Home Assistant projects: ${what}, from the drawing to the building site.` : "Every idea planned so far is built. Suggest the next one for the Home Assistant projects."}>
+<Base title="Roadmap" description={items.length ? `What comes next for the Home Assistant projects: ${what}, from the drawing to the building site.` : "Every idea planned so far is built. Suggest the next one for the Home Assistant projects."}>
   <div class="wrap road" style={vars}>
-    <div class="ha-card banner-card"><Banner /></div>
-
     <section class:list={["scene", { quiet: !building.length }]} id="building" aria-labelledby="title">
       <header>
         <h1 id="title">Roadmap: the house is growing</h1>
@@ -153,7 +150,7 @@ const vars = ["light", "dark"].map((t) => `--sky-${t[0]}:url(${base}scenes/stree
   /* The building site */
   .scene { position: relative; margin-top: 16px; padding-top: 30px; overflow: hidden; border-radius: 12px 12px 0 0; background: var(--sky) 50% calc(100% - 78px) / 1600px 300px repeat-x, light-dark(#5fb0ee, #0a1230); }
   .scene header { position: relative; z-index: 2; text-align: center; color: var(--ink); padding: 0 16px; }
-  .scene h1 { font-size: 38px; font-weight: 700; } .scene header p { margin: 6px 0 0; font-size: 18px; text-wrap: balance; }
+  .scene h1 { font-size: 32px; font-weight: 700; } .scene header p { margin: 6px 0 0; font-size: 20px; text-wrap: balance; }
   .scene nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; } .scene nav a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 20px; font-size: 15px; font-weight: 500; color: var(--ink); background: light-dark(#fff, #20356f); box-shadow: 0 3px 8px rgb(10 30 70 / .2); } .scene nav a:hover { background: light-dark(#eaf3ff, #2b4488); } .scene nav svg { width: 20px; height: 20px; }
   .house { position: relative; z-index: 1; max-width: 980px; margin: 14px auto 0; padding: 0 34px; }
   .mast { position: absolute; left: calc(34px + (100% - 68px) * .022); top: 200px; bottom: -30px; width: calc((100% - 68px) * .036); border-inline: 5px solid #e8a200; background: linear-gradient(to top right, transparent 46%, #e8a200 46% 54%, transparent 54%) 0 0 / 100% 56px, linear-gradient(to bottom right, transparent 46%, #e8a200 46% 54%, transparent 54%) 0 28px / 100% 56px; }
@@ -182,11 +179,11 @@ const vars = ["light", "dark"].map((t) => `--sky-${t[0]}:url(${base}scenes/stree
   /* The plots of land */
   .field { position: relative; padding: 34px 28px 30px; background: var(--garden) 0 0 / 900px 340px, light-dark(#8ed26c, #284d31); }
   .field::before { content: ""; position: absolute; inset: -13px 0 auto; height: 26px; background: var(--edge) 0 0 / 400px 26px repeat-x; z-index: 3; }
-  .sign-h { width: fit-content; margin: 0 auto 26px; padding: 10px 28px 12px; border-radius: 8px; font-size: 24px; font-weight: 700; color: #fff; background: #1d4fa8; box-shadow: 0 4px 8px rgb(0 0 0 / .3), inset 0 0 0 3px #1d4fa8, inset 0 0 0 5px #fff; }
+  .sign-h { width: fit-content; margin: 0 auto 26px; padding: 10px 28px 12px; border-radius: 8px; font-size: 20px; font-weight: 700; color: #fff; background: #1d4fa8; box-shadow: 0 4px 8px rgb(0 0 0 / .3), inset 0 0 0 3px #1d4fa8, inset 0 0 0 5px #fff; }
   .field ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 28px; }
   .field li { display: flex; flex-direction: column; } .field li.first { grid-column: span 2; }
   .field article { position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 18px 20px 20px; border: 6px solid light-dark(#b98046, #7a5533); border-radius: 8px; color: var(--words); background: var(--paper); box-shadow: 0 8px 14px -4px rgb(0 0 0 / .35); }
-  .field h3 { font-size: 19px; font-weight: 700; } .field .first h3 { font-size: 26px; } .field .first .sum { font-size: 17px; }
+  .field h3 { font-size: 20px; font-weight: 700; } .field .first h3 { font-size: 20px; } .field .first .sum { font-size: 15px; }
   .flag { align-self: flex-start; margin: -4px 0 2px !important; padding: 5px 20px 5px 12px; font-size: 15px; font-weight: 700; color: #fff; background: #c2321f; clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 50%, 100% 100%, 0 100%); }
   .stakes { display: block; width: 100%; height: 88px; margin-top: 0; padding-top: 14px; box-sizing: border-box; background: linear-gradient(90deg, light-dark(#a86c33, #6b4a2c), light-dark(#8a5628, #523821)) 24% 0 / 12px 48px no-repeat, linear-gradient(90deg, light-dark(#a86c33, #6b4a2c), light-dark(#8a5628, #523821)) 76% 0 / 12px 48px no-repeat; } .earth { fill: light-dark(#c39a6a, #4d3a2c); opacity: .85; }
   .field li.free { grid-column: span var(--rest); }
@@ -194,19 +191,19 @@ const vars = ["light", "dark"].map((t) => `--sky-${t[0]}:url(${base}scenes/stree
 
   /* The architect's table */
   .table { position: relative; padding: 22px 30px 44px; border-radius: 0 0 12px 12px; background: repeating-linear-gradient(light-dark(#c98f55, #5d4030) 0 110px, light-dark(#a86f3a, #452e22) 110px 112px); }
-  .table header { margin-bottom: 20px; color: light-dark(#2a1804, #fff); } .table h2 { font-size: 26px; font-weight: 700; } .table header p { margin: 4px 0 0; font-size: 17px; }
+  .table header { margin-bottom: 20px; color: light-dark(#2a1804, #fff); } .table h2 { font-size: 20px; font-weight: 700; } .table header p { margin: 4px 0 0; font-size: 15px; }
   .table ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 430px), 1fr)); gap: 26px; }
   .table article { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 22px; height: 100%; box-sizing: border-box; padding: 24px; color: #fff; --soft: #dbe8ff; background: linear-gradient(rgb(255 255 255 / .13) 1px, transparent 1px) 0 0 / 20px 20px, linear-gradient(90deg, rgb(255 255 255 / .13) 1px, transparent 1px) 0 0 / 20px 20px, light-dark(#1c57b5, #153f88); box-shadow: 0 12px 20px -6px rgb(30 15 0 / .55); }
   .table li:nth-child(odd) { rotate: -.5deg; } .table li:nth-child(even) { rotate: .6deg; }
-  .table h3 { margin: 4px 0 8px; font-size: 21px; font-weight: 700; } .table .go { margin-top: 12px; color: #fff; }
+  .table h3 { margin: 4px 0 8px; font-size: 20px; font-weight: 700; } .table .go { margin-top: 12px; color: #fff; }
   .plan { position: relative; align-self: center; } .plan > svg:first-child { display: block; width: 100%; fill: none; stroke: #fff; stroke-width: 1.6; } .plan > :global(svg:last-child) { position: absolute; left: 50%; top: 47%; width: 74px; height: 74px; translate: -50% -50%; fill: rgb(255 255 255 / .12); stroke: #fff; stroke-width: .5; }
   .pencil { position: absolute; right: 60px; bottom: 10px; width: 190px; rotate: -4deg; filter: drop-shadow(0 5px 4px rgb(30 15 0 / .45)); }
 
   @media (max-width: 900px) { .field ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } .field li.free { grid-column: auto; } }
   @media (max-width: 760px) {
     .house { padding: 0 10px; } .mast { display: none; } .works { grid-template-columns: 14px minmax(0, 1fr) 14px; margin: -2px 0 0; } .ladder { background: none; } .brace { background: none; } .works ul { grid-template-columns: minmax(0, 1fr); border-width: 0 6px; } .works li { padding: 14px 12px 28px; } .works li:nth-child(odd):not(:last-child) { border-right: 0; }
-    .scene h1 { font-size: 30px; } .scene header p { font-size: 17px; } .gear { width: 760px; height: 83px; } .dog { right: 12px; bottom: 8px; } .dog img { width: 62px; }
-    .field { padding: 30px 14px 20px; } .field ul { grid-template-columns: minmax(0, 1fr); gap: 14px; } .field li.first, .field li.free { grid-column: auto; } .field .first h3 { font-size: 22px; } .field .first .sum { font-size: 15px; }
+    .scene h1 { font-size: 32px; } .scene header p { font-size: 15px; } .gear { width: 760px; height: 83px; } .dog { right: 12px; bottom: 8px; } .dog img { width: 62px; }
+    .field { padding: 30px 14px 20px; } .field ul { grid-template-columns: minmax(0, 1fr); gap: 14px; } .field li.first, .field li.free { grid-column: auto; } .field .first h3 { font-size: 20px; } .field .first .sum { font-size: 15px; }
     .table { padding: 22px 14px 48px; } .table article { grid-template-columns: minmax(0, 1fr); padding: 18px; gap: 12px; } .plan { width: 180px; }
   }
   @media (prefers-reduced-motion: reduce) { .beacon { animation: none; } }

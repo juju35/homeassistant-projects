@@ -75,7 +75,7 @@ test("the alert icon uses the same (contrasted) colour as its title", () => {
 });
 
 test("catalog grid: the single column can shrink below its cards' min-content width (320px phones)", () => {
-  const phone = catalog.match(/@media \(max-width: 380px\)\s*\{\s*\.grid\s*\{\s*grid-template-columns:\s*([^;]+);/);
+  const phone = catalog.match(/@media \(max-width: 600px\)\s*\{\s*\.grid\s*\{\s*grid-template-columns:\s*([^;]+);/);
   assert.ok(phone, "phone rule of .grid found");
   assert.equal(phone[1].trim(), "minmax(0, 1fr)");
 });
