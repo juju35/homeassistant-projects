@@ -2,7 +2,8 @@
 // (docs/content/*.md), taken at build time, so a new chapter shows by itself. Without the pages (another kind of manual),
 // only its address is known.
 import { marked, Marked } from "marked";
-import { fetchSource, tolerant } from "./sources";
+import { fetchText } from "./files";
+import { tolerant } from "./sources";
 import { rawUrl } from "./readme";
 import { MANUAL_PREFIX, anchor, anchors, bodyOf, frontMatter, links, manualUrl, summary } from "./manual-pages.mjs";
 import { alerts, codeCopy, fixHtml, getDocs, haButtons, siteLinks, tableLabels } from "./docs";
@@ -37,12 +38,8 @@ const cache = new Map<string, Promise<Manual | null>>();
 async function load(p: Project): Promise<Manual | null> {
   if (!p.manual) return null;
   const pages = new Map<string, string>();
-  const get = async (file: string) => {
-    const res = await fetchSource(rawUrl(p.slug, `docs/${file}`), {
-      what: `${p.slug} manual, ${file}`, optional: true, tolerant: import.meta.env.DEV || tolerant(),
-    });
-    return res ? res.text() : null;
-  };
+  const get = (file: string) =>
+    fetchText(rawUrl(p.slug, `docs/${file}`), { what: `${p.slug} manual, ${file}`, optional: true, tolerant: import.meta.env.DEV || tolerant() });
   // From the welcome page, link by link
   let queue = ["index.md", "getting-started.md"];
   const seen = new Set(queue);

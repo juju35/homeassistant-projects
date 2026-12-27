@@ -4,7 +4,8 @@ import { Marked } from "marked";
 import { OWNER, type Project } from "./projects";
 import { alerts, fixHtml, siteLinks } from "./docs";
 import { releasesOf } from "./github";
-import { fetchSource, tolerant } from "./sources";
+import { fetchText } from "./files";
+import { tolerant } from "./sources";
 import { sanitizeReadme } from "./readme-html";
 
 export interface ChangelogEntry {
@@ -84,13 +85,12 @@ export function getChangelog(p: Project): Promise<Changelog | null> {
 
 async function load(p: Project): Promise<Changelog | null> {
   // A repository without CHANGELOG.md (404) has no changelog section; any other failure stops the build.
-  const res = await fetchSource(raw(p.slug), {
+  const md = await fetchText(raw(p.slug), {
     what: `${p.slug} CHANGELOG`,
     optional: true,
     tolerant: import.meta.env.DEV || tolerant(),
   });
-  if (!res) return null;
-  const md = await res.text();
+  if (!md) return null;
   const versions = splitVersions(md);
   if (!versions.length) return null;
   const shown = versions.slice(0, SHOWN);

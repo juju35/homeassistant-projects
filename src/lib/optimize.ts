@@ -10,6 +10,7 @@ import { createHash } from "node:crypto";
 import { mkdir, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { CACHE_DIR, cached, recall, remember, used } from "./build-cache";
+import { fetchFile } from "./files";
 import { imageSize, type Size } from "./imgsize";
 import { blobOf } from "./trees";
 
@@ -40,20 +41,16 @@ const enabled = !import.meta.env.DEV;
 // ---------- Sources: downloaded once ----------
 const sources = new Map<string, Promise<Buffer | null>>();
 export function source(url: string): Promise<Buffer | null> {
-  if (!sources.has(url)) sources.set(url, blobOf(url).then((blob) => (blob === null ? null : download(blob?.url ?? url))));
+  if (!sources.has(url)) sources.set(url, download(url));
   return sources.get(url)!;
 }
 async function download(url: string): Promise<Buffer | null> {
-  for (let attempt = 0; attempt < 3; attempt++) {
-    try {
-      const res = await fetch(url, { signal: AbortSignal.timeout(30_000) });
-      if (res.ok) return Buffer.from(await res.arrayBuffer());
-      if (res.status === 404) return null;
-    } catch {}
-    await new Promise((r) => setTimeout(r, 1000 * (attempt + 1)));
+  try {
+    return await fetchFile(url, { what: "screenshot", optional: true });
+  } catch {
+    console.warn(`[optimize] could not download ${url}, the original URL is used`);
+    return null;
   }
-  console.warn(`[optimize] could not download ${url}, the original URL is used`);
-  return null;
 }
 
 // ---------- Encoding: a few at a time, each width once ----------
