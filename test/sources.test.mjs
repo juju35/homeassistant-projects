@@ -30,9 +30,18 @@ test("a source that stays unavailable fails the build with a clear message", asy
   const { impl, calls } = sequence(new TypeError("fetch failed"));
   await assert.rejects(
     fetchSource("https://raw.test/ha-parcel/README.md", { what: "ha-parcel README", fetchImpl: impl, tolerant: false, ...fast }),
-    (e) => /ha-parcel README/.test(e.message) && /3 attempts/.test(e.message) && /ALLOW_MISSING_SOURCES/.test(e.message),
+    (e) => /ha-parcel README/.test(e.message) && /6 attempts/.test(e.message) && /ALLOW_MISSING_SOURCES/.test(e.message),
   );
-  assert.equal(calls.length, 3);
+  assert.equal(calls.length, 6);
+});
+
+test("the pauses grow, long enough for an incident of half a minute", async (t) => {
+  const pauses = [];
+  t.mock.method(globalThis, "setTimeout", (f, ms) => (pauses.push(ms), queueMicrotask(f)));
+  const { impl } = sequence(...Array(5).fill(() => status(503)), () => ok("back"));
+  const res = await fetchSource("https://raw.test/README.md", { what: "x README", fetchImpl: impl });
+  assert.equal(await res.text(), "back");
+  assert.deepEqual(pauses, [1000, 2000, 4000, 8000, 16000]);
 });
 
 test("rate limits and server errors also fail the build", async () => {

@@ -1,5 +1,5 @@
 // Network sources read at build time: READMEs and CHANGELOGs on raw.githubusercontent.com, releases on the GitHub API.
-// Each request is retried (3 attempts, growing pause, 30 s timeout). When a source stays unavailable, the build
+// Each request is retried (6 attempts, pauses of 1 to 16 s, 30 s timeout). When a source stays unavailable, the build
 // fails with a message naming it, so a passing incident never gets published as a page without its documentation,
 // changelog or version: the deployment stops and the site already online stays as it is.
 // For offline development, ALLOW_MISSING_SOURCES=1 (and `astro dev`) only warn and go on without that source.
@@ -27,7 +27,7 @@ export const tolerant = () => /^(1|true|yes)$/i.test(process.env.ALLOW_MISSING_S
 const transient = (s: number) => s === 403 || s === 408 || s === 429 || s >= 500;
 
 export async function fetchSource(url: string, opts: SourceOptions): Promise<Response | null> {
-  const { what, optional = false, init, attempts = 3, delay = 1000, timeout = 30_000, fetchImpl = fetch } = opts;
+  const { what, optional = false, init, attempts = 6, delay = 1000, timeout = 30_000, fetchImpl = fetch } = opts;
   let reason = "";
   for (let i = 0; i < attempts; i++) {
     if (i) await new Promise((r) => setTimeout(r, delay * 2 ** (i - 1)));
