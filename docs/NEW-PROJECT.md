@@ -126,7 +126,7 @@ custom_components/<domain>/          # integrations only
   frontend/                           # assembled card / panel JS (not committed when built from src/)
 src/<stem>/                           # ES modules of each card / panel, entry index.js
 src/<stem>/i18n/<lang>.js             # one file per language
-images/                               # own icon (icon.svg for cards), brand logos, wip.svg while in beta
+images/                               # own icon (icon.svg, required for cards and themes), brand logos, wip.svg while in beta
 screenshots/                          # generated only, never hand-edited
 scripts/
   build.mjs | build-frontend.mjs bundle.mjs i18n-split.mjs split-frontend.mjs
@@ -145,6 +145,16 @@ CHANGELOG.md CLAUDE.md README.md LICENSE SECURITY.md hacs.json package.json pack
   header/illustration, styles, register), reassembled by `scripts/bundle.mjs` (esbuild-style concatenation in the order of
   `index.js`, import lines removed, `export` dropped) into **one classic script, not minified**. Modules share one scope
   once assembled: top-level names unique, every new module listed in its `index.js`, no number in file names.
+
+**The project's icon is required, from the first release**, at this exact path:
+
+- **card, dashboard plugin, theme**: `images/icon.svg`, the round pastille (a 256 × 256 circle in the accent at 16 %
+  opacity, the glyph in the accent), with the `icon` and `accent` of `projects.yaml`. Copy the file of another card and
+  change the glyph's path and the colour. A README logo of another style doesn't replace it.
+- **integration**: `custom_components/<domain>/brand/icon.png` (§7).
+
+System Hub's Updates tab reads `images/icon.svg` from the repo **at the tag of each release**: a card without it shows
+a generic icon, and an icon added later only appears with the next release.
 
 ## 4. Graphic charter
 
@@ -802,6 +812,7 @@ titles verbatim (this site and the Marketplace read them).
 - [ ] Repo created: description and topics per §2, homepage on this site, squash only (title + description), rulesets, App
       secrets, Dependabot alerts and security updates on, `LICENSE` in the initial commit
 - [ ] Layout of §3; MIT licence holder `juju35`; no `dist/` committed
+- [ ] **Icon in the repo before the first release** (§3): `images/icon.svg` (card, plugin, theme) or `brand/icon.png` (integration)
 - [ ] Charter: tiles 10 px, 40 px pastille, status pill, no filled button, 90 px illustrated header with ground bar,
       day/night from the theme, light + dark, checked in WebKit
 - [ ] Headers: detailed scene for each state (and each tab of a panel), day and night, looked at in real size; people and
