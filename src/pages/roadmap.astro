@@ -40,7 +40,7 @@ const vars = ["light", "dark"].map((t) => `--sky-${t[0]}:url(${base}scenes/stree
   <div class="wrap road" style={vars}>
     <div class="ha-card banner-card"><Banner /></div>
 
-    <section class="scene" id="building" aria-labelledby="title">
+    <section class:list={["scene", { quiet: !building.length }]} id="building" aria-labelledby="title">
       <header>
         <h1 id="title">Roadmap: the house is growing</h1>
         <p>{items.length ? `${what} on the way.` : "Every idea planned so far is built."}</p>
@@ -153,7 +153,7 @@ const vars = ["light", "dark"].map((t) => `--sky-${t[0]}:url(${base}scenes/stree
   /* The building site */
   .scene { position: relative; margin-top: 16px; padding-top: 30px; overflow: hidden; border-radius: 12px 12px 0 0; background: var(--sky) 50% calc(100% - 78px) / 1600px 300px repeat-x, light-dark(#5fb0ee, #0a1230); }
   .scene header { position: relative; z-index: 2; text-align: center; color: var(--ink); padding: 0 16px; }
-  .scene h1 { font-size: 38px; font-weight: 700; } .scene header p { margin: 6px 0 0; font-size: 18px; }
+  .scene h1 { font-size: 38px; font-weight: 700; } .scene header p { margin: 6px 0 0; font-size: 18px; text-wrap: balance; }
   .scene nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; } .scene nav a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 20px; font-size: 15px; font-weight: 500; color: var(--ink); background: light-dark(#fff, #20356f); box-shadow: 0 3px 8px rgb(10 30 70 / .2); } .scene nav a:hover { background: light-dark(#eaf3ff, #2b4488); } .scene nav svg { width: 20px; height: 20px; }
   .house { position: relative; z-index: 1; max-width: 980px; margin: 14px auto 0; padding: 0 34px; }
   .mast { position: absolute; left: calc(34px + (100% - 68px) * .022); top: 200px; bottom: -30px; width: calc((100% - 68px) * .036); border-inline: 5px solid #e8a200; background: linear-gradient(to top right, transparent 46%, #e8a200 46% 54%, transparent 54%) 0 0 / 100% 56px, linear-gradient(to bottom right, transparent 46%, #e8a200 46% 54%, transparent 54%) 0 28px / 100% 56px; }
@@ -175,6 +175,8 @@ const vars = ["light", "dark"].map((t) => `--sky-${t[0]}:url(${base}scenes/stree
   .brace { border-width: 0 8px 0 0; background: linear-gradient(to top right, transparent 48%, light-dark(#9aa6b5, #5b6b96) 48% 52%, transparent 52%) 0 0 / 100% 150px, linear-gradient(to bottom right, transparent 48%, light-dark(#9aa6b5, #5b6b96) 48% 52%, transparent 52%) 0 0 / 100% 150px; }
   .yard { position: relative; z-index: 2; height: 96px; margin-top: -18px; } .yard::before { content: ""; position: absolute; inset: 18px 0 0; background: radial-gradient(light-dark(#a57a4e, #3f2e25) 2px, transparent 3px) 0 0 / 46px 22px, linear-gradient(light-dark(#d2a878, #5d4636), light-dark(#bf915f, #4a372b)); }
   .gear { position: absolute; left: 50%; bottom: 22px; width: 1100px; height: 120px; translate: -50% 0; } .dog { position: absolute; right: calc(50% - 250px); bottom: 14px; } .dog img { width: 78px; height: auto; }
+  /* No house going up: the sky it leaves keeps the title above the trees */
+  .quiet .yard { margin-top: 118px; }
   .beacon { animation: beacon 1.6s steps(1) infinite; } .beacon.two { animation-delay: .8s; } @keyframes beacon { 50% { opacity: .3; } }
 
   /* The plots of land */
