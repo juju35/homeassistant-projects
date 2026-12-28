@@ -57,6 +57,8 @@ export interface Project {
   wipNote?: string;
   /** Address of the project's user manual; its chapters are read on this site (src/lib/manual.ts). */
   manual?: string;
+  /** A page of its own to browse what the project offers, linked under « What it does ». */
+  browse?: { label: string; url: string };
 }
 
 export interface Contributor {
