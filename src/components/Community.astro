@@ -9,7 +9,7 @@ interface Props {
   term: string;
   /** Pre-filled title of a new question or idea (the project's name). */
   subject?: string;
-  /** « Report a bug »: the issue chooser of the project's repository. Left out on pages without a project. */
+  /** « Report a bug »: the issue chooser of the project's repository, or the discussions (src/lib/community.ts). Left out on pages without a project. */
   bugUrl?: string;
   /** The line under the title. */
   lead?: string;
@@ -30,7 +30,7 @@ const prefix = subject ? `${subject}: ` : "";
       <a class="btn" style="--c:#f5a623" href={newDiscussion("ideas", prefix)} target="_blank" rel="noopener"><Icon name="mdiLightbulbOnOutline" /> Suggest an idea</a>
       {bugUrl && <a class="btn" style="--c:#db4437" href={bugUrl} target="_blank" rel="noopener"><Icon name="mdiBugOutline" /> Report a bug</a>}
     </div>
-    {bugUrl && <p class="c-note muted"><Icon name="mdiInformationOutline" /><span>Something broken? Report it as an issue on the project's repository, with your Home Assistant version: questions and ideas belong in the discussions.</span></p>}
+    {bugUrl && <p class="c-note muted"><Icon name="mdiInformationOutline" /><span>Something broken? {bugUrl.includes("/discussions/") ? "Tell us in the discussions, with your Home Assistant version." : "Report it as an issue on the project's repository, with your Home Assistant version: questions and ideas belong in the discussions."}</span></p>}
     {giscusReady() && (
       <div
         class="giscus-slot"

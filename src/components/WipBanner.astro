@@ -3,7 +3,8 @@
 // a battery charging, the hazard tape underneath, and a link to tell about one's installation.
 import WipScene from "./WipScene.astro";
 import Icon from "./Icon.astro";
-import { repoUrl, type Project } from "../lib/projects";
+import { bugUrl } from "../lib/community";
+import type { Project } from "../lib/projects";
 
 interface Props { project: Project }
 const { project } = Astro.props;
@@ -14,7 +15,7 @@ const { project } = Astro.props;
     <div class="kicker">Work in progress · beta <span class="battery" aria-hidden="true"><i></i></span></div>
     <p class="title">{project.title} is being built</p>
     <p class="note">{project.wipNote ?? "It works, but it is still taking shape: expect changes from one release to the next."}</p>
-    <a class="report" href={`${repoUrl(project)}/issues/new/choose`} target="_blank" rel="noopener">
+    <a class="report" href={bugUrl(project)} target="_blank" rel="noopener">
       <Icon name="mdiHardHat" /> Tell how it runs on yours
     </a>
   </div>

@@ -1,4 +1,5 @@
 ---
+import { bugUrl } from "../../lib/community";
 import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
 import ProjectLogo from "../../components/ProjectLogo.astro";
@@ -251,7 +252,7 @@ const aiNoun = isCard ? "cards" : isTheme ? "theme" : "integration";
 
     <Docs project={project} />
 
-    <Community term={`projects/${project.slug}`} subject={project.title} bugUrl={`${repoUrl(project)}/issues/new/choose`} lead={`Questions, ideas or your own setup with ${project.title}: talk about it here or in the discussions.`} />
+    <Community term={`projects/${project.slug}`} subject={project.title} bugUrl={bugUrl(project)} lead={`Questions, ideas or your own setup with ${project.title}: talk about it here or in the discussions.`} />
 
     {/* The projects before and after: the doors on either side */}
     <nav class="pager" aria-label="Other projects">

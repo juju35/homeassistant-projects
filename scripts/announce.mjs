@@ -40,7 +40,9 @@ export function body(p) {
   lines.push(
     `📖 [Project page](${SITE}/projects/${p.slug}/) · 💻 [GitHub](${repo}) · 🛒 [Add to the Marketplace](${market})`,
     "",
-    `Questions or ideas about ${p.title}? Reply here or open a [Q&A](${DISCUSSIONS}/categories/q-a) discussion; bugs go to the [issues](${repo}/issues/new/choose).`,
+    p.issues === false
+      ? `Questions, ideas or a bug with ${p.title}? Reply here or open a [Q&A](${DISCUSSIONS}/categories/q-a) discussion.`
+      : `Questions or ideas about ${p.title}? Reply here or open a [Q&A](${DISCUSSIONS}/categories/q-a) discussion; bugs go to the [issues](${repo}/issues/new/choose).`,
   );
   const text = lines.join("\n");
   if (FORBIDDEN.test(text) || FORBIDDEN.test(p.slug)) throw new Error(`${p.slug}: never announce IPTV`);

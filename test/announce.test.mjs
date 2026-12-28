@@ -28,3 +28,9 @@ test("every project gets a post with its page, repo and Marketplace links, never
   }
   assert.throws(() => body({ slug: "ha-iptv", title: "IPTV", kind: "integration", tagline: "x" }));
 });
+
+test("a project whose issues are off sends its bugs to the discussions", () => {
+  const p = { slug: "ha-x", title: "X", kind: "card", tagline: "x" };
+  assert.match(body(p), /ha-x\/issues\/new/);
+  assert.doesNotMatch(body({ ...p, issues: false }), /\/issues/);
+});
