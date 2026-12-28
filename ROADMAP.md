@@ -5,14 +5,6 @@
 Ideas for the `ha-*` Home Assistant projects that are not built yet. Suggestions are welcome in the issues of
 the project concerned.
 
-## New projects
-
-### Home control
-
-| Idea | What | Status |
-|---|---|---|
-| **House card** `ha-house-card` | Your home cut in half on the dashboard, a floor and a room per area: lights that light up, shutters that move, open windows, and a tap to open a room | In progress |
-
 ## Improvements of existing projects
 
 ### Appliances & media
