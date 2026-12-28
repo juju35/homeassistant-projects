@@ -1238,6 +1238,7 @@ projects:
 - slug: ha-house-card
   title: House Card
   kind: card
+  issues: false
   category: home
   icon: mdiHomeVariant
   accent: '#e5531f'

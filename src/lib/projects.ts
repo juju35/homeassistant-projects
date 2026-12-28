@@ -53,6 +53,8 @@ export interface Project {
   animations?: Shot[];
   /** Still being built: a "work in progress" ribbon on its tile and a banner on its page. */
   wip?: boolean;
+  /** false: the issues of its repository are off, its bugs go to the discussions. */
+  issues?: boolean;
   /** What works already and what is missing, shown in the banner. */
   wipNote?: string;
   /** Address of the project's user manual; its chapters are read on this site (src/lib/manual.ts). */
