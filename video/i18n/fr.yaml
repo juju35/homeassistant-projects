@@ -61,6 +61,37 @@ domains:
 - Agendas, listes
 - Météo
 - Minuteurs, scènes
+start:
+  label: Pour commencer
+  ha-house-card:
+    title: Toute la maison dans une carte
+    sub: House Card dessine votre maison, pièce par pièce, telle qu’elle est en ce moment.
+    points:
+    - - mdiLightbulbOnOutline
+      - Lampes, volets, fenêtres
+      - chacun dans son état, dans sa pièce
+    - - mdiBellOutline
+      - Ce qui demande un coup d’œil
+      - une fuite, une porte restée ouverte, l’air vicié
+    - - mdiGestureTap
+      - Un appui ouvre une pièce
+      - avec toutes ses commandes
+    - - mdiHomeGroup
+      - La maison qui ressemble à la vôtre
+      - sept styles, sous la météo du moment
+  ha-starter:
+    title: Puis laissez Starter choisir le reste
+    sub: Parmi tous les projets, il trouve ceux qui sont faits pour chez vous.
+    points:
+    - - mdiHomeSearchOutline
+      - Il regarde votre maison
+      - vos pièces, vos appareils, vos intégrations
+    - - mdiCheckboxMultipleMarkedOutline
+      - Vous choisissez
+      - chaque projet avec la raison pour laquelle il convient
+    - - mdiRocketLaunchOutline
+      - Il installe tout
+      - sur un tableau de bord à part des vôtres
 focus:
   ha-seasons:
     tag: Home Assistant habillé selon la saison, avec un décor animé derrière chaque page.

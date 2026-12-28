@@ -99,6 +99,15 @@ categories:
     shot: hero
   - slug: ha-dashboard-header
     shot: hero
+# Where to begin, right after the intro: the House card, its kinds of houses, then Starter
+start:
+- slug: ha-house-card
+  accent: '#e5531f'
+  shots: [house.png, house-dark.png]
+  styles: [house-phone.png, house-country.png, house-modern.png, house-apartment.png, house-chalet.png, house-coastal.png]
+- slug: ha-starter
+  accent: '#0891b2'
+  shots: [panel-recommend.png, panel-dashboard.png]
 focus:
 - slug: ha-seasons
   name: Seasons

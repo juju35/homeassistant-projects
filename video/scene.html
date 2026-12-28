@@ -82,6 +82,38 @@ function buildIntro(){
   };
 }
 
+// Where to begin: the House card (by day, by night, then the kinds of houses), and Starter which chooses the rest.
+function buildStart(){
+  const [H,S]=D.start,MID=10.4;DUR=18.4;
+  const X=80,TW=600,FX=730,FW=1110,FH=800,BAR=40;
+  const half=(f,k)=>`<div class="abs" id="st${k}" style="inset:0;opacity:0">
+    <div class="glow" style="background:radial-gradient(1100px 760px at 70% 55%, ${hex(f.accent,.13)}, transparent 70%)"></div>
+    <div class="abs" id="se${k}" style="left:${X}px;top:150px;display:inline-flex;align-items:center;gap:12px;font-size:24px;font-weight:800;color:${f.accent};padding:10px 22px 10px 12px;border-radius:999px;background:${hex(f.accent,.12)}"><span class="pill" style="width:38px;height:38px;background:${f.accent};color:#fff;font-size:22px;font-weight:800">${k+1}</span>${f.label}</div>
+    <div class="abs" id="sh${k}" style="left:${X}px;top:228px;width:${TW}px"><div style="font-size:60px;font-weight:800;letter-spacing:-1.4px;line-height:1.08">${f.title}</div><div style="font-size:26px;line-height:1.42;color:#3b4352;margin-top:20px;font-weight:500">${f.sub}</div></div>
+    ${f.points.map((p,i)=>`<div class="abs" id="sp${k}${i}" style="left:${X}px;top:${(f.points.length>3?560:590)+i*(f.points.length>3?104:118)}px;width:${TW-20}px;height:92px;border-radius:20px;background:#fff;border:1px solid #e3e7ef;box-shadow:0 4px 16px rgba(30,40,80,.06);display:flex;align-items:center;gap:18px;padding:0 20px"><div class="pill" style="width:54px;height:54px;flex:none;background:${hex(f.accent,.14)}">${svg(p[0],30,f.accent)}</div><div><div style="font-size:23px;font-weight:750">${p[1]}</div><div style="font-size:18.5px;color:#566073;margin-top:3px">${p[2]}</div></div></div>`).join('')}
+    <div class="abs" id="sf${k}" style="left:${FX}px;top:${k?170:200}px;width:${FW}px;height:${k?FH:(FW*H.shots[0].h/H.shots[0].w-24).toFixed(0)}px;border-radius:22px;overflow:hidden;background:#eef1f6;border:1px solid #e3e7ef;box-shadow:0 30px 90px rgba(30,40,80,.2)">
+      ${k?`<div style="height:${BAR}px;background:#eef1f6;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid #e3e7ef"><i class="dot" style="background:#ff5f57"></i><i class="dot" style="background:#febc2e"></i><i class="dot" style="background:#28c840"></i><div style="margin-left:14px;font-size:15px;color:#6b7385">Home Assistant · ${f.name}</div></div>`:''}
+      ${f.shots.map((p,i)=>k?`<img class="abs" id="si${k}${i}" src="${p.file}" style="left:0;top:${BAR}px;width:${FW}px">`:`<div class="abs" id="si${k}${i}" style="inset:0;overflow:hidden"><img class="abs" src="${p.file}" style="left:-14px;top:-14px;width:${FW+28}px"></div>`).join('')}
+    </div></div>`;
+  let h=half(H,0)+half(S,1);
+  // the kinds of houses, in the place of the window
+  const GW=354,GH=404,G=24;
+  h+=`<div class="abs" id="sg" style="left:0;top:0">${H.styles.map((p,i)=>{const w=GW/(p.w-64)*p.w,k=w/p.w;return `<div class="shot" id="sy${i}" style="left:${FX+(i%3)*(GW+G)}px;top:${148+Math.floor(i/3)*(GH+G)}px;width:${GW}px;height:${GH}px;opacity:0"><img src="${p.file}" style="position:absolute;left:${-32*k}px;top:${-182*k}px;width:${w}px;height:auto"></div>`}).join('')}</div>`;
+  root.innerHTML=h;
+  const show=(k,t,n)=>{rise('se'+k,t,.1);rise('sh'+k,t,.3);for(let i=0;i<n;i++)rise(`sp${k}${i}`,t,k?1+i*.5:[1.2,1.7,2.2,6.2][i],18);
+    const e=$('sf'+k),x=ease((t-.4)/.7);e.style.opacity=x;e.style.transform=`translateY(${(1-x)*30}px)`};
+  return t=>{
+    $('st0').style.opacity=1-clamp((t-MID+.4)/.4);$('sg').style.opacity=1-clamp((t-MID+.4)/.4);$('st1').style.opacity=clamp((t-MID)/.3);
+    show(0,t,H.points.length);show(1,Math.max(0,t-MID),S.points.length);
+    // night falls on the house, from the left
+    const n=easeIO((t-3.2)/1.4);$('si01').style.clipPath=`inset(0 ${(1-n)*100}% 0 0)`;
+    const out=clamp((t-5.9)/.4);if(out>0)$('sf0').style.opacity=1-out;
+    H.styles.forEach((p,i)=>{const x=ease((t-6.1-i*.16)/.5),e=$('sy'+i);e.style.opacity=x;e.style.transform=`translateY(${(1-x)*30}px)`});
+    $('si11').style.opacity=clamp((t-MID-4.2)/.4);
+    fadeAll(t);
+  };
+}
+
 function buildBrands(){
   DUR=9;
   const B=D.brandsAll;const rows=6,TW=168,TH=118,G=18;
@@ -571,7 +603,7 @@ function buildOutro(){
 }
 let R;
 window.setup=async(d)=>{D=d;const NC=D.cats.length;
-  const FC=D.focus.length; R = SC===0?buildIntro():SC===1?buildBrands():SC===2?buildDomains():SC<3+FC?buildFocus(D.focus[SC-3]):SC<=NC+2+FC?buildCat(D.cats[SC-3-FC]):SC===NC+3+FC?buildPanels(0):SC===NC+4+FC?buildPanels(1):SC===NC+5+FC?buildMontage():SC===NC+6+FC?buildTwins():SC===NC+7+FC?buildLangs():buildOutro();
+  const FC=D.focus.length; R = SC===0?buildIntro():SC===1?buildStart():SC===2?buildBrands():SC===3?buildDomains():SC<4+FC?buildFocus(D.focus[SC-4]):SC<=NC+3+FC?buildCat(D.cats[SC-4-FC]):SC===NC+4+FC?buildPanels(0):SC===NC+5+FC?buildPanels(1):SC===NC+6+FC?buildMontage():SC===NC+7+FC?buildTwins():SC===NC+8+FC?buildLangs():buildOutro();
   await Promise.all([...document.images,...preload].map(i=>i.decode().catch(()=>{})));
   await document.fonts.ready; return DUR;};
 const BL=[[96,165,250],[148,163,184],[125,211,252]];
