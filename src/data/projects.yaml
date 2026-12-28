@@ -70,7 +70,7 @@ packs:
   icon: mdiHomeLightbulbOutline
   accent: '#2563eb'
   blurb: Lights, plugs, sensors, shutters and comfort, room by room
-  projects: [ha-room-card, ha-light-card, ha-cover-card, ha-climate-air-card, ha-heating-card, ha-scene-card]
+  projects: [ha-house-card, ha-room-card, ha-light-card, ha-cover-card, ha-climate-air-card, ha-heating-card, ha-scene-card]
 - id: security
   label: Keep the house safe
   icon: mdiShieldHome
@@ -1235,6 +1235,75 @@ projects:
     caption: "Oil boiler burning"
   - src: heating-pellet-boiler.gif
     caption: "Pellet boiler burning"
+- slug: ha-house-card
+  title: House Card
+  kind: card
+  category: home
+  icon: mdiHomeVariant
+  accent: '#e5531f'
+  tagline: 'Your whole home in one card: a house cut in half, a room per area, drawn as it is right now.'
+  summary: 'Reads the areas and floors of Home Assistant and draws your own house: its lamps, shutters, windows, people, weather and whatever goes wrong, each in its room. What needs a look and what is running are listed beside it, and a tap opens a room with all its controls.'
+  highlights:
+  - "Your own house from your areas and floors: attic, basement, terrace and garden included, 28 kinds of rooms"
+  - "The lamps of each room, their number, their kind, their brightness and their colour"
+  - "What goes on, drawn in the room: smoke, gas, a leak, a lock, an open door or window, heat, cold, damp, noise, motion"
+  - "The weather over the roof, in the windows and in the garden, with the temperature outside"
+  - "To see to and Running now: what needs a look first, then the robots, the media and the machines with the time they end"
+  - "Who is home and in which room, with their picture or a drawn face"
+  - "A room opens at a tap, with the Room card and any other card you add in it"
+  - "Every light off, the shutters, your own scripts and scenes as buttons"
+  - "Everything guessed can be corrected, the rooms from the visual editor"
+  - "A mini card that unfolds into the whole house"
+  homeassistant: 2024.8.0
+  wip: true
+  wipNote: "It works, and it still changes a lot. It needs real homes to be tried in: tell how it draws yours."
+  keywords: "house maison home overview vue d'ensemble accueil plan floor plan floorplan étages floors rooms pièces areas zones maison en coupe cutaway doll house attic grenier basement sous-sol terrace terrasse garden jardin lumières lights volets shutters fenêtres windows présence presence météo weather fuite leak fumée smoke serrure lock électroménager appliances télé tv débutant beginner start"
+  worksWith:
+  - slug: ha-room-card
+    why: "Everything an open room holds, with its controls"
+  - slug: ha-starter
+    why: "Finds the other cards that fit your home, and installs them"
+  - slug: ha-smart-comfort
+    why: "The comfort alerts of the same rooms, and a home that adjusts itself"
+  - slug: ha-presence-card
+    why: "Who is home, who is away, with the same drawn faces"
+  cardTypes:
+  - house-card
+  - house-mini-card
+  hero:
+    src: house.png
+    dark: house-dark.png
+    caption: The whole house
+    group: House
+  screenshots:
+  - src: house-phone.png
+    dark: house-phone-dark.png
+    caption: "On a phone"
+    group: House
+  - src: house-room.png
+    dark: house-room-dark.png
+    caption: "A room, open"
+    group: House
+  - src: house-states.png
+    dark: house-states-dark.png
+    caption: "Heat, cold, damp, noise, smoke, a leak, a lock"
+    group: What goes on
+  - src: house-air.png
+    dark: house-air-dark.png
+    caption: "Air that wants changing"
+    group: What goes on
+  - src: house-rain.png
+    dark: house-rain-dark.png
+    caption: "Rain"
+    group: Weather
+  - src: house-snow.png
+    dark: house-snow-dark.png
+    caption: "Snow"
+    group: Weather
+  - src: house-mini.png
+    dark: house-mini-dark.png
+    caption: "Mini card"
+    group: Mini card
 - slug: ha-room-card
   title: Room Cards
   kind: card
@@ -1285,6 +1354,8 @@ projects:
   homeassistant: 2024.8.0
   keywords: "room area leak door window motion presence lights plugs switch environment co2 humidity scenes philips hue pièce room card area zone thermostat climate volets covers media lecteur électroménager appliances lave-linge washer indicateurs indicators serrure lock nuki verrou photo picture image icône icon hide_status volet roulant roller shutter radiateur radiator climatiseur split pompe à chaleur heat pump sans fenêtre no window étage floor group_by puissance pièce room power pression atmosphérique air pressure baromètre barometer tuiles tiles ordre order tri sort réorganiser reorder noise bruit décibels decibels db nuit night sommeil sleep"
   worksWith:
+  - slug: ha-house-card
+    why: "The whole home in one picture, each room opening on its Room card"
   - slug: ha-opening-card
     why: "Each door and window drawn, with its lock, handle and today's openings"
   - slug: ha-smart-comfort

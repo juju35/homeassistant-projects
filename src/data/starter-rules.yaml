@@ -59,6 +59,10 @@ ha-home-efficiency-card:
 ha-solar-shading-card:
   entities: [cover]
   min: 2
+ha-house-card:
+  entities: [light, cover, climate, 'binary_sensor:door', 'binary_sensor:window', 'binary_sensor:motion', 'sensor:temperature']
+  min: 5
+  card: {type: house-card, scope: home}
 ha-room-card:
   entities: [light, switch, 'binary_sensor:door', 'binary_sensor:window', 'binary_sensor:motion', 'binary_sensor:occupancy', 'sensor:temperature']
   min: 3
