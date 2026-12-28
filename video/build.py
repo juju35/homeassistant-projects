@@ -226,6 +226,19 @@ def main():
                                for s, (a, b) in zip(f.get("tour", []), txt.get("tour", []), strict=True)]})
         icons.update(s["icon"] for s in f.get("tour", []))
 
+    # Where to begin: the House card and Starter
+    start = []
+    for f in content["start"]:
+        own = owns.get(f["slug"])
+        icon = f"shots/{f['slug']}/_icon" + (".svg" if own and own["src"].lower().endswith(".svg") else ".png")
+        if not own or not fetch(own["src"], CACHE / icon):
+            raise SystemExit(f"no README icon for {f['slug']}")
+        txt = text["start"][f["slug"]]
+        icons.update(s[0] for s in txt["points"])
+        start.append({**f, **txt, "label": text["start"]["label"], "name": by_slug[f["slug"]]["title"], "icon": icon,
+                      "shots": [shot(f["slug"], s) for s in f["shots"]],
+                      "styles": [shot(f["slug"], s) for s in f.get("styles", [])]})
+
     panels = []
     for p in content["panels"]:
         s = shot(p["slug"], p["shot"])
@@ -269,7 +282,7 @@ def main():
                    "integ": sum(p["kind"] == "integration" for p in active),
                    "themes": sum(p["kind"] == "theme" for p in active), "brands": len(brands),
                    "anims": sum(len(p.get("animations") or []) for p in active), "panels": len(panels)},
-        "cats": cats, "focus": focus, "panels": panels, "montage": montage, "twins": twins, "domains": domains,
+        "start": start, "cats": cats, "focus": focus, "panels": panels, "montage": montage, "twins": twins, "domains": domains,
         "langs": langs, "gifmeta": gifmeta, "gifsize": gifsize, "icons": paths,
         "brandsAll": sorted(({"name": b["name"], "file": b["file"], "n": len(b["projects"])} for b in brands.values()),
                             key=lambda b: -b["n"]),

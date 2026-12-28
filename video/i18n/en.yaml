@@ -61,6 +61,37 @@ domains:
 - Calendars, lists
 - Weather
 - Timers, scenes
+start:
+  label: Start here
+  ha-house-card:
+    title: Your whole home in one card
+    sub: House Card draws your own house, room by room, as it is right now.
+    points:
+    - - mdiLightbulbOnOutline
+      - Lamps, shutters, windows
+      - each as it is, in its room
+    - - mdiBellOutline
+      - What needs a look
+      - a leak, a door left open, stale air
+    - - mdiGestureTap
+      - A tap opens a room
+      - with all its controls
+    - - mdiHomeGroup
+      - The house that looks like yours
+      - seven kinds, under the weather outside
+  ha-starter:
+    title: Then let Starter choose the rest
+    sub: Among all the projects, it finds the ones made for your home.
+    points:
+    - - mdiHomeSearchOutline
+      - It looks at your home
+      - your rooms, devices and integrations
+    - - mdiCheckboxMultipleMarkedOutline
+      - You pick
+      - each project with the reason why it fits
+    - - mdiRocketLaunchOutline
+      - It sets everything up
+      - installed, on a new dashboard, yours never touched
 focus:
   ha-seasons:
     tag: Home Assistant dressed for the season, with animated scenery behind every page.

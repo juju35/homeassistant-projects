@@ -39,8 +39,8 @@ def page_for(lang):
 
 
 def scene_count(data):
-    # intro, brands, integrations, spotlights, categories, 2 × panels, animations, light/dark, languages, outro
-    return 3 + len(data["focus"]) + len(data["cats"]) + 6
+    # intro, start here, brands, integrations, spotlights, categories, 2 × panels, animations, light/dark, languages, outro
+    return 4 + len(data["focus"]) + len(data["cats"]) + 6
 
 
 def render(args):
