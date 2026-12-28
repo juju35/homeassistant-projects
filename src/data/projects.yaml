@@ -1245,6 +1245,7 @@ projects:
   summary: 'Reads the areas and floors of Home Assistant and draws your own house: its lamps, shutters, windows, people, weather and whatever goes wrong, each in its room. What needs a look and what is running are listed beside it, and a tap opens a room with all its controls.'
   highlights:
   - "Your own house from your areas and floors: attic, basement, terrace and garden included, 28 kinds of rooms"
+  - "The kind of house that looks like yours: juju35, country, modern, apartment, chalet, seaside or mobile home"
   - "The lamps of each room, their number, their kind, their brightness and their colour"
   - "What goes on, drawn in the room: smoke, gas, a leak, a lock, an open door or window, heat, cold, damp, noise, motion"
   - "The weather over the roof, in the windows and in the garden, with the temperature outside"
@@ -1257,7 +1258,7 @@ projects:
   homeassistant: 2024.8.0
   wip: true
   wipNote: "It works, and it still changes a lot. It needs real homes to be tried in: tell how it draws yours."
-  keywords: "house maison home overview vue d'ensemble accueil plan floor plan floorplan étages floors rooms pièces areas zones maison en coupe cutaway doll house attic grenier basement sous-sol terrace terrasse garden jardin lumières lights volets shutters fenêtres windows présence presence météo weather fuite leak fumée smoke serrure lock électroménager appliances télé tv débutant beginner start"
+  keywords: "house maison home house_style style chalet appartement apartment villa campagne moderne bord de mer mobil-home overview vue d'ensemble accueil plan floor plan floorplan étages floors rooms pièces areas zones maison en coupe cutaway doll house attic grenier basement sous-sol terrace terrasse garden jardin lumières lights volets shutters fenêtres windows présence presence météo weather fuite leak fumée smoke serrure lock électroménager appliances télé tv débutant beginner start"
   worksWith:
   - slug: ha-room-card
     why: "Everything an open room holds, with its controls"
@@ -1292,6 +1293,30 @@ projects:
     dark: house-air-dark.png
     caption: "Air that wants changing"
     group: What goes on
+  - src: house-country.png
+    dark: house-country-dark.png
+    caption: "Country house"
+    group: Kinds of houses
+  - src: house-modern.png
+    dark: house-modern-dark.png
+    caption: "Modern house"
+    group: Kinds of houses
+  - src: house-apartment.png
+    dark: house-apartment-dark.png
+    caption: "Apartment"
+    group: Kinds of houses
+  - src: house-chalet.png
+    dark: house-chalet-dark.png
+    caption: "Chalet"
+    group: Kinds of houses
+  - src: house-coastal.png
+    dark: house-coastal-dark.png
+    caption: "Seaside house"
+    group: Kinds of houses
+  - src: house-cabin.png
+    dark: house-cabin-dark.png
+    caption: "Mobile home"
+    group: Kinds of houses
   - src: house-rain.png
     dark: house-rain-dark.png
     caption: "Rain"
