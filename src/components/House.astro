@@ -9,6 +9,7 @@ import Icon from "./Icon.astro";
 import HouseFloor, { type Floor } from "./HouseFloor.astro";
 import { categories, projects, type Shot as Capture } from "../lib/projects";
 import StarterLink from "./StarterLink.astro";
+import HouseFirst from "./HouseFirst.astro";
 import Flags from "./Flags.astro";
 import TourLink from "./TourLink.astro";
 import MadeIn from "./MadeIn.astro";
@@ -141,6 +142,8 @@ const panels = [0, 62, 124, 186];
         </div>
         <div class="h-slab" aria-hidden="true"></div>
         <Flags />
+        <HouseFirst />
+        <div class="h-slab" aria-hidden="true"></div>
         {floors.slice(0, -1).map((f) => <HouseFloor floor={f}>{f.id === "living" && <TourLink place="tv" />}</HouseFloor>)}
       </div>
     </div>

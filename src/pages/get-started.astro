@@ -4,7 +4,7 @@
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import PageHead from "../components/PageHead.astro";
-import StarterPromo from "../components/StarterPromo.astro";
+import FirstPromo from "../components/FirstPromo.astro";
 import Packs from "../components/Packs.astro";
 import ManualShelf from "../components/ManualShelf.astro";
 import AskAI from "../components/AskAI.astro";
@@ -22,11 +22,14 @@ const ways = [
 <Base title="Get started" description="Three ways to start with the juju35 projects for Home Assistant: let Starter choose, take a pack, or ask an AI assistant to build your dashboards.">
   <section class="wrap head">
     <PageHead title="Get started">
-      <p class="muted lead">{projects.length} projects is a lot. Here are three ways to find yours.</p>
+      <p class="muted lead">{projects.length} projects is a lot. Begin with your house, then let one of these three ways find the rest.</p>
     </PageHead>
   </section>
 
+  <div id="house" class="wrap way"><FirstPromo slug="ha-house-card" /></div>
+
   <div class="wrap">
+    <h2 class="next">Then add the rest</h2>
     <nav class="land cross" aria-label="Ways to start" style={LAND}>
       <ul>
         {ways.map((w) => (
@@ -112,7 +115,7 @@ const ways = [
     </nav>
   </div>
 
-  <div id="starter" class="wrap way"><StarterPromo /></div>
+  <div id="starter" class="wrap way"><FirstPromo slug="ha-starter" /></div>
   <div class="wrap way"><div class="shelf"><Packs open /></div></div>
   <div class="wrap way"><AskAI /></div>
   <div class="wrap way"><ManualShelf /></div>
@@ -162,6 +165,7 @@ const ways = [
   .lawn::after { content: ""; position: absolute; inset: 14px 0 0; background: var(--garden) 0 -90px; }
   .pet { position: absolute; z-index: 2; left: 33.6%; bottom: 14px; width: 62px; height: 57px; }
 
+  .next { margin: 32px 0 0; font-size: 20px; line-height: 1.2; } .next + .land { margin-top: 14px; }
   .way { margin-top: 24px; scroll-margin-top: 80px; } .way :global(.askai) { margin-top: 0; }
   .shelf { padding: 20px 22px 22px; border-radius: 16px; background: light-dark(#efe3cd, #16244a); }
   .else { margin: 24px auto 0; text-align: center; font-size: 15px; } .else a { font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }

@@ -1,0 +1,40 @@
+---
+// The first floor of the home page's house: the House card, which draws the visitor's own, in a large tablet, and Starter
+// beside it for the rest. Where to begin, in that order.
+import Icon from "./Icon.astro";
+import Shot from "./Shot.astro";
+import { projects } from "../lib/projects";
+
+const base = import.meta.env.BASE_URL;
+const house = projects.find((p) => p.slug === "ha-house-card")!;
+const page = `${base}projects/ha-house-card/`;
+---
+
+<section class="first" aria-labelledby="first-title">
+  <a class="tablet" href={page} tabindex="-1" aria-hidden="true"><span class="screen"><Shot project={house} shot={house.hero!} sizes="(max-width: 860px) calc(100vw - 70px), 700px" widths={[480, 800, 1200]} /></span></a>
+  <div>
+    <h2 id="first-title">This house is also a card</h2>
+    <p>House Card draws yours: a floor and a room per area, with its lamps, its shutters, who is home and what needs a look.</p>
+    <a class="more" href={page}>Put it on your dashboard <Icon name="mdiArrowRight" /></a>
+    <p class="rest">Then <a href={`${base}projects/ha-starter/`}>let Starter choose the rest</a>: it looks at your devices, installs the projects that fit and builds a first dashboard.</p>
+  </div>
+</section>
+
+<style>
+  .first {
+    border-inline: 14px solid var(--out); padding: 32px 32px 34px; display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 34px; align-items: center;
+    color: light-dark(#4a2312, #fff); background: light-dark(#ffe3cf, #3a2a4a);
+  }
+  h2 { margin: 0; font-size: 20px; line-height: 1.2; font-weight: 700; }
+  p { margin: 10px 0 0; font-size: 15px; line-height: 1.55; text-wrap: pretty; }
+  a { color: inherit; } a:focus-visible { outline: 3px solid var(--focus-color); outline-offset: 3px; border-radius: 4px; }
+  .more, .rest a { text-decoration: underline; text-underline-offset: 4px; }
+  .more { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; font-size: 15px; font-weight: 700; } .more :global(svg) { width: 20px; height: 20px; flex: none; }
+  .rest { margin-top: 22px; padding-top: 18px; border-top: 1px solid rgb(from currentColor r g b / .25); } .rest a { font-weight: 500; }
+  .tablet { display: block; padding: 10px; border-radius: 20px; background: light-dark(#fff, #3d5185); box-shadow: 0 16px 26px -14px rgb(10 20 50 / .5), 0 0 0 1px rgb(10 20 50 / .1); transition: translate .25s ease; }
+  .tablet:hover { translate: 0 -3px; }
+  /* The capture has a margin around the card: cut */
+  .screen { display: block; overflow: hidden; border-radius: 12px; } .screen :global(img) { width: 102.6%; max-width: none; height: auto; margin: -1.3% 0 -1.3% -1.3%; }
+  @media (max-width: 860px) { .first { grid-template-columns: minmax(0, 1fr); border-inline-width: 8px; padding: 22px 16px; gap: 20px; } .tablet { padding: 8px; } }
+  @media (prefers-reduced-motion: reduce) { .tablet { transition: none; } }
+</style>

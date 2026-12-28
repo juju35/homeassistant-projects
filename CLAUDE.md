@@ -41,7 +41,7 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
   are drawn by `scripts/house.py` → `src/assets/house/*.svg` (edit the room's function and run it, never the SVG by hand).
   The green car is the owner's, drawn once in `scripts/car.py` for the garage, the profile's banner and the « car » category: change it there and run
   `house.py`, `scenes.py` and `banner.py`.
-  The sun beside its roof (the moon at night) is the theme switch. The rocket beside it
+  The sun beside its roof (the moon at night) is the theme switch. Its first floor (`HouseFirst.astro`) shows House Card in a large tablet, then Starter: where to begin, in that order. The rocket beside the sun
   leads to Get started (`StarterLink.astro`), the airship's screen and the living room's TV to the video tour (`TourLink.astro`).
 - **Visual hierarchy**, on every page: one thin bar at the top (`Base.astro`: name, menu in words, theme, GitHub, the yellow Buy me a coffee; a menu
   button under 1060 px), never a picture above the page's title. **Three text sizes**: 32 px for the page's title, 20 px for section titles
@@ -59,7 +59,7 @@ Deployment is automatic (`deploy.yml`) on push to `main`, daily, and within ~15 
   « Most popular » (stars, then downloads, which grow with each release; open on arrival) and « Just added », both worked out at build time. One drawer is open at a
   time (`catalog/#energy` opens it), its projects show beside it (`ProjectCard.astro`); a search looks in every drawer. Old home page addresses
   (`/?q=`, `/?kind=`, `/#energy`) are sent there by the home page.
-- `src/pages/get-started.astro` — **Get started**, the three ways in, on a lawn: Starter (`StarterPromo.astro`: its three steps and its panel in a tablet, never the profile's banner), the packs
+- `src/pages/get-started.astro` — **Get started**, House Card first, then the three ways to add the rest, on a lawn: Starter (`FirstPromo.astro`, for both: three points and the capture in a tablet, never the profile's banner), the packs
   (`Packs.astro`, cardboard boxes, also on the catalog, hidden while searching or filtering) and the AI assistant (`AskAI.astro`). The home page only links
   to it (rocket, « Where to start? »); the languages are the flags hung in the house's attic (`Flags.astro`).
 - `src/lib/manual.ts` — **the user manuals** (`manual` of `projects.yaml`): their chapters are read at build time from `docs/content/*.md` of the
