@@ -132,6 +132,7 @@ const aiNoun = isCard ? "cards" : isTheme ? "theme" : "integration";
           <ul>{more.map((h) => <li><Icon name="mdiCheckBold" /><span>{h}</span></li>)}</ul>
         </details>
       )}
+      {project.browse && <a class="allb" href={project.browse.url}>{project.browse.label}</a>}
     </section>
 
     <Gallery project={project} />

@@ -6212,6 +6212,7 @@ projects:
   tagline: Vehicle and map cards for connected cars and e-bikes of any brand.
   summary: Range, fuel, battery, mileage, charging, lock, location and actions for Renault, Tesla, Volvo, Stellantis, the VW group, Kia and Hyundai, Toyota, Mercedes-Benz and more, with the brand's logo, the car's picture and an optional section for the Orange Internet On the move data plan. E-bikes have their own profile, with the theft alert, the next service, the range by assist mode and the rides of the week.
   highlights:
+  - "Picture of your choice: the integration's, one of 456 cars from 38 brands in its factory paint or any other colour, or your own file"
   - 18 car integrations found by themselves, entities matched by their translation keys
   - The maker's spelling of the model, and no model repeated when it is the device's name
   - Brand logo for 34 brands, Mercedes-Benz included, and the picture the integration gives (Renault Picture, Volvo, VW group, Stellantis, Toyota)
@@ -6254,6 +6255,9 @@ projects:
   - vehicle-card
   - vehicle-mini-card
   - vehicle-map-card
+  browse:
+    label: Browse the 456 cars and their paints
+    url: https://juju35.github.io/vehicle-images/
   hero:
     src: espace.png
     dark: espace-dark.png
@@ -6295,6 +6299,9 @@ projects:
   - src: id4.png
     dark: id4-dark.png
     caption: Volkswagen ID.4
+    group: Vehicle card
+  - src: catalogue.png
+    caption: Car catalogue in the visual editor
     group: Vehicle card
   - src: extra-tiles.png
     caption: Extra tiles and a typed plate
@@ -13437,6 +13444,7 @@ projects:
   tagline: "Every car of the household in one sidebar panel, whatever the brand."
   summary: "A Vehicles panel in the sidebar for your connected cars: range, lock and location of each car at a glance, the week's trips, consumption, the cheapest fuel nearby, maintenance and lease tracking, one tab each. Pick your cars once and the panel finds their entities by itself, for 18 car integrations."
   highlights:
+  - "Picture of each car: the integration's, one of 456 cars from 38 brands in its factory paint or any other colour, or your own file"
   - "Illustrated header with your cars parked by the road, their own photo when the integration gives one, and a status pill: all locked, unlocked, low range"
   - "Overview: each car with its plate, chips and buttons, the cars on the map with directions, one list of what to check with its action, the last trips"
   - "Trips: kilometres driven today, this week and day by day over the last 7 days"
@@ -13468,6 +13476,9 @@ projects:
     why: "The official photo of a Renault in the header"
   - slug: ha-orange-internet-on-the-move
     why: "The car's data plan on its tile"
+  browse:
+    label: Browse the 456 cars and their paints
+    url: https://juju35.github.io/vehicle-images/
   hero:
     src: panel-overview.png
     caption: "Overview tab"
@@ -13490,6 +13501,9 @@ projects:
     group: Panel
   - src: panel-settings.png
     caption: "Settings tab"
+    group: Panel
+  - src: panel-picture.png
+    caption: Car catalogue in the Settings tab
     group: Panel
   - src: phone.png
     caption: "On a phone"
