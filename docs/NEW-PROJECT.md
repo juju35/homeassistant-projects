@@ -118,7 +118,7 @@ assistant identity; never force-push.
   scripts/{jscpd-annotate.mjs,release-notes.sh}
   workflows/{validate,lint,hacs,release,release-notes,screenshots,cleanup-branches,stale}.yml
   workflows/pages.yml                 # only with a user manual
-  dependabot.yml                      # github-actions + pre-commit, monthly, grouped
+  dependabot.yml                      # github-actions, npm (cards) + pre-commit, monthly, grouped
 custom_components/<domain>/          # integrations only
   __init__.py config_flow.py const.py coordinator.py entity.py diagnostics.py …
   manifest.json services.yaml icons.json translations/*.json
@@ -550,7 +550,8 @@ token (`permission-contents: write`) and pushes the captures. Model: `ha-weather
 `release.yml`, which waits for `hacs.yml`, could never publish it. In a card repo, `hacs.yml` first counts the releases
 and skips the validation, with a notice, while there is none. Model: `ha-budget-card`.
 
-Jobs needing apt run in a Debian 12 container. `dependabot.yml`: github-actions and pre-commit, monthly, grouped.
+Jobs needing apt run in a Debian 12 container. `dependabot.yml`: github-actions, npm (cards) and
+pre-commit, monthly, grouped.
 
 ## 14. Versions and releases
 
