@@ -26,8 +26,8 @@ the project concerned.
 
 | Idea | What | Status |
 |---|---|---|
-| **Pottery Kiln** `ha-pottery-card` | Compare kiln temperature with the firing schedule through ramps, holds and cooling, then review energy use. | To validate |
-| **Model Railway** `ha-model-railway-card` | Follow trains on a track plan and operate points and signals from the dashboard. | To validate |
+| **Pottery Kiln** `ha-pottery-card` | Compare kiln temperature with the firing schedule through ramps, holds and cooling, then review energy use. | Planned |
+| **Model Railway** `ha-model-railway-card` | Show occupied sections on a track plan and control points and signals through JMRI over MQTT. | Planned |
 | **Pinball and Arcade** `ha-pinball-card` | Track high scores, power use and service dates for each machine. | To validate |
 | **Window cleaning robots** `ha-window-cleaner` | See whether the robot is on the glass, cleaning or returning, along with its cleaning mode and battery level. | In progress |
 
@@ -35,19 +35,18 @@ the project concerned.
 
 | Idea | What | Status |
 |---|---|---|
-| **Fibre France** `ha-fibre-france` | Follow fibre rollout at an address and get notified when its eligibility changes. | To validate |
+| **Fibre France** `ha-fibre-france` | Get notified when Arcep publishes a change in fibre eligibility for your building. | Planned |
 | **Mobile Antennas France** `ha-antennes-france` | Map nearby mobile sites by operator and technology and flag newly listed antennas. | Planned |
-| **Automation Conflicts** `ha-automation-conflicts` | Spot automations that send opposing commands to the same device within seconds of each other. | To validate |
 | **Dashboard Analytics** `ha-dashboard-analytics` | See which dashboard views people open and which controls they use most often. | To validate |
 | **Sensor Drift** `ha-sensor-drift-card` | Compare nearby sensors over several weeks to spot readings that gradually diverge. | Priority |
-| **Device Latency** `ha-latency-card` | Measure the delay from a command to a reported state change and compare response times by device. | To validate |
-| **Live Device Map** `ha-digital-twin-card` | Watch commands and state changes travel between devices and automations on a live diagram. | To validate |
+| **Device Latency** `ha-latency-card` | Measure the delay from a command to a reported state change and compare response times by device. | Planned |
+| **Live Device Map** `ha-digital-twin-card` | Watch commands and state changes travel between devices and automations on a live diagram. | Planned |
 
 ### Car & travel
 
 | Idea | What | Status |
 |---|---|---|
-| **Roadworks France** `ha-travaux-france` | Show street closures and roadworks near home with their expected end dates. | To validate |
+| **Roadworks France** `ha-travaux-france` | Show nearby closures and roadworks on France’s non-concession national road network, with end dates when available. | Planned |
 
 ### Family & school
 
@@ -102,4 +101,5 @@ the project concerned.
 
 | Idea | What | Status |
 |---|---|---|
-| **Test automation branches** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Supply a mock trigger and temporary entity states in Dry run to see which choose or if branches would run. | To validate |
+| **Automation Conflicts** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Spot automations that send opposing commands to the same device within seconds of each other. | Planned |
+| **Test automation branches** — [ha-system-hub](https://github.com/juju35/ha-system-hub) | Supply a mock trigger and temporary entity states in Dry run to see which choose or if branches would run. | Planned |

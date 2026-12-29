@@ -58,8 +58,8 @@ items:
     type: new
     title: Fibre France
     category: network
-    status: validation
-    summary: "Follow fibre rollout at an address and get notified when its eligibility changes."
+    status: planned
+    summary: "Get notified when Arcep publishes a change in fibre eligibility for your building."
   - id: ha-dechetteries-france
     type: new
     title: Recycling Centres France
@@ -82,8 +82,8 @@ items:
     type: new
     title: Roadworks France
     category: car
-    status: validation
-    summary: "Show street closures and roadworks near home with their expected end dates."
+    status: planned
+    summary: "Show nearby closures and roadworks on France’s non-concession national road network, with end dates when available."
   - id: ha-forets-france
     type: new
     title: Forest Access France
@@ -94,7 +94,7 @@ items:
     type: new
     title: Pottery Kiln
     category: appliances
-    status: validation
+    status: planned
     summary: "Compare kiln temperature with the firing schedule through ramps, holds and cooling, then review energy use."
   - id: ha-darts-card
     type: new
@@ -108,12 +108,6 @@ items:
     category: everyday
     status: planned
     summary: "Match fabric and thread stock to patterns and track machine hours and needle changes."
-  - id: ha-automation-conflicts
-    type: new
-    title: Automation Conflicts
-    category: network
-    status: validation
-    summary: "Spot automations that send opposing commands to the same device within seconds of each other."
   - id: ha-dashboard-analytics
     type: new
     title: Dashboard Analytics
@@ -130,7 +124,7 @@ items:
     type: new
     title: Device Latency
     category: network
-    status: validation
+    status: planned
     summary: "Measure the delay from a command to a reported state change and compare response times by device."
   - id: ha-house-memory
     type: new
@@ -154,8 +148,8 @@ items:
     type: new
     title: Model Railway
     category: appliances
-    status: validation
-    summary: "Follow trains on a track plan and operate points and signals from the dashboard."
+    status: planned
+    summary: "Show occupied sections on a track plan and control points and signals through JMRI over MQTT."
   - id: ha-pinball-card
     type: new
     title: Pinball and Arcade
@@ -184,7 +178,7 @@ items:
     type: new
     title: Live Device Map
     category: network
-    status: validation
+    status: planned
     summary: "Watch commands and state changes travel between devices and automations on a live diagram."
   - id: ha-window-cleaner
     type: new
@@ -193,12 +187,19 @@ items:
     status: in-progress
     summary: "See whether the robot is on the glass, cleaning or returning, along with its cleaning mode and battery level."
   # Improvements of existing projects
+  - id: automation-conflicts
+    type: improvement
+    project: ha-system-hub
+    title: Automation Conflicts
+    category: maintenance
+    status: planned
+    summary: "Spot automations that send opposing commands to the same device within seconds of each other."
   - id: simulated-trigger-states
     type: improvement
     project: ha-system-hub
     title: Test automation branches
     category: maintenance
-    status: validation
+    status: planned
     summary: "Supply a mock trigger and temporary entity states in Dry run to see which choose or if branches would run."
   - id: tap-water-history
     type: improvement
