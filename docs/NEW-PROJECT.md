@@ -130,6 +130,7 @@ images/                               # own icon (icon.svg, required for cards a
 screenshots/                          # generated only, never hand-edited
 scripts/
   build.mjs | build-frontend.mjs bundle.mjs i18n-split.mjs split-frontend.mjs
+  minify.mjs                          # minifies the released JS (esbuild), same file in every repo
   screenshots/*.mjs | screenshots.py  check_screenshots.py
 test/*.test.mjs                       # card tests (node --test) — cards and integrations with a card
 tests/                                # pytest (integrations)
@@ -143,8 +144,13 @@ CHANGELOG.md CLAUDE.md README.md LICENSE SECURITY.md hacs.json package.json pack
 - `dist/` is **never committed**: the bundle is built in CI and attached to the release.
 - Frontend source is split into **ES modules by role** (constants, language, config, helpers, card, mini card, editor,
   header/illustration, styles, register), reassembled by `scripts/bundle.mjs` (esbuild-style concatenation in the order of
-  `index.js`, import lines removed, `export` dropped) into **one classic script, not minified**. Modules share one scope
+  `index.js`, import lines removed, `export` dropped) into **one classic script**. Modules share one scope
   once assembled: top-level names unique, every new module listed in its `index.js`, no number in file names.
+- **What is released is minified** by `scripts/minify.mjs` (esbuild), last, after the translations are split: a card's
+  `npm run build` ends with it (so the screenshots show the minified card), an integration's `release.yml` runs it on
+  `custom_components/<domain>` before the `.gz` files and the zip. Sources and unit tests keep the readable code, and a
+  test that reads `dist/` never looks for a local name or for formatting. Third-party files (`vendor/`, `leaflet/`,
+  `maplibre/`, `*.min.js`) are left alone.
 
 **The project's icon is required, from the first release**, at this exact path:
 
@@ -749,9 +755,9 @@ Add `"country": ["FR"]` only for France-only projects (FR/BE/CH for the saint of
 ```
 
 **`package.json`** (card): `"private": true`, `"type": "module"`, the description = the GitHub description, scripts
-`build` (`node scripts/build.mjs`), `check` (build + `node --check dist/<repo>.js`), `test` (`node --test test/*.test.mjs`),
+`build` (`node scripts/build.mjs && node scripts/minify.mjs`), `check` (build + `node --check dist/<repo>.js`), `test` (`node --test test/*.test.mjs`),
 `screenshots` (build + every `scripts/screenshots/*.mjs`); dev dependencies only (`@mdi/js`, `playwright`, `acorn`,
-`css-tree`…), no runtime dependency.
+`css-tree`, `esbuild`…), no runtime dependency.
 
 **`commitlint.config.js`**:
 
