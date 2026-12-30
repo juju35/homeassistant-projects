@@ -460,6 +460,8 @@ alarm, calendar, to-do, House Rules…) and the dashboard banners of `ha-dashboa
   by its **`languageLoaded()`** method, which every panel has. `ha-smart-comfort` is the model. A file whose texts the
   panel also shows names it in `panels` (`ha-house-rules`); views loaded by the panel wait for `languageReady()`
   (`ha-homelab-panel`). Serve the whole `frontend/` folder, so that the language files are found next to the panel.
+  Files always loaded as modules are split with `module: true`: they fetch their languages from their own address, not from
+  the browser's list of loaded files, which stops at 250.
 - Integrations: `custom_components/<domain>/translations/*.json`, all languages, with a test that every key exists in
   every file.
 - Use real plural rules per language (`Intl.PluralRules`), never « light(s) » or a slash.
