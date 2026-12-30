@@ -19,7 +19,7 @@ items:
     kind: integration
     title: Bathing Water France
     category: outdoor
-    status: priority
+    status: in-progress
     summary: "Compare nearby beaches and lakes by their latest water samples, past results and reported closures."
   - id: ha-beer-card
     type: new
