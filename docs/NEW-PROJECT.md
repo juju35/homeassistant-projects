@@ -453,6 +453,13 @@ alarm, calendar, to-do, House Rules…) and the dashboard banners of `ha-dashboa
 - Cards: one file per language in `src/<stem>/i18n/<lang>.js` (`export default { … };`). **Only English is in the
   bundle**; `scripts/i18n-split.mjs` writes each other language to its own file, loaded on demand. Those outputs are
   generated — never hand-edited; CI fails when the split is stale.
+- **A panel ships English only, every other language is a file of its own**, as for the cards (`scripts/split-frontend.mjs`
+  in the release, tried by its `--check` in `validate.yml`). Home Assistant does not wait for a panel: it creates it as soon
+  as its file has run and hands it its values, lost if the element is not defined yet. So split it with
+  `waitDefine: false`: the panel is **defined at once**, drawn in English if its language is not in yet, then drawn again
+  by its **`languageLoaded()`** method, which every panel has. `ha-smart-comfort` is the model. A file whose texts the
+  panel also shows names it in `panels` (`ha-house-rules`); views loaded by the panel wait for `languageReady()`
+  (`ha-homelab-panel`). Serve the whole `frontend/` folder, so that the language files are found next to the panel.
 - Integrations: `custom_components/<domain>/translations/*.json`, all languages, with a test that every key exists in
   every file.
 - Use real plural rules per language (`Intl.PluralRules`), never « light(s) » or a slash.
