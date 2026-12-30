@@ -596,6 +596,10 @@ ha-baby-care-card:
 ha-budget-card:
   integrations: [actualbudget, firefly_iii]
   card: {type: budget-card, scope: home}
+ha-home-inventory:
+  integrations: [home_inventory]
+  domain: home_inventory
+  card: {type: home-inventory-card, scope: home}
 ha-documents:
   integrations: [paperless_ngx]
   domain: documents
