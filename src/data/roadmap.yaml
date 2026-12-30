@@ -237,5 +237,5 @@ items:
     project: ha-timeline-card
     title: Home Replay
     category: everyday
-    status: priority
+    status: in-progress
     summary: "Move a time slider through recorded events to reconstruct room and device states at a chosen moment."
