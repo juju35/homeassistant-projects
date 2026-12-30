@@ -28,7 +28,9 @@ test("a new project is not on the site yet, an improvement points to a project o
       assert.match(i.id, /^ha-[a-z0-9-]+$/, i.id);
       assert.ok(!slugs.has(i.id), `${i.id} is already a project: remove it from the roadmap`);
       assert.equal(i.project, undefined, i.id);
+      assert.ok(["card", "integration"].includes(i.kind), i.id);
     } else {
+      assert.equal(i.kind, undefined, i.id);
       assert.ok(slugs.has(i.project), `${i.id}: unknown project ${i.project}`);
     }
   }

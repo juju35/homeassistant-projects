@@ -2,6 +2,7 @@
 // The roadmap: ideas not built yet (src/data/roadmap.yaml), as the building site of the house. Where an idea is tells how far
 // it got: « in progress » on the scaffolding, « priority » and « planned » on their plot of land, staked out, « to validate »
 // a drawing on the architect's table. Nothing to draw for a new idea: the YAML places it.
+import RoadmapRepo from "../components/RoadmapRepo.astro";
 import Base from "../layouts/Base.astro";
 import BuildingSite from "../components/BuildingSite.astro";
 import Community from "../components/Community.astro";
@@ -58,6 +59,7 @@ const vars = ["light", "dark"].map((t) => `--sky-${t[0]}:url(${base}scenes/stree
                       {i.target ? <a href={`${base}projects/${i.target.slug}/`}>{i.release ?? i.target.title}</a> : <span>New project</span>}</p>
                     <h2>{i.title}</h2>
                     <p class="sum">{i.text}</p>
+                    <RoadmapRepo item={i} />
                   </article>
                 </li>
               ))}
@@ -92,6 +94,7 @@ const vars = ["light", "dark"].map((t) => `--sky-${t[0]}:url(${base}scenes/stree
                 {i.target ? <a href={`${base}projects/${i.target.slug}/`}>{i.release ?? i.target.title}</a> : <span>{i.category.label}</span>}</p>
               <h3>{i.title}</h3>
               <p class="sum">{i.text}</p>
+              <RoadmapRepo item={i} />
             </article>
             <svg viewBox="0 0 300 74" class="stakes" aria-hidden="true"><path d="M46 24h208l38 42H8z" class="earth" /><path d="M46 14h208l38 38H8z" fill="none" stroke="#ff7a1a" stroke-width="2" />{[[46, 8], [254, 8], [292, 44], [8, 44]].map(([x, y]) => <path d={`M${x - 3} ${y}h6v22l-3 6l-3 -6z`} fill="#b98046" stroke="#8a5628" stroke-width="1" />)}</svg>
           </li>
@@ -122,6 +125,7 @@ const vars = ["light", "dark"].map((t) => `--sky-${t[0]}:url(${base}scenes/stree
                   <p class="who">{i.target ? <a href={`${base}projects/${i.target.slug}/`}>{i.target.title}</a> : <span>New project, {i.category.label}</span>}</p>
                   <h3>{i.title}</h3>
                   <p class="sum">{i.text}</p>
+                  <RoadmapRepo item={i} />
                   <a class="go" href="#community">Say what you think</a>
                 </div>
               </article>

@@ -1,0 +1,32 @@
+---
+import Icon from "./Icon.astro";
+import { OWNER } from "../lib/projects";
+import { ownerRepos } from "../lib/github";
+
+interface Props {
+  item: { id: string; project?: string; kind?: string };
+}
+
+const { item } = Astro.props;
+const slug = item.project ?? item.id;
+const repo = (await ownerRepos()).get(slug);
+---
+{(item.kind || repo) && (
+  <div class="repo">
+    {item.kind && <span class="kind">{item.kind === "card" ? "Card" : "Integration"}</span>}
+    {repo && (
+      <a href={`https://github.com/${OWNER}/${slug}`} target="_blank" rel="noopener"
+         aria-label={`Star ${slug} on GitHub (opens in a new tab)`}>
+        <Icon name="mdiStarOutline" /> Star on GitHub
+        {!!repo.stargazers_count && <span class="count">{repo.stargazers_count}</span>}
+      </a>
+    )}
+  </div>
+)}
+<style>
+  .repo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding-top: 6px; font-size: 14px; font-weight: 600; }
+  .kind { padding: 3px 10px; border-radius: 20px; background: color-mix(in srgb, currentColor 10%, transparent); }
+  a { display: inline-flex; gap: 5px; align-items: center; min-height: 36px; color: inherit; text-underline-offset: 3px; }
+  a:hover, a:focus-visible { text-decoration: underline; }
+  .count { font-variant-numeric: tabular-nums; }
+</style>
