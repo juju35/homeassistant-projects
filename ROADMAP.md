@@ -11,7 +11,7 @@ the project concerned.
 
 | Idea | What | Status |
 |---|---|---|
-| **Home Inventory** `ha-home-inventory` | Find an item by room, cupboard and box, or scan a QR code to see a box’s contents and photos. | Priority |
+| **Home Inventory** `ha-home-inventory` | Find an item by room, cupboard and box, or scan a QR code to see a box’s contents and photos. | In progress |
 
 ### Garden, pool & pets
 
