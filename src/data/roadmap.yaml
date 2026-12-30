@@ -47,7 +47,7 @@ items:
     kind: integration
     title: Home Inventory
     category: home
-    status: priority
+    status: in-progress
     summary: "Find an item by room, cupboard and box, or scan a QR code to see a box’s contents and photos."
   - id: ha-borrow-card
     type: new
