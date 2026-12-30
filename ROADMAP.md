@@ -17,7 +17,7 @@ the project concerned.
 
 | Idea | What | Status |
 |---|---|---|
-| **Bird Observatory** `ha-bird-card` | Collect species spotted in the garden, replay recorded calls and see when each bird last visited. | Priority |
+| **Bird Observatory** `ha-bird-card` | Collect species spotted in the garden, replay recorded calls and see when each bird last visited. | In progress |
 | **Bathing Water France** `ha-baignades-france` | Compare nearby beaches and lakes by their latest water samples, past results and reported closures. | Priority |
 | **Forest Access France** `ha-forets-france` | Check published access restrictions and their validity dates before heading out for a walk. | To validate |
 | **Geocaching** `ha-geocaching-card` | Plan a family hunt around nearby caches and keep a map of finds. | Planned |

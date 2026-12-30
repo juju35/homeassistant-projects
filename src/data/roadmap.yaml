@@ -12,7 +12,7 @@ items:
     kind: card
     title: Bird Observatory
     category: outdoor
-    status: priority
+    status: in-progress
     summary: "Collect species spotted in the garden, replay recorded calls and see when each bird last visited."
   - id: ha-baignades-france
     type: new
