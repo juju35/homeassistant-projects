@@ -7,12 +7,6 @@ the project concerned.
 
 ## New projects
 
-### Home control
-
-| Idea | What | Status |
-|---|---|---|
-| **Home Inventory** `ha-home-inventory` | Find an item by room, cupboard and box, or scan a QR code to see a box’s contents and photos. | In progress |
-
 ### Garden, pool & pets
 
 | Idea | What | Status |

@@ -1329,6 +1329,50 @@ projects:
     dark: house-mini-dark.png
     caption: "Mini card"
     group: Mini card
+- slug: ha-home-inventory
+  title: Home Inventory
+  kind: integration
+  withCard: true
+  category: home
+  icon: mdiPackageVariantClosed
+  accent: "#2563eb"
+  tagline: "Find an item by room, cupboard and box, or scan a QR label to see what’s inside."
+  summary: "Search for a cable by name or browse the shelves in your garage. Each item has a location, a quantity and an optional photo. Print a QR label for a box and scan it from the card to see what’s inside. Home Assistant stores the inventory locally and only administrators can browse it."
+  highlights:
+  - "Search across all rooms or browse one cupboard at a time"
+  - "Photos and quantities for each item"
+  - "Printable QR labels that reveal no item names"
+  - "Add items from an automation and see changes on open dashboards"
+  - "Full and mini cards with visual editors in 22 languages"
+  homeassistant: 2025.8.0
+  keywords: "home inventory organisation organization storage search find belongings household items tools spare parts boxes cupboard shelf labels QR code scanner photos inventaire maison rangement recherche objets outils pièces détachées boîte placard étagère étiquette"
+  worksWith:
+  - slug: ha-documents
+    why: "Find receipts and manuals in Paperless-ngx"
+  - slug: ha-maintenance
+    why: "Schedule maintenance for the equipment you own"
+  cardTypes:
+  - home-inventory-card
+  - home-inventory-mini-card
+  hero:
+    src: rooms.png
+    dark: rooms-dark.png
+    caption: "Browse rooms and see how many boxes each holds"
+    group: Card
+  screenshots:
+  - src: search.png
+    dark: search-dark.png
+    caption: "Search results with the location of each item"
+    group: Card
+  - src: box.png
+    dark: box-dark.png
+    caption: "Contents of a box and its QR label button"
+    group: Card
+  - src: mini.png
+    dark: mini-dark.png
+    caption: "The inventory total with a button to open the full card"
+    group: Mini card
+
 - slug: ha-room-card
   title: Room Cards
   kind: card
@@ -9114,6 +9158,8 @@ projects:
   manual: https://juju35.github.io/ha-maintenance/
   keywords: "maintenance entretien consumables consommables filter filtre brush brosse mop serpillière ink encre toner drum tambour cartridge cartouche descaling détartrage smoke detector test chaudière boiler service chores tâches reminder rappel calendar roborock xiaomi ecovacs brother ipp homekit dock tank réservoir compteur counter smarttub home connect i-dos warranty garantie invoice facture notice manual sav after-sales seuil threshold solar panels panneaux solaires sel adoucisseur softener"
   worksWith:
+  - slug: ha-home-inventory
+    why: "Locate spare parts and tools by room, cupboard and box"
   - slug: ha-notify-hub
     why: "Sends its daily reminders"
   - slug: ha-vacuum-card
@@ -17452,6 +17498,8 @@ projects:
   homeassistant: 2025.8.0
   keywords: "paperless ngx paperless-ngx documents papiers factures bills invoices courrier mail scan scanner archive échéance deadline à payer due ged dms recherche search ocr étiquettes tags"
   worksWith:
+  - slug: ha-home-inventory
+    why: "Find the item that goes with a receipt or manual"
   - slug: ha-budget-card
     why: "What is left to spend once the bills are paid"
   - slug: ha-maintenance
