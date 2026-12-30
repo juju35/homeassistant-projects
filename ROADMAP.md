@@ -88,7 +88,7 @@ the project concerned.
 
 | Idea | What | Status |
 |---|---|---|
-| **Home Replay** — [ha-timeline-card](https://github.com/juju35/ha-timeline-card) | Move a time slider through recorded events to reconstruct room and device states at a chosen moment. | Priority |
+| **Home Replay** — [ha-timeline-card](https://github.com/juju35/ha-timeline-card) | Move a time slider through recorded events to reconstruct room and device states at a chosen moment. | In progress |
 
 ### Maintenance
 
