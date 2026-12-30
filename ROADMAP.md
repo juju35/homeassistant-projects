@@ -38,7 +38,7 @@ the project concerned.
 | **Fibre France** `ha-fibre-france` | Get notified when Arcep publishes a change in fibre eligibility for your building. | Planned |
 | **Mobile Antennas France** `ha-antennes-france` | Map nearby mobile sites by operator and technology and flag newly listed antennas. | Planned |
 | **Dashboard Analytics** `ha-dashboard-analytics` | See which dashboard views people open and which controls they use most often. | To validate |
-| **Sensor Drift** `ha-sensor-drift-card` | Compare nearby sensors over several weeks to spot readings that gradually diverge. | Priority |
+| **Sensor Drift** `ha-sensor-drift-card` | Compare nearby sensors over several weeks to spot readings that gradually diverge. | In progress |
 | **Device Latency** `ha-latency-card` | Measure the delay from a command to a reported state change and compare response times by device. | Planned |
 | **Live Device Map** `ha-digital-twin-card` | Watch commands and state changes travel between devices and automations on a live diagram. | Planned |
 

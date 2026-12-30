@@ -138,7 +138,7 @@ items:
     kind: card
     title: Sensor Drift
     category: network
-    status: priority
+    status: in-progress
     summary: "Compare nearby sensors over several weeks to spot readings that gradually diverge."
   - id: ha-latency-card
     type: new
