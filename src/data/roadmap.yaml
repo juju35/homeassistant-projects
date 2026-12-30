@@ -7,13 +7,6 @@
 # ROADMAP.md is generated from this file: `node scripts/roadmap.mjs` (a unit test checks it is in sync).
 items:
   # New projects
-  - id: ha-bird-card
-    type: new
-    kind: card
-    title: Bird Observatory
-    category: outdoor
-    status: in-progress
-    summary: "Collect species spotted in the garden, replay recorded calls and see when each bird last visited."
   - id: ha-baignades-france
     type: new
     kind: integration

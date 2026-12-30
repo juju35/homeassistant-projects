@@ -2996,6 +2996,8 @@ projects:
   homeassistant: 2024.8.0
   keywords: "jardin arrosage irrigation plante garden sprinkler watering plant mi flora gardena rain bird opensprinkler hydrawise linktap rachio bhyve soil moisture sonoff swv zigbee2mqtt débit flow compteur d'eau water meter électrovanne solenoid valve"
   worksWith:
+  - slug: ha-bird-card
+    why: "Compare garden visits and replay recorded bird calls"
   - slug: ha-weather-card
     why: "The rain forecast and drought restrictions behind watering"
   - slug: ha-mower-card
@@ -14727,6 +14729,50 @@ projects:
   animations:
   - src: vegetable-garden-watering.gif
     caption: "Watering"
+- slug: ha-bird-card
+  title: Bird Observatory Card
+  kind: card
+  category: outdoor
+  icon: mdiBird
+  accent: "#116951"
+  tagline: "See which birds visited your garden, when they last appeared and how they sounded."
+  summary: "Browse the species spotted in your garden or follow individual visits in chronological order. Each species shows its latest sighting and most recent available recording. A compact header expands in place to show either view."
+  highlights:
+  - "Species collection with visit counts and last sightings"
+  - "Visits listed newest first, with a recording for each observation when available"
+  - "Local audio playback on the dashboard"
+  - "Automatic discovery of sensors with a bird_observations attribute"
+  - "Illustrated garden and pond scenes that follow the dashboard theme"
+  - "Expandable mini card with species and visit totals"
+  homeassistant: 2024.8.0
+  keywords: "bird watching bird detection birds birdwatching wildlife garden species observations visits calls recordings audio ornithology oiseaux jardin ornithologie espèces visites chants enregistrements observation détection"
+  worksWith:
+  - slug: ha-garden-card
+    why: "Follow the plants around the birds’ feeding spots"
+  - slug: ha-outdoor-panel
+    why: "See the rest of the garden in one sidebar panel"
+  cardTypes:
+  - bird-card
+  - bird-mini-card
+  hero:
+    src: collection.png
+    dark: collection-dark.png
+    caption: "Species and last sightings"
+    group: Collection
+  screenshots:
+  - src: visits.png
+    dark: visits-dark.png
+    caption: "Recent visits and recorded calls"
+    group: Visits
+  - src: mini.png
+    dark: mini-dark.png
+    caption: "Visits and species at a glance"
+    group: Mini
+  - src: mini-expanded.png
+    dark: mini-expanded-dark.png
+    caption: "Visit history in the expanded mini card"
+    group: Mini
+
 - slug: ha-chicken-coop-card
   title: Chicken Coop Card
   kind: card
@@ -15253,6 +15299,8 @@ projects:
   homeassistant: 2026.11.0
   keywords: "extérieur outdoor jardin garden potager vegetable garden serre greenhouse compost poulailler chicken coop poules ruche beehive abeilles bees piscine pool tondeuse mower pompe pump arrosage watering irrigation gel frost panneau panel terrasse météo weather husqvarna landroid ecovacs mammotion gardena hydrawise linktap b-hyve iopool screenlogic omnilogic iaqualink ecowitt"
   worksWith:
+  - slug: ha-bird-card
+    why: "Compare garden visits and replay recorded bird calls"
   - slug: ha-garden-card
     why: "The watering zones on a dashboard"
   - slug: ha-vegetable-garden-card
