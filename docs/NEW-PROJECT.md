@@ -592,7 +592,8 @@ pre-commit, monthly, grouped.
   it by hand (`gh workflow run release.yml -R juju35/<repo>`). It publishes the version of `main` when it has no tag yet
   (`build` has `if: github.ref == 'refs/heads/main'`, so that a run on another branch publishes nothing);
   what is still under `## Unreleased` needs its bump first. Notes gather the CHANGELOG sections since the previous tag
-  (`release-notes.sh VERSION PREVIOUS`). **Never create a tag by hand, nor start a release he did not ask for.**
+  (`release-notes.sh VERSION PREVIOUS`), under a call for support (Buy Me a Coffee, then a star on GitHub) that the script
+  writes itself: never put it in the CHANGELOG. Model: `ha-house-card`. **Never create a tag by hand, nor start a release he did not ask for.**
 - Card releases attach the bundle (`<repo>.js` + language files); integration releases a zip (`zip_release`).
 
 ## 15. README
@@ -604,6 +605,8 @@ English only, **always parseable by this site** (it renders its sections as the 
    HACS Validation, Validate, Lint, Release, License, Buy Me a Coffee.
 3. The repo's **own logo**, centred under the badges: `<p align="center"><img src="…/images/icon.svg" width="120"></p>`
    (card pastille with the site's icon and accent; integration `brand/icon.png`). While in beta, `images/wip.svg` under it.
+   Right under the logo, the **Buy Me a Coffee button** (`default-yellow.png`, `height="50"`, centred): the Marketplace hides
+   the badge row, and the link with it. Model: `ha-house-card`.
 4. **Brand logos** row (`<p align="center">`, `images/*.png|svg`, each linking to the brand site), when relevant.
 5. A short pitch + the « Open in Marketplace » my.home-assistant.io button.
 6. A table of the card types (`custom:…`, what each shows) and a row of key captures.
