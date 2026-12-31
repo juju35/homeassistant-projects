@@ -89,14 +89,14 @@ items:
     kind: card
     title: Pottery Kiln
     category: appliances
-    status: planned
+    status: in-progress
     summary: "Compare kiln temperature with the firing schedule through ramps, holds and cooling, then review energy use."
   - id: ha-darts-card
     type: new
     kind: card
     title: Darts
     category: family
-    status: planned
+    status: in-progress
     summary: "Tap a dartboard to score 301, 501 or Cricket and keep a household leaderboard."
   - id: ha-sewing-card
     type: new
