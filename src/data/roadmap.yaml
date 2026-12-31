@@ -138,21 +138,21 @@ items:
     kind: card
     title: Time Capsule
     category: family
-    status: planned
+    status: in-progress
     summary: "Seal family photos and messages until a chosen date, with a countdown to the opening."
   - id: ha-music-practice-card
     type: new
     kind: card
     title: Music Practice
     category: family
-    status: planned
+    status: in-progress
     summary: "Log practice sessions by instrument and piece and follow progress towards a weekly goal."
   - id: ha-model-railway-card
     type: new
     kind: card
     title: Model Railway
     category: appliances
-    status: planned
+    status: in-progress
     summary: "Show occupied sections on a track plan and control points and signals through JMRI over MQTT."
   - id: ha-pinball-card
     type: new
@@ -166,14 +166,14 @@ items:
     kind: card
     title: Geocaching
     category: outdoor
-    status: planned
+    status: in-progress
     summary: "Plan a family hunt around nearby caches and keep a map of finds."
   - id: ha-neighbourhood-card
     type: new
     kind: card
     title: Neighbourhood
     category: everyday
-    status: planned
+    status: in-progress
     summary: "Bring local notices, new shops, roadworks and upcoming events together within a chosen radius."
   - id: ha-escape-game
     type: new
@@ -187,7 +187,7 @@ items:
     kind: card
     title: Live Device Map
     category: network
-    status: planned
+    status: in-progress
     summary: "Watch commands and state changes travel between devices and automations on a live diagram."
   - id: ha-window-cleaner
     type: new
