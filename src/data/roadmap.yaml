@@ -103,7 +103,7 @@ items:
     kind: card
     title: Sewing Studio
     category: everyday
-    status: planned
+    status: in-progress
     summary: "Match fabric and thread stock to patterns and track machine hours and needle changes."
   - id: ha-dashboard-analytics
     type: new
@@ -124,7 +124,7 @@ items:
     kind: card
     title: Device Latency
     category: network
-    status: planned
+    status: in-progress
     summary: "Measure the delay from a command to a reported state change and compare response times by device."
   - id: ha-house-memory
     type: new
