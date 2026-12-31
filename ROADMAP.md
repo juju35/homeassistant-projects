@@ -28,8 +28,8 @@ the project concerned.
 
 | Idea | What | Status |
 |---|---|---|
-| **Fibre France** `ha-fibre-france` | Get notified when Arcep publishes a change in fibre eligibility for your building. | Planned |
-| **Mobile Antennas France** `ha-antennes-france` | Map nearby mobile sites by operator and technology and flag newly listed antennas. | Planned |
+| **Fibre France** `ha-fibre-france` | Get notified when Arcep publishes a change in fibre eligibility for your building. | In progress |
+| **Mobile Antennas France** `ha-antennes-france` | Map nearby mobile sites by operator and technology and flag newly listed antennas. | In progress |
 | **Dashboard Analytics** `ha-dashboard-analytics` | See which dashboard views people open and which controls they use most often. | To validate |
 | **Sensor Drift** `ha-sensor-drift-card` | Compare nearby sensors over several weeks to spot readings that gradually diverge. | In progress |
 | **Device Latency** `ha-latency-card` | Measure the delay from a command to a reported state change and compare response times by device. | In progress |
@@ -39,7 +39,7 @@ the project concerned.
 
 | Idea | What | Status |
 |---|---|---|
-| **Roadworks France** `ha-travaux-france` | Show nearby closures and roadworks on France’s non-concession national road network, with end dates when available. | Planned |
+| **Roadworks France** `ha-travaux-france` | Show nearby closures and roadworks on France’s non-concession national road network, with end dates when available. | In progress |
 
 ### Family & school
 
@@ -49,7 +49,7 @@ the project concerned.
 | **Darts** `ha-darts-card` | Tap a dartboard to score 301, 501 or Cricket and keep a household leaderboard. | In progress |
 | **Time Capsule** `ha-time-capsule-card` | Seal family photos and messages until a chosen date, with a countdown to the opening. | In progress |
 | **Music Practice** `ha-music-practice-card` | Log practice sessions by instrument and piece and follow progress towards a weekly goal. | In progress |
-| **Escape Game** `ha-escape-game` | Create puzzles that use real sensors as clues and trigger lights or sounds when a team solves them. | Planned |
+| **Escape Game** `ha-escape-game` | Create puzzles that use real sensors as clues and trigger lights or sounds when a team solves them. | In progress |
 
 ### Everyday
 
@@ -57,7 +57,7 @@ the project concerned.
 |---|---|---|
 | **Sourdough** `ha-sourdough-card` | Log starter feeds, mark the rise in the jar and compare the time to peak across batches. | In progress |
 | **Loans and Returns** `ha-borrow-card` | Keep track of items lent and borrowed, with a photo, a name and a reminder to return them. | In progress |
-| **Property Sales France** `ha-dvf-france` | Explore nearby sales and compare prices per square metre by property type and year. | Planned |
+| **Property Sales France** `ha-dvf-france` | Explore nearby sales and compare prices per square metre by property type and year. | In progress |
 | **Recycling Centres France** `ha-dechetteries-france` | Find an open centre that accepts the items you need to drop off and check its access rules. | To validate |
 | **Pharmacies France** `ha-pharmacies-france` | Find nearby pharmacies with published opening hours, contact details and services. | To validate |
 | **Sewing Studio** `ha-sewing-card` | Match fabric and thread stock to patterns and track machine hours and needle changes. | In progress |
@@ -67,7 +67,7 @@ the project concerned.
 
 | Idea | What | Status |
 |---|---|---|
-| **House Memory** `ha-house-memory` | Keep paint references, tile sizes, measurements and renovation notes for each room. | Planned |
+| **House Memory** `ha-house-memory` | Keep paint references, tile sizes, measurements and renovation notes for each room. | In progress |
 
 ## Improvements of existing projects
 
