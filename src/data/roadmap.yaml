@@ -19,14 +19,14 @@ items:
     kind: card
     title: Home Brewery
     category: everyday
-    status: planned
+    status: in-progress
     summary: "Follow each batch from starting gravity to bottling with temperature curves and estimated alcohol content."
   - id: ha-sourdough-card
     type: new
     kind: card
     title: Sourdough
     category: everyday
-    status: planned
+    status: in-progress
     summary: "Log starter feeds, mark the rise in the jar and compare the time to peak across batches."
   - id: ha-board-game-card
     type: new
