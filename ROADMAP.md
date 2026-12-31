@@ -55,7 +55,7 @@ the project concerned.
 
 | Idea | What | Status |
 |---|---|---|
-| **Sourdough** `ha-sourdough-card` | Log starter feeds, mark the rise in the jar and compare the time to peak across batches. | Planned |
+| **Sourdough** `ha-sourdough-card` | Log starter feeds, mark the rise in the jar and compare the time to peak across batches. | In progress |
 | **Loans and Returns** `ha-borrow-card` | Keep track of items lent and borrowed, with a photo, a name and a reminder to return them. | Planned |
 | **Property Sales France** `ha-dvf-france` | Explore nearby sales and compare prices per square metre by property type and year. | Planned |
 | **Recycling Centres France** `ha-dechetteries-france` | Find an open centre that accepts the items you need to drop off and check its access rules. | To validate |
