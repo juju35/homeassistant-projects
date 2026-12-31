@@ -33,7 +33,7 @@ items:
     kind: card
     title: Board Games
     category: family
-    status: planned
+    status: in-progress
     summary: "Pick a game from the family collection by player count and time available, then record the scores."
   - id: ha-borrow-card
     type: new

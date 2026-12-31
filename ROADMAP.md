@@ -45,7 +45,7 @@ the project concerned.
 
 | Idea | What | Status |
 |---|---|---|
-| **Board Games** `ha-board-game-card` | Pick a game from the family collection by player count and time available, then record the scores. | Planned |
+| **Board Games** `ha-board-game-card` | Pick a game from the family collection by player count and time available, then record the scores. | In progress |
 | **Darts** `ha-darts-card` | Tap a dartboard to score 301, 501 or Cricket and keep a household leaderboard. | Planned |
 | **Time Capsule** `ha-time-capsule-card` | Seal family photos and messages until a chosen date, with a countdown to the opening. | Planned |
 | **Music Practice** `ha-music-practice-card` | Log practice sessions by instrument and piece and follow progress towards a weekly goal. | Planned |
