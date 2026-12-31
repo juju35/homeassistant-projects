@@ -14,13 +14,6 @@ items:
     category: outdoor
     status: in-progress
     summary: "Compare nearby beaches and lakes by their latest water samples, past results and reported closures."
-  - id: ha-beer-card
-    type: new
-    kind: card
-    title: Home Brewery
-    category: everyday
-    status: in-progress
-    summary: "Follow each batch from starting gravity to bottling with temperature curves and estimated alcohol content."
   - id: ha-sourdough-card
     type: new
     kind: card

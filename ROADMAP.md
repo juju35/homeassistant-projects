@@ -55,7 +55,6 @@ the project concerned.
 
 | Idea | What | Status |
 |---|---|---|
-| **Home Brewery** `ha-beer-card` | Follow each batch from starting gravity to bottling with temperature curves and estimated alcohol content. | In progress |
 | **Sourdough** `ha-sourdough-card` | Log starter feeds, mark the rise in the jar and compare the time to peak across batches. | In progress |
 | **Loans and Returns** `ha-borrow-card` | Keep track of items lent and borrowed, with a photo, a name and a reminder to return them. | Planned |
 | **Property Sales France** `ha-dvf-france` | Explore nearby sales and compare prices per square metre by property type and year. | Planned |
