@@ -32,7 +32,7 @@ the project concerned.
 | **Mobile Antennas France** `ha-antennes-france` | Map nearby mobile sites by operator and technology and flag newly listed antennas. | Planned |
 | **Dashboard Analytics** `ha-dashboard-analytics` | See which dashboard views people open and which controls they use most often. | To validate |
 | **Sensor Drift** `ha-sensor-drift-card` | Compare nearby sensors over several weeks to spot readings that gradually diverge. | In progress |
-| **Device Latency** `ha-latency-card` | Measure the delay from a command to a reported state change and compare response times by device. | Planned |
+| **Device Latency** `ha-latency-card` | Measure the delay from a command to a reported state change and compare response times by device. | In progress |
 | **Live Device Map** `ha-digital-twin-card` | Watch commands and state changes travel between devices and automations on a live diagram. | Planned |
 
 ### Car & travel
@@ -60,7 +60,7 @@ the project concerned.
 | **Property Sales France** `ha-dvf-france` | Explore nearby sales and compare prices per square metre by property type and year. | Planned |
 | **Recycling Centres France** `ha-dechetteries-france` | Find an open centre that accepts the items you need to drop off and check its access rules. | To validate |
 | **Pharmacies France** `ha-pharmacies-france` | Find nearby pharmacies with published opening hours, contact details and services. | To validate |
-| **Sewing Studio** `ha-sewing-card` | Match fabric and thread stock to patterns and track machine hours and needle changes. | Planned |
+| **Sewing Studio** `ha-sewing-card` | Match fabric and thread stock to patterns and track machine hours and needle changes. | In progress |
 | **Neighbourhood** `ha-neighbourhood-card` | Bring local notices, new shops, roadworks and upcoming events together within a chosen radius. | Planned |
 
 ### Maintenance
