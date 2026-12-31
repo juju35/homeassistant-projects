@@ -605,8 +605,9 @@ English only, **always parseable by this site** (it renders its sections as the 
    HACS Validation, Validate, Lint, Release, License, Buy Me a Coffee.
 3. The repo's **own logo**, centred under the badges: `<p align="center"><img src="…/images/icon.svg" width="120"></p>`
    (card pastille with the site's icon and accent; integration `brand/icon.png`). While in beta, `images/wip.svg` under it.
-   Right under the logo, the **Buy Me a Coffee button** (`default-yellow.png`, `height="50"`, centred): the Marketplace hides
-   the badge row, and the link with it. Model: `ha-house-card`.
+   Right under the logo, the **call for support**, centred: why a coffee helps, the Buy Me a Coffee button
+   (`default-yellow.png`, `height="50"`), then the star on GitHub. The Marketplace hides the badge row, and the coffee link
+   with it. Same words in every repo, copied from `ha-house-card`.
 4. **Brand logos** row (`<p align="center">`, `images/*.png|svg`, each linking to the brand site), when relevant.
 5. A short pitch + the « Open in Marketplace » my.home-assistant.io button.
 6. A table of the card types (`custom:…`, what each shows) and a row of key captures.
