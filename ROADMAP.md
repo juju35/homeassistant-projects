@@ -19,7 +19,7 @@ the project concerned.
 
 | Idea | What | Status |
 |---|---|---|
-| **Pottery Kiln** `ha-pottery-card` | Compare kiln temperature with the firing schedule through ramps, holds and cooling, then review energy use. | Planned |
+| **Pottery Kiln** `ha-pottery-card` | Compare kiln temperature with the firing schedule through ramps, holds and cooling, then review energy use. | In progress |
 | **Model Railway** `ha-model-railway-card` | Show occupied sections on a track plan and control points and signals through JMRI over MQTT. | Planned |
 | **Pinball and Arcade** `ha-pinball-card` | Track high scores, power use and service dates for each machine. | To validate |
 | **Window cleaning robots** `ha-window-cleaner` | See whether the robot is on the glass, cleaning or returning, along with its cleaning mode and battery level. | In progress |
@@ -46,7 +46,7 @@ the project concerned.
 | Idea | What | Status |
 |---|---|---|
 | **Board Games** `ha-board-game-card` | Pick a game from the family collection by player count and time available, then record the scores. | Planned |
-| **Darts** `ha-darts-card` | Tap a dartboard to score 301, 501 or Cricket and keep a household leaderboard. | Planned |
+| **Darts** `ha-darts-card` | Tap a dartboard to score 301, 501 or Cricket and keep a household leaderboard. | In progress |
 | **Time Capsule** `ha-time-capsule-card` | Seal family photos and messages until a chosen date, with a countdown to the opening. | Planned |
 | **Music Practice** `ha-music-practice-card` | Log practice sessions by instrument and piece and follow progress towards a weekly goal. | Planned |
 | **Escape Game** `ha-escape-game` | Create puzzles that use real sensors as clues and trigger lights or sounds when a team solves them. | Planned |
