@@ -33,7 +33,7 @@ items:
     kind: card
     title: Loans and Returns
     category: everyday
-    status: planned
+    status: in-progress
     summary: "Keep track of items lent and borrowed, with a photo, a name and a reminder to return them."
   - id: ha-dvf-france
     type: new
