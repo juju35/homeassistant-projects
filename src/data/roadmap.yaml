@@ -40,14 +40,14 @@ items:
     kind: integration
     title: Property Sales France
     category: everyday
-    status: planned
+    status: in-progress
     summary: "Explore nearby sales and compare prices per square metre by property type and year."
   - id: ha-fibre-france
     type: new
     kind: integration
     title: Fibre France
     category: network
-    status: planned
+    status: in-progress
     summary: "Get notified when Arcep publishes a change in fibre eligibility for your building."
   - id: ha-dechetteries-france
     type: new
@@ -68,14 +68,14 @@ items:
     kind: integration
     title: Mobile Antennas France
     category: network
-    status: planned
+    status: in-progress
     summary: "Map nearby mobile sites by operator and technology and flag newly listed antennas."
   - id: ha-travaux-france
     type: new
     kind: integration
     title: Roadworks France
     category: car
-    status: planned
+    status: in-progress
     summary: "Show nearby closures and roadworks on France’s non-concession national road network, with end dates when available."
   - id: ha-forets-france
     type: new
@@ -131,7 +131,7 @@ items:
     kind: integration
     title: House Memory
     category: maintenance
-    status: planned
+    status: in-progress
     summary: "Keep paint references, tile sizes, measurements and renovation notes for each room."
   - id: ha-time-capsule-card
     type: new
@@ -180,7 +180,7 @@ items:
     kind: integration
     title: Escape Game
     category: family
-    status: planned
+    status: in-progress
     summary: "Create puzzles that use real sensors as clues and trigger lights or sounds when a team solves them."
   - id: ha-digital-twin-card
     type: new
