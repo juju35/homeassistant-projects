@@ -211,6 +211,11 @@ visual references.
   jump or flicker on state updates).
 - **Auto-discovery** first (areas, device classes, the integration's entities), explicit `entities` as an override;
   hidden entities and config/diagnostic entities skipped.
+- **`animations`** (default `true`) on every card that moves, mini and overview included, in YAML and in the visual editor:
+  `false` stops **everything that moves in the card** — animations (CSS, SVG, scripted), transitions, scrolling texts, smooth
+  scrolls —, not only the header, and keeps the states, the progress and the buttons. It does what `prefers-reduced-motion`
+  does, for one card; that system setting always wins, `animations: true` never overrides it. A card that shows other ones
+  (overview, unfolded card, house) hands them the option. Never another name (`reduce_motion`…). Model: `ha-media-card`.
 - Custom images (`image:` option) are shown **in the card body only**, never in the illustrated header.
 
 ### Redraws and scroll position
@@ -840,6 +845,7 @@ titles verbatim (this site and the Marketplace read them).
 - [ ] Redraws: the same `<ha-card>` kept, nothing written while the card shows the same (invisible decimals
       included), scroll position kept (§5, `redraw`, `scroll` and `same content` tests)
 - [ ] Mini card + detail button, visual editor (« both » / « YAML only »), `pickerDefine()` previews
+- [ ] `animations: false` stops everything that moves, in the mini, the overview and the unfolded card too
 - [ ] Integration: manifest `categories` from HA's list, `VERSION` in `const.py`, brand icon in the common style, min HA
       and latest HA tested, no deprecated registry calls, restart-proof state
 - [ ] Access: actions, commands, views and entities follow the same rights (§7), tested without rights; diagnostics
