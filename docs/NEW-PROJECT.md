@@ -350,6 +350,11 @@ panel**, from the first rendering proposal on:
 - **State from a status entity first**: a warning or error sensor (Bambu Lab HMS, a binary `error`) is an **alert**, it
   never overrides a status that still says the machine works — otherwise a warning ends the job. A device that goes
   `unavailable` for a short while (Wi-Fi, reload) keeps its job (grace period), it is not « cancelled ».
+- **A device class says what the thing is in the home, not how its state reads.** `opening`, `door`, `window`, `motion`,
+  `smoke`, `moisture`, `safety`… are for what is really watched at home: panels, alarms and cards find their sensors by
+  class, and an open shop with `opening` (Shop Hours 1.0.0) was a door « to close » that kept the alarm from being ready.
+  For the words alone (a shop, a beach, a service open or closed), no device class: a `translation_key` with its `state`
+  translations (`on` / `off`) in every language, and a test that `device_class` is not among the attributes.
 - Never rescale a value by guessing (`progress <= 1 → × 100`): read the integration's unit.
 - Credentials asked by a config flow can also come from `secrets.yaml` (`!secret`), so a reinstall does not ask again.
 - Projects that inspired a feature are not named in commits, the CHANGELOG or release notes.
@@ -847,7 +852,8 @@ titles verbatim (this site and the Marketplace read them).
 - [ ] Mini card + detail button, visual editor (« both » / « YAML only »), `pickerDefine()` previews
 - [ ] `animations: false` stops everything that moves, in the mini, the overview and the unfolded card too
 - [ ] Integration: manifest `categories` from HA's list, `VERSION` in `const.py`, brand icon in the common style, min HA
-      and latest HA tested, no deprecated registry calls, restart-proof state
+      and latest HA tested, no deprecated registry calls, restart-proof state,
+      no device class of the home (`opening`, `motion`…) on what is not in the home (§7)
 - [ ] Access: actions, commands, views and entities follow the same rights (§7), tested without rights; diagnostics
       without names; reads limited; requirements pinned
 - [ ] Panel: illustrated top bar + tabs, Settings last, folds on scroll and on compact screens (icon pills), transparent background, sidebar badge
