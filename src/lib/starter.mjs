@@ -10,6 +10,8 @@ const CUSTOM_ICONS = {
   immichLogo: "mdi:image-multiple",
   matterLogo: "mdi:hexagon-multiple-outline",
   loadSheddingLogo: "mdi:transmission-tower-off",
+  pelletStockLogo: "mdi:fire",
+  waterSoftenerLogo: "mdi:water-sync",
 };
 
 /** mdiFloorPlan → mdi:floor-plan; digits keep their own segment (mdiNumeric1Box → mdi:numeric-1-box). */

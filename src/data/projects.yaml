@@ -9111,7 +9111,7 @@ projects:
   title: Device Card
   kind: card
   category: maintenance
-  icon: mdiDevices
+  icon: mdiCellphoneLink
   accent: '#009688'
   tagline: "Your phones, tablets and computers from the Companion app: battery, charging and connection."
   summary: "One row per device with its battery ring, charging state, connection or zone and when it was last seen; tap it for the details and to ring a lost phone."
@@ -9876,7 +9876,7 @@ projects:
   title: Flight Board Card
   kind: card
   category: car
-  icon: mdiAirplane
+  icon: mdiAirplaneTakeoff
   accent: '#2f80ed'
   tagline: An airport departures and arrivals board, under an animated airport where the plane takes off and lands.
   summary: Built on the FlightRadar24 integration, track an airport there and the card discovers its sensors by itself. The next flights with their time, city, flight number and status, under an animated illustration of the airport, the plane taking off on Departures and landing on Arrivals, by day or under the stars. A compact mini card comes with it.
@@ -11386,8 +11386,8 @@ projects:
   title: Liquid Glass
   kind: theme
   category: themes
-  icon: mdiThemeLightDark
-  accent: '#0a84ff'
+  icon: mdiPalette
+  accent: '#007aff'
   tagline: An Apple-style Liquid Glass theme, frosted cards floating over a soft gray gradient, in light and dark.
   summary: 'A theme for Home Assistant with the Apple Liquid Glass look: frosted, translucent cards and side panel floating over a soft gray gradient, in light and dark modes. The glass is kept subtle so cards and panels stay fully legible, with high-contrast text, clear icons and borders that lift every card off the background.'
   highlights:
@@ -11754,7 +11754,7 @@ projects:
   kind: card
   category: themes
   icon: mdiPageLayoutHeader
-  accent: '#c2387f'
+  accent: '#3f6fd8'
   tagline: "Illustrated headers for your dashboards, in the style of the ha-* cards, following the state of your home."
   summary: "Each dashboard gets a 90 px scene (a house, devices, cars, energy, a server rack, security, family, a terrace) with its title, a live subtitle, a status pill and calm text tabs, or a compact bar with pill tabs. The scene follows your home, by day and night, and Home Assistant's own toolbar keeps working. Set in the dashboard's YAML, nothing native lost."
   highlights:
@@ -13274,7 +13274,7 @@ projects:
   title: TV Guide Card
   kind: card
   category: appliances
-  icon: mdiTelevisionPlay
+  icon: mdiTelevisionClassic
   accent: '#ae3ec9'
   tagline: "Tonight's TV: the programme of each channel at prime time, a progress bar while on air, a play button."
   summary: "Cards for the TV guide integrations: one row per channel with its logo, the genre, the times and the programme that follows, a progress bar while on air, genre filters and an optional play button for your TV or box."
@@ -14132,7 +14132,7 @@ projects:
   title: Pellet Stock Card
   kind: card
   category: energy
-  icon: mdiFire
+  icon: pelletStockLogo
   accent: '#c26d1f'
   tagline: "Pellet and bulk stock: pallet level, burn rate, autonomy, order deadline and season budget."
   summary: "Cards for a pellet stove or boiler without a connected hopper, or any bulk stock tracked with helpers: a stylized pallet that empties bag by bag, burn rate, autonomy, estimated stockout and order deadlines, quantity needed until the end of the season, season budget and a 12-week consumption chart. Works with your own template sensors or standalone from Home Assistant history, with one-tap bag intake and 5-second undo."
@@ -14195,7 +14195,7 @@ projects:
   title: Water Softener Card
   kind: card
   category: appliances
-  icon: mdiWaterSync
+  icon: waterSoftenerLogo
   accent: '#0284c7'
   tagline: "Water softener salt stock, autonomy, regenerations, treated water and smart-plug detection."
   summary: "Cards for a water softener, including non-connected units monitored with a smart plug and salt helpers: an illustrated resin column and brine tank whose salt bed empties as salt is consumed, salt autonomy and next refill date, last regeneration and average interval, treated water, a 30-day regeneration dot-strip, live regeneration animation and a one-tap refill drawer with 5-second undo."
@@ -14643,7 +14643,7 @@ projects:
   title: Garage Card
   kind: card
   category: home
-  icon: mdiGarageVariant
+  icon: mdiGarageOpenVariant
   accent: "#4f63c9"
   tagline: "The garage in one scene: the door and for how long it is open, the vehicles inside, the light, motion and CO."
   summary: "An illustrated card for the garage: the door from a garage door cover (open, closed, opening, closing, and for how long), the vehicles parked inside with a bay each, the light, the motion, the carbon monoxide and the temperature, under a drawing of the garage that follows them."
