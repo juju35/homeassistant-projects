@@ -7,13 +7,6 @@
 # ROADMAP.md is generated from this file: `node scripts/roadmap.mjs` (a unit test checks it is in sync).
 items:
   # New projects
-  - id: ha-dechetteries-france
-    type: new
-    kind: integration
-    title: Recycling Centres France
-    category: everyday
-    status: in-progress
-    summary: "Find an open centre that accepts the items you need to drop off and check its access rules."
   - id: ha-pharmacies-france
     type: new
     kind: integration
@@ -21,13 +14,6 @@ items:
     category: everyday
     status: validation
     summary: "Find nearby pharmacies with published opening hours, contact details and services."
-  - id: ha-forets-france
-    type: new
-    kind: integration
-    title: Forest Access France
-    category: outdoor
-    status: in-progress
-    summary: "Check published access restrictions and their validity dates before heading out for a walk."
   - id: ha-dashboard-analytics
     type: new
     kind: integration
@@ -35,13 +21,6 @@ items:
     category: network
     status: validation
     summary: "See which dashboard views people open and which controls they use most often."
-  - id: ha-pinball-card
-    type: new
-    kind: card
-    title: Pinball and Arcade
-    category: appliances
-    status: in-progress
-    summary: "Track high scores, power use and service dates for each machine."
   - id: ha-window-cleaner
     type: new
     kind: integration

@@ -7,17 +7,10 @@ the project concerned.
 
 ## New projects
 
-### Garden, pool & pets
-
-| Idea | What | Status |
-|---|---|---|
-| **Forest Access France** `ha-forets-france` | Check published access restrictions and their validity dates before heading out for a walk. | In progress |
-
 ### Appliances & media
 
 | Idea | What | Status |
 |---|---|---|
-| **Pinball and Arcade** `ha-pinball-card` | Track high scores, power use and service dates for each machine. | In progress |
 | **Window cleaning robots** `ha-window-cleaner` | See whether the robot is on the glass, cleaning or returning, along with its cleaning mode and battery level. | In progress |
 
 ### Network & smart home
@@ -30,7 +23,6 @@ the project concerned.
 
 | Idea | What | Status |
 |---|---|---|
-| **Recycling Centres France** `ha-dechetteries-france` | Find an open centre that accepts the items you need to drop off and check its access rules. | In progress |
 | **Pharmacies France** `ha-pharmacies-france` | Find nearby pharmacies with published opening hours, contact details and services. | To validate |
 
 ## Improvements of existing projects
