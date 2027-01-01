@@ -13,18 +13,6 @@ the project concerned.
 |---|---|---|
 | **Window cleaning robots** `ha-window-cleaner` | See whether the robot is on the glass, cleaning or returning, along with its cleaning mode and battery level. | In progress |
 
-### Network & smart home
-
-| Idea | What | Status |
-|---|---|---|
-| **Dashboard Analytics** `ha-dashboard-analytics` | See which dashboard views people open and which controls they use most often. | To validate |
-
-### Everyday
-
-| Idea | What | Status |
-|---|---|---|
-| **Pharmacies France** `ha-pharmacies-france` | Find nearby pharmacies with published opening hours, contact details and services. | To validate |
-
 ## Improvements of existing projects
 
 ### Climate & weather
