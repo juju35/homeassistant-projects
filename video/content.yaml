@@ -233,6 +233,8 @@ focus:
   - {shot: panel-history.png, icon: mdiHistory}
   - {shot: panel-settings.png, icon: mdiTune}
 panels:
+- slug: ha-dashboard-analytics
+  shot: panel.png
 - slug: ha-energy-hub
   shot: light-overview-30d.png
 - slug: ha-proxmox

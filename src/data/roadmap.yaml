@@ -7,20 +7,6 @@
 # ROADMAP.md is generated from this file: `node scripts/roadmap.mjs` (a unit test checks it is in sync).
 items:
   # New projects
-  - id: ha-pharmacies-france
-    type: new
-    kind: integration
-    title: Pharmacies France
-    category: everyday
-    status: validation
-    summary: "Find nearby pharmacies with published opening hours, contact details and services."
-  - id: ha-dashboard-analytics
-    type: new
-    kind: integration
-    title: Dashboard Analytics
-    category: network
-    status: validation
-    summary: "See which dashboard views people open and which controls they use most often."
   - id: ha-window-cleaner
     type: new
     kind: integration
