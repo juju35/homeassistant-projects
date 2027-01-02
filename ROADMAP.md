@@ -15,17 +15,11 @@ the project concerned.
 
 ## Improvements of existing projects
 
-### Climate & weather
-
-| Idea | What | Status |
-|---|---|---|
-| **Tap water history** — [ha-hubeau](https://github.com/juju35/ha-hubeau) | Compare nitrate and pesticide levels across dated samples from the same water network and highlight changes over time. | Planned |
-
 ### Family & school
 
 | Idea | What | Status |
 |---|---|---|
-| **Market producers** — [ha-sorties-france](https://github.com/juju35/ha-sorties-france) | Filter recurring food markets by product and show which producers are expected on each date when organisers list them. | To validate |
+| **Market producers** — [ha-sorties-france](https://github.com/juju35/ha-sorties-france) | Filter recurring food markets by product and show which producers are expected on each date when organisers list them. | In progress |
 
 ### Everyday
 
