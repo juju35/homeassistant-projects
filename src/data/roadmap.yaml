@@ -15,19 +15,12 @@ items:
     status: in-progress
     summary: "See whether the robot is on the glass, cleaning or returning, along with its cleaning mode and battery level."
   # Improvements of existing projects
-  - id: tap-water-history
-    type: improvement
-    project: ha-hubeau
-    title: Tap water history
-    category: climate
-    status: planned
-    summary: "Compare nitrate and pesticide levels across dated samples from the same water network and highlight changes over time."
   - id: market-producers
     type: improvement
     project: ha-sorties-france
     title: Market producers
     category: family
-    status: validation
+    status: in-progress
     summary: "Filter recurring food markets by product and show which producers are expected on each date when organisers list them."
   - id: event-replay
     type: improvement
