@@ -640,6 +640,11 @@ Details that were missed before:
 - **Brand logos** row: every supported brand that has a logo (`images/<brand>.png`, the Home Assistant brands repo
   `home-assistant/brands` or the integration's own `brand/icon.png` when the repo has none), each inside
   `<a href="<brand site>">`, `height="48"`; the same logos at `width="16"` in the « Supported integrations » table.
+- **Logo of another juju35 project**: the address of its icon in **its own repo**, on `main`, never a copy in `images/` (a copy
+  keeps the old icon when the project changes it):
+  `https://raw.githubusercontent.com/juju35/<repo>/main/custom_components/<domain>/brand/icon.png` for an integration,
+  `…/<repo>/main/images/icon.svg` for a card. It goes wherever the README names the project (`ha-tapo`, `ha-hp`…); the
+  brand's logo (Tapo, HP…) stays where the README means the brand.
 - **Installation**: the whole section inside `<!-- ha-marketplace:exclude-start -->` … `-end -->`, worded as the
   reference: « Click the button below to add the repository directly », the button, « Then click **Install** and
   restart Home Assistant », « Or manually » with the 4 numbered steps, then `### Manual`.
@@ -865,7 +870,8 @@ titles verbatim (this site and the Marketplace read them).
 - [ ] `ISSUE_TEMPLATE/config.yml` contact links to the site's Discussions (§19), Discussions left off on the repo
 - [ ] CHANGELOG `## 1.0.0 - date`, versions consistent everywhere
 - [ ] `SECURITY.md`, issue templates (Marketplace wording), `.gitignore`, `commitlint.config.js`, Dependabot
-- [ ] README in the order of §15 and diffed against the reference repo: own logo, linked brand logos, Marketplace install
+- [ ] README in the order of §15 and diffed against the reference repo: own logo, linked brand logos, logos of other juju35
+      projects from their own repo, Marketplace install
       in exclude markers, debug YAML, translations table, absolute links, Buy Me a Coffee image button
 - [ ] CLAUDE.md (and `AGENT.md` for integrations); user manual if needed
 - [ ] Version constants of the card / panel JS in step with the manifest
