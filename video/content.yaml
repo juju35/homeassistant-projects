@@ -99,12 +99,13 @@ categories:
     shot: hero
   - slug: ha-dashboard-header
     shot: hero
-# Where to begin, right after the intro: the House card, its kinds of houses, then Starter
+# Where to begin, right after the intro: the House card, its kinds of houses and its views, then Starter
 start:
 - slug: ha-house-card
   accent: '#e5531f'
   shots: [house.png, house-dark.png]
   styles: [house-phone.png, house-country.png, house-modern.png, house-apartment.png, house-chalet.png, house-coastal.png]
+  views: [view-info.png, view-security.png, house-leaving.png]
 - slug: ha-starter
   accent: '#0891b2'
   shots: [panel-recommend.png, panel-dashboard.png]
@@ -194,11 +195,13 @@ focus:
   name: House Rules
   accent: '#4f46e5'
   shots:
+  - panel-wizard.png
   - panel-activity.png
-  - panel-power.png
   tour:
-  - {shot: panel-activity.png, icon: mdiPulse, hold: 3.2}
-  - {shot: panel-power.png, icon: mdiTransmissionTower, hold: 2.8}
+  - {shot: panel-wizard.png, icon: mdiAutoFix, hold: 3.2}
+  - {shot: panel-wizard-simulation.png, icon: mdiHomeLightbulbOutline, hold: 3.2}
+  - {shot: panel-activity.png, icon: mdiPulse, hold: 2.8}
+  - {shot: panel-dimming.png, icon: mdiTransmissionTower, hold: 2.8}
   - {shot: panel-rooms.png, icon: mdiHomeOutline}
   - {shot: panel-journal.png, icon: mdiBookOpenVariant}
 - slug: ha-energy-hub
@@ -209,10 +212,11 @@ focus:
   - light-home-overview.png
   tour:
   - {shot: light-home-meters.png, icon: mdiCounter, hold: 3.6}
-  - {shot: light-home-overview.png, icon: mdiTransmissionTower, hold: 2.8}
+  - {shot: light-home-overview-compact.png, icon: mdiTransmissionTower, hold: 2.8}
   - {shot: light-home-consumption.png, icon: mdiChartBar}
   - {shot: light-home-budget.png, icon: mdiPiggyBankOutline}
   - {shot: light-overview.png, icon: mdiSolarPower, hold: 2.8}
+  - {shot: light-contracts.png, icon: mdiFileDocumentOutline}
   - {shot: light-losses.png, icon: mdiMagnifyScan}
 - slug: ha-notify-hub
   name: Notify Hub
@@ -256,7 +260,7 @@ panels:
 - slug: ha-github
   shot: panel-repos.png
 - slug: ha-house-rules
-  shot: panel-activity.png
+  shot: panel-wizard.png
 - slug: ha-calendar-card
   shot: panel.png
 - slug: ha-todo-card

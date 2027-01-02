@@ -79,6 +79,9 @@ start:
     - - mdiHomeGroup
       - La maison qui ressemble à la vôtre
       - sept styles, sous la météo du moment
+    - - mdiEyeOutline
+      - Dix vues de la même maison
+      - infos, sécurité, énergie… et avant de partir
   ha-starter:
     title: Puis laissez Starter choisir le reste
     sub: Parmi tous les projets, il trouve ceux qui sont faits pour chez vous.
@@ -187,18 +190,22 @@ focus:
   ha-house-rules:
     tag: Les réflexes de la maison, fiables et réfléchis, sans écrire une automatisation.
     tour:
+    - - L’assistant de règles
+      - dites ce que la maison doit faire, choisissez les appareils
+    - - Comme si quelqu’un était là
+      - votre soirée habituelle, prévue pièce par pièce
     - - Activité
       - alertes, minuteurs et cycles en cours
-    - - Délestage
-      - la marge restante, ce qui est en pause, les coupures évitées
+    - - La puissance sous contrôle
+      - trop d’appareils à la fois, ou le réseau qui demande moins
     - - Pièces
       - les lumières, les ouvertures et les siestes de chaque pièce
     - - Journal
       - ce qui a été fait, ce qui ne l’a pas été, et pourquoi
     simple:
-    - - mdiImport
-      - Reprend vos automatisations
-      - les réflexes existants sont importés en règles (jamais supprimés)
+    - - mdiAutoFix
+      - Un assistant pour chaque règle
+      - 19 types, chacun relu comme une phrase
     - - mdiPlayCircleOutline
       - Un bouton « Tester »
       - sur chaque règle, pour voir le résultat tout de suite
@@ -218,6 +225,8 @@ focus:
       - le mois face au budget, où économiser
     - - En direct, avec panneaux
       - soleil, batteries, maison et réseau
+    - - Contrats
+      - les mensualités payées face à ce qui a été consommé
     - - Pertes
       - où est passé chaque kWh perdu, et pourquoi
     simple:

@@ -619,3 +619,12 @@ ha-risques-france:
 ha-epaper:
   integrations: [opendisplay, open_epaper_link, gicisky, fraimic]
   domain: epaper
+ha-beer-card:
+  integrations: [tilt_ble, tilt_pi, rapt_ble, plaato, brewfather]
+  card: {type: beer-card, scope: home}
+ha-latency-card:
+  integrations: [ping]
+  card: {type: latency-card, scope: home}
+ha-snmp-device:
+  integrations: [snmp]
+  domain: snmp_device
