@@ -334,7 +334,7 @@ domains:
   domain: cover
   card: Cover Card
   accent: '#5c6bc0'
-- icon: mdiLockSmart
+- icon: mdiLock
   domain: lock
   card: Smart Lock Card
   accent: '#43a047'
