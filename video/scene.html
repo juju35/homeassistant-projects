@@ -82,15 +82,15 @@ function buildIntro(){
   };
 }
 
-// Where to begin: the House card (by day, by night, then the kinds of houses), and Starter which chooses the rest.
+// Where to begin: the House card (by day, by night, the kinds of houses, then its views), and Starter which chooses the rest.
 function buildStart(){
-  const [H,S]=D.start,MID=10.4;DUR=18.4;
+  const [H,S]=D.start,VIEWS=9.9,MID=15.2;DUR=23.2;
   const X=80,TW=600,FX=730,FW=1110,FH=800,BAR=40;
   const half=(f,k)=>`<div class="abs" id="st${k}" style="inset:0;opacity:0">
     <div class="glow" style="background:radial-gradient(1100px 760px at 70% 55%, ${hex(f.accent,.13)}, transparent 70%)"></div>
     <div class="abs" id="se${k}" style="left:${X}px;top:150px;display:inline-flex;align-items:center;gap:12px;font-size:24px;font-weight:800;color:${f.accent};padding:10px 22px 10px 12px;border-radius:999px;background:${hex(f.accent,.12)}"><span class="pill" style="width:38px;height:38px;background:${f.accent};color:#fff;font-size:22px;font-weight:800">${k+1}</span>${f.label}</div>
     <div class="abs" id="sh${k}" style="left:${X}px;top:228px;width:${TW}px"><div style="font-size:60px;font-weight:800;letter-spacing:-1.4px;line-height:1.08">${f.title}</div><div style="font-size:26px;line-height:1.42;color:#3b4352;margin-top:20px;font-weight:500">${f.sub}</div></div>
-    ${f.points.map((p,i)=>`<div class="abs" id="sp${k}${i}" style="left:${X}px;top:${(f.points.length>3?560:590)+i*(f.points.length>3?104:118)}px;width:${TW-20}px;height:92px;border-radius:20px;background:#fff;border:1px solid #e3e7ef;box-shadow:0 4px 16px rgba(30,40,80,.06);display:flex;align-items:center;gap:18px;padding:0 20px"><div class="pill" style="width:54px;height:54px;flex:none;background:${hex(f.accent,.14)}">${svg(p[0],30,f.accent)}</div><div><div style="font-size:23px;font-weight:750">${p[1]}</div><div style="font-size:18.5px;color:#566073;margin-top:3px">${p[2]}</div></div></div>`).join('')}
+    ${f.points.map((p,i)=>`<div class="abs" id="sp${k}${i}" style="left:${X}px;top:${f.points.length>4?508+i*102:f.points.length>3?560+i*104:590+i*118}px;width:${TW-20}px;height:92px;border-radius:20px;background:#fff;border:1px solid #e3e7ef;box-shadow:0 4px 16px rgba(30,40,80,.06);display:flex;align-items:center;gap:18px;padding:0 20px"><div class="pill" style="width:54px;height:54px;flex:none;background:${hex(f.accent,.14)}">${svg(p[0],30,f.accent)}</div><div><div style="font-size:23px;font-weight:750">${p[1]}</div><div style="font-size:18.5px;color:#566073;margin-top:3px">${p[2]}</div></div></div>`).join('')}
     <div class="abs" id="sf${k}" style="left:${FX}px;top:${k?170:200}px;width:${FW}px;height:${k?FH:(FW*H.shots[0].h/H.shots[0].w-24).toFixed(0)}px;border-radius:22px;overflow:hidden;background:#eef1f6;border:1px solid #e3e7ef;box-shadow:0 30px 90px rgba(30,40,80,.2)">
       ${k?`<div style="height:${BAR}px;background:#eef1f6;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid #e3e7ef"><i class="dot" style="background:#ff5f57"></i><i class="dot" style="background:#febc2e"></i><i class="dot" style="background:#28c840"></i><div style="margin-left:14px;font-size:15px;color:#6b7385">Home Assistant · ${f.name}</div></div>`:''}
       ${f.shots.map((p,i)=>k?`<img class="abs" id="si${k}${i}" src="${p.file}" style="left:0;top:${BAR}px;width:${FW}px">`:`<div class="abs" id="si${k}${i}" style="inset:0;overflow:hidden"><img class="abs" src="${p.file}" style="left:-14px;top:-14px;width:${FW+28}px"></div>`).join('')}
@@ -99,16 +99,20 @@ function buildStart(){
   // the kinds of houses, in the place of the window
   const GW=354,GH=404,G=24;
   h+=`<div class="abs" id="sg" style="left:0;top:0">${H.styles.map((p,i)=>{const w=GW/(p.w-64)*p.w,k=w/p.w;return `<div class="shot" id="sy${i}" style="left:${FX+(i%3)*(GW+G)}px;top:${148+Math.floor(i/3)*(GH+G)}px;width:${GW}px;height:${GH}px;opacity:0"><img src="${p.file}" style="position:absolute;left:${-32*k}px;top:${-182*k}px;width:${w}px;height:auto"></div>`}).join('')}</div>`;
+  // three of its views, as on a phone
+  const VH=744;
+  h+=`<div class="abs" id="sv" style="left:0;top:0">${H.views.map((p,i)=>{const k=GW/(p.w-64);return `<div class="shot" id="sw${i}" style="left:${FX+i*(GW+G)}px;top:168px;width:${GW}px;height:${VH}px;opacity:0"><img src="${p.file}" style="position:absolute;left:${-32*k}px;top:${-32*k}px;width:${p.w*k}px;height:auto"></div>`}).join('')}</div>`;
   root.innerHTML=h;
-  const show=(k,t,n)=>{rise('se'+k,t,.1);rise('sh'+k,t,.3);for(let i=0;i<n;i++)rise(`sp${k}${i}`,t,k?1+i*.5:[1.2,1.7,2.2,6.2][i],18);
+  const show=(k,t,n)=>{rise('se'+k,t,.1);rise('sh'+k,t,.3);for(let i=0;i<n;i++)rise(`sp${k}${i}`,t,k?1+i*.5:[1.2,1.7,2.2,6.2,VIEWS+.2][i],18);
     const e=$('sf'+k),x=ease((t-.4)/.7);e.style.opacity=x;e.style.transform=`translateY(${(1-x)*30}px)`};
   return t=>{
-    $('st0').style.opacity=1-clamp((t-MID+.4)/.4);$('sg').style.opacity=1-clamp((t-MID+.4)/.4);$('st1').style.opacity=clamp((t-MID)/.3);
+    $('st0').style.opacity=1-clamp((t-MID+.4)/.4);$('sg').style.opacity=1-clamp((t-VIEWS+.3)/.3);$('sv').style.opacity=1-clamp((t-MID+.4)/.4);$('st1').style.opacity=clamp((t-MID)/.3);
     show(0,t,H.points.length);show(1,Math.max(0,t-MID),S.points.length);
     // night falls on the house, from the left
     const n=easeIO((t-3.2)/1.4);$('si01').style.clipPath=`inset(0 ${(1-n)*100}% 0 0)`;
     const out=clamp((t-5.9)/.4);if(out>0)$('sf0').style.opacity=1-out;
     H.styles.forEach((p,i)=>{const x=ease((t-6.1-i*.16)/.5),e=$('sy'+i);e.style.opacity=x;e.style.transform=`translateY(${(1-x)*30}px)`});
+    H.views.forEach((p,i)=>{const x=ease((t-VIEWS-i*.2)/.5),e=$('sw'+i);e.style.opacity=x;e.style.transform=`translateY(${(1-x)*30}px)`});
     $('si11').style.opacity=clamp((t-MID-4.2)/.4);
     fadeAll(t);
   };
@@ -153,14 +157,15 @@ function buildCat(c){
     <div class="abs" style="left:114px;top:46px;font-size:20px;font-weight:600;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.85);color:#3b4354">${c.projects.length} projects</div>
   </div>`;
   h+=`<div class="abs" id="sub" style="left:82px;top:284px;width:780px;font-size:23px;color:#566073;font-weight:500">${c.sub}</div>`;
-  // tiles fill the space above the brand strip: 94 px a row up to 6 rows, tighter rows beyond, on a single line from 9 rows
-  const rows=Math.ceil(c.projects.length/2),GY=334,GB=c.brands.length?900:1040,step=Math.min(94,Math.floor((GB-GY)/rows)),tight=step<66;
+  // tiles fill the space above the brand strip: 94 px a row up to 6 rows, tighter rows beyond, on a single line from 9 rows,
+  // and three columns of names alone beyond 24 projects
+  const cols=c.projects.length>24?3:2,TW=cols>2?252:0,rows=Math.ceil(c.projects.length/cols),GY=334,GB=c.brands.length?900:1040,step=Math.min(94,Math.floor((GB-GY)/rows)),tight=step<66;
   c.projects.forEach((p,i)=>{
-    const col=i%2,row=Math.floor(i/2);
+    const col=i%cols,row=Math.floor(i/cols);
     const kc=p.k==='integration'?'#2563eb':p.k==='theme'?'#c2387f':'#6b7385';
-    h+=`<div class="tile" id="t${i}" style="left:${80+col*394}px;top:${GY+row*step}px;height:${step-12}px">
+    h+=`<div class="tile" id="t${i}" style="left:${80+col*(TW?TW+11:394)}px;top:${GY+row*step}px;height:${step-12}px${TW?`;width:${TW}px;gap:10px;padding:0 10px`:''}">
       <div class="pill" style="background:${hex(p.a,.2)}${tight?`;width:${step-20}px;height:${step-20}px`:''}">${svg(p.i,tight?Math.round((step-20)*.62):30,p.a)}</div>
-      <div style="min-width:0${tight?';flex:1;display:flex;align-items:center;justify-content:space-between;gap:10px':''}"><div class="t">${p.t}</div><div class="k" style="color:${kc}${tight?';margin:0':''}">${kindFr[p.k]}</div></div></div>`;
+      <div style="min-width:0${tight?';flex:1;display:flex;align-items:center;justify-content:space-between;gap:10px':''}"><div class="t"${TW?' style="font-size:18px"':''}>${p.t}</div>${TW?'':`<div class="k" style="color:${kc}${tight?';margin:0':''}">${kindFr[p.k]}</div>`}</div></div>`;
   });
   // brand strip
   const NB=11, br=c.brands.slice(0,NB), more=c.brands.length-br.length;

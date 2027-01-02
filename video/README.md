@@ -32,7 +32,7 @@ python3 video/render.py --lang fr --scenes 3,13   # re-render those scenes, then
 | # | Scene | Content from |
 |---|-------|--------------|
 | 0 | Intro, the juju35 banner (`scripts/share_banner.py`): projects, cards, integrations, themes, brands, animations, panels | counted from `projects.yaml` and READMEs |
-| 1 | Start here: House Card by day, by night and in six kinds of houses, then Starter in three steps | `content.yaml` `start`, texts in `i18n/<lang>.yaml` `start` |
+| 1 | Start here: House Card by day, by night, in six kinds of houses and in three of its views, then Starter in three steps | `content.yaml` `start`, texts in `i18n/<lang>.yaml` `start` |
 | 2 | Wall of brand logos | README header logos (same rules as `src/lib/header-logos.ts`) |
 | 3 | Works with almost every integration: device types → card | `content.yaml` `domains` |
 | 4–11 | Spotlights: an animated « Smart » demo + « Simple » points and the panel, then a tour of its main screens (all but Seasons and Notify Hub) | `content.yaml` `focus`, demos in `scene.html` (`demoSC`, `demoSH`, `demoHR`, `demoEH`, `demoMT`) |

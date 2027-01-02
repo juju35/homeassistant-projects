@@ -79,6 +79,9 @@ start:
     - - mdiHomeGroup
       - The house that looks like yours
       - seven kinds, under the weather outside
+    - - mdiEyeOutline
+      - Ten views of the same house
+      - info, security, energy… and before you leave
   ha-starter:
     title: Then let Starter choose the rest
     sub: Among all the projects, it finds the ones made for your home.
@@ -187,18 +190,22 @@ focus:
   ha-house-rules:
     tag: Your home's reflexes, reliable and thoughtful, without writing a single automation.
     tour:
+    - - The rule wizard
+      - say what the house should do, pick the devices
+    - - As if someone were home
+      - your usual evening, previewed room by room
     - - Activity
       - alerts, timers and cycles under way
-    - - Load shedding
-      - the margin left, what is paused, trips avoided
+    - - Power kept in check
+      - too much at once, or the grid asking for less
     - - Rooms
       - each room's lights, openings and naps
     - - Journal
       - what was done, what was not, and why
     simple:
-    - - mdiImport
-      - Takes over your automations
-      - existing reflexes are imported as rules (never deleted)
+    - - mdiAutoFix
+      - A wizard for every rule
+      - 19 kinds, each written back as a plain sentence
     - - mdiPlayCircleOutline
       - A “Test” button
       - on every rule, to see the result right away
@@ -218,6 +225,8 @@ focus:
       - the month against your budget, where to save
     - - Live, with solar panels
       - sun, batteries, home and grid
+    - - Contracts
+      - the instalments paid against what was used
     - - Losses
       - where each lost kWh went, and why
     simple:

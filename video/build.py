@@ -237,7 +237,8 @@ def main():
         icons.update(s[0] for s in txt["points"])
         start.append({**f, **txt, "label": text["start"]["label"], "name": by_slug[f["slug"]]["title"], "icon": icon,
                       "shots": [shot(f["slug"], s) for s in f["shots"]],
-                      "styles": [shot(f["slug"], s) for s in f.get("styles", [])]})
+                      "styles": [shot(f["slug"], s) for s in f.get("styles", [])],
+                      "views": [shot(f["slug"], s) for s in f.get("views", [])]})
 
     panels = []
     for p in content["panels"]:

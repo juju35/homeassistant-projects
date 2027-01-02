@@ -42,9 +42,9 @@ img1=page(f"""<div class='wrap'>
 # ---------- image 2
 INT=[('ha-smart-comfort','Smart Comfort','One notification per problem, not one per threshold crossing',['Quiet hours and presence','Drives AC, fans, purifiers, lights','Finds rooms and sensors itself']),
 ('ha-system-hub','System Hub','A health score out of 100 for your instance',['Backups, database, silent devices','Security checks','Reloads crashed integrations']),
-('ha-energy-hub','Energy Hub','Expected vs actual solar production, losses and payback',['Batteries down to the cells','Runs locally','Demo mode without panels']),
+('ha-energy-hub','Energy Hub','Electricity, water, gas and solar panels: what it costs and why',['With or without solar panels','Budget and contracts','Production losses explained']),
 ('ha-notify-hub','Notify Hub','Who gets each notification, on which phone, and when',['Quiet hours per person','Digests of low priority','Critical alerts escalated']),
-('ha-house-rules','House Rules','The small reflexes of the home as ready-made rules',['19 rule types','Panel or YAML, both ways','A journal of what each rule did'])]
+('ha-house-rules','House Rules','The small reflexes of the home as ready-made rules',['A wizard for 19 kinds of rules','Lights as if someone were home','A journal of what each rule did'])]
 rows=''.join(f"""<div class='irow'><img class='ico' src='{uri(ico(s),"image/png")}'><div class='itext'><div class='iname'>{n}</div><div class='iline'>{l}</div><div class='chips'>{''.join(f"<span class='chip'>{c}</span>" for c in ch)}</div></div></div>""" for s,n,l,ch in INT)
 img2=page(f"""<div class='wrap'><div class='kicker'>Integrations with their own sidebar panel</div><h1>Five integrations to look after the home</h1>
 <div class='ilist'>{rows}</div>
