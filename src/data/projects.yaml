@@ -369,7 +369,7 @@ projects:
   title: UV Index Card
   kind: card
   category: climate
-  icon: mdiSunWireless
+  icon: mdiWeatherSunny
   accent: '#f2b100'
   tagline: The current UV index on a WHO gauge, with the risk level and sun protection advice.
   summary: 'The UV index on a half-circle gauge split into the WHO bands, the marker gliding to the value, the risk level and its protection advice, with the max of the day and the protection window.'
@@ -2462,7 +2462,7 @@ projects:
   title: Tempo Card
   kind: card
   category: energy
-  icon: mdiCalendarBlankMultiple
+  icon: mdiLightningBolt
   accent: '#1e88e5'
   tagline: "The EDF Tempo colour of today and tomorrow, the current period and the cost of the day."
   summary: "Cards for the French EDF Tempo tariff: blue, white or red for today and tomorrow, the days left of each colour in the season, the off-peak or peak period with its countdown, and the estimated cost of the day and the month from your meter indexes."
@@ -5419,7 +5419,7 @@ projects:
   title: Router Card
   kind: card
   category: network
-  icon: mdiRouterNetwork
+  icon: routerLogo
   accent: '#0277bd'
   tagline: Firewalls, routers and mesh Wi-Fi at a glance, Firewalla, OPNsense, UniFi, TP-Link Deco, MikroTik, ASUS and more.
   summary: WAN state, download and upload rates, CPU, RAM, temperatures, uptime, mesh units and access points, clients and Wi-Fi networks for some twenty router integrations, and for the others from what their entities say. The header icon shows the kind of device with the brand's logo as a badge, tinted by the WAN state.
@@ -6016,7 +6016,7 @@ projects:
   title: UPS Card
   kind: card
   category: servers
-  icon: mdiPowerPlugBattery
+  icon: upsLogo
   accent: '#43a047'
   tagline: "Mains or battery, runtime left, load and power outages of your UPS."
   summary: "Cards for an uninterruptible power supply: on mains or on battery, charge and runtime left, load and power, voltages, the power outages of the last days and when the battery should be replaced, with an alert as soon as it switches to battery."
@@ -6085,7 +6085,7 @@ projects:
   title: Uptime Card
   kind: card
   category: servers
-  icon: mdiServerNetwork
+  icon: mdiHeartPulse
   accent: '#26a69a'
   tagline: "Your services at a glance: up or down, response time, 24-hour uptime and certificates."
   summary: "Cards to watch your services: up, down, pending or in maintenance, the response time, a 24-hour uptime bar from the history and the expiry of their certificates, grouped by tag. Uptime Kuma, Healthchecks.io, Ping and Certificate Expiry are found on their own."
@@ -7084,7 +7084,7 @@ projects:
   title: Wi-Fi QR Card
   kind: card
   category: network
-  icon: mdiQrcodeScan
+  icon: mdiQrcode
   accent: '#039be5'
   tagline: A Wi-Fi QR code so guests join your network in one scan.
   summary: 'The QR code is generated in pure JavaScript with no external dependency: no CDN, no network request. The password stays hidden until you reveal it.'
@@ -7833,7 +7833,7 @@ projects:
   title: Stock Card
   kind: card
   category: everyday
-  icon: mdiChartLine
+  icon: mdiTrendingUp
   accent: '#00897b'
   tagline: "Stock and market quotes, with sparklines and the total of your portfolio."
   summary: "Cards to follow stock and market quotes: the price, the change of the day, a sparkline over a period you pick and, if you give quantities, the value of your portfolio and your gain."
@@ -14259,7 +14259,7 @@ projects:
   title: Home Autonomy Card
   kind: card
   category: everyday
-  icon: mdiHomeClock
+  icon: mdiChartBoxOutline
   accent: '#0d9488'
   tagline: "Household stock autonomy: soonest stockouts, forecast budget and one-tap shopping list."
   summary: "Cards for household autonomy across all your supplies (pellets, softener salt, rainwater, filters, ink, coffee beans, batteries): an illustrated supply shelf header, resources sorted by estimated stockout date, upcoming purchases with forecast budget, autonomous consumption estimation from Home Assistant history, and one-tap addition to your shopping list."
@@ -14315,7 +14315,7 @@ projects:
   title: Home Efficiency Card
   kind: card
   category: climate
-  icon: mdiHomeThermometer
+  icon: homeEfficiencyLogo
   accent: '#0284c7'
   tagline: "Weather-normalized thermal efficiency: room heat-loss ranking, envelope grade and cooling history."
   summary: "Cards to measure and compare how fast each room loses heat when heating is off and windows are closed: an illustrated cross-section house envelope header, cooling rates normalized to 10 °C indoor-outdoor delta, thermal time constant τ, overall 0–100 score and A–E grade, room ranking and a 30-day measurement dot-strip derived autonomously from Home Assistant history."
