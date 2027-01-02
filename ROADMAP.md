@@ -12,17 +12,3 @@ the project concerned.
 | Idea | What | Status |
 |---|---|---|
 | **Window cleaning robots** `ha-window-cleaner` | See whether the robot is on the glass, cleaning or returning, along with its cleaning mode and battery level. | In progress |
-
-## Improvements of existing projects
-
-### Family & school
-
-| Idea | What | Status |
-|---|---|---|
-| **Market producers** — [ha-sorties-france](https://github.com/juju35/ha-sorties-france) | Filter recurring food markets by product and show which producers are expected on each date when organisers list them. | In progress |
-
-### Everyday
-
-| Idea | What | Status |
-|---|---|---|
-| **Home Replay** — [ha-timeline-card](https://github.com/juju35/ha-timeline-card) | Move a time slider through recorded events to reconstruct room and device states at a chosen moment. | In progress |

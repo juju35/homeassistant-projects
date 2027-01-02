@@ -14,18 +14,3 @@ items:
     category: appliances
     status: in-progress
     summary: "See whether the robot is on the glass, cleaning or returning, along with its cleaning mode and battery level."
-  # Improvements of existing projects
-  - id: market-producers
-    type: improvement
-    project: ha-sorties-france
-    title: Market producers
-    category: family
-    status: in-progress
-    summary: "Filter recurring food markets by product and show which producers are expected on each date when organisers list them."
-  - id: event-replay
-    type: improvement
-    project: ha-timeline-card
-    title: Home Replay
-    category: everyday
-    status: in-progress
-    summary: "Move a time slider through recorded events to reconstruct room and device states at a chosen moment."
