@@ -369,7 +369,7 @@ projects:
   title: UV Index Card
   kind: card
   category: climate
-  icon: mdiWeatherSunny
+  icon: mdiSunWireless
   accent: '#f2b100'
   tagline: The current UV index on a WHO gauge, with the risk level and sun protection advice.
   summary: 'The UV index on a half-circle gauge split into the WHO bands, the marker gliding to the value, the risk level and its protection advice, with the max of the day and the protection window.'
@@ -2462,7 +2462,7 @@ projects:
   title: Tempo Card
   kind: card
   category: energy
-  icon: mdiLightningBolt
+  icon: mdiCalendarBlankMultiple
   accent: '#1e88e5'
   tagline: "The EDF Tempo colour of today and tomorrow, the current period and the cost of the day."
   summary: "Cards for the French EDF Tempo tariff: blue, white or red for today and tomorrow, the days left of each colour in the season, the off-peak or peak period with its countdown, and the estimated cost of the day and the month from your meter indexes."
@@ -6016,7 +6016,7 @@ projects:
   title: UPS Card
   kind: card
   category: servers
-  icon: upsLogo
+  icon: mdiPowerPlugBattery
   accent: '#43a047'
   tagline: "Mains or battery, runtime left, load and power outages of your UPS."
   summary: "Cards for an uninterruptible power supply: on mains or on battery, charge and runtime left, load and power, voltages, the power outages of the last days and when the battery should be replaced, with an alert as soon as it switches to battery."
@@ -14259,7 +14259,7 @@ projects:
   title: Home Autonomy Card
   kind: card
   category: everyday
-  icon: mdiChartBoxOutline
+  icon: mdiHomeClock
   accent: '#0d9488'
   tagline: "Household stock autonomy: soonest stockouts, forecast budget and one-tap shopping list."
   summary: "Cards for household autonomy across all your supplies (pellets, softener salt, rainwater, filters, ink, coffee beans, batteries): an illustrated supply shelf header, resources sorted by estimated stockout date, upcoming purchases with forecast budget, autonomous consumption estimation from Home Assistant history, and one-tap addition to your shopping list."
@@ -14315,7 +14315,7 @@ projects:
   title: Home Efficiency Card
   kind: card
   category: climate
-  icon: homeEfficiencyLogo
+  icon: mdiHomeThermometer
   accent: '#0284c7'
   tagline: "Weather-normalized thermal efficiency: room heat-loss ranking, envelope grade and cooling history."
   summary: "Cards to measure and compare how fast each room loses heat when heating is off and windows are closed: an illustrated cross-section house envelope header, cooling rates normalized to 10 °C indoor-outdoor delta, thermal time constant τ, overall 0–100 score and A–E grade, room ranking and a 30-day measurement dot-strip derived autonomously from Home Assistant history."

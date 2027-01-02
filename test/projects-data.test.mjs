@@ -12,7 +12,7 @@ const { categories, contributors, packs, projects } = load(
 // src/lib/projects.ts
 const CUSTOM_ICONS = [
   "immichLogo", "matterLogo", "proxmoxLogo", "renaultLogo", "familyLinkLogo", "loadSheddingLogo", "pelletStockLogo",
-  "waterSoftenerLogo", "upsLogo", "routerLogo", "homeEfficiencyLogo",
+  "waterSoftenerLogo", "routerLogo",
 ];
 const slugs = new Set(projects.map((p) => p.slug));
 const images = (p) => ["hero", "screenshots", "animations"].flatMap((k) => [p[k] ?? []].flat());
