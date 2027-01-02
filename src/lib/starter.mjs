@@ -12,6 +12,7 @@ const CUSTOM_ICONS = {
   loadSheddingLogo: "mdi:transmission-tower-off",
   pelletStockLogo: "mdi:fire",
   waterSoftenerLogo: "mdi:water-sync",
+  routerLogo: "mdi:router-wireless",
 };
 
 /** mdiFloorPlan → mdi:floor-plan; digits keep their own segment (mdiNumeric1Box → mdi:numeric-1-box). */

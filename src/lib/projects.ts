@@ -117,6 +117,9 @@ const CUSTOM_ICONS: Record<string, string> = {
   // Immich's pinwheel, as drawn in ha-immich-card's own icon (images/icon.svg)
   immichLogo:
     "M12,2.2C13.9,2.2 15.3,3.8 15.3,5.6C15.3,7.3 14.3,9 12,11.2C9.7,9 8.7,7.3 8.7,5.6C8.7,3.8 10.1,2.2 12,2.2M21.8,12C21.8,13.9 20.2,15.3 18.4,15.3C16.7,15.3 15,14.3 12.8,12C15,9.7 16.7,8.7 18.4,8.7C20.2,8.7 21.8,10.1 21.8,12M12,21.8C10.1,21.8 8.7,20.2 8.7,18.4C8.7,16.7 9.7,15 12,12.8C14.3,15 15.3,16.7 15.3,18.4C15.3,20.2 13.9,21.8 12,21.8M2.2,12C2.2,10.1 3.8,8.7 5.6,8.7C7.3,8.7 9,9.7 11.2,12C9,14.3 7.3,15.3 5.6,15.3C3.8,15.3 2.2,13.9 2.2,12Z",
+  // The router with its antennas of ha-router-card (images/icon.svg)
+  routerLogo:
+    "M5,13H6.1V5A0.9,0.9 0 0,1 7.9,5V13H11.1V8A0.9,0.9 0 0,1 12.9,8V13H16.1V5A0.9,0.9 0 0,1 17.9,5V13H19A2,2 0 0,1 21,15V18A2,2 0 0,1 19,20H5A2,2 0 0,1 3,18V15A2,2 0 0,1 5,13ZM7,15.4A1.1,1.1 0 0,0 7,17.6A1.1,1.1 0 0,0 7,15.4ZM10.5,15.4A1.1,1.1 0 0,0 10.5,17.6A1.1,1.1 0 0,0 10.5,15.4Z",
   // The lightning bolt on pause of ha-load-shedding-card (images/icon.svg)
   loadSheddingLogo: "M12.4 2.2L3 14H9.2L8 22L14.6 14.4V10.4H10.8L14 3.4ZM16.4 10.5H18.6V18.5H16.4ZM20.2 10.5H22.4V18.5H20.2Z",
   // The bags on their pallet of ha-pellet-stock-card (images/icon.svg)
